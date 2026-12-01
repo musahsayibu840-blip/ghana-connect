@@ -1,0 +1,797 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<title>Messages | GHANA CONNECT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/platform-theme.js" defer></script>
+
+<style>
+:root{--bg:#08090b;--sidebar-bg:#0b0d10;--topbar-bg:rgba(8,9,11,.94);--nav-text:#b8bbc2;--panel:#111419;--panel-light:#171b21;--panel2:#15181e;--panel3:#1b1f27;--line:rgba(255,255,255,.08);--border:rgba(255,255,255,.08);--text:#f5f5f2;--muted:#9a9da5;--gold:#f5c76b;--gold-light:#ffe6a3;--gold2:#ffe6a3;--green:#48b879;--red:#d94b4b;--sidebar:258px;--sidebar-width:258px;--radius:18px;--shadow:0 15px 45px rgba(0,0,0,.24)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}body{font-size:14px}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+.ghana-stripe{position:fixed;z-index:1000;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,#ce1126 0 33.33%,#fcd116 33.33% 66.66%,#006b3f 66.66%)}
+.sidebar{position:fixed;z-index:80;top:4px;bottom:0;left:0;width:var(--sidebar);background:#0d0f12;border-right:1px solid var(--line);padding:22px 15px 16px;display:flex;flex-direction:column;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 23px}.brand img{width:43px;height:43px;border-radius:13px;object-fit:cover}.brand-name{font-weight:800;font-size:15px;letter-spacing:.7px}.brand-tag{color:var(--muted);font-size:10px;margin-top:3px}
+.nav-label{color:#777e89;font-size:9px;letter-spacing:1.5px;font-weight:800;padding:15px 10px 8px;text-transform:uppercase}.sidebar-link{display:flex;align-items:center;gap:12px;padding:11px 12px;margin:2px 0;border-radius:11px;color:#aeb3bc;font-size:12px;font-weight:600;transition:.18s}.sidebar-link i{width:17px;text-align:center;font-size:14px}.sidebar-link:hover,.sidebar-link.active{background:rgba(245,199,107,.11);color:var(--gold)}.sidebar-link.active{box-shadow:inset 2px 0 var(--gold)}
+.sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}.sidebar-user{display:flex;align-items:center;gap:10px;padding:12px 8px}.avatar{width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,#d6a94d,#78531b);display:grid;place-items:center;color:#19140a;font-weight:800;flex-shrink:0;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.user-name{font-size:12px;font-weight:700}.user-plan{font-size:10px;color:var(--muted);margin-top:3px}.logout{margin-left:auto;background:none;border:0;color:var(--muted);padding:8px}
+.main{margin-left:var(--sidebar);padding:25px 28px 35px;min-height:100vh}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.top-left{display:flex;align-items:center;gap:13px}.topbar h1{font-family:"Playfair Display",serif;font-size:29px;margin:0}.topbar p{margin:5px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{width:39px;height:39px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);display:grid;place-items:center}.mobile-menu{display:none}
+.layout{display:grid;grid-template-columns:minmax(280px,350px) minmax(0,1fr);gap:17px;min-height:calc(100vh - 125px)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-width:0}.inbox{display:flex;flex-direction:column;min-height:650px}.inbox-head{padding:19px;border-bottom:1px solid var(--line)}.inbox-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.inbox-title h2{font-size:16px;margin:0}
+.small-btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 11px;border-radius:9px;font-size:11px}.small-btn.gold{background:var(--gold);border-color:var(--gold);color:#211908;font-weight:800}
+.search-wrap{position:relative}.search-wrap i{position:absolute;left:13px;top:13px;color:var(--muted)}.search-wrap input{width:100%;height:40px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:0 12px 0 37px;color:var(--text);outline:none}
+.tabs{display:flex;gap:5px;margin-top:13px}.tab{flex:1;border:0;background:transparent;color:var(--muted);padding:9px 5px;border-radius:8px;font-size:11px;font-weight:700}.tab.active{background:rgba(245,199,107,.13);color:var(--gold)}
+.conversation-list{overflow-y:auto;flex:1}.conversation-item{display:flex;gap:11px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.045);cursor:pointer;transition:.15s}.conversation-item:hover,.conversation-item.active{background:var(--panel2)}.conversation-item.active{box-shadow:inset 3px 0 var(--gold)}.conversation-copy{min-width:0;flex:1}.conversation-top{display:flex;justify-content:space-between;gap:8px}.conversation-name{font-weight:700;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.conversation-time{font-size:9px;color:var(--muted);white-space:nowrap}.conversation-preview{font-size:10px;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.conversation-meta{display:flex;align-items:center;gap:6px;margin-top:6px}.mini-tag{font-size:9px;color:var(--gold)}
+.chat-panel{display:flex;flex-direction:column;min-height:650px;position:relative}.chat-empty{flex:1;display:grid;place-items:center;text-align:center;padding:30px}.empty-icon{width:65px;height:65px;margin:0 auto 15px;border-radius:20px;background:rgba(245,199,107,.1);display:grid;place-items:center;color:var(--gold);font-size:24px}.chat-empty h3{font-family:"Playfair Display",serif;font-size:22px;margin:0 0 8px}.chat-empty p{color:var(--muted);font-size:12px;max-width:310px;line-height:1.7}
+.chat-content{display:none;flex-direction:column;min-height:650px;height:100%}.chat-content.open{display:flex}.chat-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}.chat-person{min-width:0;flex:1}.chat-person strong{font-size:13px;display:block}.chat-person span{font-size:10px;color:var(--muted)}.chat-tools{display:flex;gap:7px}.chat-tools button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+.messages-area{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:13px;min-height:300px}.day-divider{text-align:center;color:var(--muted);font-size:10px;margin:5px 0}.message-row{display:flex;align-items:flex-end;gap:8px;max-width:82%}.message-row.mine{align-self:flex-end;flex-direction:row-reverse}.message-bubble{background:var(--panel3);border:1px solid var(--line);border-radius:15px 15px 15px 4px;padding:10px 12px;min-width:65px;max-width:100%;overflow-wrap:anywhere}.message-row.mine .message-bubble{background:rgba(245,199,107,.13);border-color:rgba(245,199,107,.16);border-radius:15px 15px 4px 15px}.message-text{font-size:12px;line-height:1.6;white-space:pre-wrap}.message-foot{display:flex;gap:7px;justify-content:flex-end;color:var(--muted);font-size:9px;margin-top:6px}.message-actions{display:flex;gap:5px;opacity:0;transition:.15s}.message-row:hover .message-actions{opacity:1}.message-actions button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:3px}.reply-quote{border-left:2px solid var(--gold);padding:5px 8px;background:rgba(0,0,0,.13);border-radius:4px;margin-bottom:7px;font-size:10px;color:var(--muted)}
+.attachment{display:block;margin-top:7px;max-width:260px}.attachment img,.attachment video{max-width:100%;max-height:230px;border-radius:10px;display:block}.attachment audio{max-width:250px}.file-link{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:11px}.reaction-line{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}.reaction-chip{border:1px solid var(--line);border-radius:20px;background:rgba(0,0,0,.12);padding:3px 7px;color:var(--text);font-size:10px}
+.composer{border-top:1px solid var(--line);padding:13px 15px}.replying{display:none;padding:7px 10px;margin-bottom:8px;background:var(--panel2);border-radius:8px;color:var(--muted);font-size:10px}.replying.show{display:flex;justify-content:space-between}.composer-row{display:flex;align-items:flex-end;gap:8px}.composer-tools{display:flex;gap:5px}.composer-tools button{width:35px;height:38px;border:0;background:transparent;color:var(--muted);border-radius:9px}.composer-tools button:hover{background:var(--panel2);color:var(--gold)}.composer textarea{flex:1;resize:none;min-height:39px;max-height:120px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:var(--text);outline:none;font-size:12px}.send-btn{height:39px;width:42px;border:0;border-radius:11px;background:var(--gold);color:#201707}.file-input{display:none}
+.request-card{padding:14px 16px;border-bottom:1px solid var(--line)}.request-card strong{font-size:12px}.request-card p{font-size:10px;color:var(--muted);line-height:1.5}.request-actions{display:flex;gap:7px}.request-actions button{font-size:10px}.toast{position:fixed;right:22px;bottom:22px;z-index:300;background:#20242b;border:1px solid var(--line);border-radius:11px;padding:12px 16px;max-width:350px;color:var(--text);font-size:12px;box-shadow:0 12px 35px #0008}.toast.error{border-color:rgba(255,119,119,.4)}
+.modal-backdrop{position:fixed;inset:0;z-index:200;background:#000a;display:none;align-items:center;justify-content:center;padding:20px}.modal-backdrop.show{display:flex}.modal{width:min(460px,100%);background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:21px}.modal h3{font-family:"Playfair Display",serif;margin:0 0 14px}.modal input,.modal textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text);outline:none;margin:7px 0}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.result-list{max-height:250px;overflow:auto;margin-top:10px}.result-item{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid var(--line)}.result-item span{flex:1;font-size:11px}.notice{padding:12px 15px;color:var(--muted);font-size:11px;line-height:1.6}.hidden{display:none!important}
+.call-modal{width:min(560px,100%);background:#101216;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}.call-modal h3{font-family:"Playfair Display",serif;margin:0 0 8px}.call-status{color:var(--muted);font-size:12px;margin:8px 0 15px}.call-videos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.call-videos video{width:100%;height:190px;object-fit:cover;background:#050607;border-radius:12px}.call-videos audio{display:none}.call-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:17px}.call-controls button{width:45px;height:45px;border:1px solid var(--line);border-radius:50%;background:var(--panel2);color:var(--text)}.call-controls button.end-call{background:#b52d36;color:white;border-color:#b52d36}.call-controls button.accept-call{background:var(--green);color:#07140e;border-color:var(--green)}.call-peer-avatar{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;margin:12px auto;background:rgba(245,199,107,.15);color:var(--gold);font-size:25px}
+@media(max-width:1050px){.main{padding:22px 18px}.layout{grid-template-columns:300px minmax(0,1fr)}}
+@media(max-width:800px){.sidebar{transform:translateX(-100%);transition:.22s;box-shadow:15px 0 35px #0008}.sidebar.open{transform:translateX(0)}.main{margin-left:0;padding:20px 13px}.mobile-menu{display:grid}.layout{grid-template-columns:1fr;min-height:calc(100vh - 110px)}.inbox{min-height:450px}.chat-panel{display:none;min-height:calc(100vh - 130px)}body.chat-open .inbox{display:none}body.chat-open .chat-panel{display:flex}.chat-content,.chat-empty{min-height:calc(100vh - 130px)}.message-row{max-width:92%}.topbar h1{font-size:24px}.call-videos video{height:135px}}
+@media(min-width:801px){.layout{height:calc(100vh - 125px)}.inbox,.chat-panel{height:100%;min-height:0}.chat-content{min-height:0}}
+
+/* SHARED DASHBOARD SHELL — intentionally matched to dashboard.html */
+.ghana-stripe{position:fixed;z-index:1001;inset:0 0 auto;height:4px;display:grid;grid-template-columns:1fr 1fr 1fr}
+.ghana-stripe span:nth-child(1){background:#ce3434}
+.ghana-stripe span:nth-child(2){background:#e8b83f}
+.ghana-stripe span:nth-child(3){background:#299b5a}
+.sidebar{position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar-width);display:flex;flex-direction:column;padding:24px 17px 18px;background:var(--sidebar-bg);border-right:1px solid var(--border);overflow-y:auto;transition:transform .25s}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px;border-bottom:1px solid var(--border)}
+.brand-logo{width:45px;height:45px;flex:0 0 45px;object-fit:cover;border-radius:13px;background:var(--panel-light)}
+.brand-name{font-family:"Playfair Display",serif;color:var(--gold);font-size:19px;font-weight:800}
+.brand-tagline{margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1.15px;text-transform:uppercase}
+.nav-label{padding:23px 11px 9px;color:#737782;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.sidebar-nav{list-style:none;display:grid;gap:5px}
+.sidebar-link{min-height:45px;display:flex;align-items:center;gap:13px;padding:0 12px;border:1px solid transparent;border-radius:11px;color:var(--nav-text);font-size:13px;font-weight:600}
+.sidebar-link i{width:19px;color:#9296a0;text-align:center}
+.sidebar-link:hover{background:var(--panel-light);color:var(--text)}
+.sidebar-link.active{background:rgba(245,199,107,.10);border-color:rgba(245,199,107,.17);color:var(--gold-light)}
+.sidebar-link.active i{color:var(--gold)}
+.sidebar-spacer{flex:1;min-height:25px}
+.sidebar-user{display:flex;align-items:center;gap:10px;margin-top:20px;padding:13px 8px 2px;border-top:1px solid var(--border)}
+.sidebar .avatar{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-weight:800;overflow:hidden}
+.sidebar .avatar img,.topbar-profile .avatar img{width:100%;height:100%;object-fit:cover}
+.sidebar-user-name{max-width:135px;overflow:hidden;font-size:12px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-user-plan{margin-top:3px;color:var(--muted);font-size:10px}
+.logout-button{width:34px;height:34px;margin-left:auto;border:0;border-radius:9px;background:transparent;color:#999da6}
+.logout-button:hover{background:rgba(217,75,75,.12);color:#ff7777}
+.main-area{min-height:100vh;margin-left:var(--sidebar-width)}
+.topbar{position:sticky;z-index:80;top:4px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 30px;background:var(--topbar-bg);border-bottom:1px solid var(--border);backdrop-filter:blur(18px)}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.menu-button{width:39px;height:39px;display:none;place-items:center;border:1px solid var(--border);border-radius:10px;background:var(--panel)}
+.page-kicker{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.7px}
+.page-title{margin-top:3px;font-family:"Playfair Display",serif;font-size:22px}
+.topbar-right{display:flex;align-items:center;gap:9px}
+.icon-link{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--border);border-radius:11px;background:var(--panel);color:#c7c9ce}
+.icon-link:hover{border-color:rgba(245,199,107,.35);color:var(--gold)}
+.topbar-profile{display:flex;align-items:center;gap:9px;margin-left:5px}
+.topbar-profile .avatar{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-weight:800;overflow:hidden}
+.topbar-profile-name{max-width:120px;overflow:hidden;font-size:11px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.topbar-profile-caption{margin-top:2px;color:var(--muted);font-size:10px}
+.messages-main{padding:25px 30px 35px}
+.overlay{position:fixed;z-index:90;inset:4px 0 0;display:none;background:rgba(0,0,0,.65)}
+.overlay.show{display:block}
+@media(max-width:950px){
+ .sidebar{transform:translateX(-105%)}
+ .sidebar.open{transform:translateX(0)}
+ .main-area{margin-left:0}
+ .menu-button{display:grid}
+}
+@media(max-width:650px){
+ .topbar{min-height:66px;padding:10px 14px}
+ .page-title{font-size:18px}
+ .topbar-profile-info{display:none}
+ .messages-main{padding:18px 14px 35px}
+}
+html[data-theme="light"] .sidebar{background:var(--sidebar-bg);border-right-color:var(--border)}
+html[data-theme="light"] .topbar{background:var(--topbar-bg);border-bottom-color:var(--border)}
+html[data-theme="light"] .sidebar-link{color:#4d5662}
+html[data-theme="light"] .sidebar-link i,html[data-theme="light"] .icon-link{color:#66717d}
+html[data-theme="light"] .sidebar-link:hover,html[data-theme="light"] .icon-link:hover{background:#f1f3f5;color:#202630}
+html[data-theme="light"] .sidebar-link.active{background:rgba(154,104,16,.10);border-color:rgba(154,104,16,.20);color:#80560c}
+html[data-theme="light"] .sidebar-link.active i{color:#9a6810}
+html[data-theme="light"] .brand-tagline,html[data-theme="light"] .nav-label{color:#78818c}
+html[data-theme="light"] .brand-name{color:#8b5e0b}
+html[data-theme="light"] .icon-link,html[data-theme="light"] .menu-button{background:#fff;border-color:#d9dee4}
+html[data-theme="light"] .sidebar-user{border-top-color:#e1e5e9}
+html[data-theme="light"] .sidebar-user-plan,html[data-theme="light"] .topbar-profile-caption{color:#68717d}
+html[data-theme="light"] .logout-button{color:#68717d}
+
+
+/* Match the Dashboard brand mark dimensions despite legacy Messages styles. */
+.sidebar .brand img.brand-logo{width:45px;height:45px;flex:0 0 45px;object-fit:cover;border-radius:13px;background:var(--panel-light)}
+/* Unread message count — kept inside the Dashboard's Messages navigation item */
+.sidebar-link[href="messages.html"]{gap:13px}
+.messages-nav-badge{
+    min-width:19px;height:19px;display:inline-grid;place-items:center;
+    margin-left:auto;padding:0 5px;border-radius:20px;
+    background:#f5c76b;color:#17120a;font-size:9px;font-weight:800;line-height:1;
+}
+.messages-nav-badge[hidden]{display:none!important}
+
+</style>
+<style>
+/* GHANA CONNECT chat viewport: keep the recipient header and composer fixed
+   within the chat panel; only the message history scrolls. */
+.chat-panel{overflow:hidden}
+.chat-content{min-height:0;height:100%;overflow:hidden}
+.chat-head{flex:0 0 auto;position:relative;z-index:2}
+.messages-area{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.composer{flex:0 0 auto;position:relative;z-index:2}
+@media(max-width:800px){
+  body.chat-open{height:100dvh;overflow:hidden}
+  body.chat-open .main-area{height:100dvh;overflow:hidden}
+  body.chat-open .messages-main{height:calc(100dvh - 70px);min-height:0;overflow:hidden;padding:8px 10px 10px}
+  body.chat-open .layout{height:100%;min-height:0;overflow:hidden}
+  body.chat-open .chat-panel{height:100%;min-height:0}
+  body.chat-open .chat-content{height:100%;min-height:0}
+}
+</style>
+</head>
+
+<body>
+<div class="ghana-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="brand">
+        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo" onerror="this.style.display='none'">
+        <div><div class="brand-name">GHANA CONNECT</div><div class="brand-tagline">Connect · Date · Belong</div></div>
+    </a>
+
+    <div class="nav-label">Your space</div>
+    <nav><ul class="sidebar-nav">
+        <li><a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
+        <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
+        <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i><span>Create a post</span></a></li>
+        <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i><span>Dating & matches</span></a></li>
+        <li><a class="sidebar-link active" href="messages.html" aria-current="page"><i class="fa-solid fa-comments"></i><span>Messages</span><span class="messages-nav-badge" id="messagesNavBadge" hidden aria-label="Unread messages">0</span></a></li>
+    </ul></nav>
+
+    <div class="nav-label">Explore Ghana</div>
+    <nav><ul class="sidebar-nav">
+        <li><a class="sidebar-link" href="events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
+        <li><a class="sidebar-link" href="my-tickets.html"><i class="fa-solid fa-ticket"></i><span>My Tickets</span></a></li>
+        <li><a class="sidebar-link" href="communities.html"><i class="fa-solid fa-people-group"></i><span>Communities</span></a></li>
+        <li><a class="sidebar-link" href="live.html"><i class="fa-solid fa-tower-broadcast"></i><span>Live rooms</span></a></li>
+        <li><a class="sidebar-link" href="business.html"><i class="fa-solid fa-store"></i><span>Businesses</span></a></li>
+    </ul></nav>
+
+    <div class="nav-label">Your account</div>
+    <nav><ul class="sidebar-nav">
+        <li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i><span>My profile</span></a></li>
+        <li><a class="sidebar-link" href="notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
+        <li><a class="sidebar-link" href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI assistant</span></a></li>
+        <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i><span>Premium plans</span></a></li>
+        <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+        <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i><span>Help & support</span></a></li>
+    </ul></nav>
+
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar">G</div>
+        <div style="min-width:0">
+            <div class="sidebar-user-name" id="sidebarUserName">Loading account...</div>
+            <div class="sidebar-user-plan" id="sidebarUserPlan">Checking membership...</div>
+        </div>
+        <button class="logout-button" id="logoutButton" type="button" aria-label="Log out" title="Log out">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+    </div>
+</aside>
+
+<div class="main-area">
+<header class="topbar">
+    <div class="topbar-left">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+        <div><div class="page-kicker">GHANA CONNECT</div><h1 class="page-title">Messages</h1></div>
+    </div>
+    <div class="topbar-right">
+        <a class="icon-link" href="notifications.html" title="Notifications"><i class="fa-regular fa-bell"></i></a>
+        <a class="icon-link" href="messages.html" title="Messages" aria-current="page"><i class="fa-regular fa-comment-dots"></i></a>
+        <a class="topbar-profile" href="profile.html" title="My profile">
+            <div class="avatar" id="headerAvatar">G</div>
+            <div class="topbar-profile-info">
+                <div class="topbar-profile-name" id="headerUserName">Member</div>
+                <div class="topbar-profile-caption">My account</div>
+            </div>
+        </a>
+    </div>
+</header>
+<main class="messages-main">
+<section class="layout">
+<div class="panel inbox"><div class="inbox-head"><div class="inbox-title"><h2>Your inbox</h2><button class="small-btn gold" id="newMessageButton"><i class="fa-solid fa-pen"></i> New message</button></div><div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input id="conversationSearch" type="search" placeholder="Search conversations…"></div><div class="tabs" id="inboxTabs"><button class="tab active" data-tab="all">All</button><button class="tab" data-tab="requests">Requests</button><button class="tab" data-tab="sent">Sent</button><button class="tab" data-tab="archived">Archived</button></div></div><div class="conversation-list" id="conversationList"><div class="notice">Loading your conversations…</div></div></div>
+<div class="panel chat-panel"><div class="chat-empty" id="chatEmpty"><div><div class="empty-icon"><i class="fa-regular fa-comments"></i></div><h3>Your conversations</h3><p>Select a conversation to continue chatting, or start a new conversation with a discoverable GHANA CONNECT member.</p><button class="small-btn gold" id="emptyNewMessage">Start a conversation</button></div></div>
+<div class="chat-content" id="chatContent"><div class="chat-head"><button class="icon-btn" id="backToInbox" style="display:none"><i class="fa-solid fa-arrow-left"></i></button><div class="avatar" id="chatAvatar">GC</div><div class="chat-person"><strong id="chatName">Conversation</strong><span id="chatSubtitle">Private conversation</span></div><div class="chat-tools"><button id="voiceCallButton" title="Voice call"><i class="fa-solid fa-phone"></i></button><button id="videoCallButton" title="Video call"><i class="fa-solid fa-video"></i></button><button id="chatOptionsButton" title="Conversation options"><i class="fa-solid fa-ellipsis"></i></button></div></div>
+<div class="messages-area" id="messagesArea"><div class="notice">Loading messages…</div></div>
+<div class="composer"><div class="replying" id="replying"><span id="replyingText">Replying to message</span><button class="small-btn" id="cancelReply">Cancel</button></div><div class="composer-row"><div class="composer-tools"><button id="attachButton" title="Attach a file"><i class="fa-solid fa-paperclip"></i></button><button id="recordButton" title="Record voice message"><i class="fa-solid fa-microphone"></i></button><input class="file-input" id="attachmentInput" type="file" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip"></div><textarea id="messageInput" rows="1" maxlength="10000" placeholder="Write a message…"></textarea><button class="send-btn" id="sendButton"><i class="fa-solid fa-paper-plane"></i></button></div><div class="notice" style="padding:7px 0 0">Private messages are protected by GHANA CONNECT access controls. Do not share passwords or verification codes.</div></div>
+</div></div>
+</section>
+</main>
+</div>
+
+<div class="modal-backdrop" id="newMessageModal"><div class="modal"><h3>Start a conversation</h3><p style="color:var(--muted);font-size:11px">Search discoverable members by their public display name.</p><input id="memberSearch" type="search" placeholder="Search members…"><div class="result-list" id="memberResults"></div><div class="modal-actions"><button class="small-btn" data-close="newMessageModal">Close</button></div></div></div>
+<div class="modal-backdrop" id="groupModal"><div class="modal"><h3>Create a group</h3><input id="groupTitle" maxlength="80" placeholder="Group name"><input id="groupMembers" placeholder="Member user IDs, separated by commas"><p style="font-size:10px;color:var(--muted)">Only add people whose user IDs you already know. Database permissions and block rules still apply.</p><div class="modal-actions"><button class="small-btn" data-close="groupModal">Cancel</button><button class="small-btn gold" id="createGroupButton">Create group</button></div></div></div>
+
+<!-- Call interface -->
+<div class="modal-backdrop" id="callModal">
+<div class="call-modal">
+<h3 id="callTitle">GHANA CONNECT Call</h3>
+<div class="call-peer-avatar" id="callAvatar"><i class="fa-solid fa-phone"></i></div>
+<div id="callStatus" class="call-status">Connecting…</div>
+<div class="call-videos" id="callVideos" style="display:none">
+<video id="remoteVideo" autoplay playsinline></video>
+<video id="localVideo" autoplay muted playsinline></video>
+</div>
+<audio id="remoteAudio" autoplay></audio>
+<div class="call-controls" id="incomingCallControls" style="display:none">
+<button class="accept-call" id="acceptCallButton" title="Accept"><i class="fa-solid fa-phone"></i></button>
+<button class="end-call" id="declineCallButton" title="Decline"><i class="fa-solid fa-phone-slash"></i></button>
+</div>
+<div class="call-controls" id="activeCallControls" style="display:none">
+<button id="muteCallButton" title="Mute microphone"><i class="fa-solid fa-microphone"></i></button>
+<button id="cameraCallButton" title="Turn camera off"><i class="fa-solid fa-video"></i></button>
+<button class="end-call" id="endCallButton" title="End call"><i class="fa-solid fa-phone-slash"></i></button>
+</div>
+</div></div>
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+"use strict";
+
+const SUPABASE_URL="https://icmoskjyhldsqcyxhxui.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+const BUCKET="message-media",MAX_FILE_SIZE=25*1024*1024;
+const $=id=>document.getElementById(id);
+const escapeHTML=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const initials=n=>String(n||"Member").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()||"M";
+const timeLabel=v=>v?new Date(v).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"";
+const dateLabel=v=>v?new Date(v).toLocaleDateString([],{month:"short",day:"numeric"}):"";
+function toast(message,error=false){const n=$("toast");n.textContent=message;n.classList.toggle("error",error);n.classList.remove("hidden");clearTimeout(toast.timer);toast.timer=setTimeout(()=>n.classList.add("hidden"),4500)}
+
+let db=null,user=null,profile=null,conversations=[],activeConversation=null,activeMembers=[],activeMessages=[];
+let activeTab="all",replyTarget=null,messageChannel=null,callChannel=null,recording=false,mediaRecorder=null,recordedChunks=[];
+let sendLock=false,refreshLock=false,callState=null,callPeer=null,callStream=null,peerConnection=null,callId=null,callMode=null;
+const signedUrlCache=new Map();
+
+let badgeChannel=null,badgeRefreshTimer=null;
+function displayUnreadBadge(value){
+  const badge=$("messagesNavBadge");if(!badge)return;
+  const count=Math.max(0,Number(value)||0);
+  badge.textContent=count>99?"99+":String(count);
+  badge.hidden=count===0;
+  badge.setAttribute("aria-label",count+" unread messages");
+}
+async function refreshUnreadBadge(){
+  if(!db||!user)return;
+  const {data,error}=await db.rpc("get_unread_message_count");
+  if(error){console.error("Unread message counter:",error);return}
+  displayUnreadBadge(data);
+}
+function scheduleUnreadBadgeRefresh(){
+  clearTimeout(badgeRefreshTimer);
+  badgeRefreshTimer=setTimeout(()=>refreshUnreadBadge().catch(console.warn),400);
+}
+function initializeUnreadBadge(){
+  if(!db||!user)return;
+  refreshUnreadBadge().catch(console.warn);
+  if(badgeChannel){db.removeChannel(badgeChannel);badgeChannel=null}
+  badgeChannel=db.channel("ghana-connect-message-badge-"+user.id)
+    .on("postgres_changes",{event:"*",schema:"public",table:"messages"},scheduleUnreadBadgeRefresh)
+    .on("postgres_changes",{event:"UPDATE",schema:"public",table:"conversation_members",filter:"user_id=eq."+user.id},scheduleUnreadBadgeRefresh)
+    .subscribe(status=>{
+      console.log("Message badge connection:",status);
+      if(status==="SUBSCRIBED")scheduleUnreadBadgeRefresh();
+    });
+  document.addEventListener("visibilitychange",()=>{
+    if(!document.hidden)scheduleUnreadBadgeRefresh();
+  });
+  window.addEventListener("focus",scheduleUnreadBadgeRefresh);
+}
+
+const RTC_CONFIG=window.GHANA_CONNECT_RTC_CONFIG||{
+  iceServers:[
+    {urls:"stun:stun.l.google.com:19302"},
+    {urls:"stun:stun1.l.google.com:19302"}
+  ]
+};
+
+async function initializeSupabase(){
+  if(window.ghanaConnectAuthReady){try{await window.ghanaConnectAuthReady}catch(e){console.warn("Shared auth bootstrap:",e)}}
+  if(window.ghanaConnectSupabase)db=window.ghanaConnectSupabase;
+  else{
+    if(!window.supabase?.createClient)throw new Error("Supabase library could not be loaded.");
+    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    window.ghanaConnectSupabase=db;
+  }
+  window.supabaseClient=window.supabaseClient||db;
+  const {data,error}=await db.auth.getSession();if(error)throw error;
+  let session=data?.session||null;
+  if(session?.expires_at&&session.expires_at<=Math.floor(Date.now()/1000)+60){const r=await db.auth.refreshSession();if(r.error)throw r.error;session=r.data?.session||null}
+  if(!session?.user){location.replace("login.html?next=messages.html");return false}
+  user=session.user;return true;
+}
+
+async function loadProfile() {
+  const { data, error } = await db
+    .from("profiles")
+    .select("id,full_name,email")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.warn("Profile loading:", error.message);
+  }
+
+  profile = data || {
+    full_name: user.user_metadata?.full_name || user.email || "Member"
+  };
+
+  $("sidebarUserName").textContent =
+    profile.full_name || "Member";
+
+  $("sidebarAvatar").textContent =
+    initials(profile.full_name);
+  $("headerUserName").textContent =
+    profile.full_name || "Member";
+  $("headerAvatar").textContent =
+    initials(profile.full_name);
+
+  $("sidebarUserPlan").textContent =
+    "Checking Premium...";
+
+  try {
+    const { data: subscriptionData, error: subscriptionError } =
+      await db.functions.invoke("subscription-api", {
+        body: {
+          action: "get-status"
+        }
+      });
+
+    if (subscriptionError) {
+      throw subscriptionError;
+    }
+
+    if (!subscriptionData) {
+      throw new Error("No subscription information returned.");
+    }
+
+    // Support the subscription response formats already used
+    // by the GHANA CONNECT frontend.
+    const subscription =
+      subscriptionData.subscription || {};
+
+    const plan =
+      subscriptionData.plan ||
+      subscription.plan ||
+      {};
+
+    const planName =
+      subscriptionData.plan_name ||
+      plan.plan_name ||
+      plan.name ||
+      subscription.plan_name ||
+      subscriptionData.plan_code ||
+      subscription.plan_code ||
+      "GHANA CONNECT Member";
+
+    const status = String(
+      subscriptionData.status ||
+      subscription.status ||
+      ""
+    ).toLowerCase();
+
+    // Do not assume that a free-priced plan means
+    // the subscription is inactive.
+    $("sidebarUserPlan").textContent =
+      status === "active" || status === "trialing"
+        ? "Premium · " + planName
+        : planName;
+
+    // Keep the actual returned subscription information
+    // available to other frontend components.
+    window.ghanaConnectPremium = {
+      planName,
+      status,
+      subscription: subscriptionData
+    };
+
+    console.log(
+      "GHANA CONNECT Premium status loaded:",
+      window.ghanaConnectPremium
+    );
+
+  } catch (subscriptionError) {
+    console.error(
+      "Premium subscription loading failed:",
+      subscriptionError
+    );
+
+    // Do not falsely tell a subscribed user that
+    // their subscription has been cancelled.
+    $("sidebarUserPlan").textContent =
+      "Premium status unavailable";
+  }
+}
+
+function setupTheme(){try{const t=window.GHANA_CONNECT_THEME?.get?.();if(t)window.GHANA_CONNECT_THEME?.set?.(t)}catch(e){}}
+
+async function loadConversations(){
+  const {data:members,error}=await db.from("conversation_members").select("conversation_id,user_id,role,last_read_at,is_archived,is_muted,is_pinned,notifications_enabled,joined_at").eq("user_id",user.id);
+  if(error)throw error;
+  const memberRows=members||[];if(!memberRows.length){conversations=[];renderConversationList();return}
+  const ids=memberRows.map(x=>x.conversation_id);
+  const [cr,or]=await Promise.all([
+    db.from("conversations").select("id,conversation_type,title,created_by,created_at,updated_at,last_message_at").in("id",ids),
+    db.from("conversation_members").select("conversation_id,user_id,role").in("conversation_id",ids).neq("user_id",user.id)
+  ]);
+  if(cr.error)throw cr.error;if(or.error)throw or.error;
+  const otherIds=[...new Set((or.data||[]).map(x=>x.user_id))];let profiles=[];
+  if(otherIds.length){const p=await db.from("public_profiles").select("user_id,display_name,country,country_name,discoverable").in("user_id",otherIds);if(p.error)console.warn(p.error.message);profiles=p.data||[]}
+  const names={};profiles.forEach(p=>names[p.user_id]=p);
+  const otherMap={};(or.data||[]).forEach(m=>(otherMap[m.conversation_id]||=[]).push({...m,profile:names[m.user_id]||null}));
+  conversations=(cr.data||[]).map(c=>{
+    const own=memberRows.find(m=>m.conversation_id===c.id),others=otherMap[c.id]||[],isGroup=c.conversation_type==="group",other=others[0];
+    return {...c,own,others,isGroup,displayName:isGroup?(c.title||"Group conversation"):(other?.profile?.display_name||"GHANA CONNECT member"),otherUserId:other?.user_id||null,preview:"Open conversation to view messages."};
+  });
+  const mr=await db.from("messages").select("id,conversation_id,sender_id,message_type,content,created_at,deleted_at").in("conversation_id",ids).order("created_at",{ascending:false}).limit(500);
+  if(mr.error)console.warn(mr.error.message);const latest={};(mr.data||[]).forEach(m=>{if(!latest[m.conversation_id])latest[m.conversation_id]=m});
+  conversations.forEach(c=>{const m=latest[c.id];c.lastMessage=m?.deleted_at?"Message deleted":m?.content||(m?"Attachment":"Start a conversation");c.lastMessageAt=m?.created_at||c.last_message_at||c.created_at});
+  conversations.sort((a,b)=>a.own.is_pinned!==b.own.is_pinned?(a.own.is_pinned?-1:1):new Date(b.lastMessageAt||0)-new Date(a.lastMessageAt||0));
+  renderConversationList();
+}
+function renderConversationList(){
+  const root=$("conversationList"),term=$("conversationSearch").value.trim().toLowerCase();
+  const filtered=conversations.filter(c=>(c.displayName||"").toLowerCase().includes(term)&&(activeTab==="archived"?c.own.is_archived:!c.own.is_archived));
+  if(activeTab==="requests"||activeTab==="sent"){loadRequests(activeTab==="requests"?"incoming":"outgoing").catch(e=>toast(e.message,true));return}
+  if(!filtered.length){root.innerHTML='<div class="notice">No conversations found. Start a new conversation to connect with another member.</div>';return}
+  root.innerHTML=filtered.map(c=>`<div class="conversation-item ${activeConversation?.id===c.id?"active":""}" data-conversation="${c.id}"><div class="avatar">${escapeHTML(initials(c.displayName))}</div><div class="conversation-copy"><div class="conversation-top"><div class="conversation-name">${escapeHTML(c.displayName)}</div><div class="conversation-time">${escapeHTML(dateLabel(c.lastMessageAt))}</div></div><div class="conversation-preview">${escapeHTML(c.lastMessage||"Start a conversation")}</div><div class="conversation-meta">${c.isGroup?'<span class="mini-tag">GROUP</span>':""}${c.own.is_pinned?'<span class="mini-tag">Pinned</span>':""}${c.own.is_muted?'<span class="mini-tag">Muted</span>':""}</div></div></div>`).join("");
+  root.querySelectorAll("[data-conversation]").forEach(el=>el.onclick=()=>openConversation(el.dataset.conversation));
+}
+async function loadRequests(kind){
+  const col=kind==="incoming"?"recipient_id":"sender_id";
+  const {data,error}=await db.from("message_requests").select("id,sender_id,recipient_id,initial_message,status,created_at").eq(col,user.id).eq("status","pending").order("created_at",{ascending:false});
+  if(error)throw error;const rows=data||[],ids=[...new Set(rows.map(r=>kind==="incoming"?r.sender_id:r.recipient_id))];let names={};
+  if(ids.length){const p=await db.from("public_profiles").select("user_id,display_name").in("user_id",ids);(p.data||[]).forEach(x=>names[x.user_id]=x.display_name||"GHANA CONNECT member")}
+  if(!rows.length){$("conversationList").innerHTML=`<div class="notice">No ${kind==="incoming"?"incoming":"outgoing"} pending message requests.</div>`;return}
+  $("conversationList").innerHTML=rows.map(r=>{const other=kind==="incoming"?r.sender_id:r.recipient_id;return `<div class="request-card"><strong>${escapeHTML(names[other]||"GHANA CONNECT member")}</strong><p>${escapeHTML(r.initial_message||"No message text")}<br>${escapeHTML(dateLabel(r.created_at))}</p><div class="request-actions">${kind==="incoming"?`<button class="small-btn gold" data-accept="${r.id}">Accept</button><button class="small-btn" data-decline="${r.id}">Decline</button>`:`<button class="small-btn" data-cancel="${r.id}">Cancel request</button>`}</div></div>`}).join("");
+  $("conversationList").querySelectorAll("[data-accept]").forEach(b=>b.onclick=()=>acceptRequest(b.dataset.accept));
+  $("conversationList").querySelectorAll("[data-decline]").forEach(b=>b.onclick=()=>declineRequest(b.dataset.decline));
+  $("conversationList").querySelectorAll("[data-cancel]").forEach(b=>b.onclick=()=>cancelRequest(b.dataset.cancel));
+}
+async function acceptRequest(id){
+  const {data,error}=await db.rpc("accept_message_request",{p_request_id:id});if(error){toast(error.message,true);return}
+  await loadConversations();const cid=typeof data==="string"?data:data?.conversation_id;setTab("all");if(cid)await openConversation(cid);toast("Message request accepted.");
+}
+async function declineRequest(id){const {error}=await db.from("message_requests").update({status:"declined"}).eq("id",id).eq("recipient_id",user.id).eq("status","pending");if(error)toast(error.message,true);else{toast("Request declined.");loadRequests("incoming")}}
+async function cancelRequest(id){const {error}=await db.from("message_requests").delete().eq("id",id).eq("sender_id",user.id).eq("status","pending");if(error)toast(error.message,true);else{toast("Request cancelled.");loadRequests("outgoing")}}
+function setTab(tab){activeTab=tab;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));if(tab==="all"||tab==="archived")renderConversationList();else loadRequests(tab==="requests"?"incoming":"outgoing").catch(e=>toast(e.message,true))}
+
+async function openConversation(id){
+  let c=conversations.find(x=>x.id===id);if(!c){await loadConversations();c=conversations.find(x=>x.id===id);if(!c){toast("Conversation could not be found.",true);return}}
+  activeConversation=c;activeMembers=[{user_id:user.id,role:c.own.role},...c.others];
+  $("chatEmpty").style.display="none";$("chatContent").classList.add("open");$("chatName").textContent=c.displayName;$("chatSubtitle").textContent=c.isGroup?"Group conversation":"Private conversation";$("chatAvatar").textContent=initials(c.displayName);
+  document.body.classList.add("chat-open");$("backToInbox").style.display=innerWidth<=800?"grid":"none";
+  await loadMessages();await markConversationRead();subscribeConversation();renderConversationList();
+}
+async function signedUrl(path){if(signedUrlCache.has(path))return signedUrlCache.get(path);const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,3600);if(error){console.warn(error.message);return null}signedUrlCache.set(path,data.signedUrl);return data.signedUrl}
+async function loadMessages(){
+  if(!activeConversation)return;const {data,error}=await db.from("messages").select("id,conversation_id,sender_id,message_type,content,reply_to_id,edited_at,deleted_at,created_at,updated_at").eq("conversation_id",activeConversation.id).order("created_at",{ascending:true}).limit(200);
+  if(error)throw error;activeMessages=data||[];const ids=activeMessages.map(m=>m.id);let attachments=[],reactions=[],receipts=[];
+  if(ids.length){const r=await Promise.all([db.from("message_attachments").select("id,message_id,storage_bucket,storage_path,media_type,file_name,mime_type,file_size").in("message_id",ids),db.from("message_reactions").select("message_id,user_id,emoji").in("message_id",ids),db.from("message_receipts").select("message_id,user_id,delivered_at,read_at").in("message_id",ids)]);
+    if(!r[0].error)attachments=r[0].data||[];else console.warn(r[0].error.message);if(!r[1].error)reactions=r[1].data||[];if(!r[2].error)receipts=r[2].data||[];
+  }
+  const by={},rx={},rc={},reply={};attachments.forEach(a=>(by[a.message_id]||=[]).push(a));reactions.forEach(a=>(rx[a.message_id]||=[]).push(a));receipts.forEach(a=>(rc[a.message_id]||=[]).push(a));activeMessages.forEach(m=>reply[m.id]=m);
+  const out=[];
+  for(const m of activeMessages){
+    const mine=m.sender_id===user.id,deleted=!!m.deleted_at,files=[];
+    for(const a of by[m.id]||[]){const url=await signedUrl(a.storage_path);if(!url)continue;
+      if(a.media_type==="image")files.push(`<a class="attachment" href="${escapeHTML(url)}" target="_blank" rel="noopener"><img src="${escapeHTML(url)}" alt="${escapeHTML(a.file_name||"Image")}"></a>`);
+      else if(a.media_type==="video")files.push(`<video class="attachment" controls src="${escapeHTML(url)}"></video>`);
+      else if(a.media_type==="audio")files.push(`<audio class="attachment" controls src="${escapeHTML(url)}"></audio>`);
+      else files.push(`<a class="attachment file-link" href="${escapeHTML(url)}" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i>${escapeHTML(a.file_name||"Download file")}</a>`);
+    }
+    const q=m.reply_to_id?reply[m.reply_to_id]:null,own=(rc[m.id]||[]).filter(x=>x.user_id!==user.id);
+    const reactionHTML=(rx[m.id]||[]).map(r=>`<button class="reaction-chip" data-react="${m.id}" data-emoji="${escapeHTML(r.emoji)}">${escapeHTML(r.emoji)}</button>`).join("");
+    out.push(`<div class="message-row ${mine?"mine":""}"><div class="message-bubble">${q?`<div class="reply-quote">${escapeHTML(q.deleted_at?"Message deleted":q.content||"Attachment")}</div>`:""}<div class="message-text">${deleted?"This message was deleted.":escapeHTML(m.content||"")}</div>${files.join("")}${m.edited_at&&!deleted?'<div class="message-foot">Edited</div>':""}<div class="message-foot"><span>${escapeHTML(timeLabel(m.created_at))}</span>${mine?`<span>${own.some(x=>x.read_at)?"Read":own.length?"Delivered":"Sent"}</span>`:""}</div>${reactionHTML?`<div class="reaction-line">${reactionHTML}</div>`:""}</div><div class="message-actions"><button title="Reply" data-reply="${m.id}"><i class="fa-solid fa-reply"></i></button><button title="React" data-react-open="${m.id}"><i class="fa-regular fa-face-smile"></i></button>${mine&&!deleted?`<button title="Edit" data-edit="${m.id}"><i class="fa-solid fa-pen"></i></button><button title="Delete" data-delete="${m.id}"><i class="fa-solid fa-trash"></i></button>`:`<button title="Report" data-report="${m.id}"><i class="fa-solid fa-flag"></i></button>`}</div></div>`);
+  }
+  $("messagesArea").innerHTML=out.join("")||'<div class="notice">No messages yet. Send the first message.</div>';$("messagesArea").scrollTop=$("messagesArea").scrollHeight;wireMessageActions();
+}
+function wireMessageActions(){
+  document.querySelectorAll("[data-reply]").forEach(b=>b.onclick=()=>{replyTarget=activeMessages.find(m=>m.id===b.dataset.reply);$("replyingText").textContent="Replying to: "+(replyTarget?.content||"Attachment");$("replying").classList.add("show");$("messageInput").focus()});
+  document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editMessage(b.dataset.edit));
+  document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteMessage(b.dataset.delete));
+  document.querySelectorAll("[data-report]").forEach(b=>b.onclick=()=>reportMessage(b.dataset.report));
+  document.querySelectorAll("[data-react-open]").forEach(b=>b.onclick=()=>chooseReaction(b.dataset.reactOpen));
+  document.querySelectorAll("[data-react]").forEach(b=>b.onclick=()=>toggleReaction(b.dataset.react,b.dataset.emoji));
+}
+function clearReply(){replyTarget=null;$("replying").classList.remove("show")}
+async function sendText(){
+  if(sendLock||!activeConversation)return;const input=$("messageInput"),content=input.value.trim();if(!content)return;
+  sendLock=true;$("sendButton").disabled=true;
+  try{const {error}=await db.from("messages").insert({conversation_id:activeConversation.id,sender_id:user.id,message_type:"text",content,reply_to_id:replyTarget?.id||null});if(error)throw error;input.value="";clearReply();await loadMessages();await loadConversations()}
+  catch(e){toast("Message could not be sent: "+e.message,true)}finally{sendLock=false;$("sendButton").disabled=false;input.focus()}
+}
+async function markConversationRead(){
+  if(!activeConversation)return;const unread=activeMessages.filter(m=>m.sender_id!==user.id);
+  for(const m of unread){const q=await db.from("message_receipts").select("message_id,user_id,read_at").eq("message_id",m.id).eq("user_id",user.id).maybeSingle();if(q.error)continue;
+    if(!q.data){const r=await db.from("message_receipts").insert({message_id:m.id,user_id:user.id,delivered_at:new Date().toISOString(),read_at:new Date().toISOString()});if(r.error)console.warn(r.error.message)}
+    else if(!q.data.read_at){const r=await db.from("message_receipts").update({read_at:new Date().toISOString()}).eq("message_id",m.id).eq("user_id",user.id);if(r.error)console.warn(r.error.message)}
+  }
+  await db.from("conversation_members").update({last_read_at:new Date().toISOString()}).eq("conversation_id",activeConversation.id).eq("user_id",user.id);
+}
+async function editMessage(id){const m=activeMessages.find(x=>x.id===id);if(!m||m.sender_id!==user.id)return;const v=prompt("Edit your message:",m.content||"");if(v===null)return;if(!v.trim()){toast("Message cannot be empty.",true);return}const {error}=await db.from("messages").update({content:v.trim(),edited_at:new Date().toISOString()}).eq("id",id).eq("sender_id",user.id);if(error)toast(error.message,true);else{await loadMessages();toast("Message updated.")}}
+async function deleteMessage(id){if(!confirm("Delete this message for everyone in this conversation?"))return;const {error}=await db.from("messages").update({deleted_at:new Date().toISOString(),content:""}).eq("id",id).eq("sender_id",user.id);if(error)toast(error.message,true);else{await loadMessages();toast("Message deleted.")}}
+async function chooseReaction(id){const e=prompt("Enter one emoji reaction:","👍");if(e?.trim())await toggleReaction(id,e.trim())}
+async function toggleReaction(id,emoji){const q=await db.from("message_reactions").select("message_id,user_id,emoji").eq("message_id",id).eq("user_id",user.id).eq("emoji",emoji).maybeSingle();if(q.error){toast(q.error.message,true);return}const r=q.data?await db.from("message_reactions").delete().eq("message_id",id).eq("user_id",user.id).eq("emoji",emoji):await db.from("message_reactions").insert({message_id:id,user_id:user.id,emoji});if(r.error)toast(r.error.message,true);await loadMessages()}
+async function reportMessage(id){const reason=prompt("Why are you reporting this message?","Harassment");if(!reason?.trim())return;const {error}=await db.from("message_reports").insert({message_id:id,reporter_id:user.id,reason:reason.trim(),details:null});if(error)toast(error.message,true);else toast("Report submitted for review.")}
+
+async function uploadAttachment(file){
+  if(!activeConversation||!file)return;if(file.size>MAX_FILE_SIZE){toast("Files must be 25 MB or smaller.",true);return}
+  let type=file.type.startsWith("image/")?"image":file.type.startsWith("video/")?"video":file.type.startsWith("audio/")?"audio":"file",messageId=null;
+  try{
+    const created=await db.from("messages").insert({conversation_id:activeConversation.id,sender_id:user.id,message_type:type,content:file.name||"Attachment"}).select("id").single();if(created.error)throw created.error;messageId=created.data.id;
+    const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(0,120)||"attachment",path=`${activeConversation.id}/${user.id}/${crypto.randomUUID()}-${safe}`;
+    const upload=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type||"application/octet-stream",upsert:false});if(upload.error)throw upload.error;
+    const meta=await db.from("message_attachments").insert({message_id:messageId,uploaded_by:user.id,storage_bucket:BUCKET,storage_path:path,media_type:type,file_name:file.name,mime_type:file.type||"application/octet-stream",file_size:file.size});if(meta.error)throw meta.error;
+    await loadMessages();await loadConversations();toast("Attachment sent.");
+  }catch(e){if(messageId)await db.from("messages").update({deleted_at:new Date().toISOString(),content:"Attachment upload failed"}).eq("id",messageId).eq("sender_id",user.id);toast("Attachment failed: "+e.message,true)}
+}
+async function startVoiceRecording(){
+  if(!activeConversation)return;if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast("Voice recording is not supported by this browser.",true);return}
+  try{const stream=await navigator.mediaDevices.getUserMedia({audio:true}),mime=["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(t=>MediaRecorder.isTypeSupported(t));mediaRecorder=new MediaRecorder(stream,mime?{mimeType:mime}:{});recordedChunks=[];
+    mediaRecorder.ondataavailable=e=>{if(e.data.size)recordedChunks.push(e.data)};
+    mediaRecorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(recordedChunks,{type:mediaRecorder.mimeType||"audio/webm"});if(blob.size)await uploadAttachment(new File([blob],"voice-message.webm",{type:blob.type}));$("recordButton").innerHTML='<i class="fa-solid fa-microphone"></i>';recording=false};
+    mediaRecorder.start();recording=true;$("recordButton").innerHTML='<i class="fa-solid fa-stop" style="color:var(--red)"></i>';toast("Recording… press the microphone button again to send.");
+  }catch(e){toast("Microphone access failed: "+e.message,true)}
+}
+function stopVoiceRecording(){if(mediaRecorder&&mediaRecorder.state!=="inactive")mediaRecorder.stop()}
+
+async function searchMembers(){
+  const term=$("memberSearch").value.trim(),root=$("memberResults");if(term.length<2){root.innerHTML='<div class="notice">Type at least two characters.</div>';return}
+  root.innerHTML='<div class="notice">Searching…</div>';
+  const {data,error}=await db.from("public_profiles").select("user_id,display_name,country_name").eq("discoverable",true).ilike("display_name","%"+term.replace(/[%_]/g,"\\$&")+"%").neq("user_id",user.id).limit(15);
+  if(error){root.innerHTML=`<div class="notice">Search failed: ${escapeHTML(error.message)}</div>`;return}if(!data?.length){root.innerHTML='<div class="notice">No discoverable members found.</div>';return}
+  root.innerHTML=data.map(p=>`<div class="result-item"><div class="avatar">${escapeHTML(initials(p.display_name))}</div><span><strong>${escapeHTML(p.display_name||"Member")}</strong><br><small style="color:var(--muted)">${escapeHTML(p.country_name||"")}</small></span><button class="small-btn gold" data-start="${p.user_id}">Message</button></div>`).join("");
+  root.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>sendMessageRequest(b.dataset.start));
+}
+async function sendMessageRequest(id){const text=prompt("Write a short introduction message:");if(!text?.trim())return;const {error}=await db.from("message_requests").insert({sender_id:user.id,recipient_id:id,initial_message:text.trim(),status:"pending"});if(error){toast(error.message,true);return}$("newMessageModal").classList.remove("show");toast("Message request sent. The member must accept it before a conversation opens.");setTab("sent")}
+async function createGroup(){
+  const title=$("groupTitle").value.trim(),ids=[...new Set($("groupMembers").value.split(",").map(x=>x.trim()).filter(Boolean))].filter(x=>x!==user.id);if(!title||!ids.length){toast("Enter a group name and at least one member ID.",true);return}
+  try{const c=await db.from("conversations").insert({conversation_type:"group",title,created_by:user.id,direct_key:null}).select("id").single();if(c.error)throw c.error;const id=c.data.id;
+    const self=await db.from("conversation_members").insert({conversation_id:id,user_id:user.id,role:"admin"});if(self.error)throw self.error;
+    for(const memberId of ids){const p=await db.rpc("can_add_conversation_member",{p_conversation_id:id,p_user_id:memberId});if(p.error)throw p.error;if(p.data!==true)throw new Error("A selected member cannot be added.");const a=await db.from("conversation_members").insert({conversation_id:id,user_id:memberId,role:"member"});if(a.error)throw a.error}
+    $("groupModal").classList.remove("show");$("groupTitle").value="";$("groupMembers").value="";await loadConversations();await openConversation(id);toast("Group created.");
+  }catch(e){toast("Group creation did not complete: "+e.message,true)}
+}
+async function conversationOptions(){
+  if(!activeConversation)return;const choice=prompt("Conversation options:\n1. Pin / unpin\n2. Mute / unmute\n3. Archive / unarchive\n4. Block other member (direct only)\n5. Leave group\n6. Manage group members");
+  if(!choice)return;const own=activeConversation.own;
+  try{
+    if(choice==="1"){const r=await db.from("conversation_members").update({is_pinned:!own.is_pinned}).eq("conversation_id",activeConversation.id).eq("user_id",user.id);if(r.error)throw r.error}
+    else if(choice==="2"){const r=await db.from("conversation_members").update({is_muted:!own.is_muted}).eq("conversation_id",activeConversation.id).eq("user_id",user.id);if(r.error)throw r.error}
+    else if(choice==="3"){const r=await db.from("conversation_members").update({is_archived:!own.is_archived}).eq("conversation_id",activeConversation.id).eq("user_id",user.id);if(r.error)throw r.error;closeConversation()}
+    else if(choice==="4"){if(activeConversation.isGroup||!activeConversation.otherUserId)throw new Error("Blocking is available only in direct conversations.");if(!confirm("Block this member?"))return;const r=await db.from("user_blocks").insert({blocker_id:user.id,blocked_id:activeConversation.otherUserId});if(r.error)throw r.error;toast("Member blocked.")}
+    else if(choice==="5"){if(!activeConversation.isGroup)throw new Error("This is not a group.");if(!confirm("Leave this group?"))return;const r=await db.from("conversation_members").delete().eq("conversation_id",activeConversation.id).eq("user_id",user.id);if(r.error)throw r.error;closeConversation()}
+    else if(choice==="6")await manageGroupMembers();else return;
+    await loadConversations();
+  }catch(e){toast(e.message,true)}
+}
+function closeConversation(){activeConversation=null;$("chatContent").classList.remove("open");$("chatEmpty").style.display="grid";document.body.classList.remove("chat-open")}
+async function manageGroupMembers(){
+  if(!activeConversation?.isGroup||activeConversation.own.role!=="admin"){toast("Only group admins can manage group members.",true);return}
+  const action=prompt("1. Add member by user ID\n2. Remove member by user ID");if(action!=="1"&&action!=="2")return;const id=prompt("Enter member user ID:");if(!id)return;
+  if(action==="1"){const p=await db.rpc("can_add_conversation_member",{p_conversation_id:activeConversation.id,p_user_id:id});if(p.error)throw p.error;if(p.data!==true)throw new Error("This member cannot be added.");const r=await db.from("conversation_members").insert({conversation_id:activeConversation.id,user_id:id,role:"member"});if(r.error)throw r.error}
+  else{const r=await db.from("conversation_members").delete().eq("conversation_id",activeConversation.id).eq("user_id",id);if(r.error)throw r.error}
+  const cid=activeConversation.id;await loadConversations();await openConversation(cid);
+}
+
+/* ---------------- WEBRTC CALLING ---------------- */
+
+function showCallModal(title,status){$("callTitle").textContent=title;$("callStatus").textContent=status;$("callModal").classList.add("show")}
+function setCallStatus(text){$("callStatus").textContent=text}
+function callControls(incoming,active){$("incomingCallControls").style.display=incoming?"flex":"none";$("activeCallControls").style.display=active?"flex":"none"}
+function isDirectCallAllowed(){
+  return !!activeConversation&&!activeConversation.isGroup&&!!activeConversation.otherUserId;
+}
+async function ensureCallChannel(conversationId){
+  if(callChannel&&callChannel.topic==="realtime:gc-call:"+conversationId)return callChannel;
+  if(callChannel){await db.removeChannel(callChannel);callChannel=null}
+  const topic="gc-call:"+conversationId;
+  callChannel=db.channel(topic,{config:{private:true,broadcast:{self:false}}});
+  callChannel.on("broadcast",{event:"call_signal"},({payload})=>handleCallSignal(payload));
+  await new Promise((resolve,reject)=>{
+    const timeout=setTimeout(()=>reject(new Error("Timed out joining the private call channel. Check Realtime authorization.")),12000);
+    callChannel.subscribe(status=>{
+      if(status==="SUBSCRIBED"){clearTimeout(timeout);resolve()}
+      else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){clearTimeout(timeout);reject(new Error("Could not join the private call channel. Check the Supabase Realtime policies."))}
+    });
+  });
+  return callChannel;
+}
+async function sendCallSignal(event,data){
+  if(!callChannel)throw new Error("Call signalling channel is not connected.");
+  const result=await callChannel.send({type:"broadcast",event:"call_signal",payload:{...data,event,conversation_id:activeConversation?.id||callState?.conversationId,from:user.id,call_id:callId,created_at:new Date().toISOString()}});
+  if(result!=="ok")throw new Error("Call signal could not be sent: "+result);
+}
+function newPeerConnection(){
+  peerConnection=new RTCPeerConnection(RTC_CONFIG);
+  peerConnection.onicecandidate=e=>{if(e.candidate)sendCallSignal("ice_candidate",{candidate:e.candidate.toJSON()}).catch(e=>console.warn("ICE signal:",e))};
+  peerConnection.ontrack=e=>{
+    const stream=e.streams?.[0];if(!stream)return;
+    if(callMode==="video"){$("remoteVideo").srcObject=stream;$("callVideos").style.display="grid"}
+    else $("remoteAudio").srcObject=stream;
+    setCallStatus("Connected");
+  };
+  peerConnection.onconnectionstatechange=()=>{
+    if(!peerConnection)return;
+    const s=peerConnection.connectionState;
+    if(s==="connected")setCallStatus("Connected");
+    if(s==="failed"){setCallStatus("Connection failed. A TURN server may be required.");toast("Call connection failed. Check TURN server configuration.",true)}
+    if(s==="disconnected")setCallStatus("Connection interrupted…");
+  };
+  if(callStream)callStream.getTracks().forEach(t=>peerConnection.addTrack(t,callStream));
+}
+async function getCallMedia(mode){
+  if(!navigator.mediaDevices?.getUserMedia)throw new Error("Your browser does not support microphone/camera access. Use HTTPS.");
+  callStream=await navigator.mediaDevices.getUserMedia({audio:true,video:mode==="video"});
+  if(mode==="video"){$("localVideo").srcObject=callStream;$("callVideos").style.display="grid"}else $("callVideos").style.display="none";
+}
+async function startCall(mode){
+  if(!isDirectCallAllowed()){toast("Voice and video calls are currently available only in 1-to-1 conversations.",true);return}
+  if(callState){toast("You already have an active call.",true);return}
+  if(!window.RTCPeerConnection){toast("WebRTC is not supported by this browser.",true);return}
+  try{
+    callMode=mode;callId=crypto.randomUUID();callPeer=activeConversation.otherUserId;
+    callState={role:"caller",status:"calling",conversationId:activeConversation.id,peerId:callPeer};
+    await ensureCallChannel(activeConversation.id);
+    await getCallMedia(mode);
+    showCallModal(mode==="video"?"Video call":"Voice call","Calling "+activeConversation.displayName+"…");callControls(false,true);
+    await sendCallSignal("call_invite",{to:callPeer,mode,caller_name:profile?.full_name||"GHANA CONNECT member"});
+  }catch(e){await cleanupCall(false);toast("Could not start call: "+e.message,true)}
+}
+async function handleCallSignal(p){
+  if(!p||p.from===user.id||!activeConversation||p.conversation_id!==activeConversation.id)return;
+  // A direct conversation has only two participants. Ignore signals from anyone else.
+  if(p.from!==activeConversation.otherUserId)return;
+  if(p.event==="call_invite"){
+    if(p.to!==user.id||callState)return;
+    callId=p.call_id;callMode=p.mode==="video"?"video":"audio";callPeer=p.from;
+    callState={role:"receiver",status:"ringing",conversationId:p.conversation_id,peerId:p.from};
+    $("callAvatar").innerHTML=callMode==="video"?'<i class="fa-solid fa-video"></i>':'<i class="fa-solid fa-phone"></i>';
+    showCallModal(callMode==="video"?"Incoming video call":"Incoming voice call",(p.caller_name||"A member")+" is calling you…");
+    callControls(true,false);return;
+  }
+  if(!callState||p.call_id!==callId||p.from!==callPeer)return;
+  try{
+    if(p.event==="call_accept"&&callState.role==="caller"){
+      await createOffer();
+    }else if(p.event==="call_decline"||p.event==="call_end"){
+      toast(p.event==="call_decline"?"Call declined.":"Call ended.");
+      await cleanupCall(false);
+    }else if(p.event==="webrtc_offer"&&callState.role==="receiver"){
+      await peerConnection.setRemoteDescription(new RTCSessionDescription(p.description));
+      const answer=await peerConnection.createAnswer();await peerConnection.setLocalDescription(answer);
+      await sendCallSignal("webrtc_answer",{description:peerConnection.localDescription});
+      setCallStatus("Connecting…");
+    }else if(p.event==="webrtc_answer"&&callState.role==="caller"){
+      await peerConnection.setRemoteDescription(new RTCSessionDescription(p.description));setCallStatus("Connecting…");
+    }else if(p.event==="ice_candidate"&&p.candidate&&peerConnection){
+      try{await peerConnection.addIceCandidate(new RTCIceCandidate(p.candidate))}catch(e){console.warn("ICE candidate:",e)}
+    }
+  }catch(e){console.error("Call signal handling:",e);toast("Call setup error: "+e.message,true);await cleanupCall(true)}
+}
+async function createOffer(){
+  newPeerConnection();const offer=await peerConnection.createOffer();await peerConnection.setLocalDescription(offer);
+  await sendCallSignal("webrtc_offer",{description:peerConnection.localDescription});setCallStatus("Connecting…");
+}
+async function acceptIncomingCall(){
+  if(!callState||callState.role!=="receiver")return;
+  try{
+    await getCallMedia(callMode);newPeerConnection();callControls(false,true);
+    await sendCallSignal("call_accept",{to:callPeer});setCallStatus("Connecting…");
+  }catch(e){toast("Could not accept call: "+e.message,true);await cleanupCall(true)}
+}
+async function declineIncomingCall(){
+  try{await sendCallSignal("call_decline",{to:callPeer})}catch(e){}
+  await cleanupCall(false);
+}
+async function endCall(){
+  if(callState){try{await sendCallSignal("call_end",{to:callPeer})}catch(e){}}
+  await cleanupCall(false);toast("Call ended.");
+}
+async function cleanupCall(removeChannel){
+  if(peerConnection){peerConnection.ontrack=null;peerConnection.onicecandidate=null;peerConnection.close();peerConnection=null}
+  if(callStream){callStream.getTracks().forEach(t=>t.stop());callStream=null}
+  $("localVideo").srcObject=null;$("remoteVideo").srcObject=null;$("remoteAudio").srcObject=null;
+  $("callVideos").style.display="none";$("callModal").classList.remove("show");
+  callState=null;callPeer=null;callId=null;callMode=null;
+  if(removeChannel&&callChannel){await db.removeChannel(callChannel);callChannel=null}
+}
+function toggleCallMute(){
+  if(!callStream)return;const track=callStream.getAudioTracks()[0];if(!track)return;track.enabled=!track.enabled;
+  $("muteCallButton").innerHTML=track.enabled?'<i class="fa-solid fa-microphone"></i>':'<i class="fa-solid fa-microphone-slash"></i>';
+  $("muteCallButton").title=track.enabled?"Mute microphone":"Unmute microphone";
+}
+function toggleCallCamera(){
+  if(!callStream||callMode!=="video")return;const track=callStream.getVideoTracks()[0];if(!track)return;track.enabled=!track.enabled;
+  $("cameraCallButton").innerHTML=track.enabled?'<i class="fa-solid fa-video"></i>':'<i class="fa-solid fa-video-slash"></i>';
+  $("cameraCallButton").title=track.enabled?"Turn camera off":"Turn camera on";
+}
+function subscribeConversation(){
+  if(messageChannel)db.removeChannel(messageChannel);if(!activeConversation)return;
+  const id=activeConversation.id;
+  messageChannel=db.channel("ghana-connect-messages-"+id)
+    .on("postgres_changes",{event:"*",schema:"public",table:"messages",filter:"conversation_id=eq."+id},async()=>{
+      if(refreshLock)return;refreshLock=true;try{await loadMessages();await markConversationRead();await loadConversations()}catch(e){console.warn(e)}finally{refreshLock=false}
+    })
+    .on("postgres_changes",{event:"*",schema:"public",table:"message_reactions"},()=>loadMessages().catch(console.warn))
+    .on("postgres_changes",{event:"*",schema:"public",table:"message_receipts"},()=>loadMessages().catch(console.warn))
+    .subscribe(s=>{if(s==="CHANNEL_ERROR"||s==="TIMED_OUT")console.warn("Message realtime status:",s)});
+}
+
+function setupEvents(){
+  $("sendButton").onclick=sendText;$("messageInput").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendText()}};
+  $("cancelReply").onclick=clearReply;$("attachButton").onclick=()=>$("attachmentInput").click();
+  $("attachmentInput").onchange=async e=>{const f=e.target.files?.[0];if(f)await uploadAttachment(f);e.target.value=""};
+  $("recordButton").onclick=()=>recording?stopVoiceRecording():startVoiceRecording();
+  $("conversationSearch").oninput=renderConversationList;
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+  $("newMessageButton").onclick=$("emptyNewMessage").onclick=()=>$("newMessageModal").classList.add("show");
+  $("memberSearch").oninput=()=>{clearTimeout(searchMembers.timer);searchMembers.timer=setTimeout(()=>searchMembers().catch(e=>toast(e.message,true)),350)};
+  $("createGroupButton").onclick=()=>createGroup();
+  $("chatOptionsButton").onclick=()=>conversationOptions();
+  $("voiceCallButton").onclick=()=>startCall("audio");
+  $("videoCallButton").onclick=()=>startCall("video");
+  $("acceptCallButton").onclick=acceptIncomingCall;$("declineCallButton").onclick=declineIncomingCall;
+  $("endCallButton").onclick=endCall;$("muteCallButton").onclick=toggleCallMute;$("cameraCallButton").onclick=toggleCallCamera;
+  const sidebar = $("sidebar");
+  const sidebarOverlay = $("sidebarOverlay");
+  const menuButton = $("menuButton");
+
+  function closeSidebar(){
+    sidebar.classList.remove("open");
+    sidebarOverlay.classList.remove("show");
+  }
+
+  menuButton.onclick=()=>{
+    sidebar.classList.add("open");
+    sidebarOverlay.classList.add("show");
+  };
+  sidebarOverlay.onclick=closeSidebar;
+  document.querySelectorAll(".sidebar-link").forEach(link=>{
+    link.addEventListener("click",closeSidebar);
+  });
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape")closeSidebar();
+  });
+
+  $("backToInbox").onclick=()=>document.body.classList.remove("chat-open");
+  document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove("show"));
+  document.querySelectorAll(".modal-backdrop").forEach(m=>m.addEventListener("click",e=>{if(e.target===m&&m.id!=="callModal")m.classList.remove("show")}));
+  $("logoutButton").onclick=async()=>{if(!confirm("Log out of GHANA CONNECT?"))return;await cleanupCall(true);const {error}=await db.auth.signOut();if(error){toast(error.message,true);return}location.href="login.html"};
+  window.addEventListener("focus",()=>loadConversations().catch(console.warn));
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadConversations().catch(console.warn)});
+  window.addEventListener("beforeunload",()=>{if(callStream)callStream.getTracks().forEach(t=>t.stop());if(peerConnection)peerConnection.close()});
+}
+async function boot(){
+  try{const ok=await initializeSupabase();if(!ok)return;setupTheme();await loadProfile();initializeUnreadBadge();setupEvents();await loadConversations()}
+  catch(e){console.error("GHANA CONNECT Messages:",e);$("conversationList").innerHTML=`<div class="notice">Messages could not load. ${escapeHTML(e.message)}</div>`;toast(e.message,true)}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
+})();
+</script>
+</body>
+</html>

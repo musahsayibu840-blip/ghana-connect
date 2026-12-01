@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="assets/js/platform-theme.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<title>Complete Your Profile | GHANA CONNECT</title>
+<link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+    --bg:#08090b;
+    --panel:#111316;
+    --panel2:#171a1e;
+    --gold:#fcd116;
+    --gold-light:#ffe6a3;
+    --red:#ce1126;
+    --green:#006b3f;
+    --white:#f7f5ef;
+    --muted:#9a9da5;
+    --border:rgba(255,255,255,.09);
+    --danger:#ff7474;
+    --success:#48d597;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+    min-height:100vh;
+    padding:30px 15px;
+    color:var(--white);
+    font-family:'DM Sans',sans-serif;
+    background:
+        radial-gradient(ellipse at 10% 0%,rgba(206,17,38,.10),transparent 35%),
+        radial-gradient(ellipse at 90% 20%,rgba(0,107,63,.10),transparent 35%),
+        var(--bg);
+}
+button,select,textarea {font:inherit}
+.page {width:100%;max-width:850px;margin:auto}
+.container {
+    background:rgba(17,19,22,.97);
+    border:1px solid var(--border);
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 25px 90px rgba(0,0,0,.4);
+}
+.flag-line {
+    height:5px;
+    background:linear-gradient(to right,var(--red) 0 33.33%,var(--gold) 33.33% 66.66%,var(--green) 66.66% 100%);
+}
+.kente-strip {
+    height:7px;
+    opacity:.7;
+    background:repeating-linear-gradient(90deg,#ce1126 0 10px,#fcd116 10px 20px,#006b3f 20px 30px,#111316 30px 40px);
+}
+.content {padding:32px 38px 35px}
+
+.brand-header {display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand {
+    display:flex;align-items:center;gap:12px;
+    text-decoration:none;color:var(--white);
+    font-size:18px;font-weight:800;letter-spacing:1.2px;
+}
+.brand img {width:44px;height:44px;object-fit:cover;border-radius:12px}
+.brand small {display:block;margin-top:4px;color:var(--gold);font-size:9px;letter-spacing:2px}
+.step-badge {
+    padding:9px 14px;text-align:center;
+    border:1px solid rgba(252,209,22,.28);
+    background:rgba(252,209,22,.07);border-radius:12px;
+}
+.step-badge span {display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
+.step-badge strong {display:block;color:var(--gold);font-size:23px}
+
+.progress-area {margin-top:32px}
+.progress-label {display:flex;justify-content:space-between;margin-bottom:10px;color:var(--muted);font-size:12px}
+.progress-label strong {color:var(--gold)}
+.progress-track {height:5px;background:#292c31;border-radius:20px;overflow:hidden}
+.progress-fill {width:100%;height:100%;background:linear-gradient(90deg,var(--red),var(--gold),var(--green))}
+.progress-dots {display:flex;justify-content:space-between;margin-top:12px}
+.progress-dots span {
+    width:27px;height:27px;display:grid;place-items:center;
+    border-radius:50%;background:#272a2f;color:var(--muted);font-size:11px;font-weight:700;
+}
+.progress-dots .done {background:var(--green);color:white}
+.progress-dots .active {background:var(--gold);color:#17130a}
+
+.intro {display:flex;gap:17px;margin:38px 0 28px}
+.intro-icon {
+    flex-shrink:0;width:49px;height:49px;display:grid;place-items:center;
+    border-radius:15px;color:var(--gold);
+    background:rgba(252,209,22,.10);border:1px solid rgba(252,209,22,.18);
+}
+.eyebrow {margin-bottom:9px;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:2px}
+h1 {margin-bottom:10px;font-family:'Playfair Display',serif;font-size:clamp(27px,5vw,37px);line-height:1.2}
+h1 span {color:var(--gold)}
+.intro-text {max-width:590px;color:var(--muted);font-size:13px;line-height:1.8}
+
+.form-card {
+    margin-bottom:17px;padding:23px;
+    background:var(--panel2);border:1px solid var(--border);border-radius:17px;
+}
+.section-header {display:flex;align-items:center;gap:13px;margin-bottom:23px}
+.section-icon {
+    flex-shrink:0;width:40px;height:40px;display:grid;place-items:center;
+    border-radius:12px;background:rgba(252,209,22,.09);color:var(--gold);
+}
+.section-header h2 {margin-bottom:4px;font-size:16px}
+.section-header p {color:var(--muted);font-size:11px}
+
+/* Photos */
+.photo-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.slot {display:flex;flex-direction:column;gap:8px}
+.thumb {
+    position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;
+    border:1px dashed #3d4147;background:#0d0f12;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:11px;text-align:center;
+}
+.slot.primary .thumb {border-color:var(--gold)}
+.thumb img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .ph {display:flex;flex-direction:column;align-items:center;gap:8px}
+.thumb .ph i {font-size:20px;color:#5b5f67}
+.badge {
+    position:absolute;left:7px;top:7px;z-index:1;padding:3px 9px;border-radius:999px;
+    background:rgba(8,9,11,.85);color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1px;
+}
+.photo-btn {
+    min-height:40px;border-radius:10px;background:#101215;color:var(--white);
+    border:1px solid #30343a;font-size:11px;font-weight:700;cursor:pointer;transition:.2s;
+}
+.photo-btn:hover:not(:disabled) {border-color:var(--gold);color:var(--gold)}
+.photo-btn:disabled {opacity:.55;cursor:not-allowed}
+.remove {
+    background:none;border:0;color:var(--muted);font-size:10px;font-weight:600;
+    cursor:pointer;text-decoration:underline;min-height:24px;
+}
+.remove:hover {color:var(--danger)}
+.note {margin-top:14px;color:var(--muted);font-size:10px;line-height:1.6}
+.note i {margin-right:5px;color:var(--gold)}
+
+/* Details */
+.summary {border:1px solid #2b2f35;border-radius:12px;overflow:hidden;background:#101215}
+.row {display:flex;gap:14px;padding:13px 15px;border-bottom:1px solid #23272c;font-size:12px}
+.row:last-child {border-bottom:0}
+.row dt {flex:0 0 100px;color:var(--muted);font-weight:600}
+.row dd {flex:1;overflow-wrap:anywhere;line-height:1.6}
+.row dd.empty {color:#666a72;font-style:italic}
+.edit-links {margin-top:13px;color:var(--muted);font-size:11px}
+.edit-links a {margin-left:12px;color:var(--gold);font-weight:700;text-decoration:none}
+.edit-links a:hover {text-decoration:underline}
+
+/* Agreements */
+.check {
+    display:flex;gap:13px;align-items:flex-start;margin-bottom:14px;
+    font-size:12px;line-height:1.7;cursor:pointer;
+}
+.check:last-child {margin-bottom:0}
+.check input {width:20px;height:20px;margin-top:2px;accent-color:var(--gold);flex:0 0 auto}
+.check a {color:var(--gold)}
+
+/* Completion */
+.done-top {display:flex;justify-content:space-between;margin-bottom:10px;color:var(--muted);font-size:12px}
+.done-top strong {color:var(--gold)}
+.done-bar {height:6px;border-radius:20px;background:#292c31;overflow:hidden}
+.done-bar i {
+    display:block;height:100%;width:0;transition:width .3s;
+    background:linear-gradient(90deg,var(--red),var(--gold),var(--green));
+}
+
+/* Messages */
+.message {
+    display:none;margin:18px 0;padding:13px 15px;border-radius:10px;
+    font-size:12px;line-height:1.6;overflow-wrap:anywhere;
+}
+.message.error {display:block;color:#ffaaaa;border:1px solid rgba(255,116,116,.25);background:rgba(255,116,116,.08)}
+.message.success {display:block;color:var(--success);border:1px solid rgba(72,213,151,.25);background:rgba(72,213,151,.08)}
+.message.info {display:block;color:var(--gold-light);border:1px solid rgba(252,209,22,.25);background:rgba(252,209,22,.07)}
+
+.step-buttons {display:flex;justify-content:space-between;gap:14px;margin-top:25px}
+.back-btn,.continue-btn {
+    min-height:49px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;
+    gap:10px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer;
+}
+.back-btn {color:var(--white);background:transparent;border:1px solid #383c42}
+.back-btn:hover {border-color:var(--gold)}
+.continue-btn {min-width:190px;color:#18140a;background:linear-gradient(110deg,#fcd116,#ffe6a3);border:none}
+.continue-btn:hover:not(:disabled) {filter:brightness(1.05)}
+.continue-btn:disabled {opacity:.6;cursor:not-allowed}
+
+.footer {margin-top:29px;text-align:center;color:var(--muted);font-size:10px;line-height:1.8}
+.footer i {margin-right:5px;color:var(--gold)}
+.footer-brand {display:block;margin-top:12px;color:var(--gold);font-weight:800;letter-spacing:1.5px}
+.logout-row {margin-top:14px;text-align:center}
+.logout-btn {background:none;border:0;color:var(--muted);font-size:11px;cursor:pointer;text-decoration:underline}
+.logout-btn:hover {color:var(--gold)}
+
+:focus-visible {outline:3px solid var(--gold);outline-offset:3px}
+
+@media(max-width:650px) {
+    body {padding:12px 9px}
+    .content {padding:23px 17px 27px}
+    .form-card {padding:17px}
+    .step-buttons {flex-direction:column-reverse}
+    .back-btn,.continue-btn {width:100%}
+    .row {flex-direction:column;gap:3px}
+    .row dt {flex:none}
+}
+@media(max-width:390px) {
+    .photo-grid {gap:8px}
+}
+</style>
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+</head>
+
+<body>
+<main class="page">
+<div class="container">
+<div class="flag-line"></div>
+<div class="kente-strip"></div>
+
+<div class="content">
+
+<header class="brand-header">
+    <a href="welcome.html" class="brand">
+        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" id="brandLogo">
+        <span>GHANA CONNECT<small>CONNECT &bull; DATE &bull; BELONG</small></span>
+    </a>
+    <div class="step-badge">
+        <span>STEP</span><strong>03</strong><span>OF 03</span>
+    </div>
+</header>
+
+<div class="progress-area">
+    <div class="progress-label">
+        <span>Photos &amp; Final Review</span><strong>100%</strong>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+    <div class="progress-dots">
+        <span class="done"><i class="fa-solid fa-check"></i></span>
+        <span class="done"><i class="fa-solid fa-check"></i></span>
+        <span class="active">3</span>
+    </div>
+</div>
+
+<section class="intro">
+    <div class="intro-icon"><i class="fa-solid fa-camera"></i></div>
+    <div>
+        <p class="eyebrow">ALMOST THERE</p>
+        <h1>Let people see the <span>real you.</span></h1>
+        <p class="intro-text">
+            Add your photos, check your details and finish your profile.
+            Clear, recent photos help people trust who they are connecting with.
+        </p>
+    </div>
+</section>
+
+<div id="pageStatus" class="message" role="alert"></div>
+
+<section class="form-card">
+    <div class="section-header">
+        <div class="section-icon"><i class="fa-solid fa-image"></i></div>
+        <div><h2>Your Photos</h2><p>At least one photo is required.</p></div>
+    </div>
+    <div class="photo-grid" id="photoGrid"></div>
+    <p class="note"><i class="fa-solid fa-circle-info"></i>JPG, PNG or WebP. We shrink photos to save your data and remove hidden location information.</p>
+</section>
+
+<section class="form-card">
+    <div class="section-header">
+        <div class="section-icon"><i class="fa-regular fa-address-card"></i></div>
+        <div><h2>Your Details</h2><p>Check that everything looks right.</p></div>
+    </div>
+    <dl class="summary" id="summary"></dl>
+    <p class="edit-links">Something missing?
+        <a href="profile-setup.html">Edit basic info</a>
+        <a href="profile-step2.html">Edit about you</a>
+    </p>
+</section>
+
+<section class="form-card">
+    <div class="section-header">
+        <div class="section-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div><h2>Safety &amp; Community</h2><p>A few final confirmations.</p></div>
+    </div>
+    <label class="check"><input type="checkbox" id="agreeRules">
+        <span>I agree to follow the Ghana Connect <a href="safety.html" target="_blank" rel="noopener">safety and community guidelines</a>.</span></label>
+    <label class="check"><input type="checkbox" id="agreeTruth">
+        <span>I confirm that the information on my profile is true and that I am 18 or older.</span></label>
+</section>
+
+<section class="form-card">
+    <div class="section-header">
+        <div class="section-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <div><h2>Profile Completion</h2><p>You are almost ready to connect.</p></div>
+    </div>
+    <div class="done-top"><span>Profile progress</span><strong id="doneText">0%</strong></div>
+    <div class="done-bar"><i id="doneBar"></i></div>
+</section>
+
+<div id="message" class="message" role="alert"></div>
+
+<div class="step-buttons">
+    <a href="profile-step2.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back</a>
+    <button type="button" class="continue-btn" id="finishBtn">
+        Finish Profile <i class="fa-solid fa-check"></i>
+    </button>
+</div>
+
+<div class="logout-row"><button type="button" class="logout-btn" id="logoutBtn">Log out</button></div>
+
+<footer class="footer">
+    <i class="fa-solid fa-lock"></i>
+    Your photos are private and stored securely.
+    <span class="footer-brand">GHANA CONNECT &#9733; ROOTED IN GHANA. CONNECTED TO THE WORLD.</span>
+</footer>
+
+</div>
+</div>
+</main>
+
+<script>
+"use strict";
+
+var SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+
+var BUCKET = "profile-photos";
+var MAX_SIDE = 1280;                       /* photos are shrunk to this many pixels */
+var MAX_ORIGINAL_BYTES = 15 * 1024 * 1024; /* biggest file we will even try to read */
+var SLOTS = [1, 2, 3];
+
+var PAGE_LOGIN = "login.html";
+var PAGE_DASHBOARD = "dashboard.html";
+
+var GOAL_LABELS = {
+  "marriage": "Marriage",
+  "serious-relationship": "Serious relationship",
+  "dating": "Dating",
+  "friendship": "Friendship"
+};
+
+var messageBox = document.getElementById("message");
+var pageStatus = document.getElementById("pageStatus");
+var photoGrid = document.getElementById("photoGrid");
+var summary = document.getElementById("summary");
+var agreeRules = document.getElementById("agreeRules");
+var agreeTruth = document.getElementById("agreeTruth");
+var doneText = document.getElementById("doneText");
+var doneBar = document.getElementById("doneBar");
+var finishBtn = document.getElementById("finishBtn");
+var logoutBtn = document.getElementById("logoutBtn");
+var brandLogo = document.getElementById("brandLogo");
+
+var uid = null;
+var profile = null;
+var photos = {};   /* position -> { path, url } */
+var slotEls = {};  /* position -> { img, placeholder, addBtn, removeBtn } */
+var busy = false;
+
+function showMessage(text, type) {
+  messageBox.textContent = text;
+  messageBox.className = "message " + (type || "error");
+}
+function clearMessage() { messageBox.textContent = ""; messageBox.className = "message"; }
+function showPageStatus(text, type) {
+  pageStatus.textContent = text;
+  pageStatus.className = "message " + (type || "error");
+}
+
+/* If the logo file is missing, hide the broken picture */
+brandLogo.addEventListener("error", function () { brandLogo.style.display = "none"; });
+
+if (!window.supabase || typeof window.supabase.createClient !== "function") {
+  showPageStatus("We could not load the service. Check your internet connection and refresh the page.");
+  finishBtn.disabled = true;
+  throw new Error("Supabase library did not load.");
+}
+
+var supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
+});
+
+/* ---------- Photos: build the three slots ---------- */
+
+function buildSlots() {
+  SLOTS.forEach(function (position) {
+    var slot = document.createElement("div");
+    slot.className = "slot" + (position === 1 ? " primary" : "");
+
+    var thumb = document.createElement("div");
+    thumb.className = "thumb";
+
+    if (position === 1) {
+      var badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = "MAIN";
+      thumb.appendChild(badge);
+    }
+
+    var img = document.createElement("img");
+    img.alt = "Profile photo " + position;
+    img.hidden = true;
+    thumb.appendChild(img);
+
+    var placeholder = document.createElement("div");
+    placeholder.className = "ph";
+    var icon = document.createElement("i");
+    icon.className = "fa-regular fa-image";
+    var caption = document.createElement("span");
+    caption.textContent = "No photo yet";
+    placeholder.appendChild(icon);
+    placeholder.appendChild(caption);
+    thumb.appendChild(placeholder);
+
+    var addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "photo-btn";
+    addBtn.textContent = "Add photo";
+
+    var removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "remove";
+    removeBtn.textContent = "Remove";
+    removeBtn.hidden = true;
+
+    var input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/jpeg,image/png,image/webp";
+    input.hidden = true;
+
+    addBtn.addEventListener("click", function () { if (!busy) { input.click(); } });
+    input.addEventListener("change", function () {
+      var file = input.files && input.files[0];
+      input.value = "";
+      if (file) { handleFile(position, file); }
+    });
+    removeBtn.addEventListener("click", function () { removePhoto(position); });
+
+    slot.appendChild(thumb);
+    slot.appendChild(addBtn);
+    slot.appendChild(removeBtn);
+    slot.appendChild(input);
+    photoGrid.appendChild(slot);
+
+    slotEls[position] = { img: img, placeholder: placeholder, addBtn: addBtn, removeBtn: removeBtn };
+  });
+}
+
+function renderSlot(position) {
+  var el = slotEls[position];
+  var photo = photos[position];
+  if (photo && photo.url) {
+    el.img.src = photo.url;
+    el.img.hidden = false;
+    el.placeholder.hidden = true;
+    el.addBtn.textContent = "Replace";
+    el.removeBtn.hidden = false;
+  } else {
+    el.img.removeAttribute("src");
+    el.img.hidden = true;
+    el.placeholder.hidden = false;
+    el.addBtn.textContent = "Add photo";
+    el.removeBtn.hidden = true;
+  }
+}
+
+function setBusy(value, position, text) {
+  busy = value;
+  SLOTS.forEach(function (p) {
+    slotEls[p].addBtn.disabled = value;
+    slotEls[p].removeBtn.disabled = value;
+  });
+  finishBtn.disabled = value;
+  if (value && position) { slotEls[position].addBtn.textContent = text || "Working..."; }
+  if (!value) { SLOTS.forEach(renderSlot); }
+}
+
+function photoCount() {
+  return SLOTS.filter(function (p) { return photos[p] && photos[p].path; }).length;
+}
+
+/* ---------- Photos: shrink before upload (saves data, removes GPS info) ---------- */
+
+function shrinkToJpeg(file) {
+  return new Promise(function (resolve, reject) {
+    var url = URL.createObjectURL(file);
+    var image = new Image();
+    image.onload = function () {
+      var scale = Math.min(1, MAX_SIDE / Math.max(image.naturalWidth, image.naturalHeight));
+      var width = Math.max(1, Math.round(image.naturalWidth * scale));
+      var height = Math.max(1, Math.round(image.naturalHeight * scale));
+      var canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(image, 0, 0, width, height);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(function (blob) {
+        if (blob) { resolve(blob); } else { reject(new Error("shrink_failed")); }
+      }, "image/jpeg", 0.85);
+    };
+    image.onerror = function () { URL.revokeObjectURL(url); reject(new Error("not_an_image")); };
+    image.src = url;
+  });
+}
+
+async function handleFile(position, file) {
+  clearMessage();
+
+  if (["image/jpeg", "image/png", "image/webp"].indexOf(file.type) === -1) {
+    showMessage("Please choose a JPG, PNG or WebP photo.");
+    return;
+  }
+  if (file.size > MAX_ORIGINAL_BYTES) {
+    showMessage("That photo is too large. Please choose one under 15 MB.");
+    return;
+  }
+
+  setBusy(true, position, "Uploading...");
+  var newPath = null;
+
+  try {
+    var blob = await shrinkToJpeg(file);
+    newPath = uid + "/photo-" + position + "-" + Date.now() + ".jpg";
+
+    var up = await supabaseClient.storage.from(BUCKET).upload(newPath, blob, {
+      contentType: "image/jpeg", cacheControl: "3600", upsert: false
+    });
+    if (up.error) { throw up.error; }
+
+    var save = await supabaseClient.from("profile_photos").upsert(
+      { user_id: uid, position: position, storage_path: newPath },
+      { onConflict: "user_id,position" }
+    );
+    if (save.error) { throw save.error; }
+
+    var oldPath = photos[position] && photos[position].path;
+    var oldUrl = photos[position] && photos[position].url;
+    photos[position] = { path: newPath, url: URL.createObjectURL(blob) };
+    if (oldUrl && oldUrl.indexOf("blob:") === 0) { URL.revokeObjectURL(oldUrl); }
+    if (oldPath) { await supabaseClient.storage.from(BUCKET).remove([oldPath]); }
+
+    showMessage("Photo saved.", "success");
+  } catch (error) {
+    console.error("Photo upload failed:", error && (error.message || error));
+    if (newPath) { supabaseClient.storage.from(BUCKET).remove([newPath]); }
+    showMessage("We could not save that photo. Check your internet connection and try again.");
+  } finally {
+    setBusy(false);
+    updateProgress();
+  }
+}
+
+async function removePhoto(position) {
+  var photo = photos[position];
+  if (!photo || busy) { return; }
+  clearMessage();
+  setBusy(true, position, "Removing...");
+
+  try {
+    var del = await supabaseClient.from("profile_photos").delete()
+      .eq("user_id", uid).eq("position", position);
+    if (del.error) { throw del.error; }
+
+    await supabaseClient.storage.from(BUCKET).remove([photo.path]);
+    if (photo.url && photo.url.indexOf("blob:") === 0) { URL.revokeObjectURL(photo.url); }
+    delete photos[position];
+  } catch (error) {
+    console.error("Photo remove failed:", error && (error.message || error));
+    showMessage("We could not remove that photo. Please try again.");
+  } finally {
+    setBusy(false);
+    updateProgress();
+  }
+}
+
+/* ---------- Summary ---------- */
+
+function addRow(label, value) {
+  var row = document.createElement("div");
+  row.className = "row";
+  var dt = document.createElement("dt");
+  dt.textContent = label;
+  var dd = document.createElement("dd");
+  if (value) { dd.textContent = value; } else { dd.textContent = "Not added yet"; dd.className = "empty"; }
+  row.appendChild(dt);
+  row.appendChild(dd);
+  summary.appendChild(row);
+}
+
+function renderSummary() {
+  summary.textContent = "";
+  var place = [profile.city, profile.region, profile.country_name || profile.country]
+    .filter(function (part) { return part; }).join(", ");
+  var goal = GOAL_LABELS[profile.relationship_goal] || profile.relationship_goal || "";
+  var interests = Array.isArray(profile.interests) ? profile.interests.join(", ") : "";
+
+  addRow("Name", profile.full_name);
+  addRow("Lives in", place);
+  addRow("Looking for", goal);
+  addRow("Interests", interests);
+  addRow("About me", profile.bio);
+}
+
+/* ---------- Progress ---------- */
+
+function updateProgress() {
+  var points = 0;
+  if (photoCount() > 0) { points += 40; }
+  if (profile && (profile.city || profile.country_name || profile.country)) { points += 10; }
+  if (profile && profile.bio) { points += 15; }
+  if (profile && Array.isArray(profile.interests) && profile.interests.length) { points += 15; }
+  if (agreeRules.checked) { points += 10; }
+  if (agreeTruth.checked) { points += 10; }
+  doneText.textContent = points + "%";
+  doneBar.style.width = points + "%";
+}
+
+agreeRules.addEventListener("change", updateProgress);
+agreeTruth.addEventListener("change", updateProgress);
+
+/* ---------- Finish ---------- */
+
+var FINISH_HTML = 'Finish Profile <i class="fa-solid fa-check"></i>';
+
+finishBtn.addEventListener("click", async function () {
+  if (busy) { return; }
+  clearMessage();
+
+  if (photoCount() === 0) { showMessage("Please add at least one photo."); return; }
+  if (!agreeRules.checked) { showMessage("Please agree to the safety and community guidelines."); return; }
+  if (!agreeTruth.checked) { showMessage("Please confirm that your information is true and that you are 18 or older."); return; }
+
+  busy = true;
+  finishBtn.disabled = true;
+  finishBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Finishing...';
+
+  try {
+    // Finish the original three-step onboarding and mark the profile complete.
+    var saveResult = await supabaseClient
+      .from("profiles")
+      .update({
+        setup_step: 3,
+        profile_completed: true,
+        rules_accepted_at: new Date().toISOString()
+      })
+      .eq("id", uid)
+      .select("id")
+      .maybeSingle();
+
+    if (saveResult.error || !saveResult.data) {
+      console.error("Step 3 save error:", saveResult.error && saveResult.error.message);
+      throw new Error("We could not save the final setup step. Please try again.");
+    }
+
+    showMessage("Your profile is complete. Welcome to GHANA CONNECT!", "success");
+    window.location.replace(PAGE_DASHBOARD);
+  } catch (error) {
+    console.error("Complete profile failed:", error);
+    showMessage("Something went wrong. Check your internet connection and try again.");
+    busy = false;
+    finishBtn.disabled = false;
+    finishBtn.innerHTML = FINISH_HTML;
+  }
+});
+
+/* ---------- Log out ---------- */
+
+logoutBtn.addEventListener("click", async function () {
+  try { await supabaseClient.auth.signOut(); } catch (error) { console.error(error); }
+  window.location.replace(PAGE_LOGIN);
+});
+
+/* ---------- Start: check login, load profile and photos ---------- */
+
+async function start() {
+  buildSlots();
+  finishBtn.disabled = true;
+
+  var sessionResult = await supabaseClient.auth.getSession();
+  var session = sessionResult.data && sessionResult.data.session;
+  if (!session || !session.user || !session.user.email_confirmed_at) {
+    window.location.replace(PAGE_LOGIN);
+    return;
+  }
+  uid = session.user.id;
+
+  var profileResult = await supabaseClient
+    .from("profiles")
+    .select("full_name, country, country_name, city, region, relationship_goal, interests, bio, profile_completed, setup_step")
+    .eq("id", uid)
+    .maybeSingle();
+
+  if (profileResult.error || !profileResult.data) {
+    console.error("Profile load error:", profileResult.error && profileResult.error.message);
+    showPageStatus("We could not load your profile. Please refresh the page or log in again.");
+    return;
+  }
+
+  profile = profileResult.data;
+
+  if (profile.profile_completed === true) {
+    window.location.replace(PAGE_DASHBOARD);
+    return;
+  }
+
+  renderSummary();
+
+  var photoResult = await supabaseClient
+    .from("profile_photos")
+    .select("position, storage_path")
+    .eq("user_id", uid);
+
+  if (!photoResult.error && photoResult.data && photoResult.data.length) {
+    var paths = photoResult.data.map(function (row) { return row.storage_path; });
+    var signed = await supabaseClient.storage.from(BUCKET).createSignedUrls(paths, 3600);
+    var urlByPath = {};
+    if (!signed.error && signed.data) {
+      signed.data.forEach(function (item) { if (item.signedUrl) { urlByPath[item.path] = item.signedUrl; } });
+    }
+    photoResult.data.forEach(function (row) {
+      photos[row.position] = { path: row.storage_path, url: urlByPath[row.storage_path] || "" };
+    });
+  }
+
+  SLOTS.forEach(renderSlot);
+  finishBtn.disabled = false;
+  updateProgress();
+}
+
+start().catch(function (error) {
+  console.error("Page start failed:", error);
+  showPageStatus("Something went wrong while loading this page. Please refresh.");
+});
+</script>
+</body>
+</html>

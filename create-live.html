@@ -1,0 +1,807 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="assets/js/platform-theme.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<title>GHANA CONNECT | Create Live Room</title>
+<link rel="icon" href="assets/logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+ --bg:#08090b;--sidebar:#0b0d10;--panel:#111419;--panel2:#171b21;
+ --panel3:#1d222a;--border:rgba(255,255,255,.075);
+ --text:#f5f5f2;--muted:#999da7;--gold:#f5c76b;
+ --gold-light:#ffe6a3;--green:#48b879;--red:#d94b4b;
+ --sidebar-width:258px;--radius:17px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
+button,input,textarea,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;color:inherit}
+.ghana-stripe{position:fixed;z-index:1001;top:0;left:0;right:0;height:4px;display:grid;grid-template-columns:1fr 1fr 1fr}
+.ghana-stripe span:nth-child(1){background:#ce3434}
+.ghana-stripe span:nth-child(2){background:#e8b83f}
+.ghana-stripe span:nth-child(3){background:#299b5a}
+
+/* SHARED GHANA CONNECT DASHBOARD */
+.sidebar{position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar-width);display:flex;flex-direction:column;padding:22px 16px 17px;background:var(--sidebar);border-right:1px solid var(--border);overflow-y:auto;transition:transform .25s}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 8px 22px;border-bottom:1px solid var(--border)}
+.brand-logo{width:43px;height:43px;object-fit:cover;border-radius:12px}
+.brand-name{font-family:"Playfair Display",serif;font-size:17px;font-weight:800;color:var(--gold)}
+.brand-tagline{margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.nav-label{padding:21px 10px 8px;color:#737782;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.sidebar-nav{display:grid;gap:4px;list-style:none}
+.sidebar-link{width:100%;min-height:43px;display:flex;align-items:center;gap:12px;padding:0 11px;border:1px solid transparent;border-radius:10px;background:transparent;color:#b8bbc2;font-size:12px;font-weight:600;text-align:left}
+.sidebar-link>i:first-child{width:18px;color:#9296a0;text-align:center}
+.sidebar-link:hover{background:var(--panel2);color:var(--text)}
+.sidebar-link.active{background:rgba(245,199,107,.10);border-color:rgba(245,199,107,.17);color:var(--gold-light)}
+.sidebar-link.active>i:first-child{color:var(--gold)}
+.live-nav-chevron{margin-left:auto;font-size:10px;transition:transform .2s}
+.live-nav-toggle[aria-expanded="true"] .live-nav-chevron{transform:rotate(180deg)}
+.live-nav-submenu{display:grid;gap:4px;margin:5px 0 7px 25px;padding-left:12px;border-left:1px solid rgba(245,199,107,.2);list-style:none}
+.live-nav-submenu[hidden]{display:none}
+.live-nav-submenu a{min-height:34px;display:flex;align-items:center;gap:9px;padding:0 9px;border-radius:8px;color:var(--muted);font-size:10px}
+.live-nav-submenu a:hover,.live-nav-submenu a.active{background:rgba(245,199,107,.08);color:var(--gold-light)}
+.live-nav-submenu i{width:14px;color:var(--gold)}
+.sidebar-spacer{flex:1;min-height:20px}
+.sidebar-user{display:flex;align-items:center;gap:9px;margin-top:18px;padding:13px 5px 2px;border-top:1px solid var(--border)}
+.avatar{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-weight:800}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.sidebar-user-name{max-width:130px;overflow:hidden;font-size:11px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-user-plan{margin-top:3px;color:var(--muted);font-size:9px}
+.logout-button{width:32px;height:32px;margin-left:auto;border:0;border-radius:8px;background:transparent;color:var(--muted)}
+.logout-button:hover{background:rgba(217,75,75,.12);color:#ff7777}
+.main-area{min-height:100vh;margin-left:var(--sidebar-width)}
+.topbar{position:sticky;z-index:80;top:4px;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:11px 28px;background:rgba(8,9,11,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(18px)}
+.topbar-left{display:flex;align-items:center;gap:13px}
+.menu-button{width:38px;height:38px;display:none;place-items:center;border:1px solid var(--border);border-radius:10px;background:var(--panel)}
+.page-kicker{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.7px}
+.page-title{margin-top:3px;font-family:"Playfair Display",serif;font-size:21px}
+.topbar-search{position:relative;width:min(340px,35vw)}
+.topbar-search i{position:absolute;top:50%;left:14px;color:var(--muted);transform:translateY(-50%)}
+.topbar-search input{width:100%;height:40px;padding:0 13px 0 39px;outline:none;border:1px solid var(--border);border-radius:11px;background:var(--panel);color:var(--text);font-size:11px}
+.topbar-search input:focus{border-color:rgba(245,199,107,.5)}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.icon-link{width:37px;height:37px;display:grid;place-items:center;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:#c7c9ce}
+.icon-link:hover{border-color:rgba(245,199,107,.4);color:var(--gold)}
+.topbar-profile{display:flex;align-items:center;gap:8px;margin-left:4px}
+.topbar-profile .avatar{width:34px;height:34px;flex-basis:34px}
+.topbar-profile-name{max-width:105px;overflow:hidden;font-size:10px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.topbar-profile-caption{margin-top:2px;color:var(--muted);font-size:9px}
+.overlay{position:fixed;z-index:90;inset:4px 0 0;display:none;background:rgba(0,0,0,.65)}
+.overlay.show{display:block}
+
+/* CREATE LIVE ROOM */
+.content{width:min(1450px,100%);margin:auto;padding:27px 28px 50px}
+.create-wrap{max-width:1250px;margin:auto}
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:190px;padding:30px;overflow:hidden;border:1px solid rgba(245,199,107,.18);border-radius:20px;background:radial-gradient(circle at 85% 15%,rgba(245,199,107,.17),transparent 32%),linear-gradient(115deg,#17150f,#15171a 65%,#111419)}
+.hero:after{content:"";position:absolute;right:8%;bottom:-95px;width:230px;height:230px;border:1px solid rgba(245,199,107,.12);border-radius:50%;box-shadow:0 0 0 25px rgba(245,199,107,.025),0 0 0 50px rgba(245,199,107,.02)}
+.hero-copy{position:relative;z-index:1;max-width:720px}
+.eyebrow{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero h2{margin-top:10px;font-family:"Playfair Display",serif;font-size:clamp(27px,3vw,38px);line-height:1.2}
+.hero h2 span{color:var(--gold-light)}
+.hero p{max-width:650px;margin-top:10px;color:#b4b6bd;font-size:12px;line-height:1.8}
+.hero-tag{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid rgba(245,199,107,.25);border-radius:30px;background:rgba(0,0,0,.2);color:var(--gold-light);font-size:10px;font-weight:700;white-space:nowrap}
+.create-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:start;gap:20px;margin-top:21px}
+.form-stack,.side-stack{display:grid;gap:16px;min-width:0}
+.form-panel{padding:21px;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel)}
+.section-heading{display:flex;align-items:center;gap:12px;margin-bottom:19px}
+.section-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border:1px solid rgba(245,199,107,.16);border-radius:12px;background:rgba(245,199,107,.09);color:var(--gold)}
+.section-heading h3{font-size:14px;font-weight:800}
+.section-heading p{margin-top:4px;color:var(--muted);font-size:10px;line-height:1.5}
+.field{display:grid;gap:8px;margin-top:16px}
+.field label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;font-weight:700}
+.field label span{color:var(--muted);font-size:9px;font-weight:500}
+.field input,.field textarea,.field select{width:100%;min-height:44px;padding:11px 13px;outline:none;border:1px solid var(--border);border-radius:10px;background:#0d1014;color:var(--text);font-size:11px}
+.field textarea{min-height:105px;resize:vertical;line-height:1.6}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:rgba(245,199,107,.55);box-shadow:0 0 0 3px rgba(245,199,107,.06)}
+.field select option{background:#111419}
+.field-hint{display:flex;justify-content:flex-end;color:var(--muted);font-size:9px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.choice-card{position:relative;min-height:91px;display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--border);border-radius:13px;background:#0d1014;cursor:pointer;transition:.18s}
+.choice-card:hover{border-color:rgba(245,199,107,.35);transform:translateY(-1px)}
+.choice-card.selected{border-color:rgba(245,199,107,.65);background:rgba(245,199,107,.07);box-shadow:inset 0 0 0 1px rgba(245,199,107,.08)}
+.choice-card input{position:absolute;opacity:0;pointer-events:none}
+.choice-icon{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:11px;background:rgba(245,199,107,.1);color:var(--gold);font-size:15px}
+.choice-copy strong{display:block;font-size:11px}
+.choice-copy small{display:block;margin-top:5px;color:var(--muted);font-size:9px;line-height:1.5}
+.choice-check{position:absolute;top:11px;right:11px;color:var(--gold);font-size:12px;opacity:0}
+.choice-card.selected .choice-check{opacity:1}
+.schedule-fields{display:none;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;padding:14px;border:1px solid rgba(245,199,107,.17);border-radius:12px;background:rgba(245,199,107,.035)}
+.schedule-fields.show{display:grid}
+.cover-drop{position:relative;min-height:145px;display:grid;place-items:center;padding:20px;overflow:hidden;border:1px dashed rgba(245,199,107,.35);border-radius:13px;background:#0d1014;text-align:center;cursor:pointer}
+.cover-drop input{position:absolute;width:1px;height:1px;opacity:0}
+.cover-placeholder{display:grid;justify-items:center;gap:8px;color:var(--muted);font-size:10px}
+.cover-placeholder i{font-size:23px;color:var(--gold)}
+.cover-placeholder strong{color:var(--text);font-size:11px}
+.cover-preview{display:none;width:100%;max-height:210px;object-fit:cover;border-radius:9px}
+.cover-drop.has-image .cover-preview{display:block}
+.cover-drop.has-image .cover-placeholder{display:none}
+.cover-remove{display:none;margin-top:9px;padding:7px 10px;border:1px solid rgba(217,75,75,.25);border-radius:8px;background:rgba(217,75,75,.08);color:#ff9292;font-size:9px}
+.cover-remove.show{display:inline-flex;align-items:center;gap:7px}
+.form-actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.reset-button,.review-button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:10px;font-size:11px;font-weight:800}
+.reset-button{border:1px solid var(--border);background:transparent;color:#c7c9ce}
+.review-button{border:1px solid var(--gold);background:var(--gold);color:#17120a}
+.review-button:hover{background:var(--gold-light)}
+.review-button:disabled{cursor:wait;opacity:.7}
+.review-panel{display:none;margin-top:18px;padding:17px;border:1px solid rgba(72,184,121,.25);border-radius:13px;background:rgba(72,184,121,.055)}
+.review-panel.show{display:block}
+.review-panel h3{display:flex;align-items:center;gap:8px;color:#9be0b8;font-size:12px}
+.review-panel p{margin-top:8px;color:var(--muted);font-size:10px;line-height:1.6}
+.review-details{display:grid;grid-template-columns:130px 1fr;gap:9px 13px;margin-top:14px;font-size:10px}
+.review-details dt{color:var(--muted)}
+.review-details dd{color:var(--text);overflow-wrap:anywhere}
+.notice{padding:14px;border:1px solid rgba(245,199,107,.17);border-radius:12px;background:rgba(245,199,107,.045)}
+.notice h4{display:flex;align-items:center;gap:8px;color:var(--gold-light);font-size:11px}
+.notice p{margin-top:8px;color:var(--muted);font-size:10px;line-height:1.7}
+.side-link{display:inline-flex;align-items:center;gap:7px;margin-top:13px;color:var(--gold);font-size:10px;font-weight:800}
+.side-link:hover{color:var(--gold-light)}
+.guidelines{display:grid;gap:11px;margin-top:13px;list-style:none}
+.guidelines li{display:flex;gap:9px;color:#c7c9ce;font-size:10px;line-height:1.5}
+.guidelines i{color:var(--green);margin-top:2px}
+.side-route{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}
+.side-route:last-child{border-bottom:0}
+.side-route-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:rgba(245,199,107,.1);color:var(--gold)}
+.side-route strong{display:block;font-size:10px}
+.side-route small{display:block;margin-top:4px;color:var(--muted);font-size:9px}
+.side-route>i{margin-left:auto;color:var(--muted);font-size:10px}
+.footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:32px;padding-top:17px;border-top:1px solid var(--border);color:#777c85;font-size:9px}
+.footer-links{display:flex;flex-wrap:wrap;gap:15px}
+.footer a:hover{color:var(--gold)}
+.page-message{position:fixed;z-index:2000;right:18px;bottom:18px;max-width:min(380px,calc(100vw - 36px));padding:13px 15px;border:1px solid var(--border);border-radius:11px;background:#20252d;box-shadow:0 15px 40px #0008;font-size:11px;line-height:1.5}
+.page-message.error{border-color:rgba(217,75,75,.5)}
+.page-message[hidden]{display:none}
+.loading-screen{position:fixed;z-index:3000;inset:4px 0 0;display:grid;place-items:center;background:var(--bg)}
+.loading-content{text-align:center;color:var(--muted);font-size:11px}
+.spinner{width:35px;height:35px;margin:0 auto 13px;border:3px solid rgba(245,199,107,.18);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:1100px){.create-grid{grid-template-columns:minmax(0,1fr) 260px}}
+@media(max-width:900px){.sidebar{transform:translateX(-105%)}.sidebar.open{transform:translateX(0)}.main-area{margin-left:0}.menu-button{display:grid}.create-grid{grid-template-columns:1fr}.side-stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.topbar{min-height:64px;padding:9px 13px}.page-title{font-size:17px}.topbar-search{display:none}.topbar-profile-info{display:none}.content{padding:17px 13px 35px}.hero{align-items:flex-start;flex-direction:column;padding:23px 19px}.hero-tag{font-size:9px}.form-panel{padding:16px}.field-row,.choice-grid,.schedule-fields{grid-template-columns:1fr}.side-stack{grid-template-columns:1fr}.form-actions{flex-direction:column-reverse}.form-actions button{width:100%}.review-details{grid-template-columns:95px 1fr}.footer{flex-direction:column}}
+</style>
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+</head>
+<body>
+<div class="ghana-stripe"><span></span><span></span><span></span></div>
+<div class="loading-screen" id="loadingScreen"><div class="loading-content"><div class="spinner"></div>Preparing your GHANA CONNECT space...</div></div>
+<div class="overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+ <a href="dashboard.html" class="brand">
+  <img src="assets/logo.jpeg" class="brand-logo" alt="GHANA CONNECT">
+  <div><div class="brand-name">GHANA CONNECT</div><div class="brand-tagline">Connect · Date · Belong</div></div>
+ </a>
+
+ <div class="nav-label">Your space</div>
+ <ul class="sidebar-nav">
+  <li><a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house"></i>Home feed</a></li>
+  <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i>Discover people</a></li>
+  <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i>Create a post</a></li>
+  <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i>Dating & matches</a></li>
+  <li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i>Messages</a></li>
+ </ul>
+
+ <div class="nav-label">Explore Ghana</div>
+ <ul class="sidebar-nav">
+  <li><a class="sidebar-link" href="events.html"><i class="fa-solid fa-calendar-days"></i>Events</a></li>
+  <li><a class="sidebar-link" href="communities.html"><i class="fa-solid fa-people-group"></i>Communities</a></li>
+  <li>
+   <button class="sidebar-link active live-nav-toggle" id="liveNavToggle" type="button" aria-expanded="false">
+    <i class="fa-solid fa-tower-broadcast"></i>Live rooms<i class="fa-solid fa-chevron-down live-nav-chevron"></i>
+   </button>
+   <ul class="live-nav-submenu" id="liveNavSubmenu" hidden>
+    <li><a href="live.html"><i class="fa-solid fa-compass"></i>Discover live rooms</a></li>
+    <li><a class="active" href="create-live.html"><i class="fa-solid fa-microphone"></i>Create live room</a></li>
+    <li><a href="my-live-sessions.html"><i class="fa-solid fa-calendar-check"></i>My live sessions</a></li>
+   </ul>
+  </li>
+  <li><a class="sidebar-link" href="business.html"><i class="fa-solid fa-store"></i>Businesses</a></li>
+ </ul>
+
+ <div class="nav-label">Your account</div>
+ <ul class="sidebar-nav">
+  <li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i>My profile</a></li>
+  <li><a class="sidebar-link" href="notifications.html"><i class="fa-solid fa-bell"></i>Notifications</a></li>
+  <li><a class="sidebar-link" href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i>AI assistant</a></li>
+  <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i>Premium plans</a></li>
+  <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
+  <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i>Help & support</a></li>
+ </ul>
+
+ <div class="sidebar-spacer"></div>
+ <div class="sidebar-user">
+  <div class="avatar" id="sidebarAvatar">G</div>
+  <div><div class="sidebar-user-name" id="sidebarUserName">Loading account...</div><div class="sidebar-user-plan" id="sidebarPlanStatus">Checking subscription…</div></div>
+  <button class="logout-button" id="logoutButton" type="button" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button>
+ </div>
+</aside>
+
+<div class="main-area">
+ <header class="topbar">
+  <div class="topbar-left">
+   <button class="menu-button" id="menuButton" type="button" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+   <div><div class="page-kicker">CONNECT · LISTEN · SHARE</div><h1 class="page-title">Create a live room</h1></div>
+  </div>
+  <form class="topbar-search" id="topSearchForm"><i class="fa-solid fa-magnifying-glass"></i><input id="topSearchInput" type="search" placeholder="Search live rooms..."></form>
+  <div class="topbar-right">
+   <a class="icon-link" href="notifications.html" aria-label="Notifications"><i class="fa-regular fa-bell"></i></a>
+   <a class="icon-link" href="messages.html" aria-label="Messages"><i class="fa-regular fa-comment-dots"></i></a>
+   <a class="topbar-profile" href="profile.html"><div class="avatar" id="headerAvatar">G</div><div class="topbar-profile-info"><div class="topbar-profile-name" id="headerUserName">Member</div><div class="topbar-profile-caption">My account</div></div></a>
+  </div>
+ </header>
+
+ <main class="content">
+  <div class="create-wrap">
+   <section class="hero">
+    <div class="hero-copy">
+     <div class="eyebrow">GHANA CONNECT LIVE</div>
+     <h2>Bring people <span>together.</span></h2>
+     <p>Create a space for conversations, learning, networking and shared experiences. Choose your room format, decide who can join, and set a time that works for your audience.</p>
+    </div>
+    <div class="hero-tag"><i class="fa-solid fa-microphone-lines"></i> Your voice. Your community.</div>
+   </section>
+
+   <form id="createLiveForm" novalidate>
+    <div class="create-grid">
+     <div class="form-stack">
+      <section class="form-panel">
+       <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-pen-to-square"></i></span><div><h3>Room details</h3><p>Give your session a clear title and description.</p></div></div>
+       <div class="field">
+        <label for="roomTitle">Room title <span>Required · 4–80 characters</span></label>
+        <input id="roomTitle" maxlength="80" placeholder="e.g. Building a business in Ghana" required>
+       </div>
+       <div class="field">
+        <label for="roomDescription">Description <span>Optional · 500 characters</span></label>
+        <textarea id="roomDescription" maxlength="500" placeholder="What will this conversation cover? Who should join?"></textarea>
+        <div class="field-hint"><span id="descriptionCount">0</span>/500 characters</div>
+       </div>
+       <div class="field-row">
+        <div class="field"><label for="roomCategory">Category</label>
+         <select id="roomCategory">
+          <option value="general">General</option><option value="business">Business</option><option value="education">Education</option><option value="entertainment">Entertainment</option><option value="technology">Technology</option><option value="relationships">Relationships</option><option value="career">Career</option><option value="culture">Culture</option>
+         </select>
+        </div>
+        <div class="field"><label for="roomLanguage">Language</label>
+         <select id="roomLanguage">
+          <option>English</option><option>Twi</option><option>Dagbani</option><option>Ewe</option><option>Ga</option><option>Hausa</option><option>Multiple languages</option>
+         </select>
+        </div>
+       </div>
+      </section>
+
+      <section class="form-panel">
+       <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-headset"></i></span><div><h3>Room format</h3><p>Choose how participants will communicate.</p></div></div>
+       <div class="choice-grid">
+        <label class="choice-card selected"><input type="radio" name="format" value="audio" checked><span class="choice-icon"><i class="fa-solid fa-microphone"></i></span><span class="choice-copy"><strong>Audio room</strong><small>Talk and listen without video.</small></span><i class="fa-solid fa-circle-check choice-check"></i></label>
+        <label class="choice-card"><input type="radio" name="format" value="video"><span class="choice-icon"><i class="fa-solid fa-video"></i></span><span class="choice-copy"><strong>Audio + video</strong><small>Host a face-to-face conversation.</small></span><i class="fa-solid fa-circle-check choice-check"></i></label>
+       </div>
+      </section>
+
+      <section class="form-panel">
+       <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-lock"></i></span><div><h3>Who can join?</h3><p>Choose how people can find and enter your room.</p></div></div>
+       <div class="choice-grid">
+        <label class="choice-card selected"><input type="radio" name="visibility" value="public" checked><span class="choice-icon"><i class="fa-solid fa-earth-africa"></i></span><span class="choice-copy"><strong>Public room</strong><small>Discoverable by members. Joining is free.</small></span><i class="fa-solid fa-circle-check choice-check"></i></label>
+        <label class="choice-card"><input type="radio" name="visibility" value="private"><span class="choice-icon"><i class="fa-solid fa-user-lock"></i></span><span class="choice-copy"><strong>Private room</strong><small>Hidden from public discovery. Invitation access will be added separately.</small></span><i class="fa-solid fa-circle-check choice-check"></i></label>
+       </div>
+      </section>
+
+      <section class="form-panel">
+       <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-calendar-days"></i></span><div><h3>When should it happen?</h3><p>Start now or schedule a future session.</p></div></div>
+       <div class="choice-grid">
+        <label class="choice-card selected"><input type="radio" name="startMode" value="now" checked><span class="choice-icon"><i class="fa-solid fa-bolt"></i></span><span class="choice-copy"><strong>Start now</strong><small>Prepare to open the room immediately.</small></span><i class="fa-solid fa-circle-check choice-check"></i></label>
+        <label class="choice-card"><input type="radio" name="startMode" value="scheduled"><span class="choice-icon"><i class="fa-solid fa-clock"></i></span><span class="choice-copy"><strong>Schedule</strong><small>Choose a date and start time.</small></span><i class="fa-solid fa-circle-check choice-check"></i></label>
+       </div>
+       <div class="schedule-fields" id="scheduleFields">
+        <div class="field"><label for="scheduleDate">Date</label><input id="scheduleDate" type="date"></div>
+        <div class="field"><label for="scheduleTime">Start time</label><input id="scheduleTime" type="time"></div>
+       </div>
+      </section>
+
+      <section class="form-panel">
+       <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-image"></i></span><div><h3>Room cover</h3><p>Add an image to help people recognise your session.</p></div></div>
+       <label class="cover-drop" id="coverDrop" for="coverImage">
+        <input id="coverImage" type="file" accept="image/jpeg,image/png,image/webp">
+        <span class="cover-placeholder"><i class="fa-solid fa-cloud-arrow-up"></i><strong>Choose a cover image</strong><span>JPG, PNG or WEBP · Maximum 5 MB</span></span>
+        <img class="cover-preview" id="coverPreview" alt="Selected cover preview">
+       </label>
+       <button class="cover-remove" id="removeCover" type="button"><i class="fa-solid fa-trash"></i> Remove cover</button>
+      </section>
+
+      <section class="form-panel">
+       <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span><div><h3>Save your live room</h3><p>Your room details and cover will be saved to GHANA CONNECT.</p></div></div>
+       <div class="notice" style="margin-bottom:14px">
+        <h4><i class="fa-solid fa-circle-info"></i> Important hosting status</h4>
+        <p id="hostingNotice">Creating a room now saves it as Ready to host. It does not start an audio/video broadcast until the live media service is connected.</p>
+       </div>
+       <div class="form-actions">
+        <button class="reset-button" id="resetForm" type="reset">Clear form</button>
+        <button class="review-button" id="createRoomButton" type="submit"><i class="fa-solid fa-plus"></i> Create live room</button>
+       </div>
+       <div class="review-panel" id="reviewPanel" aria-live="polite">
+        <h3><i class="fa-solid fa-circle-check"></i> Room saved</h3>
+        <p id="saveResultText">Your room has been saved.</p>
+        <dl class="review-details" id="reviewDetails"></dl>
+       </div>
+      </section>
+     </div>
+
+     <aside class="side-stack">
+      <section class="form-panel">
+       <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-circle-info"></i></span><div><h3>Before you host</h3><p>Important information</p></div></div>
+       <div class="notice">
+        <h4><i class="fa-solid fa-shield-halved"></i> Hosting setup</h4>
+        <p>Room creation and scheduling are saved in GHANA CONNECT. Live audio/video broadcasting remains unavailable until a media provider and secure token service are connected. A saved room is not automatically live.</p>
+       </div>
+      </section>
+
+      <section class="form-panel">
+       <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-crown"></i></span><div><h3>GHANA CONNECT Premium</h3><p>One platform membership</p></div></div>
+       <p style="color:var(--muted);font-size:10px;line-height:1.8">Public room discovery and joining are intended to remain free. Premium may provide extended hosting allowances and advanced creator tools. There is no separate Live Rooms subscription.</p>
+       <a class="side-link" href="premium.html">Explore Premium <i class="fa-solid fa-arrow-right"></i></a>
+      </section>
+
+      <section class="form-panel">
+       <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-heart"></i></span><div><h3>Community guidelines</h3><p>Keep conversations welcoming</p></div></div>
+       <ul class="guidelines">
+        <li><i class="fa-solid fa-check-circle"></i><span>Respect every participant.</span></li>
+        <li><i class="fa-solid fa-check-circle"></i><span>Do not share private information without permission.</span></li>
+        <li><i class="fa-solid fa-check-circle"></i><span>No harassment, threats or impersonation.</span></li>
+        <li><i class="fa-solid fa-check-circle"></i><span>Use moderation tools responsibly.</span></li>
+       </ul>
+       <a class="side-link" href="support.html">Help & safety <i class="fa-solid fa-arrow-right"></i></a>
+      </section>
+
+      <section class="form-panel">
+       <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-route"></i></span><div><h3>Live Rooms</h3><p>Continue your journey</p></div></div>
+       <a class="side-route" href="live.html"><span class="side-route-icon"><i class="fa-solid fa-compass"></i></span><span><strong>Discover rooms</strong><small>Find live and upcoming sessions</small></span><i class="fa-solid fa-chevron-right"></i></a>
+       <a class="side-route" href="my-live-sessions.html"><span class="side-route-icon"><i class="fa-solid fa-calendar-check"></i></span><span><strong>My sessions</strong><small>Manage your hosted sessions</small></span><i class="fa-solid fa-chevron-right"></i></a>
+      </section>
+     </aside>
+    </div>
+   </form>
+
+   <footer class="footer">
+    <span>© <span id="currentYear"></span> GHANA CONNECT · Connect · Date · Belong.</span>
+    <div class="footer-links"><a href="about.html">About</a><a href="safety.html">Safety</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></div>
+   </footer>
+  </div>
+ </main>
+</div>
+
+<div class="page-message" id="pageMessage" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+
+const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+const LIVE_MEDIA_BUCKET = "live-media";
+
+const $ = id => document.getElementById(id);
+let supabaseClient = null;
+let currentUser = null;
+let coverObjectUrl = null;
+let isSaving = false;
+
+function showMessage(message, error = false) {
+ const box = $("pageMessage");
+ box.textContent = message;
+ box.classList.toggle("error", error);
+ box.hidden = false;
+ clearTimeout(showMessage.timer);
+ showMessage.timer = setTimeout(() => box.hidden = true, 6500);
+}
+
+function initials(name) {
+ if (!name) return "G";
+ const parts = name.trim().split(/\s+/).filter(Boolean);
+ return parts.length > 1
+  ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+  : parts[0][0].toUpperCase();
+}
+
+function setAvatar(id, name, imageUrl) {
+ const element = $(id);
+ if (!element) return;
+ element.replaceChildren();
+ if (imageUrl) {
+  const image = document.createElement("img");
+  image.src = imageUrl;
+  image.alt = "Profile photo";
+  image.onerror = () => element.textContent = initials(name);
+  element.appendChild(image);
+ } else {
+  element.textContent = initials(name);
+ }
+}
+
+function setupNavigation() {
+ const sidebar = $("sidebar");
+ const overlay = $("sidebarOverlay");
+
+ $("menuButton").addEventListener("click", () => {
+  sidebar.classList.add("open");
+  overlay.classList.add("show");
+ });
+ overlay.addEventListener("click", () => {
+  sidebar.classList.remove("open");
+  overlay.classList.remove("show");
+ });
+
+ $("liveNavToggle").addEventListener("click", () => {
+  const button = $("liveNavToggle");
+  const submenu = $("liveNavSubmenu");
+  const expanded = button.getAttribute("aria-expanded") === "true";
+  button.setAttribute("aria-expanded", String(!expanded));
+  submenu.hidden = expanded;
+ });
+ // Keep the Live Rooms submenu open on this page.
+ $("liveNavToggle").setAttribute("aria-expanded", "true");
+ $("liveNavSubmenu").hidden = false;
+
+ $("topSearchForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const query = $("topSearchInput").value.trim();
+  if (query) window.location.href = "live.html?q=" + encodeURIComponent(query);
+ });
+
+ $("logoutButton").addEventListener("click", async () => {
+  if (!supabaseClient) {
+   window.location.href = "login.html";
+   return;
+  }
+  try {
+   const { error } = await supabaseClient.auth.signOut();
+   if (error) throw error;
+   window.location.replace("login.html");
+  } catch (error) {
+   showMessage("Could not log out: " + error.message, true);
+  }
+ });
+ $("currentYear").textContent = new Date().getFullYear();
+}
+
+
+ async function loadActualSubscription() {
+  const label = $("sidebarPlanStatus");
+  if (!label || !(window.ghanaConnectSupabase || supabaseClient) || !currentUser) return;
+  label.textContent = "Checking subscription…";
+  label.title = "Verifying your subscription with GHANA CONNECT.";
+  try {
+   const { data, error } = await (window.ghanaConnectSupabase || supabaseClient).functions.invoke("subscription-api", { body: { action: "get-status" } });
+   if (error) {
+    let message = error.message || "Subscription service unavailable.";
+    try { const payload = await error.context?.json?.(); if (payload?.error) message = payload.error; } catch (_) {}
+    throw new Error(message);
+   }
+   if (!data || data.success === false) throw new Error(data?.error || "Subscription status was not returned.");
+   const sub = data.subscription || null;
+   const status = String(sub?.status || "free").toLowerCase();
+   const expiry = sub?.current_period_end ? new Date(sub.current_period_end) : null;
+   const validExpiry = expiry && Number.isFinite(expiry.getTime()) && expiry.getTime() > Date.now();
+   const premium = status === "active" && validExpiry;
+   if (premium) {
+    const rawPlan = String(sub.plan_name || sub.plan?.name || sub.plan_code || "Premium").replace(/[_-]+/g," ").trim();
+    const planName = rawPlan.replace(/\b\w/g, c => c.toUpperCase());
+    label.textContent = planName + " · Active";
+    label.title = "Your " + planName + " subscription is active until " + expiry.toLocaleDateString("en-GH",{day:"numeric",month:"short",year:"numeric"}) + ".";
+   } else {
+    label.textContent = "Free member";
+    label.title = status === "active" ? "The subscription is marked active but its paid period has expired or is invalid." : "No active paid subscription was returned for this account.";
+   }
+  } catch (error) {
+   console.error("GHANA CONNECT subscription lookup failed:", error);
+   label.textContent = "Membership unavailable";
+   label.title = "Could not verify your subscription: " + (error.message || "Unknown error");
+  }
+ }
+
+async function loadAccount() {
+ if (!window.supabase?.createClient) throw new Error("Supabase library did not load.");
+
+ supabaseClient = window.ghanaConnectSupabase || window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
+ window.ghanaConnectSupabase = supabaseClient;
+ const { data: authData, error: authError } = await supabaseClient.auth.getUser();
+ if (authError) throw authError;
+
+ const user = authData?.user;
+ if (!user) {
+  window.location.replace("login.html");
+  return null;
+ }
+ currentUser = user;
+ await loadActualSubscription();
+
+ const { data: profile, error: profileError } = await supabaseClient
+  .from("profiles")
+  .select("id,full_name")
+  .eq("id", user.id)
+  .maybeSingle();
+
+ if (profileError) console.warn("Profile lookup:", profileError.message);
+
+ const name =
+  profile?.full_name ||
+  user.user_metadata?.full_name ||
+  user.user_metadata?.name ||
+  user.email?.split("@")[0] ||
+  "Member";
+
+ const avatar = user.user_metadata?.avatar_url || user.user_metadata?.picture || "";
+ $("headerUserName").textContent = name;
+ $("sidebarUserName").textContent = name;
+ setAvatar("headerAvatar", name, avatar);
+ setAvatar("sidebarAvatar", name, avatar);
+ return user;
+}
+
+function setupChoiceCards() {
+ document.querySelectorAll(".choice-card input").forEach(input => {
+  input.addEventListener("change", () => {
+   const group = input.closest(".choice-grid");
+   group.querySelectorAll(".choice-card").forEach(card => {
+    card.classList.toggle("selected", card.contains(input) && input.checked);
+   });
+   if (input.name === "startMode") {
+    const scheduled = input.value === "scheduled" && input.checked;
+    $("scheduleFields").classList.toggle("show", scheduled);
+    $("scheduleDate").required = scheduled;
+    $("scheduleTime").required = scheduled;
+   }
+  });
+ });
+}
+
+function selectedValue(name) {
+ return document.querySelector(`input[name="${name}"]:checked`)?.value || "";
+}
+
+function setupCoverUpload() {
+ const input = $("coverImage");
+ const drop = $("coverDrop");
+ const preview = $("coverPreview");
+ const remove = $("removeCover");
+
+ input.addEventListener("change", () => {
+  const file = input.files?.[0];
+  if (!file) return;
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+  if (!allowedTypes.includes(file.type)) {
+   showMessage("Choose a JPG, PNG or WEBP image.", true);
+   input.value = "";
+   return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+   showMessage("Your cover image must be 5 MB or smaller.", true);
+   input.value = "";
+   return;
+  }
+  if (coverObjectUrl) URL.revokeObjectURL(coverObjectUrl);
+  coverObjectUrl = URL.createObjectURL(file);
+  preview.src = coverObjectUrl;
+  drop.classList.add("has-image");
+  remove.classList.add("show");
+ });
+
+ remove.addEventListener("click", () => {
+  if (coverObjectUrl) URL.revokeObjectURL(coverObjectUrl);
+  coverObjectUrl = null;
+  input.value = "";
+  preview.removeAttribute("src");
+  drop.classList.remove("has-image");
+  remove.classList.remove("show");
+ });
+}
+
+function getScheduledAt() {
+ const date = $("scheduleDate").value;
+ const time = $("scheduleTime").value;
+ if (!date || !time) throw new Error("Choose both a date and a start time.");
+
+ // Interpret the selected date/time in the user's local timezone, then store ISO UTC.
+ const localDate = new Date(`${date}T${time}:00`);
+ if (Number.isNaN(localDate.getTime()) || localDate.getTime() <= Date.now()) {
+  throw new Error("Choose a date and time in the future.");
+ }
+ return localDate.toISOString();
+}
+
+function setSavingState(saving) {
+ isSaving = saving;
+ const button = $("createRoomButton");
+ button.disabled = saving;
+ button.innerHTML = saving
+  ? '<i class="fa-solid fa-spinner fa-spin"></i> Saving room...'
+  : '<i class="fa-solid fa-plus"></i> Create live room';
+ button.style.opacity = saving ? ".7" : "1";
+}
+
+function renderSavedRoom(room, coverFile, startMode) {
+ const list = $("reviewDetails");
+ list.replaceChildren();
+ const rows = [
+  ["Room title", room.title],
+  ["Access", room.visibility === "private" ? "Private" : "Public"],
+  ["Format", room.format === "video" ? "Audio + video" : "Audio room"],
+  ["Status", room.status === "scheduled" ? "Scheduled" : "Ready to host"],
+  ["Start time", room.scheduled_at ? new Date(room.scheduled_at).toLocaleString() : "Ready when you are"],
+  ["Cover image", coverFile ? coverFile.name : "No cover image"]
+ ];
+ rows.forEach(([label, value]) => {
+  const term = document.createElement("dt");
+  const description = document.createElement("dd");
+  term.textContent = label;
+  description.textContent = value;
+  list.append(term, description);
+ });
+ $("saveResultText").textContent = startMode === "scheduled"
+  ? "Your session has been saved. It is scheduled, not currently broadcasting."
+  : "Your room has been saved as Ready to host. It is not live yet because the audio/video service is not connected.";
+ $("reviewPanel").classList.add("show");
+}
+
+async function createRoom(user) {
+ const title = $("roomTitle").value.trim();
+ const description = $("roomDescription").value.trim();
+ const startMode = selectedValue("startMode");
+ const coverFile = $("coverImage").files?.[0] || null;
+
+ if (title.length < 4 || title.length > 80) {
+  $("roomTitle").focus();
+  throw new Error("Your room title must contain between 4 and 80 characters.");
+ }
+ if (description.length > 500) throw new Error("Description cannot exceed 500 characters.");
+ if (!["audio", "video"].includes(selectedValue("format"))) throw new Error("Choose a valid room format.");
+ if (!["public", "private"].includes(selectedValue("visibility"))) throw new Error("Choose who can join.");
+
+ let scheduledAt = null;
+ if (startMode === "scheduled") scheduledAt = getScheduledAt();
+
+ if (coverFile) {
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+  if (!allowedTypes.includes(coverFile.type)) throw new Error("Cover must be JPG, PNG or WEBP.");
+  if (coverFile.size > 5 * 1024 * 1024) throw new Error("Cover image must be 5 MB or smaller.");
+ }
+
+ const roomPayload = {
+  host_user_id: user.id,
+  title,
+  description: description || null,
+  category: $("roomCategory").value,
+  language: $("roomLanguage").value,
+  format: selectedValue("format"),
+  visibility: selectedValue("visibility"),
+  status: startMode === "scheduled" ? "scheduled" : "ready",
+  scheduled_at: scheduledAt
+ };
+
+ // First save the room to obtain its UUID for a secure per-room cover path.
+ const { data: insertedRoom, error: insertError } = await supabaseClient
+  .from("live_rooms")
+  .insert(roomPayload)
+  .select("id,host_user_id,title,description,category,language,format,visibility,status,scheduled_at,created_at")
+  .single();
+
+ if (insertError) throw insertError;
+
+ let finalRoom = insertedRoom;
+ if (coverFile) {
+  const extension = coverFile.type === "image/jpeg" ? "jpg" :
+   coverFile.type === "image/png" ? "png" : "webp";
+  const coverPath = `${user.id}/${insertedRoom.id}/cover.${extension}`;
+
+  const { error: uploadError } = await supabaseClient.storage
+   .from(LIVE_MEDIA_BUCKET)
+   .upload(coverPath, coverFile, {
+    cacheControl: "3600",
+    contentType: coverFile.type,
+    upsert: true
+   });
+
+  if (uploadError) {
+   // Roll back the room row if its selected cover could not be uploaded.
+   await supabaseClient.from("live_rooms").delete().eq("id", insertedRoom.id).eq("host_user_id", user.id);
+   throw new Error("Room was not completed because the cover upload failed: " + uploadError.message);
+  }
+
+  const { data: updatedRoom, error: updateError } = await supabaseClient
+   .from("live_rooms")
+   .update({ cover_path: coverPath })
+   .eq("id", insertedRoom.id)
+   .eq("host_user_id", user.id)
+   .select("id,host_user_id,title,description,category,language,format,visibility,status,scheduled_at,cover_path,created_at")
+   .single();
+
+  if (updateError) {
+   await supabaseClient.storage.from(LIVE_MEDIA_BUCKET).remove([coverPath]);
+   await supabaseClient.from("live_rooms").delete().eq("id", insertedRoom.id).eq("host_user_id", user.id);
+   throw new Error("The cover uploaded, but the room could not be finalized: " + updateError.message);
+  }
+  finalRoom = updatedRoom;
+ }
+
+ renderSavedRoom(finalRoom, coverFile, startMode);
+ showMessage(startMode === "scheduled" ? "Your live session was saved." : "Your room was saved and is ready to host.");
+ const destination = startMode === "scheduled"
+  ? `my-live-sessions.html?created=${encodeURIComponent(finalRoom.id)}`
+  : `live-room.html?id=${encodeURIComponent(finalRoom.id)}`;
+
+ // Give the success state a moment to be visible before navigation.
+ setTimeout(() => window.location.assign(destination), 1100);
+}
+
+function setupForm() {
+ const description = $("roomDescription");
+ description.addEventListener("input", () => {
+  $("descriptionCount").textContent = description.value.length;
+ });
+
+ $("createLiveForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (isSaving) return;
+  const user = window.currentLiveUser;
+  if (!user) {
+   showMessage("Your sign-in session is missing. Refresh and sign in again.", true);
+   return;
+  }
+
+  setSavingState(true);
+  try {
+   await createRoom(user);
+  } catch (error) {
+   console.error("Create live room:", error);
+   const message = error?.message || "An unexpected error prevented the room from being saved.";
+   showMessage("Could not create your room: " + message, true);
+  } finally {
+   if (!document.hidden && !location.href.includes("live-room.html") &&
+       !location.href.includes("my-live-sessions.html")) setSavingState(false);
+  }
+ });
+
+ $("resetForm").addEventListener("click", () => {
+  setTimeout(() => {
+   document.querySelectorAll(".choice-card").forEach(card => {
+    const radio = card.querySelector("input");
+    card.classList.toggle("selected", radio?.defaultChecked === true);
+   });
+   $("scheduleFields").classList.remove("show");
+   $("scheduleDate").required = false;
+   $("scheduleTime").required = false;
+   $("descriptionCount").textContent = "0";
+   $("reviewPanel").classList.remove("show");
+   $("removeCover").click();
+  }, 0);
+ });
+}
+
+async function initPage() {
+ setupNavigation();
+ setupChoiceCards();
+ setupCoverUpload();
+ setupForm();
+
+ try {
+  window.currentLiveUser = await loadAccount();
+  if (!window.currentLiveUser) return;
+ } catch (error) {
+  console.error("GHANA CONNECT account setup:", error);
+  showMessage("Account information could not be loaded: " + error.message, true);
+ } finally {
+  $("loadingScreen").style.display = "none";
+ }
+}
+
+document.addEventListener("DOMContentLoaded", initPage);
+</script>
+</body>
+</html>

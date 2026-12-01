@@ -1,0 +1,1045 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="assets/js/platform-theme.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10100d">
+<meta name="description" content="Complete your GHANA CONNECT profile. Connect, date and belong.">
+<title>Basic Profile | GHANA CONNECT</title>
+<link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ghana-red:#ce1126;
+  --ghana-gold:#fcd116;
+  --ghana-green:#006b3f;
+  --bg:#10100d;
+  --surface:#191a16;
+  --text:#fffdf6;
+  --muted:#b8b5a9;
+  --line:#3c3b30;
+}
+
+* {box-sizing:border-box}
+
+html {min-height:100%;scroll-behavior:smooth}
+
+body {
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 50% -15%,rgba(252,209,22,.12),transparent 42%),
+    radial-gradient(ellipse at 0% 65%,rgba(0,107,63,.10),transparent 35%),
+    var(--bg);
+  font-family:"DM Sans",sans-serif;
+}
+
+.page-shell {
+  width:min(100% - 30px,820px);
+  margin:0 auto;
+  padding:28px 0 48px;
+}
+
+.brand-header {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:13px;
+  margin-bottom:25px;
+}
+
+.brand-mark {
+  width:54px;
+  height:54px;
+  border-radius:15px;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  background:#fff;
+  border:2px solid var(--ghana-gold);
+  box-shadow:0 5px 25px #0007;
+}
+
+.brand-mark img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.brand-fallback {
+  display:none;
+  color:var(--ghana-green);
+  font:900 23px Manrope,sans-serif;
+}
+
+.brand-name {
+  font:800 19px Manrope,sans-serif;
+  letter-spacing:1.7px;
+  line-height:1.15;
+}
+
+.brand-name span {color:var(--ghana-gold)}
+
+.brand-tagline {
+  margin-top:5px;
+  font-size:9px;
+  letter-spacing:2.2px;
+  color:#d4d0c1;
+  font-weight:700;
+}
+
+.ghana-stripe {
+  height:7px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  overflow:hidden;
+  border-radius:20px 20px 0 0;
+}
+
+.ghana-stripe span:nth-child(1){background:var(--ghana-red)}
+.ghana-stripe span:nth-child(2){background:var(--ghana-gold)}
+.ghana-stripe span:nth-child(3){background:var(--ghana-green)}
+
+.main-card {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,#1d1e19,#151611 78%);
+  border:1px solid #454333;
+  border-top:0;
+  border-radius:0 0 23px 23px;
+  box-shadow:0 28px 90px #0008;
+}
+
+.kente-band {
+  height:9px;
+  background-color:#29251b;
+  background-image:
+    repeating-linear-gradient(90deg,transparent 0 10px,rgba(206,17,38,.95) 10px 14px,transparent 14px 20px,rgba(252,209,22,.95) 20px 25px,transparent 25px 31px,rgba(0,107,63,.95) 31px 36px,transparent 36px 42px),
+    repeating-linear-gradient(0deg,transparent 0 3px,rgba(252,209,22,.55) 3px 4px,transparent 4px 7px);
+  border-bottom:1px solid #65552a;
+}
+
+.card-content {padding:clamp(22px,5vw,46px)}
+
+.heritage-label {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  color:var(--ghana-gold);
+  text-transform:uppercase;
+  letter-spacing:2.1px;
+  font-size:10px;
+  font-weight:800;
+}
+
+.heritage-star {color:var(--ghana-red);font-size:17px}
+
+h1 {
+  margin:11px 0 8px;
+  text-align:center;
+  font:800 clamp(26px,5vw,36px) Manrope,sans-serif;
+}
+
+.intro {
+  max-width:550px;
+  margin:0 auto 27px;
+  color:var(--muted);
+  text-align:center;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.progress-area {
+  margin:0 auto 30px;
+  max-width:620px;
+}
+
+.progress-track {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+}
+
+.progress-segment {
+  height:6px;
+  border-radius:20px;
+  background:#414137;
+}
+
+.progress-segment.current {
+  background:linear-gradient(90deg,var(--ghana-red),var(--ghana-gold));
+}
+
+.progress-labels {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  margin-top:10px;
+  color:#858477;
+  text-align:center;
+  font-size:11px;
+  font-weight:600;
+}
+
+.progress-labels .current-label {color:var(--ghana-gold)}
+
+.section-heading {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin:0 0 17px;
+  font:700 16px Manrope,sans-serif;
+}
+
+.section-icon {
+  display:grid;
+  place-items:center;
+  width:29px;
+  height:29px;
+  flex:0 0 29px;
+  border-radius:9px;
+  color:#11110f;
+  background:var(--ghana-gold);
+  font-size:15px;
+}
+
+.optional {
+  color:var(--muted);
+  font:500 11px "DM Sans",sans-serif;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px 16px;
+}
+
+.field {min-width:0}
+.field.full {grid-column:1/-1}
+
+label {
+  display:block;
+  margin:0 0 8px;
+  color:#e8e4d8;
+  font-size:12px;
+  font-weight:700;
+}
+
+.required {color:var(--ghana-gold)}
+
+input,select {
+  display:block;
+  width:100%;
+  height:49px;
+  padding:0 14px;
+  border:1px solid #49493d;
+  border-radius:10px;
+  color:var(--text);
+  background:#11120f;
+  font:14px "DM Sans",sans-serif;
+  outline:none;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+}
+
+input::placeholder {color:#77786d}
+
+input:focus,select:focus {
+  border-color:var(--ghana-gold);
+  box-shadow:0 0 0 3px rgba(252,209,22,.13);
+  background:#171811;
+}
+
+input[readonly] {
+  color:#c4c0b3;
+  background:#24251f;
+  cursor:not-allowed;
+}
+
+select:invalid {color:#77786d}
+
+option {
+  color:var(--text);
+  background:#191a16;
+}
+
+.field-hint {
+  margin:7px 0 0;
+  color:#99978a;
+  font-size:11px;
+  line-height:1.5;
+}
+
+.ghana-note {
+  display:flex;
+  gap:11px;
+  align-items:flex-start;
+  margin-top:23px;
+  padding:13px 14px;
+  border:1px solid #4d452b;
+  border-left:3px solid var(--ghana-gold);
+  border-radius:10px;
+  background:rgba(252,209,22,.055);
+  color:#d3cfbf;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.ghana-note strong {color:var(--ghana-gold)}
+
+.divider {
+  height:1px;
+  margin:27px 0 24px;
+  background:linear-gradient(90deg,transparent,#55513b,transparent);
+}
+
+.status {
+  display:none;
+  margin-top:20px;
+  padding:13px 15px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+
+.status.show {display:block}
+.status.error {color:#ffd4d4;background:#351a1b;border:1px solid #79383c}
+.status.success {color:#c9f5dc;background:#153225;border:1px solid #326d4c}
+.status.info {color:#f8e8b1;background:#302a17;border:1px solid #74602b}
+
+.status a {
+  display:inline-block;
+  margin-top:9px;
+  color:var(--ghana-gold);
+  font-weight:700;
+}
+
+.form-actions {
+  display:flex;
+  justify-content:flex-end;
+  margin-top:26px;
+}
+
+.continue-btn {
+  min-width:205px;
+  padding:15px 21px;
+  border:0;
+  border-radius:10px;
+  color:#18150a;
+  background:linear-gradient(110deg,#f5c927,#ffdf62);
+  font:800 13px "DM Sans",sans-serif;
+  cursor:pointer;
+  box-shadow:0 8px 25px rgba(252,209,22,.12);
+  transition:transform .18s,filter .18s;
+}
+
+.continue-btn:hover:not(:disabled) {
+  transform:translateY(-2px);
+  filter:brightness(1.06);
+}
+
+.continue-btn:disabled {
+  opacity:.52;
+  cursor:not-allowed;
+  box-shadow:none;
+}
+
+.footer {
+  margin-top:20px;
+  text-align:center;
+  color:#8f8d80;
+  font-size:10px;
+  letter-spacing:.6px;
+}
+
+.footer strong {color:#d6cda9}
+.footer .star {color:var(--ghana-gold);padding:0 4px}
+
+@media(max-width:580px) {
+  .page-shell {width:min(100% - 20px,820px);padding-top:18px}
+  .brand-header {margin-bottom:18px}
+  .brand-mark {width:47px;height:47px}
+  .brand-name {font-size:17px}
+  .form-grid {grid-template-columns:1fr;gap:15px}
+  .field.full {grid-column:auto}
+  .form-actions {display:block}
+  .continue-btn {width:100%}
+  .progress-labels {font-size:10px}
+}
+</style>
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+</head>
+
+<body>
+
+<main class="page-shell">
+
+<header class="brand-header">
+  <div class="brand-mark">
+    <img src="assets/logo.jpeg" alt="GHANA CONNECT logo"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span class="brand-fallback" aria-hidden="true">★</span>
+  </div>
+  <div>
+    <div class="brand-name">GHANA <span>CONNECT</span></div>
+    <div class="brand-tagline">CONNECT • DATE • BELONG</div>
+  </div>
+</header>
+
+<div class="ghana-stripe" aria-hidden="true">
+  <span></span><span></span><span></span>
+</div>
+
+<section class="main-card">
+<div class="kente-band" aria-hidden="true"></div>
+
+<div class="card-content">
+
+<div class="heritage-label">
+  <span class="heritage-star">★</span>
+  Proudly Ghanaian · Open to everyone
+  <span class="heritage-star">★</span>
+</div>
+
+<h1>Let's set up your profile</h1>
+
+<p class="intro">
+Start with the basics. Share a little about yourself so you can meet people,
+build connections and feel at home in the GHANA CONNECT community.
+</p>
+
+<div class="progress-area" aria-label="Profile setup progress">
+  <div class="progress-track">
+    <div class="progress-segment current"></div>
+    <div class="progress-segment"></div>
+    <div class="progress-segment"></div>
+  </div>
+  <div class="progress-labels">
+    <span class="current-label">1. Basic Info</span>
+    <span>2. About You</span>
+    <span>3. Preferences</span>
+  </div>
+</div>
+
+<form id="profileForm" novalidate>
+
+<h2 class="section-heading">
+  <span class="section-icon">✦</span>
+  Personal information
+</h2>
+
+<div class="form-grid">
+
+<div class="field full">
+  <label for="fullName">Full name <span class="required">*</span></label>
+  <input id="fullName" name="fullName" type="text"
+    autocomplete="name" maxlength="100"
+    placeholder="Enter your full name" required>
+</div>
+
+<div class="field">
+  <label for="email">Email address</label>
+  <input id="email" name="email" type="email"
+    readonly autocomplete="email"
+    placeholder="Loading your account email…">
+  <p class="field-hint">Your account email cannot be changed on this page.</p>
+</div>
+
+<div class="field">
+  <label for="phone">Phone number <span class="required">*</span></label>
+  <input id="phone" name="phone" type="tel"
+    autocomplete="tel" maxlength="25"
+    placeholder="e.g. +233 24 000 0000" required>
+  <p class="field-hint">Use the number linked to your account where possible.</p>
+</div>
+
+<div class="field">
+  <label for="country">Country of residence <span class="required">*</span></label>
+  <select id="country" name="country" required>
+    <option value="">Choose your country</option>
+    <optgroup label="Africa">
+      <option value="Ghana">Ghana</option>
+      <option value="Nigeria">Nigeria</option>
+      <option value="Togo">Togo</option>
+      <option value="Burkina Faso">Burkina Faso</option>
+      <option value="Côte d'Ivoire">Côte d'Ivoire</option>
+      <option value="Benin">Benin</option>
+      <option value="Senegal">Senegal</option>
+      <option value="Gambia">Gambia</option>
+      <option value="Liberia">Liberia</option>
+      <option value="Sierra Leone">Sierra Leone</option>
+      <option value="Cameroon">Cameroon</option>
+      <option value="South Africa">South Africa</option>
+      <option value="Kenya">Kenya</option>
+      <option value="Uganda">Uganda</option>
+      <option value="Tanzania">Tanzania</option>
+      <option value="Rwanda">Rwanda</option>
+      <option value="Ethiopia">Ethiopia</option>
+      <option value="Egypt">Egypt</option>
+      <option value="Morocco">Morocco</option>
+      <option value="Other African Country">Other African Country</option>
+    </optgroup>
+    <optgroup label="Europe">
+      <option value="United Kingdom">United Kingdom</option>
+      <option value="Germany">Germany</option>
+      <option value="France">France</option>
+      <option value="Italy">Italy</option>
+      <option value="Spain">Spain</option>
+      <option value="Netherlands">Netherlands</option>
+      <option value="Ireland">Ireland</option>
+      <option value="Portugal">Portugal</option>
+      <option value="Sweden">Sweden</option>
+      <option value="Other European Country">Other European Country</option>
+    </optgroup>
+    <optgroup label="North America">
+      <option value="United States">United States</option>
+      <option value="Canada">Canada</option>
+      <option value="Mexico">Mexico</option>
+      <option value="Other North American Country">Other North American Country</option>
+    </optgroup>
+    <optgroup label="Asia and Middle East">
+      <option value="United Arab Emirates">United Arab Emirates</option>
+      <option value="Saudi Arabia">Saudi Arabia</option>
+      <option value="Qatar">Qatar</option>
+      <option value="China">China</option>
+      <option value="India">India</option>
+      <option value="Japan">Japan</option>
+      <option value="South Korea">South Korea</option>
+      <option value="Other Asian Country">Other Asian Country</option>
+    </optgroup>
+    <optgroup label="Oceania">
+      <option value="Australia">Australia</option>
+      <option value="New Zealand">New Zealand</option>
+      <option value="Other Oceanian Country">Other Oceanian Country</option>
+    </optgroup>
+    <option value="Other">Other Country</option>
+  </select>
+</div>
+
+<div class="field">
+  <label for="gender">Gender <span class="required">*</span></label>
+  <select id="gender" name="gender" required>
+    <option value="">Choose gender</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+    <option value="Other">Other</option>
+    <option value="Prefer not to say">Prefer not to say</option>
+  </select>
+</div>
+
+<div class="field">
+  <label for="dob">Date of birth <span class="required">*</span></label>
+  <input id="dob" name="dob" type="date" required>
+  <p class="field-hint">You must be 18 or older to create an account.</p>
+</div>
+
+<div class="field">
+  <label for="city">City / Town</label>
+  <input id="city" name="city" type="text"
+    maxlength="100" placeholder="e.g. Accra, Kumasi, Tamale">
+</div>
+
+</div>
+
+<div class="ghana-note">
+  <span aria-hidden="true">✦</span>
+  <div>
+    <strong>From Ghana to the world.</strong>
+    GHANA CONNECT celebrates Ghanaian identity and welcomes people from every background.
+    Choose the country where you currently live.
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<h2 class="section-heading">
+  <span class="section-icon">✧</span>
+  Your background
+  <span class="optional">(optional)</span>
+</h2>
+
+<div class="form-grid">
+
+<div class="field">
+  <label for="occupation">Occupation / Profession</label>
+  <select id="occupation" name="occupation">
+    <option value="">Select your profession</option>
+    <option value="Student">Student</option>
+    <option value="IT / Software Professional">IT / Software Professional</option>
+    <option value="Engineering Professional">Engineering Professional</option>
+    <option value="Teacher / Lecturer">Teacher / Lecturer</option>
+    <option value="Healthcare Professional">Healthcare Professional</option>
+    <option value="Business Owner">Business Owner</option>
+    <option value="Entrepreneur">Entrepreneur</option>
+    <option value="Banking / Finance Professional">Banking / Finance Professional</option>
+    <option value="Legal Professional">Legal Professional</option>
+    <option value="Government Employee">Government Employee</option>
+    <option value="Private Sector Employee">Private Sector Employee</option>
+    <option value="Civil Servant">Civil Servant</option>
+    <option value="Trader / Merchant">Trader / Merchant</option>
+    <option value="Farmer / Agricultural Professional">Farmer / Agricultural Professional</option>
+    <option value="Creative / Artist">Creative / Artist</option>
+    <option value="Media / Journalist">Media / Journalist</option>
+    <option value="Content Creator">Content Creator</option>
+    <option value="Freelancer / Consultant">Freelancer / Consultant</option>
+    <option value="Skilled Worker / Artisan">Skilled Worker / Artisan</option>
+    <option value="Driver / Transport Professional">Driver / Transport Professional</option>
+    <option value="Hospitality / Tourism Professional">Hospitality / Tourism Professional</option>
+    <option value="Security Professional">Security Professional</option>
+    <option value="National Service Personnel">National Service Personnel</option>
+    <option value="Unemployed">Unemployed</option>
+    <option value="Retired">Retired</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+
+<div class="field">
+  <label for="education">Education level</label>
+  <select id="education" name="education">
+    <option value="">Select education level</option>
+    <option value="No Formal Education">No Formal Education</option>
+    <option value="Basic Education">Basic Education</option>
+    <option value="JHS">JHS / Junior High School</option>
+    <option value="SHS">SHS / Senior High School</option>
+    <option value="Vocational / Technical">Vocational / Technical Training</option>
+    <option value="Certificate">Certificate</option>
+    <option value="Diploma">Diploma</option>
+    <option value="HND">HND</option>
+    <option value="Associate Degree">Associate Degree</option>
+    <option value="Bachelor's Degree">Bachelor's Degree</option>
+    <option value="Postgraduate Diploma">Postgraduate Diploma</option>
+    <option value="Master's Degree">Master's Degree</option>
+    <option value="PhD">PhD / Doctorate</option>
+    <option value="Other">Other</option>
+  </select>
+</div>
+
+</div>
+
+<div id="status" class="status" role="status" aria-live="polite"></div>
+
+<div class="form-actions">
+  <button class="continue-btn" id="continueButton" type="submit" disabled>
+    Continue to Step 2 →
+  </button>
+</div>
+
+</form>
+</div>
+</section>
+
+<footer class="footer">
+  <strong>GHANA CONNECT</strong>
+  <span class="star">★</span>
+  ROOTED IN GHANA. CONNECTED TO THE WORLD.
+</footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+"use strict";
+
+const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+const NEXT_STEP_PAGE = "profile-step2.html";
+
+const form = document.getElementById("profileForm");
+const fullNameInput = document.getElementById("fullName");
+const emailInput = document.getElementById("email");
+const phoneInput = document.getElementById("phone");
+const countryInput = document.getElementById("country");
+const genderInput = document.getElementById("gender");
+const dobInput = document.getElementById("dob");
+const cityInput = document.getElementById("city");
+const occupationInput = document.getElementById("occupation");
+const educationInput = document.getElementById("education");
+const continueButton = document.getElementById("continueButton");
+const statusBox = document.getElementById("status");
+
+let supabaseClient = null;
+let currentUser = null;
+let existingProfile = null;
+let isSaving = false;
+
+function cleanText(value) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function showStatus(message, type = "info", loginLink = false) {
+  statusBox.replaceChildren();
+  statusBox.className = "status show " + type;
+  statusBox.appendChild(document.createTextNode(message));
+
+  if (loginLink) {
+    const link = document.createElement("a");
+    link.href = "login.html";
+    link.textContent = "Go to Login";
+    statusBox.appendChild(document.createElement("br"));
+    statusBox.appendChild(link);
+  }
+}
+
+function setSaving(saving) {
+  isSaving = saving;
+  continueButton.disabled = saving || !currentUser;
+
+  continueButton.textContent = saving
+    ? "Saving your details…"
+    : "Continue to Step 2 →";
+}
+
+function calculateAge(dateString) {
+  if (!dateString) return null;
+
+  const birth = new Date(dateString + "T00:00:00");
+  if (Number.isNaN(birth.getTime())) return null;
+
+  const today = new Date();
+  let age = today.getFullYear() - birth.getFullYear();
+
+  if (
+    today.getMonth() < birth.getMonth() ||
+    (today.getMonth() === birth.getMonth() &&
+      today.getDate() < birth.getDate())
+  ) {
+    age--;
+  }
+
+  return age;
+}
+
+function addUnknownCountry(country) {
+  if (!country) return;
+
+  const exists = Array.from(countryInput.options).some(
+    option => option.value === country
+  );
+
+  if (!exists) {
+    const option = document.createElement("option");
+    option.value = country;
+    option.textContent = country;
+    countryInput.add(option);
+  }
+
+  countryInput.value = country;
+}
+
+async function loadProfile() {
+  try {
+    continueButton.disabled = true;
+
+    if (
+      !window.supabase ||
+      typeof window.supabase.createClient !== "function"
+    ) {
+      throw new Error(
+        "Supabase could not load. Check your internet connection and refresh."
+      );
+    }
+
+    supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const {
+      data: sessionData,
+      error: sessionError
+    } = await supabaseClient.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    if (!sessionData.session) {
+      showStatus(
+        "You are not logged in. Please log in before completing your profile.",
+        "error",
+        true
+      );
+      return;
+    }
+
+    const {
+      data: userData,
+      error: userError
+    } = await supabaseClient.auth.getUser();
+
+    if (userError) throw userError;
+
+    currentUser = userData.user;
+
+    if (!currentUser) {
+      showStatus(
+        "Your login session could not be verified. Please log in again.",
+        "error",
+        true
+      );
+      return;
+    }
+
+    const metadata = currentUser.user_metadata || {};
+
+    emailInput.value = currentUser.email || "";
+
+    fullNameInput.value = cleanText(
+      metadata.full_name ||
+      metadata.fullName ||
+      metadata.name
+    );
+
+    phoneInput.value = cleanText(metadata.phone);
+    genderInput.value = cleanText(metadata.gender);
+    dobInput.value = cleanText(
+      metadata.date_of_birth || metadata.dob
+    );
+
+    const today = new Date();
+    dobInput.max =
+      today.getFullYear() + "-" +
+      String(today.getMonth() + 1).padStart(2, "0") + "-" +
+      String(today.getDate()).padStart(2, "0");
+
+    const {
+      data: profile,
+      error: profileError
+    } = await supabaseClient
+      .from("profiles")
+      .select(
+        "id,full_name,country,country_name,phone,email,date_of_birth,gender"
+      )
+      .eq("id", currentUser.id)
+      .maybeSingle();
+
+    if (profileError) {
+      throw new Error(
+        "We could not read your saved profile: " + profileError.message
+      );
+    }
+
+    existingProfile = profile || null;
+
+    if (existingProfile) {
+      fullNameInput.value =
+        existingProfile.full_name || fullNameInput.value;
+
+      phoneInput.value =
+        existingProfile.phone || phoneInput.value;
+
+      const savedCountry =
+        existingProfile.country_name || existingProfile.country;
+
+      if (savedCountry) addUnknownCountry(savedCountry);
+
+      if (existingProfile.email) {
+        emailInput.value = existingProfile.email;
+      }
+
+      if (existingProfile.gender) {
+        genderInput.value = existingProfile.gender;
+      }
+
+      if (existingProfile.date_of_birth) {
+        dobInput.value = existingProfile.date_of_birth;
+      }
+    }
+
+    const stepOne = metadata.profile_step1 || {};
+
+    cityInput.value = cleanText(stepOne.city);
+    occupationInput.value = cleanText(stepOne.occupation);
+    educationInput.value = cleanText(stepOne.education);
+
+    setSaving(false);
+
+    showStatus(
+      "Your account is connected. Review your details and continue when ready.",
+      "info"
+    );
+
+  } catch (error) {
+    console.error("Profile loading error:", error);
+
+    showStatus(
+      error.message ||
+      "We could not load your profile. Please refresh and try again.",
+      "error"
+    );
+
+    setSaving(false);
+  }
+}
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  if (isSaving) return;
+
+  if (!currentUser || !supabaseClient) {
+    showStatus(
+      "Your account is not ready. Please refresh the page and try again.",
+      "error"
+    );
+    return;
+  }
+
+  const fullName = cleanText(fullNameInput.value);
+  const phone = cleanText(phoneInput.value);
+  const country = countryInput.value;
+  const gender = genderInput.value;
+  const dateOfBirth = dobInput.value;
+  const age = calculateAge(dateOfBirth);
+
+  if (!fullName || !phone || !country || !gender || !dateOfBirth) {
+    showStatus(
+      "Please complete your full name, phone number, country, gender and date of birth.",
+      "error"
+    );
+    return;
+  }
+
+  if (phone.replace(/[^\d]/g, "").length < 7) {
+    showStatus("Please enter a valid phone number.", "error");
+    return;
+  }
+
+  if (age === null || age < 18 || age > 120) {
+    showStatus(
+      "You must be at least 18 years old. Please check your date of birth.",
+      "error"
+    );
+    return;
+  }
+
+  if (!currentUser.email) {
+    showStatus(
+      "Your account has no email address. Please contact support.",
+      "error"
+    );
+    return;
+  }
+
+  // Never report success if the main profile record is missing.
+  if (!existingProfile) {
+    showStatus(
+      "We could not find your profile record in the database. Your details have not been saved. Please refresh the page or contact support.",
+      "error"
+    );
+    return;
+  }
+
+  setSaving(true);
+  showStatus("Saving your basic profile details…", "info");
+
+  const stepOneData = {
+    full_name: fullName,
+    phone: phone,
+    country: country,
+    country_name: country,
+    gender: gender,
+    date_of_birth: dateOfBirth,
+    city: cleanText(cityInput.value),
+    occupation: occupationInput.value,
+    education: educationInput.value
+  };
+
+  try {
+    // First update the existing database profile.
+    const profileUpdate = {
+      full_name: fullName,
+      phone: phone,
+      email: currentUser.email,
+      country: country,
+      country_name: country,
+      gender: gender,
+      date_of_birth: dateOfBirth,
+      setup_step: Math.max(Number(existingProfile && existingProfile.setup_step || 0), 1),
+      updated_at: new Date().toISOString()
+    };
+
+    const {
+      data: savedProfile,
+      error: updateError
+    } = await supabaseClient
+      .from("profiles")
+      .update(profileUpdate)
+      .eq("id", currentUser.id)
+      .select("id")
+      .maybeSingle();
+
+    if (updateError) {
+      throw new Error(
+        "Could not save your profile to the database: " +
+        updateError.message
+      );
+    }
+
+    if (!savedProfile) {
+      throw new Error(
+        "Your profile record was not updated. Check your database permissions and try again."
+      );
+    }
+
+    // Save additional Step 1 information in Auth user metadata.
+    const existingMetadata = currentUser.user_metadata || {};
+
+    const {
+      data: updatedUserData,
+      error: metadataError
+    } = await supabaseClient.auth.updateUser({
+      data: {
+        ...existingMetadata,
+        full_name: fullName,
+        phone: phone,
+        country: country,
+        country_name: country,
+        gender: gender,
+        date_of_birth: dateOfBirth,
+        profile_step1: stepOneData
+      }
+    });
+
+    if (metadataError) {
+      throw new Error(
+        "Your main profile was saved, but the additional profile information could not be saved: " +
+        metadataError.message
+      );
+    }
+
+    if (updatedUserData.user) {
+      currentUser = updatedUserData.user;
+    }
+
+    showStatus(
+      "Your basic profile details have been saved successfully. Opening Step 2…",
+      "success"
+    );
+
+    window.location.assign(NEXT_STEP_PAGE);
+
+  } catch (error) {
+    console.error("Profile saving error:", error);
+
+    showStatus(
+      error.message ||
+      "We could not save your details. Please try again.",
+      "error"
+    );
+
+    setSaving(false);
+  }
+});
+
+
+loadProfile();
+</script>
+
+</body>
+</html>

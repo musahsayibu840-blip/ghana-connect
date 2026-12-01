@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="assets/js/platform-theme.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="Register or update your business on GHANA CONNECT.">
+<title>GHANA CONNECT | Register a Business</title>
+<link rel="icon" href="assets/logo.jpeg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--bg:#08090b;--panel:#111419;--panel2:#171b21;--line:rgba(255,255,255,.09);--text:#f5f5f2;--muted:#9a9da5;--gold:#f5c76b;--gold2:#ffe6a3;--green:#48b879;--red:#df6565;--sidebar:258px}
+*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}img{max-width:100%}
+.stripe{position:fixed;z-index:1200;inset:0 0 auto;height:4px;display:grid;grid-template-columns:repeat(3,1fr)}.stripe span:nth-child(1){background:#ce3434}.stripe span:nth-child(2){background:#e8b83f}.stripe span:nth-child(3){background:#299b5a}
+.sidebar{position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar);display:flex;flex-direction:column;padding:23px 16px 17px;background:#0b0d10;border-right:1px solid var(--line);overflow:auto;transition:transform .25s}.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 23px;border-bottom:1px solid var(--line)}.brand img{width:44px;height:44px;object-fit:cover;border-radius:13px}.brand b{font:800 19px 'Playfair Display',serif;color:var(--gold)}.brand small{display:block;margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1.1px;text-transform:uppercase}.nav-label{padding:22px 11px 9px;color:#737782;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.nav{display:grid;gap:5px;list-style:none}.nav a{min-height:44px;display:flex;align-items:center;gap:13px;padding:0 12px;border:1px solid transparent;border-radius:11px;color:#b8bbc2;font-size:12px;font-weight:600}.nav a i{width:19px;color:#9296a0;text-align:center}.nav a:hover{background:var(--panel2)}.nav a.active{background:rgba(245,199,107,.1);border-color:rgba(245,199,107,.17);color:var(--gold2)}.nav a.active i{color:var(--gold)}.push{flex:1;min-height:20px}.userbox{display:flex;align-items:center;gap:10px;margin-top:18px;padding:13px 7px 2px;border-top:1px solid var(--line)}.avatar{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-weight:800}.avatar img{width:100%;height:100%;object-fit:cover}.user-name{max-width:135px;overflow:hidden;font-size:12px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}.logout{margin-left:auto;width:34px;height:34px;border:0;border-radius:9px;background:transparent;color:#999da6}
+.main{min-height:100vh;margin-left:var(--sidebar)}.topbar{position:sticky;z-index:80;top:4px;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 30px;background:rgba(8,9,11,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}.top-left,.top-right{display:flex;align-items:center;gap:12px}.menu{display:none;width:39px;height:39px;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.kicker{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.7px}.page-title{margin-top:3px;font:700 22px 'Playfair Display',serif}.icon-link{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:#c7c9ce}.account{display:flex;align-items:center;gap:9px}.account small{display:block;color:var(--muted);font-size:10px}.account strong{font-size:11px}.content{width:min(1150px,100%);margin:auto;padding:27px 30px 48px}
+.hero{padding:27px 30px;border:1px solid rgba(245,199,107,.19);border-radius:20px;background:radial-gradient(circle at 90% 10%,rgba(245,199,107,.15),transparent 35%),linear-gradient(120deg,#1c1912,#15191d 70%,#111419)}.eyebrow{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h2{margin-top:9px;font:700 clamp(25px,3vw,34px)/1.15 'Playfair Display',serif}.hero h2 span{color:var(--gold2)}.hero p{max-width:760px;margin-top:10px;color:#b8bbc2;font-size:12px;line-height:1.8}
+.page-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:19px;align-items:start;margin-top:20px}.form-card,.side-card{border:1px solid var(--line);border-radius:17px;background:var(--panel)}.form-card{padding:23px}.form-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:17px;border-bottom:1px solid var(--line)}.form-head h3{font:700 20px 'Playfair Display',serif}.form-head p{margin-top:6px;color:var(--muted);font-size:10px;line-height:1.7}.required-note{color:var(--muted);font-size:9px;white-space:nowrap}.section-title{display:flex;align-items:center;gap:9px;margin:22px 0 13px;color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:.3px}.section-title i{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:rgba(245,199,107,.1);color:var(--gold)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:7px;min-width:0}.field.full{grid-column:1/-1}.field label{color:#e2e3e6;font-size:10px;font-weight:800}.field label .optional{color:#858a94;font-weight:500}.field input,.field select,.field textarea{width:100%;min-height:44px;padding:11px 12px;outline:none;border:1px solid var(--line);border-radius:10px;background:#171b21;color:var(--text);font-size:11px}.field select option{background:#171b21}.field textarea{min-height:125px;resize:vertical;line-height:1.6}.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(245,199,107,.65);box-shadow:0 0 0 3px rgba(245,199,107,.07)}.field input::placeholder,.field textarea::placeholder{color:#737984}.hint{color:var(--muted);font-size:9px;line-height:1.55}.counter{justify-self:end;color:#818691;font-size:9px}.field-error{display:none;color:#f08b8b;font-size:9px}.field.invalid .field-error{display:block}.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:rgba(223,101,101,.7)}
+.upload-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.upload-box{position:relative;min-height:155px;padding:13px;border:1px dashed rgba(255,255,255,.19);border-radius:13px;background:#15191e}.upload-box:hover{border-color:rgba(245,199,107,.5)}.upload-box label{display:flex;align-items:center;gap:7px;color:#e4e5e8;font-size:10px;font-weight:800}.upload-box label i{color:var(--gold)}.upload-box input{width:100%;margin-top:12px;color:#aeb2bb;font-size:9px}.upload-preview{height:75px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-top:9px;border-radius:9px;background:#0d1014;color:#747b86;font-size:10px}.upload-preview img{width:100%;height:100%;object-fit:cover}.upload-preview i{font-size:21px;color:#6e737c}.upload-meta{margin-top:7px;color:#818691;font-size:9px}
+.consent{display:flex;align-items:flex-start;gap:10px;margin-top:20px;padding:13px;border:1px solid var(--line);border-radius:11px;background:#15191e}.consent input{width:15px;height:15px;margin-top:2px;accent-color:var(--gold);flex:0 0 auto}.consent label{color:#c4c7ce;font-size:10px;line-height:1.65}.consent a{color:var(--gold2);text-decoration:underline}
+.form-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.actions-right{display:flex;gap:9px}.btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 15px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-size:10px;font-weight:800}.btn.gold{border-color:var(--gold);background:var(--gold);color:#17120a}.btn:disabled{opacity:.55;cursor:not-allowed}
+.side{display:grid;gap:13px}.side-card{padding:18px}.side-card h3{font:700 16px 'Playfair Display',serif}.side-card p,.side-card li{margin-top:9px;color:var(--muted);font-size:10px;line-height:1.7}.side-card ul{padding-left:16px}.status-info{display:flex;gap:10px;align-items:flex-start;margin-top:13px;padding:11px;border-radius:10px;background:rgba(245,199,107,.07);color:#d8c18f;font-size:9px;line-height:1.6}.status-info i{margin-top:2px;color:var(--gold)}.side-links{display:grid;gap:8px;margin-top:14px}.side-links a{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid var(--line);border-radius:9px;color:#c8cbd1;font-size:10px}.side-links a i{width:15px;color:var(--gold)}
+.notice{position:fixed;z-index:2000;right:20px;bottom:20px;max-width:min(460px,calc(100vw - 40px));padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#20252d;box-shadow:0 18px 50px #0008;font-size:11px;line-height:1.6}.notice.error{border-color:rgba(217,75,75,.4)}.notice[hidden]{display:none}.loading{position:fixed;z-index:3000;inset:4px 0 0;display:grid;place-items:center;background:var(--bg)}.loading p{color:var(--muted);font-size:11px}.spinner{width:38px;height:38px;margin:0 auto 14px;border:3px solid rgba(245,199,107,.18);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.overlay{position:fixed;z-index:90;inset:4px 0 0;display:none;background:#000a}
+@media(max-width:1050px){.page-grid{grid-template-columns:minmax(0,1fr) 250px}}@media(max-width:950px){.sidebar{transform:translateX(-105%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.menu{display:grid}.overlay.show{display:block}.page-grid{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.topbar{min-height:65px;padding:10px 14px}.page-title{font-size:18px}.account-info{display:none}.content{padding:18px 14px 35px}.hero{padding:22px 19px}.hero h2{font-size:27px}.form-card{padding:17px 14px}.form-grid,.upload-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.side{grid-template-columns:1fr}.form-actions{align-items:stretch;flex-direction:column}.actions-right{display:grid;grid-template-columns:1fr 1fr}.form-actions>.hint{max-width:100%}.required-note{white-space:normal;text-align:right}}
+</style>
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+</head>
+<body>
+<div class="stripe"><span></span><span></span><span></span></div>
+<div class="loading" id="loading"><div><div class="spinner"></div><p>Preparing your business registration…</p></div></div>
+<div class="overlay" id="overlay"></div>
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="dashboard.html"><img src="assets/logo.jpeg" alt="GHANA CONNECT" onerror="this.style.display='none'"><div><b>GHANA CONNECT</b><small>Connect · Date · Belong</small></div></a>
+<div class="nav-label">Your space</div><ul class="nav">
+<li><a href="dashboard.html"><i class="fa-solid fa-house"></i>Home feed</a></li><li><a href="discover.html"><i class="fa-solid fa-compass"></i>Discover people</a></li><li><a href="create.html"><i class="fa-solid fa-square-plus"></i>Create a post</a></li><li><a href="matches.html"><i class="fa-solid fa-heart"></i>Dating & matches</a></li><li><a href="messages.html"><i class="fa-solid fa-comments"></i>Messages</a></li></ul>
+<div class="nav-label">Explore Ghana</div><ul class="nav">
+<li><a href="events.html"><i class="fa-solid fa-calendar-days"></i>Events</a></li><li><a href="communities.html"><i class="fa-solid fa-people-group"></i>Communities</a></li><li><a href="live.html"><i class="fa-solid fa-tower-broadcast"></i>Live rooms</a></li><li><a href="business.html"><i class="fa-solid fa-store"></i>Business directory</a></li></ul>
+<div class="nav-label">Your business</div><ul class="nav">
+<li><a class="active" href="business-create.html"><i class="fa-solid fa-circle-plus"></i>Register a business</a></li><li><a href="my-businesses.html"><i class="fa-solid fa-briefcase"></i>My businesses</a></li><li><a href="business-dashboard.html"><i class="fa-solid fa-chart-line"></i>Business dashboard</a></li></ul>
+<div class="nav-label">Your account</div><ul class="nav">
+<li><a href="profile.html"><i class="fa-solid fa-user"></i>My profile</a></li><li><a href="notifications.html"><i class="fa-solid fa-bell"></i>Notifications</a></li><li><a href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i>AI assistant</a></li><li><a href="premium.html"><i class="fa-solid fa-crown"></i>Premium plans</a></li><li><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li><li><a href="support.html"><i class="fa-solid fa-headset"></i>Help & support</a></li></ul>
+<div class="push"></div><div class="userbox"><a href="profile.html" class="avatar" id="sideAvatar" aria-label="Open my profile">?</a><div style="min-width:0"><a href="profile.html" class="user-name" id="sideName">MY ACCOUNT</a><div class="hint">My account</div></div><button class="logout" id="logout" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button></div>
+</aside>
+<div class="main">
+<header class="topbar"><div class="top-left"><button class="menu" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button><div><div class="kicker">GHANA CONNECT / BUSINESSES</div><h1 class="page-title" id="pageTitle">Register your business</h1></div></div><div class="top-right"><a class="icon-link" href="notifications.html" aria-label="Notifications"><i class="fa-regular fa-bell"></i></a><a class="icon-link" href="messages.html" aria-label="Messages"><i class="fa-regular fa-comment-dots"></i></a><a class="account" href="profile.html"><span class="avatar" id="headAvatar">?</span><span class="account-info"><strong id="headName">My account</strong><small>My profile</small></span></a></div></header>
+<main class="content">
+<section class="hero"><div class="eyebrow">Grow your reach on GHANA CONNECT</div><h2>Give your business a place to <span>be discovered.</span></h2><p>Complete the form carefully. Accurate information helps customers understand your business and contact you. You can update your listing later from My Businesses.</p></section>
+<div class="page-grid">
+<section class="form-card">
+<div class="form-head"><div><h3 id="formHeading">Business information</h3><p>Fields marked with * are required. Please use genuine and up-to-date business information.</p></div><div class="required-note">* Required</div></div>
+<form id="businessForm" novalidate>
+<div class="section-title"><i class="fa-solid fa-store"></i> Basic information</div>
+<div class="form-grid">
+<div class="field" data-field="name"><label for="name">Business name *</label><input id="name" name="name" type="text" required minlength="2" maxlength="100" placeholder="e.g. Northern Star Fashion"><span class="field-error">Enter a business name between 2 and 100 characters.</span></div>
+<div class="field" data-field="category"><label for="category">Business category *</label><select id="category" name="category" required><option value="">Select a category</option><option>Fashion & clothing</option><option>Food & drinks</option><option>Beauty & wellness</option><option>Technology</option><option>Transport & delivery</option><option>Education</option><option>Professional services</option><option>Home & construction</option><option>Retail & shopping</option><option>Arts & entertainment</option><option>Agriculture</option><option>Automotive</option><option>Hospitality & tourism</option><option>Health & fitness</option><option>Other</option></select><span class="field-error">Choose a business category.</span></div>
+<div class="field full" data-field="description"><label for="description">Business description * <span class="optional">Tell customers what you offer</span></label><textarea id="description" name="description" required minlength="20" maxlength="3000" placeholder="Describe your products or services, what makes your business useful, and who you serve. Avoid unsupported claims."></textarea><span class="counter" id="descCount">0 / 3000</span><span class="field-error">Description must contain at least 20 characters.</span></div>
+</div>
+<div class="section-title"><i class="fa-solid fa-address-card"></i> Contact information</div>
+<div class="form-grid">
+<div class="field" data-field="phone"><label for="phone">Business phone <span class="optional">(optional)</span></label><input id="phone" name="phone" type="tel" maxlength="40" placeholder="+233 24 000 0000"><span class="hint">Include the country code where possible.</span></div>
+<div class="field" data-field="whatsapp"><label for="whatsapp">WhatsApp number <span class="optional">(optional)</span></label><input id="whatsapp" name="whatsapp" type="tel" maxlength="40" placeholder="+233 24 000 0000"><span class="hint">Use a number customers can reach on WhatsApp.</span></div>
+<div class="field" data-field="email"><label for="email">Business email <span class="optional">(optional)</span></label><input id="email" name="email" type="email" maxlength="254" placeholder="hello@yourbusiness.com"><span class="field-error">Enter a valid email address.</span></div>
+<div class="field" data-field="website"><label for="website">Website <span class="optional">(optional)</span></label><input id="website" name="website" type="url" maxlength="500" placeholder="https://yourbusiness.com"><span class="field-error">Enter a valid website beginning with https:// or http://.</span></div>
+</div>
+<div class="section-title"><i class="fa-solid fa-location-dot"></i> Business location</div>
+<div class="form-grid">
+<div class="field" data-field="address"><label for="address">Street / area <span class="optional">(optional)</span></label><input id="address" name="address" type="text" maxlength="250" placeholder="Street, area or nearby landmark"></div>
+<div class="field" data-field="city"><label for="city">City / town <span class="optional">(optional)</span></label><input id="city" name="city" type="text" maxlength="100" placeholder="e.g. Tamale"></div>
+<div class="field" data-field="region"><label for="region">Region <span class="optional">(optional)</span></label><input id="region" name="region" type="text" maxlength="100" placeholder="e.g. Northern Region"></div>
+<div class="field" data-field="country"><label for="country">Country</label><input id="country" name="country" type="text" maxlength="100" value="Ghana"></div>
+</div>
+<div class="section-title"><i class="fa-regular fa-images"></i> Business images</div>
+<div class="upload-grid">
+<div class="upload-box"><label for="logoFile"><i class="fa-solid fa-image"></i> Business logo <span class="optional">(optional)</span></label><input id="logoFile" type="file" accept="image/jpeg,image/png,image/webp"><div class="upload-preview" id="logoPreview"><i class="fa-regular fa-image"></i></div><div class="upload-meta" id="logoMeta">JPG, PNG or WEBP · Maximum 5 MB</div></div>
+<div class="upload-box"><label for="coverFile"><i class="fa-regular fa-image"></i> Cover photo <span class="optional">(optional)</span></label><input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp"><div class="upload-preview" id="coverPreview"><i class="fa-regular fa-image"></i></div><div class="upload-meta" id="coverMeta">JPG, PNG or WEBP · Maximum 5 MB</div></div>
+</div>
+<div class="consent"><input id="accuracy" type="checkbox" required><label for="accuracy">I confirm that I am authorised to submit this business information and that the details provided are accurate to the best of my knowledge. I understand that misleading information may lead to rejection or removal of the listing.</label></div>
+<div class="form-actions"><span class="hint" id="formStatus">Your submission will be reviewed before appearing publicly.</span><div class="actions-right"><a class="btn" href="business.html">Cancel</a><button class="btn gold" id="submitBtn" type="submit"><i class="fa-solid fa-paper-plane"></i> Submit business</button></div></div>
+</form>
+</section>
+<aside class="side">
+<section class="side-card"><h3>What happens next?</h3><p>Your information is saved to your GHANA CONNECT account. The listing is not public until it has an approved status.</p><div class="status-info"><i class="fa-solid fa-clock"></i><span><strong>Review status</strong><br>New listings are created as Pending. Editing listing details or images sends the listing back for review. Only an authorised reviewer can approve it.</span></div></section>
+<section class="side-card"><h3>Before you submit</h3><ul><li>Use the real name of your business.</li><li>Write a clear description of what you actually offer.</li><li>Check your phone number and email carefully.</li><li>Only upload images you have permission to use.</li><li>Do not include passwords, bank details or private customer information.</li></ul></section>
+<section class="side-card"><h3>Manage your listing</h3><p>Already registered? Open your existing listings to check their status or make changes.</p><div class="side-links"><a href="my-businesses.html"><i class="fa-solid fa-briefcase"></i> My businesses</a><a href="business.html"><i class="fa-solid fa-magnifying-glass"></i> Browse directory</a><a href="business-dashboard.html"><i class="fa-solid fa-chart-line"></i> Business dashboard</a></div></section>
+</aside>
+</div>
+<footer style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:17px;border-top:1px solid var(--line);color:#777c85;font-size:9px"><span>© <span id="year"></span> GHANA CONNECT. Built for connection.</span><span><a href="about.html">About</a> · <a href="safety.html">Safety</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></span></footer>
+</main></div>
+<div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+const SUPABASE_URL='https://icmoskjyhldsqcyxhxui.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO';
+const BUSINESS_BUCKET='business-media';
+const MAX_IMAGE_BYTES=5*1024*1024;
+const ALLOWED_IMAGE_TYPES=['image/jpeg','image/png','image/webp'];
+let db,currentUser=null,editingBusiness=null,originalLogoUrl=null,originalCoverUrl=null;
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const editId=params.get('id');
+const initials=s=>(String(s||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'GC');
+function notice(message,isError=false){const n=$('notice');n.textContent=message;n.classList.toggle('error',isError);n.hidden=false;clearTimeout(notice.timer);notice.timer=setTimeout(()=>n.hidden=true,7000)}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setAvatar(id,name,url){const el=$(id);el.replaceChildren();if(url){const img=document.createElement('img');img.src=url;img.alt='Profile picture';img.onerror=()=>{el.textContent=initials(name)};el.append(img)}else el.textContent=initials(name)}
+function getProfilePhoto(profile,user){for(const key of ['avatar_url','profile_photo_url','photo_url','profile_picture_url','profile_picture','avatar','image_url','picture','photo','profile_image']){const v=profile?.[key];if(typeof v==='string'&&v.trim())return v.trim()}const m=user?.user_metadata||{};return m.avatar_url||m.picture||m.photo_url||m.profile_picture_url||m.image_url||''}
+async function resolveProfilePhoto(value){if(!value)return '';if(/^https?:\/\//i.test(value)||value.startsWith('data:'))return value;const path=value.replace(/^\/+/,'').replace(/^profile-photos\//,'');const {data,error}=await db.storage.from('profile-photos').createSignedUrl(path,3600);return error?'':(data?.signedUrl||'')}
+async function loadAccount(){const {data,error}=await db.auth.getUser();if(error)throw error;currentUser=data.user;if(!currentUser){location.replace('login.html');return false}let profile=null;const {data:p,error:pe}=await db.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();if(pe)console.warn('Could not read profile row:',pe.message);profile=p;if(!profile){const {data:pp,error:ppe}=await db.from('public_profiles').select('*').eq('id',currentUser.id).maybeSingle();if(!ppe)profile=pp}const meta=currentUser.user_metadata||{};const name=profile?.full_name||profile?.display_name||profile?.username||meta.full_name||meta.name||meta.username||currentUser.email?.split('@')[0]||'My account';const photo=await resolveProfilePhoto(getProfilePhoto(profile,currentUser));$('headName').textContent=name;$('sideName').textContent=name.toUpperCase();setAvatar('headAvatar',name,photo);setAvatar('sideAvatar',name,photo);return true}
+function fieldValue(id){return $(id).value.trim()}
+function setField(id,value){$(id).value=value??''}
+function markInvalid(id,message){const wrap=document.querySelector('[data-field="'+id+'"]');if(!wrap)return;wrap.classList.add('invalid');const err=wrap.querySelector('.field-error');if(err&&message)err.textContent=message}
+function clearInvalid(id){document.querySelector('[data-field="'+id+'"]')?.classList.remove('invalid')}
+function validateForm(){let valid=true;const name=fieldValue('name'),category=fieldValue('category'),description=fieldValue('description'),email=fieldValue('email'),website=fieldValue('website');['name','category','description','email','website'].forEach(clearInvalid);if(name.length<2||name.length>100){markInvalid('name');valid=false}if(!category){markInvalid('category');valid=false}if(description.length<20||description.length>3000){markInvalid('description');valid=false}if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){markInvalid('email');valid=false}if(website){try{const u=new URL(website);if(!['http:','https:'].includes(u.protocol))throw new Error()}catch{markInvalid('website');valid=false}}if(!$('accuracy').checked){notice('Please confirm that the information is accurate before submitting.',true);valid=false}for(const id of ['logoFile','coverFile']){const f=$(id).files[0];if(f&&!validImage(f)){notice('Images must be JPG, PNG or WEBP and no larger than 5 MB.',true);valid=false}}return valid}
+function validImage(file){return ALLOWED_IMAGE_TYPES.includes(file.type)&&file.size>0&&file.size<=MAX_IMAGE_BYTES}
+function previewFile(inputId,previewId,metaId){const file=$(inputId).files[0],preview=$(previewId),meta=$(metaId);preview.replaceChildren();if(!file){preview.innerHTML='<i class="fa-regular fa-image"></i>';meta.textContent='JPG, PNG or WEBP · Maximum 5 MB';return}if(!validImage(file)){preview.innerHTML='<i class="fa-solid fa-triangle-exclamation"></i>';meta.textContent='Invalid file. Use JPG, PNG or WEBP up to 5 MB.';notice('That image is not supported or is larger than 5 MB.',true);$(inputId).value='';return}const img=document.createElement('img');img.alt='Selected image preview';img.src=URL.createObjectURL(file);preview.append(img);meta.textContent=file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB'}
+function populateForm(b){editingBusiness=b;originalLogoUrl=b.logo_url||null;originalCoverUrl=b.cover_url||null;setField('name',b.name);setField('category',b.category);setField('description',b.description);setField('phone',b.phone);setField('whatsapp',b.whatsapp);setField('email',b.email);setField('website',b.website);setField('address',b.address);setField('city',b.city);setField('region',b.region);setField('country',b.country||'Ghana');$('descCount').textContent=(b.description||'').length+' / 3000';$('formHeading').textContent='Update business information';$('pageTitle').textContent='Edit your business';$('submitBtn').innerHTML='<i class="fa-solid fa-floppy-disk"></i> Save changes';$('formStatus').textContent='Saving any change to your business details or images sends the listing back to Pending for review. Owners cannot approve listings.';if(b.logo_url){const img=document.createElement('img');img.src=b.logo_url;img.alt='Current business logo';$('logoPreview').replaceChildren(img);$('logoMeta').textContent='Current logo · Choose a new file to replace it'}if(b.cover_url){const img=document.createElement('img');img.src=b.cover_url;img.alt='Current business cover';$('coverPreview').replaceChildren(img);$('coverMeta').textContent='Current cover · Choose a new file to replace it'}}
+async function loadEditBusiness(){if(!editId)return;const {data,error}=await db.from('businesses').select('id,owner_id,name,category,description,phone,whatsapp,email,website,address,city,region,country,logo_url,cover_url,status').eq('id',editId).eq('owner_id',currentUser.id).maybeSingle();if(error)throw error;if(!data)throw new Error('This business was not found, or you do not have permission to edit it.');populateForm(data)}
+function safeExtension(file){return file.type==='image/jpeg'?'jpg':file.type==='image/png'?'png':'webp'}
+async function uploadBusinessImage(file,businessId,kind){if(!file)return null;if(!validImage(file))throw new Error('Choose a JPG, PNG or WEBP image no larger than 5 MB.');const path=currentUser.id+'/'+businessId+'/'+kind+'-'+crypto.randomUUID()+'.'+safeExtension(file);const {data,error}=await db.storage.from(BUSINESS_BUCKET).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});if(error)throw new Error('Image upload failed: '+error.message);const {data:publicData}=db.storage.from(BUSINESS_BUCKET).getPublicUrl(path);if(!publicData?.publicUrl)throw new Error('The image uploaded, but its public URL could not be created.');return publicData.publicUrl}
+function buildPayload(){return {name:fieldValue('name'),category:fieldValue('category'),description:fieldValue('description'),phone:fieldValue('phone')||null,whatsapp:fieldValue('whatsapp')||null,email:fieldValue('email')||null,website:fieldValue('website')||null,address:fieldValue('address')||null,city:fieldValue('city')||null,region:fieldValue('region')||null,country:fieldValue('country')||'Ghana'}}
+async function saveBusiness(event){
+ event.preventDefault();
+ if(!validateForm())return;
+ const button=$('submitBtn');
+ const wasEditing=!!editingBusiness;
+ button.disabled=true;
+ button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Saving…';
+ let saved=null;
+ let imageUploadFailed=false;
+ try{
+  const payload=buildPayload();
+  if(wasEditing){
+   const {data,error}=await db.from('businesses').update(payload).eq('id',editingBusiness.id).eq('owner_id',currentUser.id).select('id,owner_id,status,logo_url,cover_url').single();
+   if(error)throw error;
+   saved=data;
+  }else{
+   const {data,error}=await db.from('businesses').insert({...payload,owner_id:currentUser.id}).select('id,owner_id,status,logo_url,cover_url').single();
+   if(error)throw error;
+   saved=data;
+  }
+  const mediaUpdate={};
+  const logoFile=$('logoFile').files[0];
+  const coverFile=$('coverFile').files[0];
+  if(logoFile){imageUploadFailed=true;mediaUpdate.logo_url=await uploadBusinessImage(logoFile,saved.id,'logo');imageUploadFailed=false;}
+  if(coverFile){imageUploadFailed=true;mediaUpdate.cover_url=await uploadBusinessImage(coverFile,saved.id,'cover');imageUploadFailed=false;}
+  if(Object.keys(mediaUpdate).length){
+   const {error}=await db.from('businesses').update(mediaUpdate).eq('id',saved.id).eq('owner_id',currentUser.id);
+   if(error)throw new Error('Your business details were saved, but saving the image links failed: '+error.message);
+  }
+  const {data:finalRow,error:statusError}=await db.from('businesses').select('status').eq('id',saved.id).eq('owner_id',currentUser.id).single();
+  if(statusError)throw new Error('Your business was saved, but its final review status could not be confirmed: '+statusError.message);
+  const finalStatus=finalRow.status||'pending';
+  const message=wasEditing
+   ? (finalStatus==='pending'?'Your changes were saved. The listing is Pending and must be reviewed again before it appears publicly.':'Your changes were saved. Current review status: '+finalStatus+'.')
+   : 'Your business was submitted successfully. Its status is '+finalStatus+'; it will appear publicly only after approval.';
+  notice(message);
+  $('formStatus').textContent=message;
+  setTimeout(()=>{location.href='my-businesses.html';},1400);
+ }catch(error){
+  console.error('Business save failed:',error);
+  if(saved){
+   const detail=error.message||'Unknown image or follow-up error.';
+   const partial=imageUploadFailed||/image|image links/i.test(detail);
+   notice(partial?'Your business record was saved, but an image could not be completed. Your listing is not approved by this action. Open My Businesses and edit the saved listing to retry. Details: '+detail:'Your business record was saved, but we could not finish confirming its status. Do not submit another listing; open My Businesses and check the existing record. Details: '+detail,true);
+  }else{
+   notice(error.message||'We could not save your business. Please try again.',true);
+  }
+ }finally{
+  button.disabled=false;
+  button.innerHTML=wasEditing?'<i class="fa-solid fa-floppy-disk"></i> Save changes':'<i class="fa-solid fa-paper-plane"></i> Submit business';
+ }
+}
+$('businessForm').addEventListener('submit',saveBusiness);
+$('description').addEventListener('input',()=>{$('descCount').textContent=$('description').value.length+' / 3000';clearInvalid('description')});
+['name','category','email','website'].forEach(id=>$(id).addEventListener('input',()=>clearInvalid(id)));
+$('logoFile').addEventListener('change',()=>previewFile('logoFile','logoPreview','logoMeta'));
+$('coverFile').addEventListener('change',()=>previewFile('coverFile','coverPreview','coverMeta'));
+const sidebar=$('sidebar'),overlay=$('overlay');$('menuBtn').onclick=()=>{sidebar.classList.add('open');overlay.classList.add('show')};function closeSide(){sidebar.classList.remove('open');overlay.classList.remove('show')}overlay.onclick=closeSide;document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',closeSide));$('logout').onclick=async()=>{const {error}=await db.auth.signOut();if(error)notice(error.message,true);else location.replace('login.html')};$('year').textContent=new Date().getFullYear();
+(async()=>{try{if(!window.supabase?.createClient)throw new Error('Supabase library did not load. Refresh and try again.');db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const ok=await loadAccount();if(!ok)return;await loadEditBusiness();db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')location.replace('login.html')})}catch(error){console.error(error);notice(error.message||'Could not prepare the registration page.',true);if(error.message?.includes('not found'))$('formStatus').textContent=error.message}finally{$('loading').style.display='none'}})();
+</script>
+</body>
+</html>

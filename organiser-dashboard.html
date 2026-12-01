@@ -1,0 +1,1134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="GHANA CONNECT organiser dashboard.">
+<title>GHANA CONNECT | Organiser Dashboard</title>
+<link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+<script src="assets/js/platform-theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+
+<style>
+:root{
+--bg:#08090b;--panel:#111419;--panel2:#191d23;--border:rgba(255,255,255,.09);
+--text:#f5f5f2;--muted:#9a9da5;--gold:#f5c76b;--gold-light:#ffe6a3;
+--green:#48b879;--red:#e15a5a;--blue:#6da9ef;--sidebar-width:258px
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
+button,input,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{color:inherit}
+a{color:inherit;text-decoration:none}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none!important}
+.ghana-stripe{position:fixed;z-index:1001;top:0;left:0;width:100%;height:4px;display:grid;grid-template-columns:repeat(3,1fr)}
+.ghana-stripe span:nth-child(1){background:#ce3434}
+.ghana-stripe span:nth-child(2){background:#e8b83f}
+.ghana-stripe span:nth-child(3){background:#299b5a}
+.sidebar{position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar-width);display:flex;flex-direction:column;padding:24px 17px 18px;overflow-y:auto;background:#0b0d10;border-right:1px solid var(--border);transition:transform .25s}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px;border-bottom:1px solid var(--border)}
+.brand-logo{width:45px;height:45px;object-fit:cover;border-radius:13px}
+.brand-name{color:var(--gold);font-family:"Playfair Display",serif;font-size:18px;font-weight:800}
+.brand-tagline{margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.nav-label{padding:23px 11px 9px;color:#737782;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.sidebar-nav{display:grid;gap:5px;list-style:none}
+.sidebar-link{min-height:45px;display:flex;align-items:center;gap:13px;padding:0 12px;border:1px solid transparent;border-radius:11px;color:#b8bbc2;font-size:13px;font-weight:600}
+.sidebar-link i{width:19px;color:#9296a0;text-align:center}
+.sidebar-link:hover{background:var(--panel2);color:white}
+.sidebar-link.active{background:rgba(245,199,107,.1);border-color:rgba(245,199,107,.17);color:var(--gold-light)}
+.sidebar-link.active i{color:var(--gold)}
+.sidebar-spacer{flex:1;min-height:25px}
+.sidebar-user{display:flex;align-items:center;gap:10px;margin-top:20px;padding:13px 8px 2px;border-top:1px solid var(--border)}
+.avatar{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-size:13px;font-weight:800}
+.sidebar-user-name{max-width:140px;overflow:hidden;color:#eee;font-size:12px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-user-plan{margin-top:3px;color:var(--muted);font-size:10px}
+.logout-button{width:34px;height:34px;margin-left:auto;border:0;border-radius:9px;background:transparent;color:#999da6;cursor:pointer}
+.logout-button:hover{background:rgba(217,75,75,.12);color:#ff7777}
+.main-area{min-height:100vh;margin-left:var(--sidebar-width)}
+.topbar{position:sticky;z-index:50;top:0;min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 34px;background:rgba(8,9,11,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(18px)}
+.topbar-left{display:flex;align-items:center;gap:15px}
+.page-kicker{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:2px}
+.page-title{margin-top:3px;font-family:"Playfair Display",serif;font-size:24px}
+.topbar-right{display:flex;gap:9px}
+.topbar-link{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--border);border-radius:11px;color:#c4c6ca}
+.topbar-link:hover{border-color:rgba(245,199,107,.4);color:var(--gold)}
+.menu-button{display:none;width:39px;height:39px;border:1px solid var(--border);border-radius:10px;background:var(--panel);cursor:pointer}
+.content{width:min(1300px,100%);margin:auto;padding:32px}
+.intro{margin-bottom:25px}
+.intro-label{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.intro h2{margin-top:9px;font-family:"Playfair Display",serif;font-size:clamp(25px,4vw,36px)}
+.intro p{max-width:800px;margin-top:9px;color:var(--muted);font-size:13px;line-height:1.8}
+.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:24px 0 17px}
+.toolbar h2{font-size:17px}
+.toolbar p{margin-top:5px;color:var(--muted);font-size:12px}
+.toolbar-actions{display:flex;flex-wrap:wrap;gap:9px}
+.button{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 15px;border:1px solid var(--border);border-radius:11px;background:var(--panel2);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
+.button:hover{border-color:rgba(245,199,107,.4)}
+.button.primary{border-color:var(--gold);background:var(--gold);color:#19130a}
+.button.danger{border-color:rgba(225,90,90,.3);color:#ff9292}
+.button.test-button{border-color:rgba(109,169,239,.35);background:rgba(109,169,239,.09);color:#9cc8ff}
+.button.test-button:hover{border-color:rgba(109,169,239,.7);background:rgba(109,169,239,.15)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:22px 0}
+.stat-card{min-width:0;padding:18px;border:1px solid var(--border);border-radius:15px;background:var(--panel)}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}
+.stat-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(245,199,107,.1);color:var(--gold)}
+.stat-value{margin-top:15px;font-size:25px;font-weight:800;overflow-wrap:anywhere}
+.stat-note{margin-top:5px;color:var(--muted);font-size:10px;line-height:1.6}
+.section-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:15px;margin-top:17px}
+.panel{min-width:0;padding:20px;border:1px solid var(--border);border-radius:16px;background:var(--panel)}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:17px}
+.panel-heading h3{font-size:15px}
+.panel-heading p{margin-top:5px;color:var(--muted);font-size:11px;line-height:1.6}
+.panel-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:rgba(245,199,107,.1);color:var(--gold)}
+.financial-notice{padding:15px;border:1px solid rgba(245,199,107,.2);border-radius:12px;background:rgba(245,199,107,.055);color:#d9c79f;font-size:11px;line-height:1.8}
+.financial-notice strong{color:var(--gold-light)}
+.financial-notice.error{border-color:rgba(225,90,90,.35);background:rgba(225,90,90,.06);color:#ffc0c0}
+.financial-notice.test-notice{border-color:rgba(109,169,239,.25);background:rgba(109,169,239,.06);color:#b8d7ff}
+.financial-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+.financial-row:last-child{border-bottom:0}
+.financial-row span{color:var(--muted);font-size:11px}
+.financial-row strong{font-size:13px;text-align:right;overflow-wrap:anywhere}
+.balance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.balance-card{padding:15px;border:1px solid var(--border);border-radius:12px;background:#0c0e12}
+.balance-card span{display:block;color:var(--muted);font-size:10px;line-height:1.5}
+.balance-card strong{display:block;margin-top:9px;font-size:21px;overflow-wrap:anywhere}
+.balance-card.available{border-color:rgba(72,184,121,.25)}
+.balance-card.available strong{color:#79d49e}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.form-field{min-width:0;display:grid;gap:7px}
+.form-field.full{grid-column:1/-1}
+.form-field label{color:#d8d9dd;font-size:11px;font-weight:700}
+.form-field input,.form-field select{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:10px;outline:none;background:#0c0e12;color:var(--text);font-size:12px}
+.form-field input:focus,.form-field select:focus{border-color:rgba(245,199,107,.65)}
+.form-field input::placeholder{color:#656a73}
+.form-help{color:var(--muted);font-size:10px;line-height:1.6}
+.form-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:15px}
+.inline-status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--border);border-radius:30px;color:var(--muted);font-size:10px;font-weight:800}
+.inline-status.verified{border-color:rgba(72,184,121,.25);color:#79d49e}
+.inline-status.unverified{border-color:rgba(245,199,107,.2);color:var(--gold)}
+.inline-status.test{border-color:rgba(109,169,239,.35);background:rgba(109,169,239,.08);color:#9cc8ff}
+.inline-status.inactive{color:#ff9292}
+.filter-row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.search-box{flex:1;min-width:200px;position:relative}
+.search-box i{position:absolute;top:50%;left:13px;color:var(--muted);transform:translateY(-50%)}
+.search-box input,.filter-select{width:100%;min-height:43px;padding:0 13px;border:1px solid var(--border);border-radius:11px;outline:none;background:var(--panel);color:var(--text);font-size:12px}
+.search-box input{padding-left:39px}
+.search-box input:focus,.filter-select:focus{border-color:rgba(245,199,107,.6)}
+.filter-select{width:auto;min-width:145px}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{padding:13px 11px;border-bottom:1px solid var(--border);text-align:left;font-size:11px;vertical-align:middle}
+th{color:var(--muted);font-weight:700}
+td{color:#e6e6e6}
+.muted{color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid var(--border);border-radius:30px;background:var(--panel2);color:#c9cbd0;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.status.success,.status.published,.status.paid{border-color:rgba(72,184,121,.22);background:rgba(72,184,121,.1);color:#79d49e}
+.status.pending,.status.held,.status.approved{color:var(--gold)}
+.status.failed,.status.refunded,.status.cancelled,.status.rejected{color:#ff8585}
+.event-list{display:grid;gap:11px}
+.event-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.015)}
+.event-item-main{min-width:0}
+.event-item h4{font-size:12px;overflow-wrap:anywhere}
+.event-item p{margin-top:6px;color:var(--muted);font-size:10px;line-height:1.6}
+.event-item-actions{display:flex;flex-wrap:wrap;gap:7px}
+.event-item-actions .button{min-height:34px;padding:0 10px;font-size:10px}
+.empty-state{padding:35px 20px;border:1px dashed rgba(255,255,255,.15);border-radius:14px;text-align:center;background:rgba(255,255,255,.015)}
+.empty-icon{width:54px;height:54px;display:grid;place-items:center;margin:0 auto 14px;border-radius:16px;background:rgba(245,199,107,.1);color:var(--gold);font-size:21px}
+.empty-state h3{font-size:15px}
+.empty-state p{max-width:430px;margin:8px auto 0;color:var(--muted);font-size:11px;line-height:1.7}
+.loading-screen{position:fixed;z-index:500;inset:4px 0 0;display:grid;place-items:center;background:#08090b}
+.loading-content{text-align:center;color:var(--muted);font-size:12px}
+.loading-spinner{width:35px;height:35px;margin:0 auto 15px;border:3px solid #ffffff1f;border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;z-index:300;right:22px;bottom:22px;max-width:min(420px,calc(100vw - 40px));padding:14px 17px;border:1px solid var(--border);border-radius:12px;background:#20242a;box-shadow:0 12px 35px #0006;color:white;font-size:12px;opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.error{border-color:rgba(225,90,90,.5)}
+.overlay{display:none}
+@media(max-width:1050px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-grid{grid-template-columns:1fr}}
+@media(max-width:850px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main-area{margin-left:0}.menu-button{display:grid;place-items:center}.overlay.show{position:fixed;z-index:90;inset:4px 0 0;display:block;background:#000a}.topbar{padding:13px 18px}.content{padding:22px 17px}}
+@media(max-width:620px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat-card{padding:13px}.stat-value{font-size:21px}.page-title{font-size:20px}.topbar-right .topbar-link:last-child{display:none}.panel{padding:15px}.event-item{align-items:flex-start;flex-direction:column}.event-item-actions{width:100%}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.balance-card strong{font-size:18px}}
+</style>
+</head>
+
+<body>
+<div class="ghana-stripe"><span></span><span></span><span></span></div>
+
+<div class="loading-screen" id="loadingScreen">
+ <div class="loading-content"><div class="loading-spinner"></div>Loading your organiser dashboard...</div>
+</div>
+<div class="overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+ <a href="dashboard.html" class="brand">
+  <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo">
+  <div><div class="brand-name">GHANA CONNECT</div><div class="brand-tagline">Connect · Date · Belong</div></div>
+ </a>
+ <div class="nav-label">Your space</div>
+ <nav><ul class="sidebar-nav">
+  <li><a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
+  <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
+  <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i><span>Create a post</span></a></li>
+  <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i><span>Dating & matches</span></a></li>
+  <li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a></li>
+ </ul></nav>
+ <div class="nav-label">Explore Ghana</div>
+ <nav><ul class="sidebar-nav">
+  <li><a class="sidebar-link active" href="events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
+  <li><a class="sidebar-link" href="communities.html"><i class="fa-solid fa-people-group"></i><span>Communities</span></a></li>
+  <li><a class="sidebar-link" href="live.html"><i class="fa-solid fa-tower-broadcast"></i><span>Live rooms</span></a></li>
+  <li><a class="sidebar-link" href="business.html"><i class="fa-solid fa-store"></i><span>Businesses</span></a></li>
+ </ul></nav>
+ <div class="nav-label">Your account</div>
+ <nav><ul class="sidebar-nav">
+  <li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i><span>My profile</span></a></li>
+  <li><a class="sidebar-link" href="notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
+  <li><a class="sidebar-link" href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI assistant</span></a></li>
+  <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i><span>Premium plans</span></a></li>
+  <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+  <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i><span>Help & support</span></a></li>
+ </ul></nav>
+ <div class="sidebar-spacer"></div>
+ <div class="sidebar-user">
+  <div class="avatar" id="sidebarAvatar">G</div>
+  <div><div class="sidebar-user-name" id="sidebarUserName">Loading account...</div><div class="sidebar-user-plan" id="sidebarPlan">Checking membership...</div></div>
+  <button class="logout-button" id="logoutButton" type="button" title="Log out" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button>
+ </div>
+</aside>
+
+<div class="main-area">
+<header class="topbar">
+ <div class="topbar-left">
+  <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+  <div><div class="page-kicker">GHANA CONNECT · EVENTS</div><h1 class="page-title">Organiser dashboard</h1></div>
+ </div>
+ <div class="topbar-right">
+  <a class="topbar-link" href="events.html" title="Explore events"><i class="fa-solid fa-calendar-days"></i></a>
+  <a class="topbar-link" href="manage-events.html" title="Manage events"><i class="fa-solid fa-sliders"></i></a>
+  <a class="topbar-link" href="profile.html" title="My profile"><i class="fa-solid fa-user"></i></a>
+ </div>
+</header>
+
+<main class="content">
+ <section class="intro">
+  <div class="intro-label">Your event business overview</div>
+  <h2>Welcome to your organiser centre.</h2>
+  <p>Review your events, successful ticket payments, donations, settlements and withdrawal requests. Your withdrawable balance comes from the financial ledger, not estimated sales.</p>
+ </section>
+
+ <div class="toolbar">
+  <div><h2>Performance overview</h2><p id="lastUpdated">Loading your latest records...</p></div>
+  <div class="toolbar-actions">
+   <button class="button" id="refreshButton" type="button"><i class="fa-solid fa-rotate"></i> Refresh data</button>
+   <a class="button" href="manage-events.html"><i class="fa-solid fa-list-check"></i> Manage events</a>
+   <a class="button primary" href="events.html"><i class="fa-solid fa-plus"></i> Create event</a>
+  </div>
+ </div>
+
+ <section class="stats-grid">
+  <div class="stat-card"><div class="stat-top"><span>Events I organise</span><span class="stat-icon"><i class="fa-solid fa-calendar"></i></span></div><div class="stat-value" id="totalEvents">—</div><div class="stat-note">All event statuses</div></div>
+  <div class="stat-card"><div class="stat-top"><span>Successful ticket sales</span><span class="stat-icon"><i class="fa-solid fa-ticket"></i></span></div><div class="stat-value" id="ticketRevenue">—</div><div class="stat-note" id="ticketCountNote">Confirmed ticket payment amount</div></div>
+  <div class="stat-card"><div class="stat-top"><span>Successful donations</span><span class="stat-icon"><i class="fa-solid fa-hand-holding-heart"></i></span></div><div class="stat-value" id="donationRevenue">—</div><div class="stat-note" id="donationCountNote">Confirmed donation amount</div></div>
+  <div class="stat-card"><div class="stat-top"><span>Tickets issued</span><span class="stat-icon"><i class="fa-solid fa-qrcode"></i></span></div><div class="stat-value" id="ticketsIssued">—</div><div class="stat-note">Ticket records in the database</div></div>
+ </section>
+
+ <section class="section-grid">
+  <div class="panel">
+   <div class="panel-heading"><div><h3>Financial overview</h3><p>Successful ticket and donation payments only.</p></div><span class="panel-icon"><i class="fa-solid fa-wallet"></i></span></div>
+   <div class="financial-row"><span>Successful ticket payments</span><strong id="grossTickets">GH₵0.00</strong></div>
+   <div class="financial-row"><span>Successful donations</span><strong id="grossDonations">GH₵0.00</strong></div>
+   <div class="financial-row"><span>Ticket platform commission (10%)</span><strong id="ticketCommission">GH₵0.00</strong></div>
+   <div class="financial-row"><span>Donation platform commission (5%)</span><strong id="donationCommission">GH₵0.00</strong></div>
+   <div class="financial-row"><span>Estimated proceeds before provider fees</span><strong id="estimatedProceeds">GH₵0.00</strong></div>
+   <div class="financial-notice" style="margin-top:17px"><strong>Important:</strong><br>This estimate is not a withdrawable balance. Only the reconciled financial ledger determines the amount available for withdrawal. Provider fees, settlement timing, refunds, disputes and holds affect the final amount.</div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-heading"><div><h3>Settlement balances</h3><p>Live figures returned by your secure financial summary.</p></div><span class="panel-icon"><i class="fa-solid fa-building-columns"></i></span></div>
+   <div class="balance-grid">
+    <div class="balance-card available"><span>Available to withdraw</span><strong id="availableBalance">—</strong></div>
+    <div class="balance-card"><span>Pending settlement</span><strong id="pendingBalance">—</strong></div>
+    <div class="balance-card"><span>Held funds</span><strong id="heldBalance">—</strong></div>
+    <div class="balance-card"><span>Processing</span><strong id="processingBalance">—</strong></div>
+    <div class="balance-card"><span>Already paid</span><strong id="paidBalance">—</strong></div>
+    <div class="balance-card"><span>Reversed</span><strong id="reversedBalance">—</strong></div>
+   </div>
+   <div class="financial-notice" id="ledgerNotice" style="margin-top:15px">Loading your ledger summary...</div>
+  </div>
+ </section>
+
+ <section class="section-grid">
+  <div class="panel">
+   <div class="panel-heading"><div><h3>Mobile Money payout account</h3><p>Add the account where approved withdrawals should be sent.</p></div><span class="panel-icon"><i class="fa-solid fa-mobile-screen-button"></i></span></div>
+   <div style="margin-bottom:14px"><span class="inline-status" id="payoutVerificationStatus">Checking payout account...</span></div>
+
+   <form id="payoutForm">
+    <div class="form-grid">
+     <div class="form-field">
+      <label for="payoutNetwork">Mobile Money network</label>
+      <select id="payoutNetwork" required>
+       <option value="">Choose network</option><option value="MTN">MTN Mobile Money</option><option value="Telecel">Telecel Cash</option><option value="AT">AT Money</option>
+      </select>
+     </div>
+     <div class="form-field">
+      <label for="payoutNumber">Mobile Money number</label>
+      <input id="payoutNumber" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="e.g. 0241234567" required>
+     </div>
+     <div class="form-field full">
+      <label for="payoutName">Account holder's name</label>
+      <input id="payoutName" type="text" maxlength="120" autocomplete="name" placeholder="Name registered to the Mobile Money account" required>
+     </div>
+    </div>
+
+    <p class="form-help" style="margin-top:12px">Changing the network, number or account name resets the verification status. The test button below only simulates the verification workflow. It does not check ownership of the Mobile Money account.</p>
+
+    <div class="form-actions">
+     <button class="button primary" id="savePayoutButton" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save payout details</button>
+     <button class="button test-button" id="testVerifyPayoutButton" type="button" disabled><i class="fa-solid fa-flask"></i> Run test verification</button>
+    </div>
+   </form>
+
+   <div class="financial-notice test-notice" style="margin-top:15px">
+    <strong>Test verification only:</strong><br>
+    This temporary test simulates a successful verification response. It does not contact MTN, Telecel, AT or Paystack, and it does not prove that the account belongs to you. Test verification cannot authorise real withdrawals.
+   </div>
+   <div class="financial-notice" style="margin-top:10px">
+    Real payout verification remains an administrative process. Only an account marked <strong>manual verified</strong> by the authorised verification process can be used for real withdrawal requests.
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-heading"><div><h3>Request a withdrawal</h3><p>Request payment from your available settled balance.</p></div><span class="panel-icon"><i class="fa-solid fa-money-bill-transfer"></i></span></div>
+   <div class="financial-row"><span>Minimum withdrawal</span><strong>GH₵20.00</strong></div>
+   <div class="financial-row"><span>Your available balance</span><strong id="withdrawAvailable">—</strong></div>
+   <div class="financial-row"><span>Payout account</span><strong id="withdrawPayoutStatus">Checking...</strong></div>
+   <form id="withdrawalForm" style="margin-top:15px">
+    <div class="form-field">
+     <label for="withdrawalAmount">Amount to withdraw (GH₵)</label>
+     <input id="withdrawalAmount" type="number" min="20" step="0.01" inputmode="decimal" placeholder="20.00" required>
+     <span class="form-help">Enter an amount up to your available balance. Requests require recent password confirmation and a manually verified payout account.</span>
+    </div>
+    <div class="form-actions"><button class="button primary" id="withdrawButton" type="submit" disabled><i class="fa-solid fa-lock"></i> Request withdrawal</button></div>
+   </form>
+   <div class="financial-notice" style="margin-top:15px">A request is not an instant transfer. It must be reviewed and processed. Test-verified accounts cannot make real withdrawal requests. The dashboard will show a paid status only after the backend records the completed payout and its payment reference.</div>
+  </div>
+ </section>
+
+ <section class="panel" style="margin-top:17px">
+  <div class="panel-heading"><div><h3>Withdrawal history</h3><p>Track the status and details of your withdrawal requests.</p></div><span class="panel-icon"><i class="fa-solid fa-clock-rotate-left"></i></span></div>
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>Request date</th><th>Amount</th><th>Status</th><th>Payout account</th><th>Payment reference</th><th>Admin note</th></tr></thead>
+    <tbody id="withdrawalTableBody"><tr><td colspan="6" class="muted">Loading withdrawal history...</td></tr></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section class="panel" style="margin-top:17px">
+  <div class="panel-heading"><div><h3>Event performance</h3><p>Ticket payments and donations grouped by your events.</p></div><span class="panel-icon"><i class="fa-solid fa-chart-column"></i></span></div>
+  <div class="filter-row">
+   <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="eventSearch" type="search" placeholder="Search your events..."></div>
+   <select class="filter-select" id="eventStatusFilter"><option value="">All statuses</option><option value="draft">Draft</option><option value="published">Published</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>Event</th><th>Status</th><th>Ticket revenue</th><th>Donations</th><th>Tickets issued</th><th>Start date</th></tr></thead><tbody id="eventTableBody"><tr><td colspan="6" class="muted">Loading events...</td></tr></tbody></table></div>
+ </section>
+
+ <section class="section-grid">
+  <div class="panel">
+   <div class="panel-heading"><div><h3>Recent successful payments</h3><p>Your latest confirmed ticket and donation payments.</p></div><span class="panel-icon"><i class="fa-solid fa-receipt"></i></span></div>
+   <div class="table-wrap"><table><thead><tr><th>Event</th><th>Payment type</th><th>Amount</th><th>Date</th></tr></thead><tbody id="paymentTableBody"><tr><td colspan="4" class="muted">Loading payment records...</td></tr></tbody></table></div>
+  </div>
+  <div class="panel">
+   <div class="panel-heading"><div><h3>Your upcoming events</h3><p>Published events scheduled to start in the future.</p></div><span class="panel-icon"><i class="fa-solid fa-calendar-check"></i></span></div>
+   <div class="event-list" id="upcomingEvents"><div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-spinner fa-spin"></i></div><h3>Loading events</h3></div></div>
+  </div>
+ </section>
+
+ <section class="panel" style="margin-top:17px">
+  <div class="panel-heading"><div><h3>Promotion payments</h3><p>Successful promotion purchases are shown separately and are not counted as ticket or donation proceeds.</p></div><span class="panel-icon"><i class="fa-solid fa-bullhorn"></i></span></div>
+  <div class="financial-row"><span>Successful promotion payments</span><strong id="promotionRevenue">GH₵0.00</strong></div>
+  <div class="financial-row"><span>Promotion payment count</span><strong id="promotionCount">0</strong></div>
+ </section>
+</main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/*
+ GHANA CONNECT — ORGANISER DASHBOARD
+
+ Test verification:
+ - Calls verify_my_event_payout_method_test().
+ - Marks the payout method with verification_method = test_simulation.
+ - Displays TEST VERIFIED distinctly.
+ - Never treats test_simulation as manual_verified.
+ - Never changes the real withdrawal RPC.
+*/
+
+const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+
+if (!window.supabase?.createClient) {
+ throw new Error("Supabase library failed to load.");
+}
+
+const supabaseClient = window.ghanaConnectSupabase ||
+ window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+window.ghanaConnectSupabase = supabaseClient;
+
+let currentUser = null;
+let currentProfile = null;
+let organiserEvents = [];
+let paymentRecords = [];
+let ticketRecords = [];
+let financialSummary = null;
+let payoutMethod = null;
+let withdrawalRecords = [];
+let toastTimer = null;
+let dashboardLoaded = false;
+let financialSummaryError = null;
+
+const $ = id => document.getElementById(id);
+async function loadSidebarSubscription() {
+    const label = document.getElementById("sidebarPlan");
+    if (!label || !supabaseClient || !currentUser) return;
+
+    label.textContent = "Checking membership...";
+    label.removeAttribute("title");
+
+    try {
+        const { data, error } = await supabaseClient.functions.invoke(
+            "subscription-api",
+            { body: { action: "get-status" } }
+        );
+
+        if (error) throw error;
+
+        const subscription = data?.subscription || null;
+        const status = String(subscription?.status || "").toLowerCase();
+        const periodEnd = subscription?.current_period_end
+            ? new Date(subscription.current_period_end).getTime()
+            : NaN;
+
+        const isPremium =
+            status === "active" &&
+            Number.isFinite(periodEnd) &&
+            periodEnd > Date.now();
+
+        if (isPremium) {
+            label.textContent = "Premium member";
+            label.title = "Your GHANA CONNECT Premium subscription is active until " +
+                new Date(periodEnd).toLocaleDateString();
+        } else {
+            label.textContent = "Free member";
+            label.title = "No active, unexpired Premium subscription was found.";
+        }
+    } catch (error) {
+        console.error("Subscription status lookup:", error);
+        label.textContent = "Membership unavailable";
+        label.title = "Could not verify your subscription. Please refresh or try again.";
+    }
+}
+const PAGE_SIZE = 500;
+const EVENT_CHUNK_SIZE = 40;
+
+const PAYOUT_COLUMNS =
+ "id,organizer_id,network,mobile_money_number,account_name,is_verified,verified_at,verification_method,is_active";
+
+function escapeHTML(value) {
+ return String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[char]);
+}
+
+function money(pesewas) {
+ const amount = Number(pesewas || 0) / 100;
+ return "GH₵" + amount.toLocaleString("en-GH", {
+  minimumFractionDigits:2,maximumFractionDigits:2
+ });
+}
+
+function formatDate(value) {
+ if (!value) return "Not provided";
+ const date = new Date(value);
+ if (Number.isNaN(date.getTime())) return "Not provided";
+ return date.toLocaleString("en-GH", {
+  dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Accra"
+ });
+}
+
+function formatStatus(value) {
+ return String(value || "unknown").replaceAll("_"," ").replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function statusBadge(status) {
+ const safe = String(status || "unknown").toLowerCase().replace(/[^a-z0-9_-]/g,"");
+ return `<span class="status ${safe}">${escapeHTML(formatStatus(status))}</span>`;
+}
+
+function initials(name) {
+ return String(name || "GHANA CONNECT").trim().split(/\s+/).slice(0,2)
+  .map(part => part[0] || "").join("").toUpperCase();
+}
+
+function showToast(message,type="success") {
+ const toast = $("toast");
+ toast.textContent = message;
+ toast.className = "toast show" + (type === "error" ? " error" : "");
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(() => toast.className = "toast",4000);
+}
+
+function showLoading(show) {
+ $("loadingScreen").classList.toggle("hidden",!show);
+}
+
+function setText(id,value) {
+ const element = $(id);
+ if (element) element.textContent = value;
+}
+
+function getEventName(eventId) {
+ return organiserEvents.find(event => event.id === eventId)?.title || "Unknown event";
+}
+
+function getSuccessfulPayments(type) {
+ return paymentRecords.filter(p => p.status === "success" && p.payment_type === type);
+}
+
+function sumPayments(records) {
+ return records.reduce((total,p) => total + Number(p.amount_pesewas || 0),0);
+}
+
+function calculateCommission(records,basisPoints) {
+ return records.reduce((total,p) => total + Math.round(Number(p.amount_pesewas || 0) * basisPoints / 10000),0);
+}
+
+async function fetchAllPages(buildQuery) {
+ const results = [];
+ let start = 0;
+ while (true) {
+  const {data,error} = await buildQuery().range(start,start + PAGE_SIZE - 1);
+  if (error) throw error;
+  const batch = data || [];
+  results.push(...batch);
+  if (batch.length < PAGE_SIZE) break;
+  start += PAGE_SIZE;
+ }
+ return results;
+}
+
+async function fetchEvents(userId) {
+ return fetchAllPages(() => supabaseClient.from("events")
+  .select("id,title,status,admission_type,starts_at,ends_at,created_at")
+  .eq("organizer_id",userId).order("created_at",{ascending:false}));
+}
+
+async function fetchEventRelatedRecords(table,columns,eventIds,orderColumn) {
+ const all = [];
+ for (let i=0;i<eventIds.length;i+=EVENT_CHUNK_SIZE) {
+  const chunk = eventIds.slice(i,i+EVENT_CHUNK_SIZE);
+  const records = await fetchAllPages(() => {
+   let query = supabaseClient.from(table).select(columns).in("event_id",chunk);
+   if (orderColumn) query = query.order(orderColumn,{ascending:false});
+   return query;
+  });
+  all.push(...records);
+ }
+ return all;
+}
+
+async function loadFinancialData() {
+ financialSummaryError = null;
+
+ const results = await Promise.allSettled([
+  supabaseClient.rpc("get_my_event_financial_summary"),
+  supabaseClient.from("event_organizer_payout_methods")
+   .select(PAYOUT_COLUMNS)
+   .eq("organizer_id",currentUser.id).maybeSingle(),
+  fetchAllPages(() => supabaseClient.from("event_withdrawal_requests")
+   .select("id,amount_pesewas,currency,status,admin_note,payment_reference,created_at,reviewed_at,processed_at,paid_at,payout_network_snapshot,payout_number_snapshot,payout_name_snapshot")
+   .eq("organizer_id",currentUser.id).order("created_at",{ascending:false}))
+ ]);
+
+ const summaryResult = results[0];
+ if (summaryResult.status === "fulfilled" && !summaryResult.value.error) {
+  const data = summaryResult.value.data;
+  financialSummary = Array.isArray(data) ? (data[0] || null) : data;
+ } else {
+  financialSummary = null;
+  financialSummaryError = summaryResult.status === "rejected"
+   ? summaryResult.reason?.message
+   : summaryResult.value?.error?.message;
+ }
+
+ const payoutResult = results[1];
+ if (payoutResult.status === "fulfilled" && !payoutResult.value.error) {
+  payoutMethod = payoutResult.value.data || null;
+ } else {
+  payoutMethod = null;
+  console.warn("Payout account lookup:",payoutResult.reason || payoutResult.value?.error);
+ }
+
+ const withdrawalsResult = results[2];
+ if (withdrawalsResult.status === "fulfilled") {
+  withdrawalRecords = withdrawalsResult.value;
+ } else {
+  withdrawalRecords = [];
+  console.warn("Withdrawal history lookup:",withdrawalsResult.reason);
+ }
+
+ renderFinancialSummary();
+ renderPayoutMethod();
+ renderWithdrawalHistory();
+}
+
+async function initializePage() {
+ try {
+  const {data,error} = await supabaseClient.auth.getUser();
+  if (error) throw error;
+  currentUser = data?.user;
+  if (!currentUser) {
+   window.location.replace("login.html");
+   return;
+  }
+
+  const {data:profile,error:profileError} = await supabaseClient.from("profiles")
+   .select("full_name,email").eq("id",currentUser.id).maybeSingle();
+
+  if (profileError) console.warn("Profile lookup:",profileError.message);
+  currentProfile = profile || null;
+
+  const displayName = currentProfile?.full_name ||
+   currentUser.user_metadata?.full_name ||
+   currentUser.user_metadata?.name || "Member";
+
+  setText("sidebarUserName",displayName);
+  setText("sidebarAvatar",initials(displayName));
+  await loadSidebarSubscription();
+
+  await loadDashboard();
+ } catch (error) {
+  console.error("Dashboard initialization:",error);
+  showToast(error.message || "Unable to load dashboard.","error");
+  showDashboardError(error.message || "Please refresh or sign in again.");
+ } finally {
+  showLoading(false);
+ }
+}
+
+async function loadDashboard() {
+ if (!currentUser) return;
+ setText("lastUpdated","Retrieving your latest records...");
+
+ const newEvents = await fetchEvents(currentUser.id);
+ const ids = newEvents.map(event => event.id);
+ let newPayments = [];
+ let newTickets = [];
+
+ if (ids.length) {
+  const [payments,tickets] = await Promise.all([
+   fetchEventRelatedRecords("event_payments",
+    "id,event_id,payment_type,quantity,amount_pesewas,currency,status,reference,paid_at,created_at",
+    ids,"created_at"),
+   fetchEventRelatedRecords("event_tickets",
+    "id,event_id,status,issued_at",ids,"issued_at")
+  ]);
+  newPayments = payments;
+  newTickets = tickets;
+ }
+
+ organiserEvents = newEvents;
+ paymentRecords = newPayments;
+ ticketRecords = newTickets;
+
+ renderDashboard();
+ await loadFinancialData();
+
+ dashboardLoaded = true;
+ setText("lastUpdated","Last refreshed " + new Date().toLocaleTimeString("en-GH"));
+}
+
+function showDashboardError(message) {
+ $("eventTableBody").innerHTML = `<tr><td colspan="6">${escapeHTML(message)}</td></tr>`;
+ $("paymentTableBody").innerHTML = `<tr><td colspan="4">Payment records could not be loaded.</td></tr>`;
+ $("upcomingEvents").innerHTML = `<div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-triangle-exclamation"></i></div><h3>Unable to load dashboard</h3><p>${escapeHTML(message)}</p></div>`;
+ setText("lastUpdated","Dashboard data could not be loaded.");
+}
+
+function renderDashboard() {
+ const ticketPayments = getSuccessfulPayments("ticket");
+ const donationPayments = getSuccessfulPayments("donation");
+ const promotionPayments = getSuccessfulPayments("promotion");
+ const ticketGross = sumPayments(ticketPayments);
+ const donationGross = sumPayments(donationPayments);
+ const promotionGross = sumPayments(promotionPayments);
+ const ticketCommission = calculateCommission(ticketPayments,1000);
+ const donationCommission = calculateCommission(donationPayments,500);
+ const estimated = ticketGross + donationGross - ticketCommission - donationCommission;
+ const ticketQuantity = ticketPayments.reduce((sum,p) => sum + Number(p.quantity || 0),0);
+
+ setText("totalEvents",organiserEvents.length);
+ setText("ticketRevenue",money(ticketGross));
+ setText("donationRevenue",money(donationGross));
+ setText("ticketsIssued",ticketRecords.length);
+ setText("ticketCountNote",`${ticketPayments.length} successful payment(s) · ${ticketQuantity} ticket(s) purchased`);
+ setText("donationCountNote",`${donationPayments.length} successful donation payment(s)`);
+ setText("grossTickets",money(ticketGross));
+ setText("grossDonations",money(donationGross));
+ setText("ticketCommission",money(ticketCommission));
+ setText("donationCommission",money(donationCommission));
+ setText("estimatedProceeds",money(estimated));
+ setText("promotionRevenue",money(promotionGross));
+ setText("promotionCount",promotionPayments.length);
+
+ renderEventTable();
+ renderPaymentTable();
+ renderUpcomingEvents();
+}
+
+function renderFinancialSummary() {
+ const notice = $("ledgerNotice");
+ if (!financialSummary) {
+  ["availableBalance","pendingBalance","heldBalance","processingBalance","paidBalance","reversedBalance","withdrawAvailable"]
+   .forEach(id => setText(id,"Unavailable"));
+  notice.className = "financial-notice error";
+  notice.innerHTML = "<strong>Financial summary unavailable.</strong><br>" +
+   escapeHTML(financialSummaryError || "The financial summary function did not return a result.") +
+   "<br>Check that get_my_event_financial_summary() exists and that your signed-in account can execute it.";
+  updateWithdrawalAvailability();
+  return;
+ }
+
+ const available = Number(financialSummary.available_pesewas || 0);
+ setText("availableBalance",money(available));
+ setText("pendingBalance",money(financialSummary.pending_settlement_pesewas));
+ setText("heldBalance",money(financialSummary.held_pesewas));
+ setText("processingBalance",money(financialSummary.processing_pesewas));
+ setText("paidBalance",money(financialSummary.paid_pesewas));
+ setText("reversedBalance",money(financialSummary.reversed_pesewas));
+ setText("withdrawAvailable",money(available));
+
+ notice.className = "financial-notice";
+ notice.innerHTML = "<strong>Ledger connected.</strong><br>Your available balance is calculated from reconciled ledger entries after reserved and paid withdrawal allocations. Held amounts are not withdrawable.";
+ updateWithdrawalAvailability();
+}
+
+function isManuallyVerifiedPayout() {
+ return !!payoutMethod &&
+  payoutMethod.is_active === true &&
+  payoutMethod.is_verified === true &&
+  payoutMethod.verification_method === "manual_verified";
+}
+
+function isTestVerifiedPayout() {
+ return !!payoutMethod &&
+  payoutMethod.is_active === true &&
+  payoutMethod.is_verified === true &&
+  payoutMethod.verification_method === "test_simulation";
+}
+
+function renderPayoutMethod() {
+ const status = $("payoutVerificationStatus");
+ const withdrawStatus = $("withdrawPayoutStatus");
+ const testButton = $("testVerifyPayoutButton");
+
+ if (!payoutMethod) {
+  status.className = "inline-status unverified";
+  status.textContent = "No payout account saved";
+  withdrawStatus.textContent = "Not set up";
+  $("payoutNetwork").value = "";
+  $("payoutNumber").value = "";
+  $("payoutName").value = "";
+  testButton.disabled = true;
+  updateWithdrawalAvailability();
+  return;
+ }
+
+ $("payoutNetwork").value = payoutMethod.network || "";
+ $("payoutNumber").value = payoutMethod.mobile_money_number || "";
+ $("payoutName").value = payoutMethod.account_name || "";
+
+ testButton.disabled = !payoutMethod.is_active;
+
+ if (!payoutMethod.is_active) {
+  status.className = "inline-status inactive";
+  status.textContent = "Payout account inactive";
+  withdrawStatus.textContent = "Inactive";
+ } else if (isManuallyVerifiedPayout()) {
+  status.className = "inline-status verified";
+  status.innerHTML = '<i class="fa-solid fa-circle-check"></i> Manually verified';
+  withdrawStatus.textContent = "Manually verified";
+ } else if (isTestVerifiedPayout()) {
+  status.className = "inline-status test";
+  status.innerHTML = '<i class="fa-solid fa-flask"></i> TEST VERIFIED';
+  withdrawStatus.textContent = "TEST VERIFIED — withdrawals disabled";
+ } else {
+  status.className = "inline-status unverified";
+  status.innerHTML = '<i class="fa-solid fa-clock"></i> Awaiting verification';
+  withdrawStatus.textContent = "Not verified";
+ }
+
+ updateWithdrawalAvailability();
+}
+
+function updateWithdrawalAvailability() {
+ const available = Number(financialSummary?.available_pesewas || 0);
+ const summaryReady = !!financialSummary;
+
+ // IMPORTANT: Test verification is deliberately not accepted here.
+ const payoutReady = isManuallyVerifiedPayout();
+ const eligible = summaryReady && payoutReady && available >= 2000;
+
+ $("withdrawButton").disabled = !eligible;
+
+ if (!summaryReady) {
+  $("withdrawButton").title = "Financial summary unavailable";
+ } else if (isTestVerifiedPayout()) {
+  $("withdrawButton").title = "Test verification cannot be used for real withdrawals";
+ } else if (!payoutReady) {
+  $("withdrawButton").title = "A manually verified active payout account is required";
+ } else if (available < 2000) {
+  $("withdrawButton").title = "At least GH₵20.00 must be available";
+ } else {
+  $("withdrawButton").title = "Request a withdrawal";
+ }
+}
+
+function renderWithdrawalHistory() {
+ const body = $("withdrawalTableBody");
+ if (!withdrawalRecords.length) {
+  body.innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-money-bill-transfer"></i></div><h3>No withdrawal requests yet</h3><p>Your requests will appear here after you submit one.</p></div></td></tr>';
+  return;
+ }
+
+ body.innerHTML = withdrawalRecords.map(row => {
+  const account = [row.payout_network_snapshot,row.payout_number_snapshot,row.payout_name_snapshot]
+   .filter(Boolean).join(" · ") || "Not recorded";
+  return `<tr>
+   <td>${escapeHTML(formatDate(row.created_at))}</td>
+   <td><strong>${money(row.amount_pesewas)}</strong></td>
+   <td>${statusBadge(row.status)}</td>
+   <td>${escapeHTML(account)}</td>
+   <td>${escapeHTML(row.payment_reference || "—")}</td>
+   <td>${escapeHTML(row.admin_note || "—")}</td>
+  </tr>`;
+ }).join("");
+}
+
+function renderEventTable() {
+ const search = $("eventSearch").value.trim().toLowerCase();
+ const status = $("eventStatusFilter").value;
+ const filtered = organiserEvents.filter(event =>
+  (!search || String(event.title || "").toLowerCase().includes(search)) &&
+  (!status || event.status === status)
+ );
+
+ if (!filtered.length) {
+  $("eventTableBody").innerHTML = '<tr><td colspan="6"><div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-calendar-xmark"></i></div><h3>No matching events</h3><p>Create an event or change your search and filters.</p></div></td></tr>';
+  return;
+ }
+
+ const tickets = getSuccessfulPayments("ticket");
+ const donations = getSuccessfulPayments("donation");
+
+ $("eventTableBody").innerHTML = filtered.map(event => {
+  const eventTickets = ticketRecords.filter(t => t.event_id === event.id);
+  const eventTicketPayments = tickets.filter(p => p.event_id === event.id);
+  const eventDonationPayments = donations.filter(p => p.event_id === event.id);
+  return `<tr>
+   <td><strong>${escapeHTML(event.title)}</strong></td>
+   <td>${statusBadge(event.status)}</td>
+   <td>${money(sumPayments(eventTicketPayments))}</td>
+   <td>${money(sumPayments(eventDonationPayments))}</td>
+   <td>${eventTickets.length}</td>
+   <td>${escapeHTML(formatDate(event.starts_at))}</td>
+  </tr>`;
+ }).join("");
+}
+
+function renderPaymentTable() {
+ const recent = paymentRecords.filter(p =>
+  p.status === "success" && ["ticket","donation"].includes(p.payment_type)
+ ).sort((a,b) => new Date(b.paid_at || b.created_at) - new Date(a.paid_at || a.created_at)).slice(0,12);
+
+ if (!recent.length) {
+  $("paymentTableBody").innerHTML = '<tr><td colspan="4"><div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-receipt"></i></div><h3>No successful payments yet</h3><p>Successful ticket payments and donations will appear here.</p></div></td></tr>';
+  return;
+ }
+
+ $("paymentTableBody").innerHTML = recent.map(p => `<tr>
+  <td>${escapeHTML(getEventName(p.event_id))}</td>
+  <td>${escapeHTML(formatStatus(p.payment_type))}</td>
+  <td><strong>${money(p.amount_pesewas)}</strong></td>
+  <td>${escapeHTML(formatDate(p.paid_at || p.created_at))}</td>
+ </tr>`).join("");
+}
+
+function renderUpcomingEvents() {
+ const now = Date.now();
+ const upcoming = organiserEvents.filter(event =>
+  event.status === "published" && event.starts_at && new Date(event.starts_at).getTime() > now
+ ).sort((a,b) => new Date(a.starts_at) - new Date(b.starts_at)).slice(0,6);
+
+ if (!upcoming.length) {
+  $("upcomingEvents").innerHTML = '<div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-calendar-plus"></i></div><h3>No upcoming published events</h3><p>Your future published events will appear here.</p><a class="button primary" href="events.html" style="margin-top:15px"><i class="fa-solid fa-plus"></i> Create event</a></div>';
+  return;
+ }
+
+ $("upcomingEvents").innerHTML = upcoming.map(event => `<div class="event-item">
+  <div class="event-item-main"><h4>${escapeHTML(event.title)}</h4><p><i class="fa-regular fa-calendar"></i> ${escapeHTML(formatDate(event.starts_at))}</p>${statusBadge(event.status)}</div>
+  <div class="event-item-actions"><a class="button" href="manage-events.html">Manage <i class="fa-solid fa-arrow-right"></i></a></div>
+ </div>`).join("");
+}
+
+/* Save payout details. Verification fields are never written by this form. */
+$("payoutForm").addEventListener("submit",async event => {
+ event.preventDefault();
+ if (!currentUser) return;
+
+ const network = $("payoutNetwork").value;
+ const number = $("payoutNumber").value.trim().replace(/\s+/g,"");
+ const accountName = $("payoutName").value.trim();
+
+ if (!["MTN","Telecel","AT"].includes(network)) {
+  showToast("Choose a valid Mobile Money network.","error"); return;
+ }
+ if (!/^[0-9+]{9,15}$/.test(number)) {
+  showToast("Enter a valid Mobile Money number.","error"); return;
+ }
+ if (accountName.length < 2) {
+  showToast("Enter the account holder's name.","error"); return;
+ }
+
+ const button = $("savePayoutButton");
+ button.disabled = true;
+ button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+ try {
+  const values = {network,mobile_money_number:number,account_name:accountName};
+  let result;
+
+  if (payoutMethod?.id) {
+   result = await supabaseClient.from("event_organizer_payout_methods")
+    .update(values).eq("organizer_id",currentUser.id)
+    .select(PAYOUT_COLUMNS).single();
+  } else {
+   result = await supabaseClient.from("event_organizer_payout_methods")
+    .insert({...values,organizer_id:currentUser.id})
+    .select(PAYOUT_COLUMNS).single();
+  }
+
+  if (result.error) throw result.error;
+
+  payoutMethod = result.data;
+  renderPayoutMethod();
+
+  if (payoutMethod.verification_method !== "manual_verified") {
+   showToast("Payout details saved. Real verification is still required.");
+  } else {
+   showToast("Payout details saved. Your manual verification remains active.");
+  }
+ } catch (error) {
+  console.error("Saving payout details:",error);
+  showToast(error.message || "Could not save payout details.","error");
+ } finally {
+  button.disabled = false;
+  button.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save payout details';
+ }
+});
+
+/* Run the temporary test-verification RPC.
+   The RPC is responsible for checking whether test mode is enabled. */
+$("testVerifyPayoutButton").addEventListener("click",async () => {
+ if (!currentUser) {
+  showToast("Please sign in again.","error");
+  return;
+ }
+
+ if (!payoutMethod?.id) {
+  showToast("Save your payout details before running test verification.","error");
+  return;
+ }
+
+ if (!payoutMethod.is_active) {
+  showToast("This payout account is inactive. Activate it before testing.","error");
+  return;
+ }
+
+ const button = $("testVerifyPayoutButton");
+ button.disabled = true;
+ button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Running test...';
+
+ try {
+  const {data,error} = await supabaseClient.rpc("verify_my_event_payout_method_test");
+  if (error) throw error;
+
+  if (data?.success === false) {
+   throw new Error(data.message || "Test verification was not successful.");
+  }
+
+  // Reload the payout row from the database. Do not assume success locally.
+  await loadFinancialData();
+
+  if (isTestVerifiedPayout()) {
+   showToast(data?.message || "TEST VERIFIED. Real withdrawals remain disabled.");
+  } else if (isManuallyVerifiedPayout()) {
+   showToast("The payout account is manually verified.");
+  } else {
+   throw new Error("The test RPC returned, but the payout account did not show the expected test verification status. Refresh and check the database.");
+  }
+ } catch (error) {
+  console.error("Test payout verification:",error);
+  showToast(error.message || "Test verification failed.","error");
+ } finally {
+  button.innerHTML = '<i class="fa-solid fa-flask"></i> Run test verification';
+  button.disabled = !payoutMethod || payoutMethod.is_active !== true;
+ }
+});
+
+/* Parse currency input without floating-point rounding errors. */
+function amountToPesewas(value) {
+ const text = String(value || "").trim();
+ if (!/^\d+(\.\d{1,2})?$/.test(text)) return null;
+ const parts = text.split(".");
+ const whole = Number(parts[0]);
+ const fraction = Number((parts[1] || "").padEnd(2,"0"));
+ if (!Number.isSafeInteger(whole) || whole < 0) return null;
+ const result = whole * 100 + fraction;
+ return Number.isSafeInteger(result) ? result : null;
+}
+
+/* Real withdrawal requests require manual verification only. */
+$("withdrawalForm").addEventListener("submit",async event => {
+ event.preventDefault();
+ if (!currentUser) return;
+
+ const amount = amountToPesewas($("withdrawalAmount").value);
+ if (amount === null || amount < 2000) {
+  showToast("The minimum withdrawal is GH₵20.00. Use no more than two decimal places.","error");
+  return;
+ }
+
+ const available = Number(financialSummary?.available_pesewas || 0);
+ if (!financialSummary || amount > available) {
+  showToast("The requested amount is higher than your available balance.","error");
+  return;
+ }
+
+ if (!isManuallyVerifiedPayout()) {
+  if (isTestVerifiedPayout()) {
+   showToast("Test verification cannot be used for real withdrawals. Manual verification is required.","error");
+  } else {
+   showToast("You need an active, manually verified payout account before requesting a withdrawal.","error");
+  }
+  return;
+ }
+
+ if (!currentUser.email) {
+  showToast("Your account has no email address for password confirmation.","error");
+  return;
+ }
+
+ const password = window.prompt("For security, enter your GHANA CONNECT account password to confirm this withdrawal request.");
+ if (password === null) return;
+ if (!password.trim()) {
+  showToast("Password confirmation is required.","error"); return;
+ }
+
+ const button = $("withdrawButton");
+ button.disabled = true;
+ button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Confirming...';
+
+ try {
+  const authResult = await supabaseClient.auth.signInWithPassword({
+   email:currentUser.email,
+   password:password
+  });
+  if (authResult.error) throw new Error("Password confirmation failed. Check your password and try again.");
+  if (!authResult.data?.user || authResult.data.user.id !== currentUser.id) {
+   throw new Error("The confirmed account does not match the signed-in organiser.");
+  }
+
+  button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+
+  const {data,error} = await supabaseClient.rpc("request_event_withdrawal",{
+   p_amount_pesewas:amount
+  });
+  if (error) throw error;
+
+  $("withdrawalAmount").value = "";
+  showToast("Withdrawal request submitted. Check your withdrawal history for its status.");
+
+  await loadFinancialData();
+ } catch (error) {
+  console.error("Withdrawal request:",error);
+  showToast(error.message || "Could not submit withdrawal request.","error");
+ } finally {
+  button.innerHTML = '<i class="fa-solid fa-lock"></i> Request withdrawal';
+  updateWithdrawalAvailability();
+ }
+});
+
+$("refreshButton").addEventListener("click",async () => {
+ const button = $("refreshButton");
+ button.disabled = true;
+ button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Refreshing...';
+ try {
+  await loadDashboard();
+  showToast("Dashboard refreshed.");
+ } catch (error) {
+  console.error("Dashboard refresh:",error);
+  showToast(error.message || "Could not refresh dashboard.","error");
+  if (dashboardLoaded) setText("lastUpdated","Refresh failed. Showing previously loaded data.");
+  else showDashboardError(error.message || "Could not load dashboard.");
+ } finally {
+  button.disabled = false;
+  button.innerHTML = '<i class="fa-solid fa-rotate"></i> Refresh data';
+ }
+});
+
+$("eventSearch").addEventListener("input",renderEventTable);
+$("eventStatusFilter").addEventListener("change",renderEventTable);
+
+$("logoutButton").addEventListener("click",async () => {
+ if (!confirm("Are you sure you want to log out?")) return;
+ const button = $("logoutButton");
+ button.disabled = true;
+ const {error} = await supabaseClient.auth.signOut();
+ if (error) {
+  button.disabled = false;
+  showToast(error.message || "Could not log out.","error");
+  return;
+ }
+ window.location.replace("login.html");
+});
+
+$("menuButton").addEventListener("click",() => {
+ $("sidebar").classList.toggle("open");
+ $("sidebarOverlay").classList.toggle("show");
+});
+$("sidebarOverlay").addEventListener("click",() => {
+ $("sidebar").classList.remove("open");
+ $("sidebarOverlay").classList.remove("show");
+});
+
+supabaseClient.auth.onAuthStateChange(event => {
+ if (event === "SIGNED_OUT") window.location.replace("login.html");
+});
+
+initializePage();
+</script>
+</body>
+</html>

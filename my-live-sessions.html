@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="assets/js/platform-theme.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<title>My Live Sessions | GHANA CONNECT</title>
+<link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+ --bg:#08090b;--sidebar:#0b0d10;--panel:#111419;--panel2:#171b21;--panel3:#1d222a;
+ --border:rgba(255,255,255,.08);--text:#f5f5f2;--muted:#9a9da5;--gold:#f5c76b;
+ --gold-light:#ffe6a3;--green:#48b879;--red:#d94b4b;--blue:#8290ff;
+ --sidebar-width:258px;--radius:18px;--shadow:0 15px 45px rgba(0,0,0,.24)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;font-size:14px}
+button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}img{max-width:100%}
+.ghana-stripe{position:fixed;z-index:1001;inset:0 0 auto;height:4px;display:grid;grid-template-columns:1fr 1fr 1fr}
+.ghana-stripe span:nth-child(1){background:#ce3434}.ghana-stripe span:nth-child(2){background:#e8b83f}.ghana-stripe span:nth-child(3){background:#299b5a}
+.sidebar{position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar-width);display:flex;flex-direction:column;padding:24px 17px 18px;background:var(--sidebar);border-right:1px solid var(--border);overflow-y:auto;transition:transform .25s}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px;border-bottom:1px solid var(--border)}
+.brand-logo{width:45px;height:45px;flex:0 0 45px;object-fit:cover;border-radius:13px;background:var(--panel2)}
+.brand-name{font-family:"Playfair Display",serif;color:var(--gold);font-size:19px;font-weight:800}
+.brand-tagline{margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1.15px;text-transform:uppercase}
+.nav-label{padding:23px 11px 9px;color:#737782;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.sidebar-nav{display:grid;gap:5px;list-style:none}
+.sidebar-link{width:100%;min-height:45px;display:flex;align-items:center;gap:13px;padding:0 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:#b8bbc2;text-align:left;font-size:13px;font-weight:600}
+.sidebar-link i{width:19px;color:#9296a0;text-align:center}
+.sidebar-link:hover{background:var(--panel2);color:var(--text)}
+.sidebar-link.active{background:rgba(245,199,107,.10);border-color:rgba(245,199,107,.17);color:var(--gold-light)}
+.sidebar-link.active i{color:var(--gold)}
+.live-nav-toggle .live-nav-chevron{margin-left:auto;width:auto;font-size:10px;transition:transform .2s}
+.live-nav-toggle[aria-expanded="true"] .live-nav-chevron{transform:rotate(180deg)}
+.live-nav-submenu{display:grid;gap:4px;margin:5px 0 7px 25px;padding-left:12px;border-left:1px solid rgba(245,199,107,.2);list-style:none}
+.live-nav-submenu[hidden]{display:none}
+.live-nav-submenu a{min-height:34px;display:flex;align-items:center;gap:9px;padding:0 9px;border-radius:8px;color:var(--muted);font-size:10px}
+.live-nav-submenu a:hover,.live-nav-submenu a.active{background:rgba(245,199,107,.08);color:var(--gold-light)}
+.live-nav-submenu i{width:14px;color:var(--gold)}
+.sidebar-spacer{flex:1;min-height:25px}
+.sidebar-user{display:flex;align-items:center;gap:10px;margin-top:20px;padding:13px 8px 2px;border-top:1px solid var(--border)}
+.avatar{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-weight:800}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.sidebar-user-name{max-width:135px;overflow:hidden;font-size:12px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-user-plan{margin-top:3px;color:var(--muted);font-size:9px}
+.logout-button{width:32px;height:32px;margin-left:auto;border:0;border-radius:8px;background:transparent;color:var(--muted)}
+.logout-button:hover{background:rgba(217,75,75,.12);color:#ff7777}
+.main-area{min-height:100vh;margin-left:var(--sidebar-width)}
+.topbar{position:sticky;z-index:80;top:4px;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:11px 28px;background:rgba(8,9,11,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(18px)}
+.topbar-left{display:flex;align-items:center;gap:13px}
+.menu-button{width:38px;height:38px;display:none;place-items:center;border:1px solid var(--border);border-radius:10px;background:var(--panel)}
+.page-kicker{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.7px}
+.page-title{margin-top:3px;font-family:"Playfair Display",serif;font-size:21px}
+.topbar-search{position:relative;width:min(340px,35vw)}
+.topbar-search i{position:absolute;top:50%;left:14px;color:var(--muted);transform:translateY(-50%)}
+.topbar-search input{width:100%;height:40px;padding:0 13px 0 39px;outline:none;border:1px solid var(--border);border-radius:11px;background:var(--panel);color:var(--text);font-size:11px}
+.topbar-search input:focus,.field input:focus{border-color:rgba(245,199,107,.5)}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.icon-link{width:37px;height:37px;display:grid;place-items:center;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:#c7c9ce}
+.icon-link:hover{border-color:rgba(245,199,107,.4);color:var(--gold)}
+.topbar-profile{display:flex;align-items:center;gap:8px;margin-left:4px}
+.topbar-profile .avatar{width:34px;height:34px;flex-basis:34px}
+.topbar-profile-name{max-width:105px;overflow:hidden;font-size:10px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.topbar-profile-caption{margin-top:2px;color:var(--muted);font-size:9px}
+.overlay{position:fixed;z-index:90;inset:4px 0 0;display:none;background:rgba(0,0,0,.65)}.overlay.show{display:block}
+.content{width:min(1450px,100%);margin:auto;padding:27px 28px 50px}
+.page-wrap{max-width:1250px;margin:auto}
+.hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:184px;padding:29px 31px;overflow:hidden;border:1px solid rgba(245,199,107,.18);border-radius:20px;background:radial-gradient(circle at 85% 15%,rgba(245,199,107,.17),transparent 32%),linear-gradient(115deg,#17150f,#15171a 65%,#111419)}
+.hero:after{content:"";position:absolute;right:8%;bottom:-100px;width:235px;height:235px;border:1px solid rgba(245,199,107,.12);border-radius:50%;box-shadow:0 0 0 25px rgba(245,199,107,.025),0 0 0 50px rgba(245,199,107,.02)}
+.hero-copy{position:relative;z-index:1;max-width:760px}
+.eyebrow{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero h2{margin-top:10px;font-family:"Playfair Display",serif;font-size:clamp(27px,3vw,38px);line-height:1.2}
+.hero h2 span{color:var(--gold-light)}
+.hero p{max-width:680px;margin-top:10px;color:#b4b6bd;font-size:12px;line-height:1.8}
+.hero-actions{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:9px}
+.btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;border:1px solid var(--border);border-radius:10px;background:var(--panel2);color:var(--text);font-size:11px;font-weight:700;transition:.18s}
+.btn:hover{transform:translateY(-1px);border-color:rgba(245,199,107,.4)}
+.btn.gold{border-color:transparent;background:linear-gradient(135deg,#f5c76b,#ffe6a3);color:#211909}
+.btn.danger{border-color:rgba(217,75,75,.25);background:rgba(217,75,75,.10);color:#ff9b9b}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.message{display:none;margin:17px 0 0;padding:12px 14px;border:1px solid rgba(245,199,107,.2);border-radius:11px;background:rgba(245,199,107,.07);color:#e8d5a7;font-size:11px;line-height:1.6}
+.message.show{display:block}.message.error{border-color:rgba(217,75,75,.3);background:rgba(217,75,75,.08);color:#ffb0b0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:19px}
+.stat{display:flex;align-items:center;gap:13px;min-height:90px;padding:17px;border:1px solid var(--border);border-radius:15px;background:var(--panel)}
+.stat-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid rgba(245,199,107,.16);border-radius:12px;background:rgba(245,199,107,.08);color:var(--gold);font-size:15px}
+.stat-label{color:var(--muted);font-size:10px;font-weight:600}.stat-value{margin-top:4px;font-family:"Playfair Display",serif;font-size:24px;font-weight:700}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:29px 0 14px}
+.section-head h3{font-family:"Playfair Display",serif;font-size:20px}.section-head p{margin-top:4px;color:var(--muted);font-size:10px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 15px}
+.tabs{display:flex;flex-wrap:wrap;gap:7px}
+.tab{min-height:34px;padding:0 13px;border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--muted);font-size:10px;font-weight:700}
+.tab.active{border-color:rgba(245,199,107,.35);background:rgba(245,199,107,.10);color:var(--gold-light)}
+.sort-note{color:var(--muted);font-size:10px}
+.room-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.room-card{min-width:0;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:linear-gradient(145deg,#14181e,#101318);transition:.2s}
+.room-card:hover{border-color:rgba(245,199,107,.24);transform:translateY(-2px)}
+.room-cover{position:relative;height:145px;overflow:hidden;background:radial-gradient(circle at 75% 20%,rgba(245,199,107,.18),transparent 35%),linear-gradient(135deg,#242017,#171b21)}
+.room-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 65%)}
+.cover-badges{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:6px 9px;border:1px solid rgba(255,255,255,.12);border-radius:99px;background:rgba(8,9,11,.78);color:#e8e8e4;font-size:9px;font-weight:700;backdrop-filter:blur(8px)}
+.pill i{font-size:7px}.status-live{color:#ffaaaa;border-color:rgba(255,100,100,.3)}.status-live i{color:#ff6262}
+.status-scheduled{color:var(--gold-light);border-color:rgba(245,199,107,.3)}.status-ready{color:#b8c6ff}.status-ended,.status-cancelled,.status-failed{color:#b3b5bc}
+.room-card-body{padding:15px}
+.room-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.room-title{font-family:"Playfair Display",serif;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.room-description{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;color:#aeb2bb;font-size:10px;line-height:1.65;min-height:33px}
+.room-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.meta-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;color:#bfc2c9;font-size:9px}
+.meta-chip i{color:var(--gold)}
+.room-date{display:flex;align-items:center;gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid var(--border);color:#c9cbd0;font-size:10px}
+.room-date i{color:var(--gold)}
+.room-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.room-owner{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:9px}
+.role-dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.room-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}
+.room-actions .btn{min-height:34px;padding:0 10px;font-size:10px}
+.empty-state{padding:48px 20px;text-align:center;border:1px dashed rgba(255,255,255,.13);border-radius:16px;background:rgba(17,20,25,.55)}
+.empty-icon{width:54px;height:54px;display:grid;place-items:center;margin:0 auto 13px;border:1px solid rgba(245,199,107,.18);border-radius:16px;background:rgba(245,199,107,.08);color:var(--gold);font-size:19px}
+.empty-state h3{font-family:"Playfair Display",serif;font-size:20px}.empty-state p{max-width:480px;margin:8px auto 17px;color:var(--muted);font-size:11px;line-height:1.7}
+.loading-state{padding:42px;text-align:center;color:var(--muted);font-size:11px}.spinner{width:25px;height:25px;margin:0 auto 12px;border:2px solid rgba(245,199,107,.18);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.footer{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:16px;border-top:1px solid var(--border);color:#737782;font-size:9px}
+.toast{position:fixed;z-index:200;right:22px;bottom:22px;max-width:min(390px,calc(100vw - 35px));padding:12px 15px;border:1px solid rgba(245,199,107,.24);border-radius:11px;background:#171b21;color:var(--text);font-size:11px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(10px);transition:.2s}
+.toast.show{opacity:1;transform:translateY(0)}.toast.error{border-color:rgba(217,75,75,.4);color:#ffb0b0}
+.hidden{display:none!important}
+@media(max-width:1120px){.topbar{padding:11px 20px}.content{padding:23px 20px 42px}.topbar-search{width:min(290px,28vw)}}
+@media(max-width:900px){:root{--sidebar-width:258px}.sidebar{transform:translateX(-105%)}.sidebar.open{transform:translateX(0)}.main-area{margin-left:0}.menu-button{display:grid}.topbar{padding:10px 17px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.topbar{gap:8px;min-height:65px}.page-title{font-size:18px}.page-kicker{font-size:8px}.topbar-search{display:none}.topbar-profile-info{display:none}.topbar-right{gap:5px}.content{padding:17px 13px 35px}.hero{display:block;min-height:0;padding:22px 19px}.hero h2{font-size:28px}.hero p{font-size:11px}.hero-actions{margin-top:17px}.stats{gap:8px}.stat{min-height:78px;padding:11px;gap:9px}.stat-icon{width:35px;height:35px;flex-basis:35px}.stat-value{font-size:21px}.toolbar{align-items:flex-start;flex-direction:column}.room-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.room-cover{height:165px}.footer{flex-direction:column}.topbar-profile{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+</head>
+<body>
+<div class="ghana-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+ <a href="dashboard.html" class="brand">
+  <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo" onerror="this.style.display='none'">
+  <div><div class="brand-name">GHANA CONNECT</div><div class="brand-tagline">Connect · Date · Belong</div></div>
+ </a>
+ <div class="nav-label">Your space</div>
+ <nav><ul class="sidebar-nav">
+  <li><a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
+  <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
+  <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i><span>Create a post</span></a></li>
+  <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i><span>Dating &amp; matches</span></a></li>
+  <li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a></li>
+ </ul></nav>
+ <div class="nav-label">Explore Ghana</div>
+ <nav><ul class="sidebar-nav">
+  <li><a class="sidebar-link" href="events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
+  <li><a class="sidebar-link" href="communities.html"><i class="fa-solid fa-people-group"></i><span>Communities</span></a></li>
+  <li>
+   <button class="sidebar-link live-nav-toggle" id="liveNavToggle" type="button" aria-expanded="false">
+    <i class="fa-solid fa-tower-broadcast"></i><span>Live Rooms</span><i class="fa-solid fa-chevron-down live-nav-chevron"></i>
+   </button>
+   <ul class="live-nav-submenu" id="liveNavSubmenu" hidden>
+    <li><a href="live.html"><i class="fa-solid fa-compass"></i>Discover rooms</a></li>
+    <li><a href="create-live.html"><i class="fa-solid fa-microphone"></i>Create a room</a></li>
+    <li><a class="active" href="my-live-sessions.html"><i class="fa-solid fa-calendar-check"></i>My sessions</a></li>
+   </ul>
+  </li>
+  <li><a class="sidebar-link" href="business.html"><i class="fa-solid fa-store"></i><span>Businesses</span></a></li>
+ </ul></nav>
+ <div class="nav-label">Your account</div>
+ <nav><ul class="sidebar-nav">
+  <li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i><span>My profile</span></a></li>
+  <li><a class="sidebar-link" href="notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
+  <li><a class="sidebar-link" href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI assistant</span></a></li>
+  <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i><span>Premium plans</span></a></li>
+  <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+  <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i><span>Help &amp; support</span></a></li>
+ </ul></nav>
+ <div class="sidebar-spacer"></div>
+ <div class="sidebar-user">
+  <div class="avatar" id="sidebarAvatar">G</div>
+  <div><div class="sidebar-user-name" id="sidebarUserName">Loading account...</div><div class="sidebar-user-plan" id="sidebarPlanStatus">Checking subscription…</div></div>
+  <button class="logout-button" id="logoutButton" type="button" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button>
+ </div>
+</aside>
+
+<div class="main-area">
+<header class="topbar">
+ <div class="topbar-left">
+  <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+  <div><div class="page-kicker">CONNECT · LISTEN · SHARE</div><h1 class="page-title">My live sessions</h1></div>
+ </div>
+ <form class="topbar-search" id="searchForm"><i class="fa-solid fa-magnifying-glass"></i><input id="searchInput" type="search" placeholder="Search your sessions..." autocomplete="off"></form>
+ <div class="topbar-right">
+  <a class="icon-link" href="notifications.html" aria-label="Notifications" title="Notifications"><i class="fa-regular fa-bell"></i></a>
+  <a class="icon-link" href="messages.html" aria-label="Messages" title="Messages"><i class="fa-regular fa-comment-dots"></i></a>
+  <a class="topbar-profile" href="profile.html"><div class="avatar" id="headerAvatar">G</div><div class="topbar-profile-info"><div class="topbar-profile-name" id="headerUserName">Member</div><div class="topbar-profile-caption">My account</div></div></a>
+ </div>
+</header>
+
+<main class="content">
+<div class="page-wrap">
+ <section class="hero">
+  <div class="hero-copy">
+   <div class="eyebrow">YOUR GHANA CONNECT LIVE SPACE</div>
+   <h2>Your rooms. <span>Your people.</span></h2>
+   <p>Manage the live rooms you host and the sessions you have joined. Check schedules, revisit room details, copy room links and manage your participation from one place.</p>
+  </div>
+  <div class="hero-actions">
+   <a class="btn gold" href="create-live.html"><i class="fa-solid fa-plus"></i>Create a room</a>
+   <a class="btn" href="live.html"><i class="fa-solid fa-compass"></i>Discover rooms</a>
+  </div>
+ </section>
+
+ <div class="message" id="pageMessage" role="status" aria-live="polite"></div>
+
+ <section class="stats" aria-label="Session summary">
+  <article class="stat"><div class="stat-icon"><i class="fa-solid fa-tower-broadcast"></i></div><div><div class="stat-label">Total sessions</div><div class="stat-value" id="totalCount">—</div></div></article>
+  <article class="stat"><div class="stat-icon"><i class="fa-solid fa-circle-dot"></i></div><div><div class="stat-label">Live now</div><div class="stat-value" id="liveCount">—</div></div></article>
+  <article class="stat"><div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div><div><div class="stat-label">Upcoming</div><div class="stat-value" id="upcomingCount">—</div></div></article>
+  <article class="stat"><div class="stat-icon"><i class="fa-solid fa-microphone-lines"></i></div><div><div class="stat-label">Rooms you host</div><div class="stat-value" id="hostingCount">—</div></div></article>
+ </section>
+
+ <div class="section-head">
+  <div><h3>Manage your sessions</h3><p>Your hosting activity and rooms you have joined, in one list.</p></div>
+  <button class="btn" id="refreshButton" type="button"><i class="fa-solid fa-rotate"></i>Refresh</button>
+ </div>
+
+ <div class="toolbar">
+  <div class="tabs" role="tablist" aria-label="Filter sessions">
+   <button class="tab active" type="button" data-filter="all" aria-pressed="true">All sessions</button>
+   <button class="tab" type="button" data-filter="hosting" aria-pressed="false">Hosting</button>
+   <button class="tab" type="button" data-filter="joined" aria-pressed="false">Joined</button>
+   <button class="tab" type="button" data-filter="upcoming" aria-pressed="false">Upcoming</button>
+   <button class="tab" type="button" data-filter="past" aria-pressed="false">Past</button>
+  </div>
+  <div class="sort-note" id="resultCount">Loading sessions…</div>
+ </div>
+
+ <section id="sessionList" class="room-grid" aria-live="polite">
+  <div class="loading-state" style="grid-column:1/-1"><div class="spinner"></div>Loading your live sessions…</div>
+ </section>
+
+ <footer class="footer"><span>© <span id="currentYear"></span> GHANA CONNECT · Connect · Date · Belong</span><span>Room management · Your live activity</span></footer>
+</div>
+</main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+ "use strict";
+
+ const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+ const SUPABASE_ANON_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+ const LIVE_MEDIA_BUCKET = "live-media";
+ const $ = id => document.getElementById(id);
+ const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+ const initials = name => {
+  const parts = String(name || "Member").trim().split(/\s+/).filter(Boolean);
+  return parts.length > 1 ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase() : (parts[0]?.[0] || "M").toUpperCase();
+ };
+ const formatDate = value => {
+  if (!value) return "No date set";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "Date unavailable";
+  return date.toLocaleString([], {dateStyle:"medium",timeStyle:"short"});
+ };
+ const isPast = room => ["ended","cancelled","failed"].includes(room.status);
+ const isUpcoming = room => room.status === "scheduled" || (!!room.scheduled_at && new Date(room.scheduled_at) > new Date() && room.status !== "live");
+ let db = null, currentUser = null, currentName = "Member", rooms = [], activeFilter = "all", searchTerm = "", realtimeChannel = null, toastTimer = null, loading = false;
+
+ function showMessage(message, error = false) {
+  const box = $("pageMessage");
+  box.textContent = message;
+  box.classList.toggle("error", error);
+  box.classList.add("show");
+ }
+ function hideMessage() { $("pageMessage").classList.remove("show"); }
+ function toast(message, error = false) {
+  const box = $("toast");
+  box.textContent = message;
+  box.classList.toggle("error", error);
+  box.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.remove("show"), 3200);
+ }
+ function setAvatar(id, name, imageUrl) {
+  const element = $(id);
+  if (!element) return;
+  element.replaceChildren();
+  if (imageUrl) {
+   const img = document.createElement("img");
+   img.src = imageUrl; img.alt = "Profile photo";
+   img.onerror = () => { element.textContent = initials(name); };
+   element.appendChild(img);
+  } else element.textContent = initials(name);
+ }
+ function setupNavigation() {
+  const sidebar = $("sidebar"), overlay = $("sidebarOverlay");
+  $("menuButton").addEventListener("click", () => { sidebar.classList.add("open"); overlay.classList.add("show"); });
+  const closeSidebar = () => { sidebar.classList.remove("open"); overlay.classList.remove("show"); };
+  overlay.addEventListener("click", closeSidebar);
+  document.querySelectorAll(".sidebar a").forEach(link => link.addEventListener("click", closeSidebar));
+  $("liveNavToggle").addEventListener("click", () => {
+   const button = $("liveNavToggle"), submenu = $("liveNavSubmenu");
+   const expanded = button.getAttribute("aria-expanded") === "true";
+   button.setAttribute("aria-expanded", String(!expanded));
+   submenu.hidden = expanded;
+  });
+  $("searchForm").addEventListener("submit", event => {
+   event.preventDefault();
+   searchTerm = $("searchInput").value.trim().toLowerCase();
+   renderRooms();
+  });
+  $("searchInput").addEventListener("input", () => {
+   searchTerm = $("searchInput").value.trim().toLowerCase();
+   renderRooms();
+  });
+  $("logoutButton").addEventListener("click", signOut);
+  $("refreshButton").addEventListener("click", () => loadSessions(true));
+  document.querySelectorAll("[data-filter]").forEach(button => {
+   button.addEventListener("click", () => {
+    activeFilter = button.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach(tab => {
+     const active = tab === button;
+     tab.classList.toggle("active", active);
+     tab.setAttribute("aria-pressed", String(active));
+    });
+    renderRooms();
+   });
+  });
+ }
+ async function signOut() {
+  if (!db) { location.href = "login.html"; return; }
+  const {error} = await db.auth.signOut();
+  if (error) { toast("Could not log out: " + error.message, true); return; }
+  location.replace("login.html");
+ }
+
+ async function loadActualSubscription() {
+  const label = $("sidebarPlanStatus");
+  if (!label || !db || !currentUser) return;
+  label.textContent = "Checking subscription…";
+  label.title = "Verifying your subscription with GHANA CONNECT.";
+  try {
+   const { data, error } = await db.functions.invoke("subscription-api", { body: { action: "get-status" } });
+   if (error) {
+    let message = error.message || "Subscription service unavailable.";
+    try { const payload = await error.context?.json?.(); if (payload?.error) message = payload.error; } catch (_) {}
+    throw new Error(message);
+   }
+   if (!data || data.success === false) throw new Error(data?.error || "Subscription status was not returned.");
+   const sub = data.subscription || null;
+   const status = String(sub?.status || "free").toLowerCase();
+   const expiry = sub?.current_period_end ? new Date(sub.current_period_end) : null;
+   const validExpiry = expiry && Number.isFinite(expiry.getTime()) && expiry.getTime() > Date.now();
+   const premium = status === "active" && validExpiry;
+   if (premium) {
+    const rawPlan = String(sub.plan_name || sub.plan?.name || sub.plan_code || "Premium").replace(/[_-]+/g," ").trim();
+    const planName = rawPlan.replace(/\b\w/g, c => c.toUpperCase());
+    label.textContent = planName + " · Active";
+    label.title = "Your " + planName + " subscription is active until " + expiry.toLocaleDateString("en-GH",{day:"numeric",month:"short",year:"numeric"}) + ".";
+   } else {
+    label.textContent = "Free member";
+    label.title = status === "active" ? "The subscription is marked active but its paid period has expired or is invalid." : "No active paid subscription was returned for this account.";
+   }
+  } catch (error) {
+   console.error("GHANA CONNECT subscription lookup failed:", error);
+   label.textContent = "Membership unavailable";
+   label.title = "Could not verify your subscription: " + (error.message || "Unknown error");
+  }
+ }
+
+ async function loadAccount() {
+  if (!window.supabase?.createClient) throw new Error("Supabase did not load. Check your internet connection and refresh.");
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const {data:authData,error:authError} = await db.auth.getUser();
+  if (authError) throw authError;
+  currentUser = authData?.user;
+  if (!currentUser) { location.replace("login.html"); return false; }
+  await loadActualSubscription();
+
+  const {data:profile,error:profileError} = await db.from("profiles").select("id,full_name").eq("id",currentUser.id).maybeSingle();
+  if (profileError) console.warn("Profile lookup:", profileError.message);
+  currentName = profile?.full_name || currentUser.user_metadata?.full_name || currentUser.user_metadata?.name || currentUser.email?.split("@")[0] || "Member";
+  const avatarUrl = currentUser.user_metadata?.avatar_url || currentUser.user_metadata?.picture || "";
+  $("headerUserName").textContent = currentName;
+  $("sidebarUserName").textContent = currentName;
+  setAvatar("headerAvatar", currentName, avatarUrl);
+  setAvatar("sidebarAvatar", currentName, avatarUrl);
+  return true;
+ }
+ async function getProfileNames(ids) {
+  const unique = [...new Set(ids.filter(Boolean))];
+  if (!unique.length) return {};
+  const {data,error} = await db.from("profiles").select("id,full_name").in("id",unique);
+  if (error) { console.warn("Could not load host names:", error.message); return {}; }
+  return Object.fromEntries((data || []).map(profile => [profile.id, profile.full_name || "Member"]));
+ }
+ async function getCoverUrl(path) {
+  if (!path) return "";
+  const {data,error} = await db.storage.from(LIVE_MEDIA_BUCKET).createSignedUrl(path, 3600);
+  return error ? "" : (data?.signedUrl || "");
+ }
+ function normaliseRoom(room, ownership, participantRole = "") {
+  return {...room, ownership, participantRole, roomUrl:"live-room.html?id=" + encodeURIComponent(room.id)};
+ }
+ async function loadSessions(showToast = false) {
+  if (loading) return;
+  loading = true;
+  $("sessionList").innerHTML = '<div class="loading-state" style="grid-column:1/-1"><div class="spinner"></div>Refreshing your sessions…</div>';
+  hideMessage();
+  try {
+   const [hostResult, participantResult] = await Promise.all([
+    db.from("live_rooms")
+     .select("id,host_user_id,title,description,category,language,format,visibility,status,scheduled_at,started_at,ended_at,created_at,cover_path")
+     .eq("host_user_id",currentUser.id)
+     .order("created_at",{ascending:false})
+     .limit(100),
+    db.from("live_participants")
+     .select("room_id,role,status,joined_at")
+     .eq("user_id",currentUser.id)
+     .eq("status","joined")
+     .order("joined_at",{ascending:false})
+     .limit(100)
+   ]);
+   if (hostResult.error) throw new Error("Could not load rooms you host: " + hostResult.error.message);
+   const hostRooms = (hostResult.data || []).map(room => normaliseRoom(room,"hosting","host"));
+   const hostIds = new Set(hostRooms.map(room => room.id));
+   const joinedRows = (participantResult.data || []).filter(row => !hostIds.has(row.room_id));
+   let joinedRooms = [];
+   if (joinedRows.length) {
+    const ids = [...new Set(joinedRows.map(row => row.room_id).filter(Boolean))];
+    const {data:joinedData,error:joinedError} = await db.from("live_rooms")
+     .select("id,host_user_id,title,description,category,language,format,visibility,status,scheduled_at,started_at,ended_at,created_at,cover_path")
+     .in("id",ids);
+    if (joinedError) console.warn("Some joined rooms could not be loaded:", joinedError.message);
+    const roomMap = new Map((joinedData || []).map(room => [room.id,room]));
+    joinedRooms = joinedRows.map(row => {
+     const room = roomMap.get(row.room_id);
+     return room ? normaliseRoom(room,"joined",row.role || "listener") : null;
+    }).filter(Boolean);
+   }
+   rooms = [...hostRooms,...joinedRooms];
+   const hostNames = await getProfileNames(rooms.map(room => room.host_user_id));
+   rooms = rooms.map(room => ({
+    ...room,
+    hostName: room.host_user_id === currentUser.id ? currentName : (hostNames[room.host_user_id] || "GHANA CONNECT host")
+   }));
+   const covers = await Promise.all(rooms.map(room => getCoverUrl(room.cover_path)));
+   rooms = rooms.map((room,index) => ({...room,coverUrl:covers[index]}));
+   updateStats();
+   renderRooms();
+   if (showToast) toast("Your sessions are up to date.");
+   if (participantResult.error) {
+    showMessage("Your hosted rooms loaded, but joined sessions could not be retrieved: " + participantResult.error.message, true);
+   }
+  } catch (error) {
+   console.error("My live sessions:",error);
+   $("sessionList").innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon"><i class="fa-solid fa-triangle-exclamation"></i></div><h3>We could not load your sessions</h3><p>' + esc(error.message || "Please check your connection and try again.") + '</p><button class="btn gold" type="button" id="retryButton"><i class="fa-solid fa-rotate"></i>Try again</button></div>';
+   $("retryButton")?.addEventListener("click",() => loadSessions(true));
+   $("totalCount").textContent = "—"; $("liveCount").textContent = "—"; $("upcomingCount").textContent = "—"; $("hostingCount").textContent = "—";
+  } finally { loading = false; }
+ }
+ function updateStats() {
+  $("totalCount").textContent = rooms.length;
+  $("liveCount").textContent = rooms.filter(room => room.status === "live").length;
+  $("upcomingCount").textContent = rooms.filter(isUpcoming).length;
+  $("hostingCount").textContent = rooms.filter(room => room.ownership === "hosting").length;
+ }
+ function statusLabel(status) {
+  return ({live:"Live now",ready:"Ready to host",scheduled:"Scheduled",ended:"Ended",cancelled:"Cancelled",failed:"Failed"})[status] || (status ? status.replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase()) : "Unknown");
+ }
+ function statusClass(status) {
+  return ["live","scheduled","ended","cancelled","failed"].includes(status) ? status : "ready";
+ }
+ function filteredRooms() {
+  return rooms.filter(room => {
+   const matchesFilter = activeFilter === "all" ||
+    (activeFilter === "hosting" && room.ownership === "hosting") ||
+    (activeFilter === "joined" && room.ownership === "joined") ||
+    (activeFilter === "upcoming" && isUpcoming(room)) ||
+    (activeFilter === "past" && isPast(room));
+   const haystack = [room.title,room.description,room.category,room.language,room.hostName,room.status].join(" ").toLowerCase();
+   return matchesFilter && (!searchTerm || haystack.includes(searchTerm));
+  }).sort((a,b) => {
+   const order = {live:0,scheduled:1,ready:2,ended:3,cancelled:4,failed:5};
+   const rank = (order[a.status] ?? 6) - (order[b.status] ?? 6);
+   if (rank !== 0) return rank;
+   return new Date(b.scheduled_at || b.created_at || 0) - new Date(a.scheduled_at || a.created_at || 0);
+  });
+ }
+ function roomCard(room,index) {
+  const isHost = room.ownership === "hosting";
+  const status = room.status || "ready";
+  const when = room.scheduled_at ? formatDate(room.scheduled_at) : (room.started_at ? "Started " + formatDate(room.started_at) : "Created " + formatDate(room.created_at));
+  const roleText = isHost ? "You are the host" : "Joined as " + (room.participantRole || "listener");
+  const cover = room.coverUrl
+   ? `<img src="${esc(room.coverUrl)}" alt="${esc(room.title || "Live room")} cover" loading="lazy"><div class="cover-overlay"></div>`
+   : '<div class="cover-overlay"></div>';
+  const canLeave = !isHost && room.ownership === "joined";
+  const canEnd = isHost && status === "live";
+  const openLabel = isPast(room) ? "View room" : (status === "live" ? "Enter room" : "Open room");
+  return `<article class="room-card" data-room-id="${esc(room.id)}">
+   <div class="room-cover">${cover}
+    <div class="cover-badges">
+     <span class="pill status-${statusClass(status)}"><i class="fa-solid fa-circle"></i>${esc(statusLabel(status))}</span>
+     <span class="pill">${room.visibility === "private" ? '<i class="fa-solid fa-lock"></i>Private' : '<i class="fa-solid fa-globe"></i>Public'}</span>
+    </div>
+   </div>
+   <div class="room-card-body">
+    <div class="room-title-row"><h3 class="room-title">${esc(room.title || "Untitled live room")}</h3></div>
+    <p class="room-description">${esc(room.description || "No description was added for this room.")}</p>
+    <div class="room-meta">
+     <span class="meta-chip"><i class="fa-solid ${room.format === "video" ? "fa-video" : "fa-microphone"}"></i>${room.format === "video" ? "Audio + video" : "Audio only"}</span>
+     <span class="meta-chip"><i class="fa-solid fa-layer-group"></i>${esc(room.category || "General")}</span>
+     <span class="meta-chip"><i class="fa-solid fa-language"></i>${esc(room.language || "English")}</span>
+    </div>
+    <div class="room-date"><i class="fa-regular fa-calendar"></i><span>${esc(when)}</span></div>
+    <div class="room-footer">
+     <div class="room-owner"><span class="role-dot"></span>${esc(roleText)}${!isHost ? " · " + esc(room.hostName) : ""}</div>
+     <div class="room-actions">
+      <button class="btn" type="button" data-action="copy" data-id="${esc(room.id)}"><i class="fa-regular fa-copy"></i>Copy link</button>
+      <a class="btn gold" href="${esc(room.roomUrl)}"><i class="fa-solid fa-arrow-up-right-from-square"></i>${openLabel}</a>
+      ${canLeave ? `<button class="btn danger" type="button" data-action="leave" data-id="${esc(room.id)}"><i class="fa-solid fa-right-from-bracket"></i>Leave</button>` : ""}
+      ${canEnd ? `<button class="btn danger" type="button" data-action="end" data-id="${esc(room.id)}"><i class="fa-solid fa-stop"></i>End session</button>` : ""}
+     </div>
+    </div>
+   </div>
+  </article>`;
+ }
+ function renderRooms() {
+  const filtered = filteredRooms();
+  $("resultCount").textContent = `${filtered.length} ${filtered.length === 1 ? "session" : "sessions"}`;
+  if (!filtered.length) {
+   const title = rooms.length ? "No sessions match this view" : "Your live space is waiting";
+   const description = rooms.length ? "Try another filter or search term." : "Create your first room or discover a public room and join a conversation. Rooms you host and rooms you join will appear here.";
+   $("sessionList").innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon"><i class="fa-solid ${rooms.length ? "fa-filter" : "fa-tower-broadcast"}"></i></div><h3>${title}</h3><p>${description}</p><a class="btn gold" href="${rooms.length ? "live.html" : "create-live.html"}"><i class="fa-solid ${rooms.length ? "fa-compass" : "fa-plus"}"></i>${rooms.length ? "Discover rooms" : "Create your first room"}</a></div>`;
+   return;
+  }
+  $("sessionList").innerHTML = filtered.map(roomCard).join("");
+  $("sessionList").querySelectorAll("[data-action]").forEach(button => {
+   button.addEventListener("click",() => handleRoomAction(button).catch(error => toast(error.message || "Action failed.",true)));
+  });
+ }
+ async function handleRoomAction(button) {
+  const action = button.dataset.action, roomId = button.dataset.id;
+  const room = rooms.find(item => item.id === roomId);
+  if (!room) return;
+  button.disabled = true;
+  try {
+   if (action === "copy") {
+    const url = new URL("live-room.html?id=" + encodeURIComponent(roomId),location.href).href;
+    if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(url);
+    else { const field = document.createElement("textarea"); field.value = url; document.body.appendChild(field); field.select(); document.execCommand("copy"); field.remove(); }
+    toast("Room link copied.");
+   } else if (action === "leave") {
+    if (!confirm(`Leave “${room.title || "this room"}”? You can join again if the room is still open.`)) return;
+    const {error} = await db.rpc("live_room_leave",{p_room_id:roomId});
+    if (error) throw error;
+    toast("You left the room.");
+    await loadSessions(false);
+   } else if (action === "end") {
+    if (!confirm(`End “${room.title || "this session"}” for everyone? This cannot be undone.`)) return;
+    const {error} = await db.rpc("live_room_end",{p_room_id:roomId});
+    if (error) throw error;
+    toast("Session ended.");
+    await loadSessions(false);
+   }
+  } finally { button.disabled = false; }
+ }
+ async function subscribeRealtime() {
+  if (realtimeChannel) await db.removeChannel(realtimeChannel);
+  realtimeChannel = db.channel("ghana-connect-my-live-sessions-" + currentUser.id)
+   .on("postgres_changes",{event:"*",schema:"public",table:"live_rooms",filter:"host_user_id=eq." + currentUser.id},() => loadSessions(false))
+   .on("postgres_changes",{event:"*",schema:"public",table:"live_participants",filter:"user_id=eq." + currentUser.id},() => loadSessions(false))
+   .subscribe(status => {
+    if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") console.warn("Live session realtime updates unavailable; use Refresh to reload.");
+   });
+ }
+ async function start() {
+  try {
+   setupNavigation();
+   $("currentYear").textContent = new Date().getFullYear();
+   const ready = await loadAccount();
+   if (!ready) return;
+   await loadSessions(false);
+   await subscribeRealtime();
+  } catch (error) {
+   console.error("Live sessions page error:",error);
+   showMessage(error.message || "Something went wrong while loading your live sessions.",true);
+   $("sessionList").innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon"><i class="fa-solid fa-triangle-exclamation"></i></div><h3>Something went wrong</h3><p>' + esc(error.message || "Please refresh the page.") + '</p><button class="btn gold" type="button" id="startRetry"><i class="fa-solid fa-rotate"></i>Try again</button></div>';
+   $("startRetry")?.addEventListener("click",start);
+  }
+ }
+ window.addEventListener("beforeunload",() => { if (db && realtimeChannel) db.removeChannel(realtimeChannel); });
+ start();
+})();
+</script>
+</body>
+</html>

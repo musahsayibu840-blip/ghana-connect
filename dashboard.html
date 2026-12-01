@@ -1,0 +1,2795 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="assets/js/platform-theme.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="GHANA CONNECT — Connect. Date. Belong. Discover people and posts across Ghana.">
+<title>GHANA CONNECT | Home</title>
+
+<link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --bg:#08090b;
+    --sidebar-bg:#0b0d10;
+    --topbar-bg:rgba(8,9,11,.94);
+    --nav-text:#b8bbc2;
+    --panel:#111419;
+    --panel-light:#171b21;
+    --border:rgba(255,255,255,.08);
+    --text:#f5f5f2;
+    --muted:#9a9da5;
+    --gold:#f5c76b;
+    --gold-light:#ffe6a3;
+    --green:#48b879;
+    --red:#d94b4b;
+    --sidebar-width:258px;
+    --radius:18px;
+    --shadow:0 15px 45px rgba(0,0,0,.24);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{color:inherit;cursor:pointer}
+img{max-width:100%}
+.ghana-stripe{position:fixed;z-index:1001;inset:0 0 auto;height:4px;display:grid;grid-template-columns:1fr 1fr 1fr}
+.ghana-stripe span:nth-child(1){background:#ce3434}
+.ghana-stripe span:nth-child(2){background:#e8b83f}
+.ghana-stripe span:nth-child(3){background:#299b5a}
+.sidebar{position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar-width);display:flex;flex-direction:column;padding:24px 17px 18px;background:var(--sidebar-bg);border-right:1px solid var(--border);overflow-y:auto;transition:transform .25s}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px;border-bottom:1px solid var(--border)}
+.brand-logo{width:45px;height:45px;flex:0 0 45px;object-fit:cover;border-radius:13px;background:var(--panel-light)}
+.brand-name{font-family:"Playfair Display",serif;color:var(--gold);font-size:19px;font-weight:800}
+.brand-tagline{margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1.15px;text-transform:uppercase}
+.nav-label{padding:23px 11px 9px;color:#737782;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.sidebar-nav{list-style:none;display:grid;gap:5px}
+.sidebar-link{min-height:45px;display:flex;align-items:center;gap:13px;padding:0 12px;border:1px solid transparent;border-radius:11px;color:var(--nav-text);font-size:13px;font-weight:600}
+.sidebar-link i{width:19px;color:#9296a0;text-align:center}
+.sidebar-link:hover{background:var(--panel-light);color:var(--text)}
+.sidebar-link.active{background:rgba(245,199,107,.10);border-color:rgba(245,199,107,.17);color:var(--gold-light)}
+.sidebar-link.active i{color:var(--gold)}
+.sidebar-spacer{flex:1;min-height:25px}
+.sidebar-user{display:flex;align-items:center;gap:10px;margin-top:20px;padding:13px 8px 2px;border-top:1px solid var(--border)}
+.avatar{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-weight:800;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.sidebar-user-name{max-width:135px;overflow:hidden;font-size:12px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-user-plan{margin-top:3px;color:var(--muted);font-size:10px}
+.logout-button{width:34px;height:34px;margin-left:auto;border:0;border-radius:9px;background:transparent;color:#999da6}
+.logout-button:hover{background:rgba(217,75,75,.12);color:#ff7777}
+.main-area{min-height:100vh;margin-left:var(--sidebar-width)}
+.topbar{position:sticky;z-index:80;top:4px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 30px;background:var(--topbar-bg);border-bottom:1px solid var(--border);backdrop-filter:blur(18px)}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.menu-button{width:39px;height:39px;display:none;place-items:center;border:1px solid var(--border);border-radius:10px;background:var(--panel)}
+.page-kicker{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.7px}
+.page-title{margin-top:3px;font-family:"Playfair Display",serif;font-size:22px}
+.topbar-search{position:relative;width:min(390px,38vw)}
+.topbar-search i{position:absolute;top:50%;left:15px;color:#858994;transform:translateY(-50%)}
+.topbar-search input,.mobile-search input{width:100%;height:43px;padding:0 15px 0 42px;outline:none;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);font-size:12px}
+.topbar-search input:focus,.mobile-search input:focus{border-color:rgba(245,199,107,.55)}
+.topbar-right{display:flex;align-items:center;gap:9px}
+.icon-link{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--border);border-radius:11px;background:var(--panel);color:#c7c9ce}
+.icon-link:hover{border-color:rgba(245,199,107,.35);color:var(--gold)}
+.topbar-profile{display:flex;align-items:center;gap:9px;margin-left:5px}
+.topbar-profile .avatar{width:36px;height:36px;flex-basis:36px}
+.topbar-profile-name{max-width:120px;overflow:hidden;font-size:11px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.topbar-profile-caption{margin-top:2px;color:var(--muted);font-size:10px}
+.content{width:min(1500px,100%);margin:auto;padding:27px 30px 50px}
+.welcome-banner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:25px;min-height:185px;padding:28px 32px;overflow:hidden;border:1px solid rgba(245,199,107,.18);border-radius:20px;background:radial-gradient(circle at 85% 20%,rgba(245,199,107,.15),transparent 30%),linear-gradient(120deg,#17150f,#15171a 65%,#111419)}
+.welcome-copy{position:relative;z-index:1}
+.welcome-eyebrow{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.welcome-copy h2{margin-top:10px;font-family:"Playfair Display",serif;font-size:clamp(25px,3vw,36px)}
+.welcome-copy h2 span{color:var(--gold-light)}
+.welcome-copy p{max-width:520px;margin-top:10px;color:#b4b6bd;font-size:13px;line-height:1.7}
+.welcome-actions{display:flex;flex-wrap:wrap;gap:10px}
+.button-primary,.button-secondary{min-height:43px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 17px;border-radius:11px;font-size:12px;font-weight:800}
+.button-primary{border:1px solid var(--gold);background:var(--gold);color:#17120a}
+.button-primary:hover{background:var(--gold-light)}
+.button-secondary{border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text)}
+.button-secondary:hover{border-color:rgba(245,199,107,.4);color:var(--gold-light)}
+.account-status-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.status-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--border);border-radius:30px;background:rgba(0,0,0,.18);color:#c6c8ce;font-size:10px}
+.status-chip i{color:var(--green)}
+.status-chip.pending i{color:var(--gold)}
+.quick-links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:20px 0 25px}
+.quick-link{min-height:86px;display:flex;align-items:center;gap:11px;padding:15px;border:1px solid var(--border);border-radius:14px;background:var(--panel);transition:.2s}
+.quick-link:hover{border-color:rgba(245,199,107,.35);background:var(--panel-light);transform:translateY(-2px)}
+.quick-link-icon{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:11px;background:rgba(245,199,107,.11);color:var(--gold)}
+.quick-link strong{display:block;font-size:11px}
+.quick-link small{display:block;margin-top:4px;color:var(--muted);font-size:9px}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;align-items:start;gap:22px}
+.main-column,.right-column{display:grid;gap:19px;min-width:0}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:14px}
+.section-heading h2{font-family:"Playfair Display",serif;font-size:19px}
+.section-heading p{margin-top:4px;color:var(--muted);font-size:11px}
+.section-heading>a{color:var(--gold);font-size:11px;font-weight:700}
+.panel,.composer{padding:20px;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel)}
+.composer-top{display:flex;align-items:center;gap:12px}
+.composer-top .avatar{width:42px;height:42px;flex-basis:42px}
+.composer-prompt{width:100%;min-height:43px;padding:12px 15px;border:1px solid var(--border);border-radius:30px;background:#191d23;color:#bfc1c8;font-size:12px;text-align:left}
+.composer-prompt:hover{border-color:rgba(245,199,107,.35)}
+.composer-divider{height:1px;margin:15px 0 12px;background:var(--border)}
+.composer-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.composer-action{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border:0;border-radius:9px;background:transparent;color:#b7bac2;font-size:11px;font-weight:700}
+.composer-action:hover{background:var(--panel-light);color:var(--gold-light)}
+.composer-action i{color:var(--gold)}
+.feed-area{display:grid;gap:14px}
+.feed-filter{display:flex;gap:7px;padding:4px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.feed-filter button{min-height:33px;padding:0 13px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:10px;font-weight:700}
+.feed-filter button.active{background:rgba(245,199,107,.13);color:var(--gold-light)}
+.feed-filter button:disabled{opacity:.4;cursor:not-allowed}
+.feed-list{display:grid;gap:14px}
+.feed-empty{padding:35px 20px;border:1px dashed rgba(255,255,255,.14);border-radius:var(--radius);background:rgba(255,255,255,.015);text-align:center}
+.feed-empty-icon{width:53px;height:53px;display:grid;place-items:center;margin:0 auto 14px;border-radius:16px;background:rgba(245,199,107,.1);color:var(--gold);font-size:20px}
+.feed-empty h3{font-family:"Playfair Display",serif;font-size:18px}
+.feed-empty p{max-width:410px;margin:8px auto 16px;color:var(--muted);font-size:11px;line-height:1.7}
+.post-card{overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel)}
+.post-head{display:flex;align-items:center;gap:11px;padding:16px 17px}
+.post-author-avatar{width:41px;height:41px;flex:0 0 41px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-weight:800}
+.post-author-avatar img{width:100%;height:100%;object-fit:cover}
+.post-author-name{font-size:12px;font-weight:800}
+.post-meta{margin-top:4px;color:var(--muted);font-size:10px}
+.post-visibility{margin-left:auto;color:var(--muted);font-size:11px}
+.post-content{padding:0 17px 16px;color:#e5e5e1;font-size:13px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;background:#08090b}
+.post-media.single{grid-template-columns:1fr}
+.post-media img,.post-media video{display:block;width:100%;max-height:520px;min-height:150px;object-fit:cover;background:#08090b}
+.post-media.single img,.post-media.single video{max-height:600px}
+.post-media-error{padding:18px;color:var(--muted);font-size:11px;text-align:center}
+.post-footer{padding:12px 17px;border-top:1px solid var(--border);color:var(--muted);font-size:10px}
+.feed-loading{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+.feed-loading i{margin-right:8px;color:var(--gold)}
+.search-panel{display:none;margin:0 0 22px;padding:19px;border:1px solid rgba(245,199,107,.2);border-radius:var(--radius);background:var(--panel)}
+.search-panel.show{display:block}
+.search-panel h2{font-family:"Playfair Display",serif;font-size:19px}
+.search-panel-subtitle{margin-top:5px;color:var(--muted);font-size:11px}
+.search-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.search-section h3{margin-bottom:11px;font-size:12px;color:var(--gold-light)}
+.search-results{display:grid;gap:9px}
+.search-person{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:12px;background:#171b21}
+.search-person .avatar{width:36px;height:36px;flex-basis:36px}
+.search-person strong{display:block;font-size:11px}
+.search-person small{display:block;margin-top:3px;color:var(--muted);font-size:10px}
+.search-post-link{display:block;padding:12px;border:1px solid var(--border);border-radius:12px;background:#171b21}
+.search-post-link strong{font-size:11px}
+.search-post-link p{margin-top:5px;color:#c5c7cc;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.search-post-link small{display:block;margin-top:6px;color:var(--muted);font-size:9px}
+.search-empty{padding:12px;border:1px dashed var(--border);border-radius:10px;color:var(--muted);font-size:10px}
+.search-close{float:right;border:0;background:transparent;color:var(--muted);font-size:16px}
+.mobile-search{display:none;position:relative;margin:0 0 18px}
+.mobile-search i{position:absolute;top:50%;left:15px;color:#858994;transform:translateY(-50%)}
+.sponsored-panel{overflow:hidden;border:1px solid rgba(245,199,107,.2);border-radius:var(--radius);background:radial-gradient(circle at 100% 0,rgba(245,199,107,.11),transparent 45%),var(--panel)}
+.sponsored-inner{padding:19px}
+.sponsored-label{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+.sponsored-inner h3{margin-top:12px;font-family:"Playfair Display",serif;font-size:17px}
+.sponsored-inner p{margin-top:7px;color:var(--muted);font-size:11px;line-height:1.7}
+.sponsored-note{display:inline-block;margin-top:13px;padding:7px 9px;border-radius:7px;background:rgba(245,199,107,.08);color:#d9bd83;font-size:9px}
+.profile-progress-header,.plan-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.profile-progress-header h3{font-size:13px}
+.profile-progress-percent{color:var(--gold);font-size:17px;font-weight:800}
+.progress-track{height:7px;margin-top:14px;overflow:hidden;border-radius:20px;background:#292d34}
+.progress-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#c18d32,var(--gold-light));transition:width .4s}
+.profile-progress-message{margin-top:12px;color:var(--muted);font-size:10px;line-height:1.6}
+.profile-progress-link{display:inline-flex;gap:7px;margin-top:13px;color:var(--gold);font-size:10px;font-weight:800}
+.plan-card{background:radial-gradient(circle at 100% 0,rgba(245,199,107,.13),transparent 45%),var(--panel)}
+.plan-top span{color:var(--muted);font-size:10px}
+.plan-icon,.right-list-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(245,199,107,.12);color:var(--gold)}
+.plan-card h3{margin-top:13px;font-family:"Playfair Display",serif;font-size:23px}
+.plan-card p{margin-top:7px;color:var(--muted);font-size:10px;line-height:1.7}
+.plan-card .button-primary{width:100%;margin-top:15px}
+.right-list{display:grid;gap:13px}
+.right-list-item{display:flex;align-items:center;gap:11px}
+.right-list-icon{flex:0 0 34px;background:var(--panel-light)}
+.right-list-item strong{display:block;font-size:10px}
+.right-list-item small{display:block;margin-top:4px;color:var(--muted);font-size:9px}
+.right-list-item>i{margin-left:auto;color:#777c86;font-size:10px}
+.safety-card{border-color:rgba(72,184,121,.16)}
+.safety-card .right-list-icon{background:rgba(72,184,121,.1);color:var(--green)}
+.safety-card p{margin-top:8px;color:var(--muted);font-size:10px;line-height:1.7}
+.page-message{position:fixed;z-index:2000;right:20px;bottom:20px;max-width:min(390px,calc(100vw - 40px));padding:13px 16px;border:1px solid var(--border);border-radius:12px;background:#20252d;box-shadow:var(--shadow);font-size:12px;line-height:1.5}
+.page-message.error{border-color:rgba(217,75,75,.4)}
+.page-message[hidden]{display:none}
+.loading-screen{position:fixed;z-index:3000;inset:4px 0 0;display:grid;place-items:center;background:var(--bg)}
+.loading-content{text-align:center}
+.loading-spinner{width:38px;height:38px;margin:0 auto 14px;border:3px solid rgba(245,199,107,.18);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
+.loading-content p{color:var(--muted);font-size:11px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.overlay{position:fixed;z-index:90;inset:4px 0 0;display:none;background:rgba(0,0,0,.65)}
+.footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:35px;padding-top:18px;border-top:1px solid var(--border);color:#777c85;font-size:9px}
+.footer-links{display:flex;flex-wrap:wrap;gap:16px}
+.footer a:hover{color:var(--gold)}
+@media(max-width:1200px){.quick-links{grid-template-columns:repeat(3,minmax(0,1fr))}.dashboard-grid{grid-template-columns:minmax(0,1fr) 275px}}
+@media(max-width:950px){.sidebar{transform:translateX(-105%)}.sidebar.open{transform:translateX(0)}.main-area{margin-left:0}.menu-button{display:grid}.overlay.show{display:block}.dashboard-grid{grid-template-columns:1fr}.right-column{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+.topbar{min-height:66px;padding:10px 14px}.page-title{font-size:18px}.topbar-search{display:none}.mobile-search{display:block}.topbar-profile-info{display:none}
+.content{padding:18px 14px 35px}.welcome-banner{align-items:flex-start;flex-direction:column;padding:23px 20px}.welcome-copy h2{font-size:27px}.welcome-actions{width:100%}.welcome-actions a{flex:1}
+.quick-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0 20px}.quick-link{min-height:72px;padding:10px}.quick-link-icon{width:32px;height:32px;flex-basis:32px}.quick-link strong{font-size:10px}.quick-link small{font-size:8px}
+.panel{padding:16px}.right-column{grid-template-columns:1fr}.composer{padding:14px}.composer-action{padding:7px 5px;font-size:9px}.footer{flex-direction:column}
+.search-columns{grid-template-columns:1fr}.post-media{grid-template-columns:1fr 1fr}
+}
+@media(max-width:370px){.quick-link{gap:7px}.quick-link small{display:none}.icon-link{width:35px;height:35px}}
+
+
+
+/* POST INTERACTIONS */
+.post-engagement {
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    padding:11px 16px;
+    border-top:1px solid var(--border);
+    color:var(--muted);
+    font-size:10px;
+}
+.post-action-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:5px;
+    padding:8px 12px;
+    border-top:1px solid var(--border);
+}
+.post-action {
+    min-height:36px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding:7px 10px;
+    border:0;
+    border-radius:9px;
+    background:transparent;
+    color:#b9bdc5;
+    font-size:11px;
+    font-weight:700;
+}
+.post-action:hover {
+    background:var(--panel-light);
+    color:var(--gold-light);
+}
+.post-action.active {
+    color:var(--gold);
+}
+.post-action:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+.post-action i {
+    font-size:13px;
+}
+.post-comments {
+    display:none;
+    padding:15px;
+    border-top:1px solid var(--border);
+    background:#0e1115;
+}
+.post-comments.open {
+    display:block;
+}
+.comment-form {
+    display:flex;
+    gap:8px;
+    margin-bottom:14px;
+}
+.comment-input {
+    width:100%;
+    min-width:0;
+    min-height:40px;
+    padding:10px 13px;
+    outline:none;
+    border:1px solid var(--border);
+    border-radius:22px;
+    background:var(--panel-light);
+    color:var(--text);
+    font-size:11px;
+}
+.comment-input:focus {
+    border-color:rgba(245,199,107,.5);
+}
+.comment-submit {
+    min-width:42px;
+    border:0;
+    border-radius:50%;
+    background:var(--gold);
+    color:#17120a;
+}
+.comment-list {
+    display:grid;
+    gap:12px;
+}
+.comment-item {
+    display:flex;
+    align-items:flex-start;
+    gap:9px;
+}
+.comment-avatar {
+    width:30px;
+    height:30px;
+    flex:0 0 30px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:#51401f;
+    color:var(--gold-light);
+    font-size:10px;
+    font-weight:800;
+}
+.comment-body {
+    min-width:0;
+    flex:1;
+    padding:10px 12px;
+    border-radius:12px;
+    background:#191d23;
+}
+.comment-author {
+    font-size:10px;
+    font-weight:800;
+}
+.comment-text {
+    margin-top:5px;
+    color:#d6d7dc;
+    font-size:11px;
+    line-height:1.6;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+.comment-meta {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:8px;
+    color:var(--muted);
+    font-size:9px;
+}
+.comment-reply {
+    padding:0;
+    border:0;
+    background:none;
+    color:var(--gold);
+    font-size:9px;
+    font-weight:700;
+}
+.comments-loading,.comments-empty {
+    padding:12px;
+    color:var(--muted);
+    font-size:10px;
+    text-align:center;
+}
+.post-menu-button {
+    width:32px;
+    height:32px;
+    margin-left:5px;
+    border:0;
+    border-radius:8px;
+    background:transparent;
+    color:var(--muted);
+}
+.post-menu-button:hover {
+    background:var(--panel-light);
+    color:var(--gold);
+}
+@media(max-width:450px) {
+    .post-action-row {
+        justify-content:space-around;
+        padding:7px 4px;
+    }
+    .post-action {
+        gap:5px;
+        padding:7px 6px;
+        font-size:10px;
+    }
+}
+
+
+/* DASHBOARD SYSTEM OVERVIEW */
+.overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 23px}
+.overview-stat{display:flex;align-items:center;gap:12px;min-width:0;padding:15px;border:1px solid var(--border);border-radius:15px;background:var(--panel)}
+.overview-stat-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;background:rgba(245,199,107,.11);color:var(--gold)}
+.overview-stat strong{display:block;font-size:20px;font-weight:800;line-height:1.1}
+.overview-stat small{display:block;margin-top:5px;color:var(--muted);font-size:9px}
+.module-list{display:grid;gap:11px}
+.module-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:12px;background:#171b21}
+.module-row-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:rgba(245,199,107,.1);color:var(--gold)}
+.module-row-copy{min-width:0;flex:1}
+.module-row-copy strong{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.module-row-copy small{display:block;margin-top:4px;color:var(--muted);font-size:9px;line-height:1.5}
+.module-row>a{color:var(--gold);font-size:10px;font-weight:800;white-space:nowrap}
+.module-empty{padding:14px;border:1px dashed var(--border);border-radius:11px;color:var(--muted);font-size:10px;line-height:1.6}
+.module-error{color:#e9a0a0}
+@media(max-width:1050px){.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.overview-grid{gap:8px}.overview-stat{padding:11px;gap:8px}.overview-stat-icon{width:32px;height:32px;flex-basis:32px}.overview-stat strong{font-size:17px}.overview-stat small{font-size:8px}}
+
+
+/* User-selectable light appearance. Dark remains the default. */
+html[data-theme="light"]{
+    color-scheme:light;
+    --bg:#f4f6f8;
+    --sidebar-bg:#ffffff;
+    --topbar-bg:rgba(255,255,255,.94);
+    --nav-text:#4d5662;
+    --panel:#ffffff;
+    --panel-light:#edf0f3;
+    --border:rgba(20,28,38,.12);
+    --text:#202630;
+    --muted:#68717d;
+    --gold:#9a6810;
+    --gold-light:#80560c;
+    --green:#187747;
+    --red:#c83e3e;
+    --shadow:0 12px 32px rgba(25,35,45,.09);
+}
+html[data-theme="light"] body{background:var(--bg);color:var(--text)}
+html[data-theme="light"] .sidebar{background:var(--sidebar-bg);border-right-color:var(--border)}
+html[data-theme="light"] .topbar{background:var(--topbar-bg);border-bottom-color:var(--border)}
+html[data-theme="light"] .sidebar-link{color:#4d5662}
+html[data-theme="light"] .sidebar-link i,html[data-theme="light"] .icon-link{color:#66717d}
+html[data-theme="light"] .sidebar-link:hover,html[data-theme="light"] .icon-link:hover{background:#f1f3f5;color:#202630}
+html[data-theme="light"] .sidebar-link.active{background:rgba(154,104,16,.10);border-color:rgba(154,104,16,.20);color:#80560c}
+html[data-theme="light"] .sidebar-link.active i{color:#9a6810}
+html[data-theme="light"] .brand-tagline,html[data-theme="light"] .nav-label{color:#78818c}
+html[data-theme="light"] .brand-name{color:#8b5e0b}
+html[data-theme="light"] .topbar-search input,html[data-theme="light"] .mobile-search input{background:#fff;color:#202630;border-color:#d9dee4}
+html[data-theme="light"] .icon-link,html[data-theme="light"] .menu-button{background:#fff;border-color:#d9dee4}
+html[data-theme="light"] .welcome-banner,html[data-theme="light"] .dashboard-card,html[data-theme="light"] .overview-stat,html[data-theme="light"] .composer,html[data-theme="light"] .post-card,html[data-theme="light"] .module-card,html[data-theme="light"] .search-panel,html[data-theme="light"] .quick-link,html[data-theme="light"] .feed-filter,html[data-theme="light"] .feed-empty,html[data-theme="light"] .profile-completion-card{background:#fff;color:#202630;border-color:#e0e4e9}
+html[data-theme="light"] .welcome-banner{background:linear-gradient(120deg,#fff8e9,#fff)}
+html[data-theme="light"] .welcome-banner p,html[data-theme="light"] .overview-stat small,html[data-theme="light"] .muted,html[data-theme="light"] .post-meta,html[data-theme="light"] .module-empty{color:#68717d}
+html[data-theme="light"] .composer-prompt,html[data-theme="light"] .search-results,html[data-theme="light"] .search-person,html[data-theme="light"] .search-post{background:#f6f7f9;color:#202630;border-color:#e1e5e9}
+html[data-theme="light"] .feed-filter{color:#59636f}
+html[data-theme="light"] .feed-filter.active{background:#fff4dc;color:#80560c;border-color:#ead6aa}
+html[data-theme="light"] input,html[data-theme="light"] textarea,html[data-theme="light"] select{color:#202630}
+html[data-theme="light"] .sidebar-user{border-top-color:#e1e5e9}
+html[data-theme="light"] .sidebar-user-plan,html[data-theme="light"] .topbar-profile-caption{color:#68717d}
+html[data-theme="light"] .logout-button{color:#68717d}
+html[data-theme="light"] .search-close{color:#68717d}
+/* Finish light-mode coverage for components that use fixed dark surfaces. */
+html[data-theme="light"] .welcome-copy p,
+html[data-theme="light"] .post-content,
+html[data-theme="light"] .composer-action,
+html[data-theme="light"] .post-action,
+html[data-theme="light"] .search-post-link p,
+html[data-theme="light"] .comment-text{color:#46515e}
+html[data-theme="light"] .status-chip{background:rgba(23,32,43,.04);color:#46515e}
+html[data-theme="light"] .composer-prompt,
+html[data-theme="light"] .search-person,
+html[data-theme="light"] .search-post-link,
+html[data-theme="light"] .module-row,
+html[data-theme="light"] .comment-body,
+html[data-theme="light"] .post-comments{background:#f6f7f9;color:#202630;border-color:#e1e5e9}
+html[data-theme="light"] .progress-track{background:#e3e7ec}
+html[data-theme="light"] .page-message{background:#fff;color:#202630;border-color:#dce1e7}
+html[data-theme="light"] .feed-empty{border-color:#d8dee6}
+html[data-theme="light"] .post-action:hover,
+html[data-theme="light"] .composer-action:hover{background:#edf0f4;color:#80560c}
+
+</style>
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+</head>
+
+<body>
+<div class="ghana-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<div class="loading-screen" id="loadingScreen">
+    <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <p>Preparing your GHANA CONNECT space...</p>
+    </div>
+</div>
+
+<div class="overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="brand">
+        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo" onerror="this.style.display='none'">
+        <div><div class="brand-name">GHANA CONNECT</div><div class="brand-tagline">Connect · Date · Belong</div></div>
+    </a>
+
+    <div class="nav-label">Your space</div>
+    <nav><ul class="sidebar-nav">
+        <li><a class="sidebar-link active" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
+        <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
+        <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i><span>Create a post</span></a></li>
+        <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i><span>Dating & matches</span></a></li>
+        <li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a></li>
+    </ul></nav>
+
+    <div class="nav-label">Explore Ghana</div>
+    <nav><ul class="sidebar-nav">
+        <li><a class="sidebar-link" href="events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
+        <li><a class="sidebar-link" href="my-tickets.html"><i class="fa-solid fa-ticket"></i><span>My Tickets</span></a></li>
+        <li><a class="sidebar-link" href="communities.html"><i class="fa-solid fa-people-group"></i><span>Communities</span></a></li>
+        <li><a class="sidebar-link" href="live.html"><i class="fa-solid fa-tower-broadcast"></i><span>Live rooms</span></a></li>
+        <li><a class="sidebar-link" href="business.html"><i class="fa-solid fa-store"></i><span>Businesses</span></a></li>
+    </ul></nav>
+
+    <div class="nav-label">Your account</div>
+    <nav><ul class="sidebar-nav">
+        <li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i><span>My profile</span></a></li>
+        <li><a class="sidebar-link" href="notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
+        <li><a class="sidebar-link" href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI assistant</span></a></li>
+        <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i><span>Premium plans</span></a></li>
+        <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+        <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i><span>Help & support</span></a></li>
+    </ul></nav>
+
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar">G</div>
+        <div><div class="sidebar-user-name" id="sidebarUserName">Loading account...</div><div class="sidebar-user-plan" id="sidebarUserPlan">Checking membership...</div></div>
+        <button class="logout-button" id="logoutButton" type="button" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+</aside>
+
+<div class="main-area">
+<header class="topbar">
+    <div class="topbar-left">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+        <div><div class="page-kicker">GHANA CONNECT</div><h1 class="page-title">Home</h1></div>
+    </div>
+
+    <form class="topbar-search" id="desktopSearchForm">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="desktopSearch" placeholder="Search people and posts..." autocomplete="off">
+    </form>
+
+    <div class="topbar-right">
+        <a class="icon-link" href="notifications.html" title="Notifications"><i class="fa-regular fa-bell"></i></a>
+        <a class="icon-link" href="messages.html" title="Messages"><i class="fa-regular fa-comment-dots"></i></a>
+        <a class="topbar-profile" href="profile.html">
+            <div class="avatar" id="headerAvatar">G</div>
+            <div class="topbar-profile-info"><div class="topbar-profile-name" id="headerUserName">Member</div><div class="topbar-profile-caption">My account</div></div>
+        </a>
+    </div>
+</header>
+
+<main class="content">
+    <section class="welcome-banner">
+        <div class="welcome-copy">
+            <div class="welcome-eyebrow">Your community. Your connections.</div>
+            <h2><span id="welcomeName">friend</span></h2>
+            <p>Meet people, build friendships, find meaningful connections, discover local events and grow with communities across Ghana.</p>
+            <div class="account-status-row">
+                <span class="status-chip" id="emailStatus"><i class="fa-solid fa-circle-check"></i>Email status loading</span>
+                <span class="status-chip" id="profileStatus"><i class="fa-solid fa-user-check"></i>Profile status loading</span>
+            </div>
+        </div>
+        <div class="welcome-actions">
+            <a href="discover.html" class="button-primary"><i class="fa-solid fa-compass"></i> Discover people</a>
+            <a href="events.html" class="button-secondary"><i class="fa-solid fa-calendar-days"></i> Explore events</a>
+        </div>
+    </section>
+
+    <section class="quick-links" aria-label="Quick links">
+        <a href="create.html" class="quick-link"><span class="quick-link-icon"><i class="fa-solid fa-pen"></i></span><span><strong>Create post</strong><small>Share an update</small></span></a>
+        <a href="discover.html" class="quick-link"><span class="quick-link-icon"><i class="fa-solid fa-users"></i></span><span><strong>Find people</strong><small>Make connections</small></span></a>
+        <a href="matches.html" class="quick-link"><span class="quick-link-icon"><i class="fa-solid fa-heart"></i></span><span><strong>Dating</strong><small>Meet someone</small></span></a>
+        <a href="events.html" class="quick-link"><span class="quick-link-icon"><i class="fa-solid fa-calendar-check"></i></span><span><strong>Find events</strong><small>What's happening</small></span></a>
+        <a href="communities.html" class="quick-link"><span class="quick-link-icon"><i class="fa-solid fa-people-group"></i></span><span><strong>Communities</strong><small>Find your people</small></span></a>
+        <a href="business.html" class="quick-link"><span class="quick-link-icon"><i class="fa-solid fa-store"></i></span><span><strong>Businesses</strong><small>Explore local brands</small></span></a>
+    </section>
+
+    <section class="overview-grid" aria-label="Your GHANA CONNECT overview">
+        <article class="overview-stat"><span class="overview-stat-icon"><i class="fa-solid fa-newspaper"></i></span><span><strong id="statPosts">—</strong><small>Your published posts</small></span></article>
+        <article class="overview-stat"><span class="overview-stat-icon"><i class="fa-solid fa-people-group"></i></span><span><strong id="statCommunities">—</strong><small>Communities you joined</small></span></article>
+        <article class="overview-stat"><span class="overview-stat-icon"><i class="fa-regular fa-bell"></i></span><span><strong id="statNotifications">—</strong><small>Unread notifications</small></span></article>
+        <article class="overview-stat"><span class="overview-stat-icon"><i class="fa-regular fa-message"></i></span><span><strong id="statMessages">—</strong><small>Unread messages</small></span></article>
+    </section>
+
+    <form class="mobile-search" id="mobileSearchForm">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="mobileSearch" placeholder="Search people and posts..." autocomplete="off">
+    </form>
+
+    <section class="search-panel" id="searchPanel">
+        <button class="search-close" id="closeSearch" type="button" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
+        <h2>Search GHANA CONNECT</h2>
+        <p class="search-panel-subtitle" id="searchSubtitle">Search results</p>
+        <div class="search-columns">
+            <section class="search-section">
+                <h3><i class="fa-solid fa-users"></i> People</h3>
+                <div class="search-results" id="peopleResults"></div>
+            </section>
+            <section class="search-section">
+                <h3><i class="fa-solid fa-newspaper"></i> Posts</h3>
+                <div class="search-results" id="postResults"></div>
+            </section>
+        </div>
+    </section>
+
+    <div class="dashboard-grid">
+        <div class="main-column">
+            <section class="composer">
+                <div class="composer-top">
+                    <div class="avatar" id="composerAvatar">G</div>
+                    <button class="composer-prompt" id="openComposer" type="button">What's happening? Share something with your community...</button>
+                </div>
+                <div class="composer-divider"></div>
+                <div class="composer-actions">
+                    <a class="composer-action" href="create.html"><i class="fa-regular fa-image"></i> Photo / video</a>
+                    <a class="composer-action" href="create.html"><i class="fa-solid fa-pen-to-square"></i> Write a post</a>
+                    <a class="composer-action" href="events.html"><i class="fa-solid fa-calendar-plus"></i> Share an event</a>
+                    <a class="composer-action" href="live.html"><i class="fa-solid fa-tower-broadcast"></i> Go live</a>
+                </div>
+            </section>
+
+            <section class="feed-area">
+                <div class="section-heading">
+                    <div><h2>Your feed</h2><p>Public posts shared by members.</p></div>
+                    <button class="button-secondary" id="refreshFeed" type="button"><i class="fa-solid fa-rotate"></i> Refresh</button>
+                </div>
+
+                <div class="feed-filter" id="feedFilters">
+                    <button class="active" type="button" data-feed="public" aria-pressed="true">Public feed</button>
+                    <button type="button" data-feed="mine" aria-pressed="false">My posts</button>
+                </div>
+
+                <div class="feed-list" id="feedList">
+                    <div class="feed-loading"><i class="fa-solid fa-spinner fa-spin"></i> Loading posts...</div>
+                </div>
+            </section>
+
+            <section class="sponsored-panel">
+                <div class="sponsored-inner">
+                    <div class="sponsored-label"><i class="fa-solid fa-bullhorn"></i> Event promotions</div>
+                    <h3>Discover what's happening around you.</h3>
+                    <p>Promoted weddings, naming ceremonies, concerts, conferences, business launches and other local events can appear here when event advertising is enabled.</p>
+                    <span class="sponsored-note">Sponsored posts will be clearly labelled.</span>
+                </div>
+            </section>
+        </div>
+
+        <aside class="right-column">
+            <section class="panel">
+                <div class="profile-progress-header"><h3>Your profile</h3><span class="profile-progress-percent" id="profilePercent">0%</span></div>
+                <div class="progress-track"><div class="progress-fill" id="profileProgress"></div></div>
+                <p class="profile-progress-message" id="profileProgressMessage">Checking your profile information...</p>
+                <a class="profile-progress-link" href="profile.html">View and edit profile <i class="fa-solid fa-arrow-right"></i></a>
+            </section>
+
+            <section class="panel plan-card">
+                <div class="plan-top"><span>Your membership</span><div class="plan-icon"><i class="fa-solid fa-crown"></i></div></div>
+                <h3 id="membershipPlan">Checking membership...</h3>
+                <p id="membershipDescription">Checking your platform-wide membership status...</p>
+                <a href="premium.html" class="button-primary" id="membershipAction">View membership</a>
+            </section>
+
+            <section class="panel">
+                <div class="section-heading"><div><h2>Explore</h2><p>Find more ways to connect.</p></div></div>
+                <div class="right-list">
+                    <a class="right-list-item" href="discover.html"><span class="right-list-icon"><i class="fa-solid fa-compass"></i></span><span><strong>People discovery</strong><small>Meet new people</small></span><i class="fa-solid fa-chevron-right"></i></a>
+                    <a class="right-list-item" href="events.html"><span class="right-list-icon"><i class="fa-solid fa-calendar-days"></i></span><span><strong>Local events</strong><small>Find what's happening</small></span><i class="fa-solid fa-chevron-right"></i></a>
+                    <a class="right-list-item" href="communities.html"><span class="right-list-icon"><i class="fa-solid fa-people-group"></i></span><span><strong>Communities</strong><small>Join conversations</small></span><i class="fa-solid fa-chevron-right"></i></a>
+                    <a class="right-list-item" href="live.html"><span class="right-list-icon"><i class="fa-solid fa-tower-broadcast"></i></span><span><strong>Live rooms</strong><small>Watch and participate</small></span><i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="section-heading"><div><h2>Your communities</h2><p>Spaces you are part of.</p></div><a href="communities.html">View all</a></div>
+                <div class="module-list" id="communityPreview"><div class="module-empty">Loading your communities...</div></div>
+            </section>
+
+            <section class="panel">
+                <div class="section-heading"><div><h2>Upcoming events</h2><p>What's happening next.</p></div><a href="events.html">Explore</a></div>
+                <div class="module-list" id="eventPreview"><div class="module-empty">Loading upcoming events...</div></div>
+            </section>
+
+            <section class="panel">
+                <div class="section-heading"><div><h2>Recent notifications</h2><p>Your latest account activity.</p></div><a href="notifications.html">Inbox</a></div>
+                <div class="module-list" id="notificationPreview"><div class="module-empty">Loading notifications...</div></div>
+            </section>
+
+            <section class="panel">
+                <div class="section-heading"><div><h2>For businesses</h2><p>Build your presence.</p></div></div>
+                <div class="right-list">
+                    <a class="right-list-item" href="business.html"><span class="right-list-icon"><i class="fa-solid fa-store"></i></span><span><strong>Business profile</strong><small>Showcase your brand</small></span><i class="fa-solid fa-chevron-right"></i></a>
+                    <a class="right-list-item" href="events.html#eventPromotions"><span class="right-list-icon"><i class="fa-solid fa-bullhorn"></i></span><span><strong>Promote an event</strong><small>Reach local audiences</small></span><i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+            </section>
+
+            <section class="panel safety-card">
+                <div class="section-heading"><div><h2><i class="fa-solid fa-shield-halved"></i> Your safety</h2><p>Safety tools should always remain accessible.</p></div></div>
+                <div class="right-list">
+                    <a class="right-list-item" href="safety.html"><span class="right-list-icon"><i class="fa-solid fa-shield"></i></span><span><strong>Safety centre</strong><small>Learn how to stay safe</small></span><i class="fa-solid fa-chevron-right"></i></a>
+                    <a class="right-list-item" href="settings.html"><span class="right-list-icon"><i class="fa-solid fa-lock"></i></span><span><strong>Privacy settings</strong><small>Control your account</small></span><i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+            </section>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        <span>© <span id="currentYear"></span> GHANA CONNECT. Built for connection.</span>
+        <div class="footer-links">
+            <a href="about.html">About</a><a href="safety.html">Safety</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a>
+        </div>
+    </footer>
+</main>
+</div>
+
+<div class="page-message" id="pageMessage" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="messages-badge.js"></script>
+
+
+<script>
+"use strict";
+
+/* =========================================
+   GHANA CONNECT — DASHBOARD
+   Supabase configuration
+========================================= */
+
+const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+
+let supabaseClient = null;
+let currentUser = null;
+let currentProfile = null;
+let searchInProgress = false;
+let activeFeed = "public";
+let dashboardRealtimeChannel = null;
+
+const $ = id => document.getElementById(id);
+
+// Keep the browser chrome aligned with the selected appearance.
+function syncThemeColor() {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) return;
+    meta.content = document.documentElement.dataset.theme === "light" ? "#f4f6f8" : "#08090b";
+}
+syncThemeColor();
+window.addEventListener("ghana-connect-theme-change", syncThemeColor);
+
+
+/* =========================================
+   ACCOUNT APPEARANCE PREFERENCE
+========================================= */
+function applyAppearance(theme, persistCache = true) {
+    const selected = theme === "light" ? "light" : "dark";
+
+    // Use the platform-wide theme controller when it is available. This keeps
+    // dashboard, settings and other GHANA CONNECT pages in sync.
+    if (persistCache && window.GHANA_CONNECT_THEME?.set) {
+        window.GHANA_CONNECT_THEME.set(selected);
+        return selected;
+    }
+
+    document.documentElement.dataset.theme = selected;
+    document.documentElement.style.colorScheme = selected;
+    if (persistCache) {
+        try { localStorage.setItem("ghana_connect_theme", selected); } catch (error) {}
+    }
+    return selected;
+}
+
+/* =========================================
+   GENERAL HELPERS
+========================================= */
+
+function showMessage(message, isError = false) {
+    const box = $("pageMessage");
+    box.textContent = message;
+    box.classList.toggle("error", isError);
+    box.hidden = false;
+
+    clearTimeout(showMessage.timer);
+
+    showMessage.timer = setTimeout(() => {
+        box.hidden = true;
+    }, 5000);
+}
+
+function hideLoading() {
+    $("loadingScreen").style.display = "none";
+}
+
+function initials(name) {
+    if (!name) return "G";
+
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+
+    return parts.length > 1
+        ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+        : parts[0][0].toUpperCase();
+}
+
+function setAvatar(id, name, photoUrl) {
+    const target = $(id);
+    if (!target) return;
+
+    target.replaceChildren();
+
+    if (photoUrl) {
+        const img = document.createElement("img");
+        img.src = photoUrl;
+        img.alt = "Profile photo";
+
+        img.onerror = () => {
+            target.textContent = initials(name);
+        };
+
+        target.appendChild(img);
+    } else {
+        target.textContent = initials(name);
+    }
+}
+
+function addText(parent, tag, text, className) {
+    const node = document.createElement(tag);
+    node.textContent = text || "";
+
+    if (className) node.className = className;
+
+    parent.appendChild(node);
+    return node;
+}
+
+function formatDate(value) {
+    if (!value) return "";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "";
+
+    return new Intl.DateTimeFormat(undefined, {
+        dateStyle: "medium",
+        timeStyle: "short"
+    }).format(date);
+}
+
+function getDisplayName(profile, fallback = "GHANA CONNECT member") {
+    return profile?.display_name || fallback;
+}
+
+function safeSearchTerm(value) {
+    return value.trim()
+        .replace(/[%(),]/g, " ")
+        .replace(/\s+/g, " ")
+        .slice(0, 80);
+}
+
+
+/* =========================================
+   ACCOUNT PROFILE
+========================================= */
+
+function calculateProfileProgress(profile, user) {
+    const metadata = user?.user_metadata || {};
+    const checks = [
+        Boolean(profile.full_name || metadata.full_name || metadata.name),
+        Boolean(profile.bio),
+        Boolean(profile.country || profile.country_name),
+        Boolean(profile.region),
+        Boolean(profile.city),
+        Boolean(profile.gender),
+        Boolean(profile.date_of_birth),
+        Boolean(profile.relationship_goal),
+        Boolean(profile.occupation),
+        Boolean(profile.education),
+        Boolean(Array.isArray(profile.interests) && profile.interests.length),
+        Boolean(user.email_confirmed_at)
+    ];
+    return Math.round(checks.filter(Boolean).length / checks.length * 100);
+}
+
+function updateProfileProgress(profile, user) {
+    const percent = calculateProfileProgress(profile, user);
+
+    $("profilePercent").textContent = percent + "%";
+    $("profileProgress").style.width = percent + "%";
+
+    $("profileProgressMessage").textContent = percent === 100
+        ? "Your basic profile information looks complete. You can still improve it with photos and more details."
+        : "Add any missing basic information to strengthen your profile.";
+}
+
+function updateAccountStatus(profile, user) {
+    const email = $("emailStatus");
+    const profileStatus = $("profileStatus");
+
+    email.classList.toggle("pending", !user.email_confirmed_at);
+    email.replaceChildren();
+
+    const emailIcon = document.createElement("i");
+
+    emailIcon.className = user.email_confirmed_at
+        ? "fa-solid fa-circle-check"
+        : "fa-solid fa-clock";
+
+    email.append(
+        emailIcon,
+        document.createTextNode(
+            user.email_confirmed_at
+                ? " Email verified"
+                : " Email not verified"
+        )
+    );
+
+    profileStatus.classList.toggle(
+        "pending",
+        profile.profile_completed !== true
+    );
+
+    profileStatus.replaceChildren();
+
+    const profileIcon = document.createElement("i");
+
+    profileIcon.className = profile.profile_completed === true
+        ? "fa-solid fa-circle-check"
+        : "fa-solid fa-circle-exclamation";
+
+    profileStatus.append(
+        profileIcon,
+        document.createTextNode(
+            profile.profile_completed === true
+                ? " Profile completed"
+                : " Profile incomplete"
+        )
+    );
+}
+
+async function loadDashboardMembership() {
+    const planLabel = $("sidebarUserPlan");
+    const planTitle = $("membershipPlan");
+    const description = $("membershipDescription");
+    const action = $("membershipAction");
+
+    try {
+        const { data, error } = await supabaseClient.functions.invoke("subscription-api", {
+            body: { action: "get-status" }
+        });
+        if (error) {
+            let message = error.message || "The membership service could not be reached.";
+            try {
+                const payload = await error.context?.json?.();
+                if (payload?.error) message = payload.error;
+            } catch (_) {}
+            throw new Error(message);
+        }
+        if (!data || data.success === false) {
+            throw new Error(data?.error || "The membership status could not be confirmed.");
+        }
+
+        const subscription = data.subscription || null;
+        const status = String(subscription?.status || "free").toLowerCase();
+        // Fail closed: a past-due payment is not treated as paid access here.
+        // The subscription API remains the source of truth for entitlement.
+        const hasPremiumAccess = status === "active";
+
+        if (hasPremiumAccess) {
+            const planName = subscription.plan_name || "Premium";
+            const endDate = subscription.current_period_end
+                ? new Intl.DateTimeFormat("en-GH", { day: "numeric", month: "short", year: "numeric" }).format(new Date(subscription.current_period_end))
+                : "";
+            planLabel.textContent = "Premium member";
+            planTitle.textContent = planName;
+            description.textContent = `${planName} is ${status.replaceAll("_", " ")}.${endDate ? ` Current period ends ${endDate}.` : ""}`;
+            action.textContent = "Manage membership";
+        } else {
+            planLabel.textContent = "Free member";
+            planTitle.textContent = "Free";
+            description.textContent = "You are currently on the Free membership. Explore Premium for platform-wide benefits.";
+            action.textContent = "Explore Premium";
+        }
+    } catch (error) {
+        console.error("Dashboard membership status:", error);
+        planLabel.textContent = "Membership unavailable";
+        planTitle.textContent = "Status unavailable";
+        description.textContent = "We could not verify your membership right now. Open Premium to check again; this does not mean your account is Free.";
+        action.textContent = "Check membership";
+    }
+}
+
+async function loadAccount() {
+    const { data: authData, error: authError } =
+        await supabaseClient.auth.getUser();
+
+    if (authError) throw authError;
+
+    currentUser = authData?.user;
+
+    if (!currentUser) {
+        window.location.replace("login.html");
+        return false;
+    }
+
+    const savedTheme = currentUser.user_metadata?.ghana_connect_preferences?.theme;
+    if (savedTheme === "light" || savedTheme === "dark") {
+        // Apply an explicitly saved account preference.
+        applyAppearance(savedTheme, true);
+    } else {
+        // Do not force dark mode when the account has no saved preference.
+        // Preserve the platform preference loaded from localStorage.
+        const platformTheme = window.GHANA_CONNECT_THEME?.get?.();
+        applyAppearance(platformTheme === "light" ? "light" : "dark", false);
+    }
+
+    const { data, error } = await supabaseClient
+        .from("profiles")
+        .select(`
+            id, full_name, email, country, country_name, gender,
+            date_of_birth, relationship_goal, profile_completed,
+            city, region, occupation, education,
+            bio, interests, smoking, drinking, children
+        `)
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+    if (error) throw error;
+
+    currentProfile = data || {};
+
+    // Keep incomplete accounts in the three-step onboarding flow.
+    if (currentProfile.profile_completed !== true) {
+        const step = Number(currentProfile.setup_step || 0);
+        const destination = step >= 3 ? "profile-step3.html"
+            : step >= 2 ? "profile-step3.html"
+            : step >= 1 ? "profile-step2.html"
+            : "profile-setup.html";
+        window.location.replace(destination);
+        return false;
+    }
+
+    const name =
+        currentProfile.full_name ||
+        currentUser.user_metadata?.full_name ||
+        currentUser.user_metadata?.name ||
+        currentUser.email?.split("@")[0] ||
+        "Member";
+
+    const firstName = name.trim().split(/\s+/)[0];
+
+    $("welcomeName").textContent = firstName;
+    $("headerUserName").textContent = name;
+    $("sidebarUserName").textContent = name;
+
+    let avatarUrl =
+        currentUser.user_metadata?.avatar_url ||
+        currentUser.user_metadata?.picture ||
+        "";
+
+    // Profile photos are private; resolve the member's own image through Storage.
+    try {
+        const { data: photos, error: photoError } = await supabaseClient
+            .from("profile_photos")
+            .select("*")
+            .eq("user_id", currentUser.id)
+            .limit(10);
+
+        if (!photoError && Array.isArray(photos) && photos.length) {
+            const preferred = photos.find(photo =>
+                photo.is_primary === true || photo.is_profile === true || photo.is_avatar === true
+            ) || photos[0];
+
+            const path = [
+                preferred.photo_url, preferred.image_url, preferred.storage_path,
+                preferred.file_path, preferred.path, preferred.url, preferred.photo_path
+            ].find(value => typeof value === "string" && value.trim());
+
+            if (path) {
+                if (/^https?:\/\//i.test(path)) {
+                    avatarUrl = path;
+                } else {
+                    const { data: signed, error: signedError } = await supabaseClient
+                        .storage.from("profile-photos").createSignedUrl(path, 3600);
+                    if (!signedError && signed?.signedUrl) avatarUrl = signed.signedUrl;
+                }
+            }
+        }
+    } catch (photoLoadError) {
+        console.warn("Profile photo could not be resolved:", photoLoadError);
+    }
+
+    setAvatar("headerAvatar", name, avatarUrl);
+    setAvatar("sidebarAvatar", name, avatarUrl);
+    setAvatar("composerAvatar", name, avatarUrl);
+
+    updateAccountStatus(currentProfile, currentUser);
+    updateProfileProgress(currentProfile, currentUser);
+
+    if (data && data.profile_completed === false) {
+        hideLoading();
+
+        showMessage("Please finish setting up your profile.");
+
+        setTimeout(() => {
+            window.location.href = "profile-setup.html";
+        }, 1800);
+
+        return false;
+    }
+
+    return true;
+}
+
+
+/* =========================================
+   POST MEDIA — PRIVATE STORAGE
+========================================= */
+
+async function getSignedMediaUrl(path) {
+    if (!path) return null;
+
+    const { data, error } = await supabaseClient.storage
+        .from("post-media")
+        .createSignedUrl(path, 3600);
+
+    if (error) {
+        console.warn("Could not create signed media URL:", error.message);
+        return null;
+    }
+
+    return data?.signedUrl || null;
+}
+
+async function loadPostMedia(postIds) {
+    if (!postIds.length) return {};
+
+    const { data, error } = await supabaseClient
+        .from("post_media")
+        .select(`
+            id,
+            post_id,
+            user_id,
+            storage_path,
+            media_type,
+            mime_type,
+            file_size,
+            position
+        `)
+        .in("post_id", postIds)
+        .order("position", { ascending: true });
+
+    if (error) {
+        console.warn("Post media could not be loaded:", error.message);
+        return {};
+    }
+
+    const grouped = {};
+
+    for (const item of data || []) {
+        if (!grouped[item.post_id]) {
+            grouped[item.post_id] = [];
+        }
+
+        const signedUrl = await getSignedMediaUrl(item.storage_path);
+
+        grouped[item.post_id].push({
+            ...item,
+            signedUrl
+        });
+    }
+
+    return grouped;
+}
+
+
+/* =========================================
+   AUTHOR INFORMATION
+========================================= */
+
+async function loadAuthors(userIds) {
+    const uniqueIds = [...new Set(userIds.filter(Boolean))];
+
+    if (!uniqueIds.length) return {};
+
+    const { data, error } = await supabaseClient
+        .from("public_profiles")
+        .select(`
+            user_id,
+            display_name,
+            country,
+            country_name,
+            discoverable
+        `)
+        .in("user_id", uniqueIds);
+
+    if (error) {
+        console.warn("Public author profiles could not be loaded:", error.message);
+        return {};
+    }
+
+    const result = {};
+
+    (data || []).forEach(profile => {
+        result[profile.user_id] = profile;
+    });
+
+    return result;
+}
+
+
+/* =========================================
+   LOAD POST INTERACTIONS
+========================================= */
+
+async function loadPostInteractions(postIds) {
+    const result = {};
+
+    postIds.forEach(id => {
+        result[id] = {
+            likes: 0,
+            comments: 0,
+            reposts: 0,
+            liked: false,
+            reposted: false,
+            saved: false
+        };
+    });
+
+    if (!postIds.length) return result;
+
+    const [likesRes, commentsRes, repostsRes, savesRes] =
+        await Promise.all([
+            supabaseClient
+                .from("post_likes")
+                .select("post_id,user_id")
+                .in("post_id", postIds),
+
+            supabaseClient
+                .from("post_comments")
+                .select("id,post_id")
+                .in("post_id", postIds),
+
+            supabaseClient
+                .from("post_reposts")
+                .select("post_id,user_id")
+                .in("post_id", postIds),
+
+            supabaseClient
+                .from("post_saves")
+                .select("post_id,user_id")
+                .eq("user_id", currentUser.id)
+                .in("post_id", postIds)
+        ]);
+
+    // Likes and comments are core feed interactions. Reposts and saves are
+    // optional in this dashboard version, so their absence must not blank the feed.
+    if (likesRes.error) throw likesRes.error;
+    if (commentsRes.error) throw commentsRes.error;
+    if (repostsRes.error) console.warn("Post repost totals unavailable:", repostsRes.error.message);
+    if (savesRes.error) console.warn("Saved-post state unavailable:", savesRes.error.message);
+
+    (likesRes.data || []).forEach(item => {
+        const state = result[item.post_id];
+        if (!state) return;
+
+        state.likes++;
+
+        if (item.user_id === currentUser.id) {
+            state.liked = true;
+        }
+    });
+
+    (commentsRes.data || []).forEach(item => {
+        if (result[item.post_id]) {
+            result[item.post_id].comments++;
+        }
+    });
+
+    (repostsRes.error ? [] : (repostsRes.data || [])).forEach(item => {
+        const state = result[item.post_id];
+        if (!state) return;
+
+        state.reposts++;
+
+        if (item.user_id === currentUser.id) {
+            state.reposted = true;
+        }
+    });
+
+    (savesRes.error ? [] : (savesRes.data || [])).forEach(item => {
+        if (result[item.post_id]) {
+            result[item.post_id].saved = true;
+        }
+    });
+
+    return result;
+}
+
+
+/* =========================================
+   POST ACTION BUTTONS
+========================================= */
+
+function makeActionButton(icon, label, count, active, action) {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "post-action" + (active ? " active" : "");
+    button.dataset.action = action;
+    button.dataset.count = String(count || 0);
+
+    const iconElement = document.createElement("i");
+    iconElement.className = icon;
+
+    const text = document.createElement("span");
+
+    text.textContent = count > 0
+        ? `${label} ${count}`
+        : label;
+
+    button.append(iconElement, text);
+
+    return button;
+}
+
+function updateActionButton(button, label, count, active, icon) {
+    button.dataset.count = String(Math.max(0, count));
+    button.classList.toggle("active", active);
+
+    button.querySelector("span").textContent =
+        count > 0 ? `${label} ${count}` : label;
+
+    button.querySelector("i").className = icon;
+}
+
+
+/* =========================================
+   LIKE / UNLIKE
+========================================= */
+
+async function togglePostLike(postId, button) {
+    button.disabled = true;
+
+    try {
+        const existing = button.classList.contains("active");
+        const currentCount = Number(button.dataset.count || 0);
+
+        if (existing) {
+            const { error } = await supabaseClient
+                .from("post_likes")
+                .delete()
+                .eq("post_id", postId)
+                .eq("user_id", currentUser.id);
+
+            if (error) throw error;
+        } else {
+            const { error } = await supabaseClient
+                .from("post_likes")
+                .insert({
+                    post_id: postId,
+                    user_id: currentUser.id
+                });
+
+            if (error) throw error;
+        }
+
+        const newCount = Math.max(
+            0,
+            currentCount + (existing ? -1 : 1)
+        );
+
+        updateActionButton(
+            button,
+            "Like",
+            newCount,
+            !existing,
+            !existing
+                ? "fa-solid fa-heart"
+                : "fa-regular fa-heart"
+        );
+
+    } catch (error) {
+        console.error("Like error:", error);
+        showMessage(error.message || "Could not update your like.", true);
+    } finally {
+        button.disabled = false;
+    }
+}
+
+
+/* =========================================
+   REPOST / UNREPOST
+========================================= */
+
+async function togglePostRepost(postId, button) {
+    button.disabled = true;
+
+    try {
+        const existing = button.classList.contains("active");
+        const currentCount = Number(button.dataset.count || 0);
+
+        if (existing) {
+            const { error } = await supabaseClient
+                .from("post_reposts")
+                .delete()
+                .eq("post_id", postId)
+                .eq("user_id", currentUser.id);
+
+            if (error) throw error;
+        } else {
+            const { error } = await supabaseClient
+                .from("post_reposts")
+                .insert({
+                    post_id: postId,
+                    user_id: currentUser.id
+                });
+
+            if (error) throw error;
+        }
+
+        const newCount = Math.max(
+            0,
+            currentCount + (existing ? -1 : 1)
+        );
+
+        updateActionButton(
+            button,
+            "Repost",
+            newCount,
+            !existing,
+            "fa-solid fa-retweet"
+        );
+
+        showMessage(
+            existing ? "Repost removed." : "Post reposted."
+        );
+
+    } catch (error) {
+        console.error("Repost error:", error);
+        showMessage(error.message || "Could not repost this post.", true);
+    } finally {
+        button.disabled = false;
+    }
+}
+
+
+/* =========================================
+   SAVE / UNSAVE
+========================================= */
+
+async function togglePostSave(postId, button) {
+    button.disabled = true;
+
+    try {
+        const existing = button.classList.contains("active");
+
+        if (existing) {
+            const { error } = await supabaseClient
+                .from("post_saves")
+                .delete()
+                .eq("post_id", postId)
+                .eq("user_id", currentUser.id);
+
+            if (error) throw error;
+        } else {
+            const { error } = await supabaseClient
+                .from("post_saves")
+                .insert({
+                    post_id: postId,
+                    user_id: currentUser.id
+                });
+
+            if (error) throw error;
+        }
+
+        button.classList.toggle("active", !existing);
+
+        button.querySelector("span").textContent =
+            existing ? "Save" : "Saved";
+
+        button.querySelector("i").className = existing
+            ? "fa-regular fa-bookmark"
+            : "fa-solid fa-bookmark";
+
+        showMessage(
+            existing
+                ? "Post removed from saved posts."
+                : "Post saved."
+        );
+
+    } catch (error) {
+        console.error("Save error:", error);
+        showMessage(error.message || "Could not save this post.", true);
+    } finally {
+        button.disabled = false;
+    }
+}
+
+
+/* =========================================
+   SHARE POST
+========================================= */
+
+
+async function sharePost(postId) {
+    try {
+        const postUrl = new URL(window.location.href);
+        postUrl.hash = `post-${postId}`;
+
+        const shareData = {
+            title: "GHANA CONNECT",
+            text: "Check out this post on GHANA CONNECT — Connect. Date. Belong.",
+            url: postUrl.href
+        };
+
+        // First try the native sharing window on supported devices.
+        if (navigator.share && (!navigator.canShare || navigator.canShare(shareData))) {
+            try {
+                await navigator.share(shareData);
+                return;
+            } catch (error) {
+                // User cancellation is not a failure.
+                if (error.name === "AbortError") return;
+
+                console.warn("Native sharing unavailable:", error);
+            }
+        }
+
+        // Reliable fallback for desktop Chrome.
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(postUrl.href);
+
+            alert("Post link copied! You can now paste it into WhatsApp, Facebook, or any other app.");
+            return;
+        }
+
+        // Older-browser fallback.
+        const temporaryInput = document.createElement("textarea");
+        temporaryInput.value = postUrl.href;
+        temporaryInput.style.position = "fixed";
+        temporaryInput.style.opacity = "0";
+
+        document.body.appendChild(temporaryInput);
+        temporaryInput.select();
+
+        const copied = document.execCommand("copy");
+        temporaryInput.remove();
+
+        if (copied) {
+            alert("Post link copied! You can now share it.");
+        } else {
+            prompt("Copy this post link:", postUrl.href);
+        }
+
+    } catch (error) {
+        console.error("Share error:", error);
+        alert("Unable to share this post. Please try again.");
+    }
+}
+
+
+
+/* =========================================
+   REPORT POST
+========================================= */
+
+async function reportPost(postId) {
+    const reason = prompt(
+        "Why are you reporting this post?\n\n" +
+        "Enter a number:\n\n" +
+        "1. Harassment or bullying\n" +
+        "2. Hate or abusive content\n" +
+        "3. Spam or misleading content\n" +
+        "4. Nudity or sexual content\n" +
+        "5. Violence or dangerous content\n" +
+        "6. Scam or fraud\n" +
+        "7. Other"
+    );
+
+    if (!reason) return;
+
+    const reasons = {
+        "1": "Harassment or bullying",
+        "2": "Hate or abusive content",
+        "3": "Spam or misleading content",
+        "4": "Nudity or sexual content",
+        "5": "Violence or dangerous content",
+        "6": "Scam or fraud",
+        "7": "Other"
+    };
+
+    const selectedReason = reasons[reason.trim()];
+
+    if (!selectedReason) {
+        showMessage("Please enter a valid number from 1 to 7.", true);
+        return;
+    }
+
+    try {
+        const { error } = await supabaseClient
+            .from("post_reports")
+            .insert({
+                post_id: postId,
+                reporter_id: currentUser.id,
+                reason: selectedReason
+            });
+
+        if (error?.code === "23505") {
+            showMessage("You have already reported this post.", true);
+            return;
+        }
+
+        if (error) throw error;
+
+        showMessage("Your report has been submitted for review.");
+
+    } catch (error) {
+        console.error("Report error:", error);
+        showMessage(error.message || "Could not submit your report.", true);
+    }
+}
+
+
+/* =========================================
+   COMMENTS AND REPLIES
+========================================= */
+
+async function loadComments(postId, container) {
+    container.replaceChildren();
+
+    const loading = addText(
+        container,
+        "div",
+        "Loading comments...",
+        "comments-loading"
+    );
+
+    const { data, error } = await supabaseClient
+        .from("post_comments")
+        .select(`
+            id,
+            post_id,
+            user_id,
+            parent_comment_id,
+            content,
+            created_at
+        `)
+        .eq("post_id", postId)
+        .order("created_at", { ascending: true })
+        .limit(100);
+
+    loading.remove();
+
+    if (error) {
+        console.error("Comment loading error:", error);
+
+        addText(
+            container,
+            "div",
+            "Could not load comments.",
+            "comments-empty"
+        );
+
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        addText(
+            container,
+            "div",
+            "No comments yet. Start the conversation.",
+            "comments-empty"
+        );
+
+        return;
+    }
+
+    const authors = await loadAuthors(
+        data.map(item => item.user_id)
+    );
+
+    const topLevel = data.filter(item => !item.parent_comment_id);
+    const replies = data.filter(item => item.parent_comment_id);
+
+    topLevel.forEach(comment => {
+        renderComment(comment, authors, container);
+
+        replies
+            .filter(reply => reply.parent_comment_id === comment.id)
+            .forEach(reply => {
+                renderComment(reply, authors, container, true);
+            });
+    });
+}
+
+function renderComment(comment, authors, container, isReply = false) {
+    const item = document.createElement("div");
+    item.className = "comment-item";
+
+    if (isReply) {
+        item.style.marginLeft = "35px";
+    }
+
+    const authorName =
+        authors[comment.user_id]?.display_name ||
+        "GHANA CONNECT member";
+
+    const avatar = document.createElement("div");
+    avatar.className = "comment-avatar";
+    avatar.textContent = initials(authorName);
+
+    const body = document.createElement("div");
+    body.className = "comment-body";
+
+    addText(body, "div", authorName, "comment-author");
+    addText(body, "div", comment.content, "comment-text");
+
+    const meta = document.createElement("div");
+    meta.className = "comment-meta";
+
+    addText(meta, "span", formatDate(comment.created_at));
+
+    if (!isReply) {
+        const replyButton = document.createElement("button");
+
+        replyButton.type = "button";
+        replyButton.className = "comment-reply";
+        replyButton.textContent = "Reply";
+
+        replyButton.addEventListener("click", async () => {
+            const content = prompt("Write your reply:");
+
+            if (!content || !content.trim()) return;
+
+            replyButton.disabled = true;
+
+            try {
+                const { error } = await supabaseClient
+                    .from("post_comments")
+                    .insert({
+                        post_id: comment.post_id,
+                        user_id: currentUser.id,
+                        parent_comment_id: comment.id,
+                        content: content.trim()
+                    });
+
+                if (error) throw error;
+
+                showMessage("Your reply has been added.");
+
+                await loadComments(comment.post_id, container);
+
+                const card = document.getElementById(
+                    "post-" + comment.post_id
+                );
+
+                const countElement =
+                    card?.querySelector(".comment-count");
+
+                if (countElement) {
+                    countElement.textContent = String(
+                        Number(countElement.textContent || 0) + 1
+                    );
+                }
+
+            } catch (error) {
+                console.error("Reply error:", error);
+                showMessage(error.message || "Could not add your reply.", true);
+            } finally {
+                replyButton.disabled = false;
+            }
+        });
+
+        meta.appendChild(replyButton);
+    }
+
+    body.appendChild(meta);
+    item.append(avatar, body);
+    container.appendChild(item);
+}
+
+async function submitComment(postId, input, container, button) {
+    const content = input.value.trim();
+
+    if (!content) {
+        showMessage("Write a comment first.", true);
+        return;
+    }
+
+    if (content.length > 5000) {
+        showMessage("Your comment cannot exceed 5,000 characters.", true);
+        return;
+    }
+
+    button.disabled = true;
+
+    try {
+        const { error } = await supabaseClient
+            .from("post_comments")
+            .insert({
+                post_id: postId,
+                user_id: currentUser.id,
+                content
+            });
+
+        if (error) throw error;
+
+        input.value = "";
+
+        await loadComments(postId, container);
+
+        const card = document.getElementById("post-" + postId);
+        const countElement = card?.querySelector(".comment-count");
+
+        if (countElement) {
+            countElement.textContent = String(
+                Number(countElement.textContent || 0) + 1
+            );
+        }
+
+        showMessage("Your comment has been posted.");
+
+    } catch (error) {
+        console.error("Comment submission error:", error);
+        showMessage(error.message || "Could not post your comment.", true);
+    } finally {
+        button.disabled = false;
+    }
+}
+
+
+/* =========================================
+   CREATE POST CARD
+========================================= */
+
+function createPostCard(post, author, mediaItems = [], interaction = {}) {
+    const card = document.createElement("article");
+
+    card.className = "post-card";
+    card.id = "post-" + post.id;
+
+    const state = {
+        likes: interaction.likes || 0,
+        comments: interaction.comments || 0,
+        reposts: interaction.reposts || 0,
+        liked: interaction.liked || false,
+        reposted: interaction.reposted || false,
+        saved: interaction.saved || false
+    };
+
+
+    /* POST HEADER */
+
+    const head = document.createElement("div");
+    head.className = "post-head";
+
+    const avatar = document.createElement("div");
+    avatar.className = "post-author-avatar";
+    avatar.textContent = initials(author?.display_name || "Member");
+
+    head.appendChild(avatar);
+
+    const authorInfo = document.createElement("div");
+
+    addText(
+        authorInfo,
+        "div",
+        getDisplayName(author),
+        "post-author-name"
+    );
+
+    const location =
+        author?.country_name ||
+        author?.country ||
+        "";
+
+    addText(
+        authorInfo,
+        "div",
+        [location, formatDate(post.created_at)]
+            .filter(Boolean)
+            .join(" · "),
+        "post-meta"
+    );
+
+    head.appendChild(authorInfo);
+
+    const menuButton = document.createElement("button");
+
+    menuButton.type = "button";
+    menuButton.className = "post-menu-button";
+    menuButton.title = "Post options";
+    menuButton.innerHTML = '<i class="fa-solid fa-ellipsis"></i>';
+
+    menuButton.addEventListener("click", () => {
+        const choice = prompt(
+            "Post options:\n\n" +
+            "1. Share post\n" +
+            "2. Report post\n\n" +
+            "Enter 1 or 2:"
+        );
+
+        if (choice === "1") {
+            sharePost(post.id);
+        } else if (choice === "2") {
+            reportPost(post.id);
+        } else if (choice !== null) {
+            showMessage("Please choose 1 or 2.", true);
+        }
+    });
+
+    head.appendChild(menuButton);
+    card.appendChild(head);
+
+
+    /* POST TEXT */
+
+    if (post.content) {
+        addText(card, "div", post.content, "post-content");
+    }
+
+
+    /* POST MEDIA */
+
+    if (mediaItems.length) {
+        const mediaBox = document.createElement("div");
+
+        mediaBox.className =
+            "post-media" + (mediaItems.length === 1 ? " single" : "");
+
+        mediaItems.forEach(item => {
+            if (!item.signedUrl) return;
+
+            let mediaElement;
+
+            if ((item.mime_type || "").startsWith("video/")) {
+                mediaElement = document.createElement("video");
+
+                mediaElement.controls = true;
+                mediaElement.preload = "metadata";
+                mediaElement.playsInline = true;
+            } else {
+                mediaElement = document.createElement("img");
+
+                mediaElement.loading = "lazy";
+                mediaElement.alt = "Post image";
+            }
+
+            mediaElement.src = item.signedUrl;
+            mediaBox.appendChild(mediaElement);
+        });
+
+        if (mediaBox.children.length) {
+            card.appendChild(mediaBox);
+        } else {
+            addText(
+                card,
+                "div",
+                "Media is currently unavailable.",
+                "post-media-error"
+            );
+        }
+    }
+
+
+    /* ENGAGEMENT COUNTS */
+
+    const engagement = document.createElement("div");
+    engagement.className = "post-engagement";
+
+    const likeCount = addText(
+        engagement,
+        "span",
+        state.likes + (state.likes === 1 ? " like" : " likes")
+    );
+
+    const commentCount = addText(
+        engagement,
+        "span",
+        state.comments + (state.comments === 1 ? " comment" : " comments"),
+        "comment-count"
+    );
+
+    addText(
+        engagement,
+        "span",
+        state.reposts + (state.reposts === 1 ? " repost" : " reposts")
+    );
+
+    card.appendChild(engagement);
+
+
+    /* ACTION BUTTONS */
+
+    const actionRow = document.createElement("div");
+    actionRow.className = "post-action-row";
+
+    const likeButton = makeActionButton(
+        state.liked ? "fa-solid fa-heart" : "fa-regular fa-heart",
+        "Like",
+        state.likes,
+        state.liked,
+        "like"
+    );
+
+    likeButton.addEventListener("click", async () => {
+        await togglePostLike(post.id, likeButton);
+
+        state.likes = Number(likeButton.dataset.count || 0);
+        state.liked = likeButton.classList.contains("active");
+
+        likeCount.textContent =
+            state.likes + (state.likes === 1 ? " like" : " likes");
+    });
+
+    const commentButton = makeActionButton(
+        "fa-regular fa-comment",
+        "Comment",
+        0,
+        false,
+        "comment"
+    );
+
+    const repostButton = makeActionButton(
+        "fa-solid fa-retweet",
+        "Repost",
+        state.reposts,
+        state.reposted,
+        "repost"
+    );
+
+    repostButton.addEventListener("click", async () => {
+        await togglePostRepost(post.id, repostButton);
+
+        state.reposts = Number(repostButton.dataset.count || 0);
+        state.reposted = repostButton.classList.contains("active");
+
+        const repostCount = engagement.children[2];
+
+        repostCount.textContent =
+            state.reposts + (state.reposts === 1 ? " repost" : " reposts");
+    });
+
+    const shareButton = makeActionButton(
+        "fa-solid fa-share",
+        "Share",
+        0,
+        false,
+        "share"
+    );
+
+    shareButton.addEventListener("click", () => {
+        sharePost(post.id);
+    });
+
+    const saveButton = makeActionButton(
+        state.saved ? "fa-solid fa-bookmark" : "fa-regular fa-bookmark",
+        state.saved ? "Saved" : "Save",
+        0,
+        state.saved,
+        "save"
+    );
+
+    saveButton.addEventListener("click", async () => {
+        await togglePostSave(post.id, saveButton);
+
+        state.saved = saveButton.classList.contains("active");
+    });
+
+    commentButton.addEventListener("click", () => {
+        commentsPanel.classList.toggle("open");
+
+        if (commentsPanel.classList.contains("open")) {
+            loadComments(post.id, commentList);
+        }
+    });
+
+    actionRow.append(
+        likeButton,
+        commentButton,
+        repostButton,
+        shareButton,
+        saveButton
+    );
+
+    card.appendChild(actionRow);
+
+
+    /* COMMENTS PANEL */
+
+    const commentsPanel = document.createElement("div");
+    commentsPanel.className = "post-comments";
+
+    const commentForm = document.createElement("form");
+    commentForm.className = "comment-form";
+
+    const commentInput = document.createElement("input");
+
+    commentInput.type = "text";
+    commentInput.className = "comment-input";
+    commentInput.placeholder = "Write a comment...";
+    commentInput.maxLength = 5000;
+    commentInput.autocomplete = "off";
+
+    const commentSubmit = document.createElement("button");
+
+    commentSubmit.type = "submit";
+    commentSubmit.className = "comment-submit";
+    commentSubmit.setAttribute("aria-label", "Send comment");
+    commentSubmit.innerHTML = '<i class="fa-solid fa-paper-plane"></i>';
+
+    commentForm.append(commentInput, commentSubmit);
+
+    const commentList = document.createElement("div");
+    commentList.className = "comment-list";
+
+    commentForm.addEventListener("submit", event => {
+        event.preventDefault();
+
+        submitComment(
+            post.id,
+            commentInput,
+            commentList,
+            commentSubmit
+        );
+    });
+
+    commentsPanel.append(commentForm, commentList);
+    card.appendChild(commentsPanel);
+
+
+    /* POST FOOTER */
+
+    const footer = document.createElement("div");
+    footer.className = "post-footer";
+    footer.textContent = "Public post";
+
+    card.appendChild(footer);
+
+    return card;
+}
+
+
+
+/* =========================================
+   CONNECTED DASHBOARD MODULES
+========================================= */
+function setOverviewValue(id, value, isError = false) {
+    const node = $(id);
+    if (!node) return;
+    node.textContent = value;
+    if (isError) node.dataset.state = "error";
+    else delete node.dataset.state;
+}
+function renderModuleEmpty(containerId, message, isError = false) {
+    const root = $(containerId);
+    if (!root) return;
+    const node = document.createElement("div");
+    node.className = "module-empty" + (isError ? " module-error" : "");
+    node.textContent = message;
+    root.replaceChildren(node);
+}
+function renderModuleRows(containerId, rows, emptyMessage, icon, hrefFor) {
+    const root = $(containerId);
+    if (!root) return;
+    root.replaceChildren();
+    if (!rows.length) {
+        renderModuleEmpty(containerId, emptyMessage);
+        return;
+    }
+    rows.forEach(row => {
+        const item = document.createElement("div");
+        item.className = "module-row";
+        const glyph = document.createElement("span");
+        glyph.className = "module-row-icon";
+        glyph.innerHTML = `<i class="fa-solid ${icon}"></i>`;
+        const copy = document.createElement("div");
+        copy.className = "module-row-copy";
+        const title = document.createElement("strong");
+        title.textContent = row.title || "GHANA CONNECT";
+        const detail = document.createElement("small");
+        detail.textContent = row.detail || "";
+        copy.append(title, detail);
+        item.append(glyph, copy);
+        const href = hrefFor ? hrefFor(row) : null;
+        if (href) {
+            const link = document.createElement("a");
+            link.href = href;
+            link.textContent = "Open";
+            item.appendChild(link);
+        }
+        root.appendChild(item);
+    });
+}
+async function loadDashboardOverview() {
+    const tasks = [
+        async () => {
+            const { count, error } = await supabaseClient.from("posts")
+                .select("id", { count: "exact", head: true })
+                .eq("user_id", currentUser.id).eq("status", "published");
+            if (error) throw error;
+            setOverviewValue("statPosts", count ?? 0);
+        },
+        async () => {
+            const { data, error } = await supabaseClient.from("community_members")
+                .select("community_id,role,status")
+                .eq("user_id", currentUser.id).eq("status", "active");
+            if (error) throw error;
+            const ids = [...new Set((data || []).map(item => item.community_id).filter(Boolean))];
+            setOverviewValue("statCommunities", ids.length);
+            if (!ids.length) {
+                renderModuleRows("communityPreview", [], "You have not joined a community yet. Discover a space that matches your interests.", "fa-people-group");
+                return;
+            }
+            // communities stores category_id, not a category text column.
+            const { data: communities, error: communityError } = await supabaseClient.from("communities")
+                .select("id,name,description,category_id,visibility,status")
+                .in("id", ids).eq("status", "active").limit(4);
+            if (communityError) throw communityError;
+
+            // Resolve category labels separately so this remains compatible
+            // without relying on an assumed PostgREST relationship name.
+            const categoryIds = [...new Set((communities || []).map(item => item.category_id).filter(Boolean))];
+            let categoryNames = {};
+            if (categoryIds.length) {
+                const { data: categoryRows, error: categoryError } = await supabaseClient
+                    .from("community_categories")
+                    .select("id,name")
+                    .in("id", categoryIds);
+                if (categoryError) console.warn("Community category labels unavailable:", categoryError);
+                else categoryNames = Object.fromEntries((categoryRows || []).map(row => [row.id, row.name]));
+            }
+            const rows = (communities || []).map(item => ({
+                id: item.id, title: item.name,
+                detail: [categoryNames[item.category_id], item.visibility].filter(Boolean).join(" · ") || "Community"
+            }));
+            renderModuleRows("communityPreview", rows, "No active community memberships were returned.", "fa-people-group",
+                row => "communities.html?community=" + encodeURIComponent(row.id));
+        },
+        async () => {
+            const { data, error } = await supabaseClient.from("notifications")
+                .select("id,title,message,notification_type,is_read,created_at,action_url")
+                .eq("recipient_id", currentUser.id)
+                .order("created_at", { ascending: false }).limit(30);
+            if (error) throw error;
+            const rows = data || [];
+            setOverviewValue("statNotifications", rows.filter(row => !row.is_read).length);
+            renderModuleRows("notificationPreview", rows.slice(0, 3).map(row => ({
+                id: row.id, title: row.title || "New notification",
+                detail: row.message || (row.created_at ? new Date(row.created_at).toLocaleString() : "")
+            })), "You are all caught up. New platform updates will appear here.", "fa-bell",
+            row => rows.find(item => item.id === row.id)?.action_url || "notifications.html");
+        },
+        async () => {
+            const { data, error } = await supabaseClient.rpc("get_unread_message_count");
+            if (error) throw error;
+            setOverviewValue("statMessages", Number(data) || 0);
+        },
+        async () => {
+            const { data, error } = await supabaseClient.from("events")
+                .select("id,title,category,city,region,starts_at,status")
+                .eq("status", "published").gte("starts_at", new Date().toISOString())
+                .order("starts_at", { ascending: true }).limit(3);
+            if (error) throw error;
+            const rows = (data || []).map(event => ({
+                id: event.id, title: event.title,
+                detail: [event.category, [event.city, event.region].filter(Boolean).join(", "),
+                    event.starts_at ? new Date(event.starts_at).toLocaleDateString() : ""].filter(Boolean).join(" · ")
+            }));
+            renderModuleRows("eventPreview", rows, "No upcoming published events were found. Visit Events to explore listings.", "fa-calendar-days",
+                row => "events.html?event=" + encodeURIComponent(row.id));
+        }
+    ];
+
+    const targets = [
+        ["statPosts", "Your post count is unavailable."],
+        ["communityPreview", "Communities could not be loaded. Check community_members, communities and RLS."],
+        ["notificationPreview", "Notifications could not be loaded. Check the notifications table and recipient RLS."],
+        ["statMessages", "Unread message count is unavailable. Check get_unread_message_count."],
+        ["eventPreview", "Upcoming events could not be loaded. Check events access and RLS."]
+    ];
+
+    await Promise.all(tasks.map(async (task, index) => {
+        try { await task(); }
+        catch (error) {
+            console.warn("Dashboard module unavailable:", error);
+            const [target, message] = targets[index];
+            if (target.startsWith("stat")) setOverviewValue(target, "—", true);
+            else renderModuleEmpty(target, message, true);
+        }
+    }));
+}
+function setupDashboardRealtime() {
+    if (!supabaseClient || !currentUser) return;
+    if (dashboardRealtimeChannel) supabaseClient.removeChannel(dashboardRealtimeChannel);
+    dashboardRealtimeChannel = supabaseClient.channel("ghana-connect-dashboard-" + currentUser.id)
+        .on("postgres_changes", {
+            event: "*", schema: "public", table: "notifications",
+            filter: "recipient_id=eq." + currentUser.id
+        }, () => loadDashboardOverview().catch(error => console.warn("Dashboard refresh:", error)))
+        .on("postgres_changes", {
+            event: "INSERT", schema: "public", table: "posts"
+        }, () => {
+            loadDashboardOverview().catch(error => console.warn(error));
+            // The public feed contains posts from every member, so listen for
+            // inserts without a user_id filter and refresh the visible feed.
+            loadFeed().catch(error => console.warn("Feed realtime refresh:", error));
+        })
+        .subscribe(status => {
+            if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") console.warn("Dashboard realtime:", status);
+        });
+}
+function setupFeedFilters() {
+    const root = $("feedFilters");
+    if (!root) return;
+    root.addEventListener("click", event => {
+        const button = event.target.closest("[data-feed]");
+        if (!button) return;
+        activeFeed = button.dataset.feed === "mine" ? "mine" : "public";
+        root.querySelectorAll("[data-feed]").forEach(item => {
+            const active = item === button;
+            item.classList.toggle("active", active);
+            item.setAttribute("aria-pressed", String(active));
+        });
+        const description = document.querySelector(".feed-area .section-heading p");
+        if (description) description.textContent = activeFeed === "mine"
+            ? "Posts you have published." : "Public posts shared by members.";
+        loadFeed().catch(error => showMessage(error.message || "Could not load this feed.", true));
+    });
+}
+function setupActiveDashboardNavigation() {
+    const current = (window.location.pathname.split("/").pop() || "dashboard.html").toLowerCase();
+    document.querySelectorAll(".sidebar-link").forEach(link => {
+        const href = (link.getAttribute("href") || "").split("?")[0].toLowerCase();
+        const active = href === current;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+    });
+}
+
+
+/* =========================================
+   LOAD REAL PUBLIC FEED
+========================================= */
+
+async function loadFeed() {
+    const feed = $("feedList");
+
+    feed.replaceChildren();
+
+    const loading = document.createElement("div");
+    loading.className = "feed-loading";
+    loading.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Loading ' + (activeFeed === "mine" ? "your posts..." : "public posts...");
+
+    feed.appendChild(loading);
+
+    let postQuery = supabaseClient.from("posts")
+        .select(`id,user_id,content,visibility,status,created_at`)
+        .eq("status", "published")
+        .order("created_at", { ascending: false })
+        .limit(25);
+
+    if (activeFeed === "mine") postQuery = postQuery.eq("user_id", currentUser.id);
+    else postQuery = postQuery.eq("visibility", "public");
+
+    const { data: posts, error } = await postQuery;
+
+    if (error) throw error;
+
+    feed.replaceChildren();
+
+    if (!posts || posts.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "feed-empty";
+
+        const icon = document.createElement("div");
+        icon.className = "feed-empty-icon";
+        icon.innerHTML = '<i class="fa-solid fa-earth-africa"></i>';
+
+        empty.appendChild(icon);
+
+        addText(empty, "h3", "Your community starts here.");
+
+        addText(
+            empty,
+            "p",
+            activeFeed === "mine"
+                ? "You have not published any posts yet. Share your first update with the community."
+                : "There are no public posts to show right now. Be one of the first members to share something with the community."
+        );
+
+        const link = document.createElement("a");
+
+        link.href = "create.html";
+        link.className = "button-primary";
+        link.innerHTML = '<i class="fa-solid fa-pen"></i> Create a post';
+
+        empty.appendChild(link);
+        feed.appendChild(empty);
+
+        return;
+    }
+
+    const postIds = posts.map(post => post.id);
+    const userIds = posts.map(post => post.user_id);
+
+    const [authors, media, interactions] = await Promise.all([
+        loadAuthors(userIds),
+        loadPostMedia(postIds),
+        loadPostInteractions(postIds)
+    ]);
+
+    posts.forEach(post => {
+        const card = createPostCard(
+            post,
+            authors[post.user_id],
+            media[post.id] || [],
+            interactions[post.id] || {}
+        );
+
+        feed.appendChild(card);
+    });
+}
+
+
+/* =========================================
+   SEARCH PEOPLE AND POSTS
+========================================= */
+
+function showSearchEmpty(container, message) {
+    const empty = document.createElement("div");
+
+    empty.className = "search-empty";
+    empty.textContent = message;
+
+    container.appendChild(empty);
+}
+
+async function searchPeople(query) {
+    const container = $("peopleResults");
+    container.replaceChildren();
+
+    // Query each known public_profiles column independently. This avoids
+    // fragile PostgREST .or() filter-string parsing for user-entered text.
+    const pattern = "%" + query.replace(/[\\%_]/g, "\\$&") + "%";
+    const fields = ["display_name", "country", "country_name"];
+    const responses = await Promise.all(fields.map(field =>
+        supabaseClient.from("public_profiles")
+            .select("user_id,display_name,country,country_name,discoverable")
+            .eq("discoverable", true)
+            .ilike(field, pattern)
+            .limit(15)
+    ));
+    const failed = responses.find(response => response.error);
+    if (failed) throw failed.error;
+
+    const unique = new Map();
+    responses.forEach(response => (response.data || []).forEach(person => {
+        if (person.user_id && !unique.has(person.user_id)) unique.set(person.user_id, person);
+    }));
+    const data = [...unique.values()].slice(0, 15);
+
+    if (!data.length) {
+        showSearchEmpty(container, "No discoverable members matched your search.");
+        return;
+    }
+
+    data.forEach(person => {
+        const link = document.createElement("a");
+        link.className = "search-person";
+        link.href = "discover.html?q=" + encodeURIComponent(query);
+        const avatar = document.createElement("div");
+        avatar.className = "avatar";
+        avatar.textContent = initials(person.display_name || "Member");
+        link.appendChild(avatar);
+        const details = document.createElement("div");
+        addText(details, "strong", person.display_name || "GHANA CONNECT member");
+        addText(details, "small", [person.country_name || person.country || "Location not provided", "Discoverable member"].join(" · "));
+        link.appendChild(details);
+        container.appendChild(link);
+    });
+}
+
+async function searchPosts(query) {
+    const container = $("postResults");
+
+    container.replaceChildren();
+
+    const { data, error } = await supabaseClient
+        .from("posts")
+        .select(`
+            id,
+            user_id,
+            content,
+            visibility,
+            status,
+            created_at
+        `)
+        .eq("status", "published")
+        .eq("visibility", "public")
+        .ilike("content", "%" + query + "%")
+        .order("created_at", { ascending: false })
+        .limit(15);
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+        showSearchEmpty(
+            container,
+            "No public posts matched your search."
+        );
+
+        return;
+    }
+
+    const authors = await loadAuthors(
+        data.map(post => post.user_id)
+    );
+
+    data.forEach(post => {
+        const link = document.createElement("a");
+
+        link.className = "search-post-link";
+        link.href = "dashboard.html#post-" + post.id;
+
+        addText(
+            link,
+            "strong",
+            getDisplayName(authors[post.user_id]) +
+            " · " +
+            formatDate(post.created_at)
+        );
+
+        const excerpt = (post.content || "").trim();
+
+        addText(
+            link,
+            "p",
+            excerpt.length > 230
+                ? excerpt.slice(0, 230) + "..."
+                : excerpt
+        );
+
+        addText(link, "small", "Public post");
+
+        container.appendChild(link);
+    });
+}
+
+async function runSearch(rawQuery) {
+    const query = safeSearchTerm(rawQuery);
+    if (!query) {
+        $("searchPanel").classList.add("show");
+        $("searchSubtitle").textContent = "Enter a name, location or keyword to search.";
+        $("peopleResults").replaceChildren();
+        $("postResults").replaceChildren();
+        return;
+    }
+    if (searchInProgress) return;
+
+    searchInProgress = true;
+    $("searchPanel").classList.add("show");
+    $("searchSubtitle").textContent = 'Searching for "' + query + '"...';
+    $("peopleResults").replaceChildren();
+    $("postResults").replaceChildren();
+    showSearchEmpty($("peopleResults"), "Searching...");
+    showSearchEmpty($("postResults"), "Searching...");
+    $("searchPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+
+    try {
+        const results = await Promise.allSettled([searchPeople(query), searchPosts(query)]);
+        const labels = ["People", "Posts"];
+        results.forEach((result, index) => {
+            if (result.status === "rejected") {
+                console.error(labels[index] + " search failed:", result.reason);
+                const target = index === 0 ? $("peopleResults") : $("postResults");
+                target.replaceChildren();
+                showSearchEmpty(target, labels[index] + " search is unavailable: " + (result.reason?.message || "Database query failed."));
+            }
+        });
+        const failedCount = results.filter(result => result.status === "rejected").length;
+        $("searchSubtitle").textContent = failedCount === 0
+            ? 'Results for "' + query + '"'
+            : failedCount === 2 ? "Search could not be completed. Check the database error in the browser console."
+            : 'Some results for "' + query + '" are unavailable.';
+    } finally {
+        searchInProgress = false;
+    }
+}
+
+function closeSearch() {
+    $("searchPanel").classList.remove("show");
+
+    $("desktopSearch").value = "";
+    $("mobileSearch").value = "";
+}
+
+
+/* =========================================
+   SEARCH EVENTS
+========================================= */
+
+$("desktopSearchForm").addEventListener("submit", event => {
+    event.preventDefault();
+    runSearch($("desktopSearch").value);
+});
+
+$("mobileSearchForm").addEventListener("submit", event => {
+    event.preventDefault();
+    runSearch($("mobileSearch").value);
+});
+
+$("closeSearch").addEventListener("click", closeSearch);
+
+
+/* =========================================
+   MOBILE SIDEBAR
+========================================= */
+
+const sidebar = $("sidebar");
+const sidebarOverlay = $("sidebarOverlay");
+
+$("menuButton").addEventListener("click", () => {
+    sidebar.classList.add("open");
+    sidebarOverlay.classList.add("show");
+});
+
+function closeSidebar() {
+    sidebar.classList.remove("open");
+    sidebarOverlay.classList.remove("show");
+}
+
+sidebarOverlay.addEventListener("click", closeSidebar);
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeSidebar();
+        closeSearch();
+    }
+});
+
+document.querySelectorAll(".sidebar-link").forEach(link => {
+    link.addEventListener("click", closeSidebar);
+});
+
+
+/* =========================================
+   CREATE POST NAVIGATION
+========================================= */
+
+$("openComposer").addEventListener("click", () => {
+    window.location.href = "create.html";
+});
+
+
+/* =========================================
+   REFRESH FEED
+========================================= */
+
+$("refreshFeed").addEventListener("click", async () => {
+    const button = $("refreshFeed");
+
+    button.disabled = true;
+
+    try {
+        await loadFeed();
+        showMessage("Your feed has been refreshed.");
+
+    } catch (error) {
+        console.error("Feed refresh error:", error);
+
+        showMessage(
+            error.message || "Could not refresh the feed.",
+            true
+        );
+
+    } finally {
+        button.disabled = false;
+    }
+});
+
+
+/* =========================================
+   LOG OUT
+========================================= */
+
+$("logoutButton").addEventListener("click", async () => {
+    const button = $("logoutButton");
+
+    button.disabled = true;
+
+    try {
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) throw error;
+
+        window.location.replace("login.html");
+
+    } catch (error) {
+        console.error("Logout error:", error);
+
+        showMessage(
+            "We could not log you out. Please try again.",
+            true
+        );
+
+        button.disabled = false;
+    }
+});
+
+
+/* =========================================
+   FOOTER YEAR
+========================================= */
+
+$("currentYear").textContent = new Date().getFullYear();
+
+
+/* =========================================
+   START DASHBOARD
+========================================= */
+
+async function startDashboard() {
+    try {
+        if (!window.supabase?.createClient) {
+            throw new Error(
+                "Supabase did not load. Check your internet connection and refresh."
+            );
+        }
+
+        supabaseClient =
+            window.ghanaConnectSupabase ||
+            window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Share the same Auth/session client with dashboard helpers.
+        window.ghanaConnectSupabase = supabaseClient;
+
+        const accountReady = await loadAccount();
+
+        if (!accountReady) return;
+
+        const initialLoads = await Promise.allSettled([loadFeed(), loadDashboardOverview(), loadDashboardMembership()]);
+        if (initialLoads[0].status === "rejected") {
+            console.error("Feed initialization:", initialLoads[0].reason);
+            showMessage(initialLoads[0].reason?.message || "Your feed could not be loaded.", true);
+        }
+        setupFeedFilters();
+        setupDashboardRealtime();
+        setupActiveDashboardNavigation();
+
+        hideLoading();
+
+    } catch (error) {
+        console.error("Dashboard error:", error);
+
+        hideLoading();
+
+        showMessage(
+            error.message || "Something went wrong while loading your dashboard.",
+            true
+        );
+    }
+}
+
+
+/* =========================================
+   AUTH SESSION EVENTS
+========================================= */
+
+async function setupAuthListener() {
+    if (!supabaseClient) return;
+
+    supabaseClient.auth.onAuthStateChange(event => {
+        if (event === "SIGNED_OUT") {
+            window.location.replace("login.html");
+        }
+    });
+}
+
+
+/* =========================================
+   INITIALIZE
+========================================= */
+
+(async function initialize() {
+    await startDashboard();
+    await setupAuthListener();
+})();  
+
+</script>
+</body>
+</html>

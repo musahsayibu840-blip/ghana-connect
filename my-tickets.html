@@ -1,0 +1,1815 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="assets/js/platform-theme.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="View your confirmed GHANA CONNECT event tickets, refresh secure QR codes and check entry status.">
+
+<title>GHANA CONNECT | My Tickets</title>
+
+<link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+:root {
+    --bg:#08090b;
+    --panel:#111419;
+    --panel-light:#191d23;
+    --border:rgba(255,255,255,.09);
+    --text:#f5f5f2;
+    --muted:#9a9da5;
+    --gold:#f5c76b;
+    --gold-light:#ffe6a3;
+    --green:#48b879;
+    --red:#d94b4b;
+    --sidebar-width:258px;
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"DM Sans",sans-serif;
+}
+
+button,a {
+    font:inherit;
+    -webkit-tap-highlight-color:transparent;
+}
+
+a {
+    color:inherit;
+    text-decoration:none;
+}
+
+button {
+    color:inherit;
+    cursor:pointer;
+}
+
+button:disabled {
+    opacity:.55;
+    cursor:not-allowed;
+}
+
+.ghana-stripe {
+    position:fixed;
+    z-index:1001;
+    top:0;
+    left:0;
+    width:100%;
+    height:4px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+}
+
+.ghana-stripe span:nth-child(1) {background:#ce3434;}
+.ghana-stripe span:nth-child(2) {background:#e8b83f;}
+.ghana-stripe span:nth-child(3) {background:#299b5a;}
+
+/* SIDEBAR */
+
+.sidebar {
+    position:fixed;
+    z-index:100;
+    top:4px;
+    bottom:0;
+    left:0;
+    width:var(--sidebar-width);
+    display:flex;
+    flex-direction:column;
+    padding:24px 17px 18px;
+    overflow-y:auto;
+    background:#0b0d10;
+    border-right:1px solid var(--border);
+    transition:transform .25s ease;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:5px 8px 25px;
+    border-bottom:1px solid var(--border);
+}
+
+.brand-logo {
+    width:45px;
+    height:45px;
+    flex:0 0 45px;
+    object-fit:cover;
+    border-radius:13px;
+}
+
+.brand-name {
+    color:var(--gold);
+    font-family:"Playfair Display",serif;
+    font-size:18px;
+    font-weight:800;
+}
+
+.brand-tagline {
+    margin-top:3px;
+    color:var(--muted);
+    font-size:9px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.nav-label {
+    padding:23px 11px 9px;
+    color:#737782;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+}
+
+.sidebar-nav {
+    display:grid;
+    gap:5px;
+    list-style:none;
+}
+
+.sidebar-link {
+    min-height:45px;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:0 12px;
+    border:1px solid transparent;
+    border-radius:11px;
+    color:#b8bbc2;
+    font-size:13px;
+    font-weight:600;
+    transition:.2s;
+}
+
+.sidebar-link i {
+    width:19px;
+    color:#9296a0;
+    text-align:center;
+}
+
+.sidebar-link:hover {
+    background:var(--panel-light);
+    color:var(--text);
+}
+
+.sidebar-link.active {
+    background:rgba(245,199,107,.10);
+    border-color:rgba(245,199,107,.17);
+    color:var(--gold-light);
+}
+
+.sidebar-link.active i {
+    color:var(--gold);
+}
+
+.sidebar-spacer {
+    flex:1;
+    min-height:25px;
+}
+
+.sidebar-user {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:20px;
+    padding:13px 8px 2px;
+    border-top:1px solid var(--border);
+}
+
+.avatar {
+    width:40px;
+    height:40px;
+    flex:0 0 40px;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    border-radius:50%;
+    background:linear-gradient(135deg,#5b4520,#c59a48);
+    color:#17120a;
+    font-size:13px;
+    font-weight:800;
+}
+
+.sidebar-user-name {
+    max-width:140px;
+    overflow:hidden;
+    color:#eee;
+    font-size:12px;
+    font-weight:700;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.sidebar-user-plan {
+    margin-top:3px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+.logout-button {
+    width:34px;
+    height:34px;
+    margin-left:auto;
+    border:0;
+    border-radius:9px;
+    background:transparent;
+    color:#999da6;
+}
+
+.logout-button:hover {
+    background:rgba(217,75,75,.12);
+    color:#ff7777;
+}
+
+/* MAIN */
+
+.main-area {
+    min-height:100vh;
+    margin-left:var(--sidebar-width);
+}
+
+.topbar {
+    position:sticky;
+    z-index:80;
+    top:4px;
+    min-height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    padding:12px 30px;
+    border-bottom:1px solid var(--border);
+    background:rgba(8,9,11,.93);
+    backdrop-filter:blur(18px);
+}
+
+.topbar-left {
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.menu-button {
+    width:39px;
+    height:39px;
+    display:none;
+    place-items:center;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--panel);
+}
+
+.page-kicker {
+    color:var(--gold);
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1.7px;
+}
+
+.page-title {
+    margin-top:3px;
+    font-family:"Playfair Display",serif;
+    font-size:22px;
+}
+
+.topbar-right {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.topbar-link {
+    width:39px;
+    height:39px;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--border);
+    border-radius:11px;
+    background:var(--panel);
+    color:#c7c9ce;
+}
+
+.topbar-link:hover {
+    color:var(--gold);
+    border-color:rgba(245,199,107,.35);
+}
+
+.content {
+    width:min(1200px,100%);
+    margin:0 auto;
+    padding:30px;
+}
+
+/* INTRO */
+
+.intro {
+    margin-bottom:25px;
+}
+
+.intro-label {
+    color:var(--gold);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.7px;
+    text-transform:uppercase;
+}
+
+.intro h2 {
+    margin-top:9px;
+    font-family:"Playfair Display",serif;
+    font-size:clamp(27px,3vw,36px);
+}
+
+.intro p {
+    max-width:680px;
+    margin-top:9px;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.8;
+}
+
+/* SUMMARY */
+
+.summary-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:13px;
+    margin-bottom:27px;
+}
+
+.summary-card {
+    padding:18px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:var(--panel);
+}
+
+.summary-card i {
+    color:var(--gold);
+    font-size:17px;
+}
+
+.summary-number {
+    margin-top:13px;
+    font-family:"Playfair Display",serif;
+    font-size:29px;
+    font-weight:800;
+}
+
+.summary-label {
+    margin-top:4px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+/* TABS */
+
+.section-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:15px;
+}
+
+.section-heading h3 {
+    font-family:"Playfair Display",serif;
+    font-size:21px;
+}
+
+.section-heading p {
+    margin-top:5px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+.toolbar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.ticket-tabs {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.ticket-tab {
+    min-height:38px;
+    padding:0 14px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--panel);
+    color:#afb2ba;
+    font-size:10px;
+    font-weight:700;
+}
+
+.ticket-tab.active {
+    border-color:rgba(245,199,107,.4);
+    background:rgba(245,199,107,.10);
+    color:var(--gold-light);
+}
+
+.refresh-button,
+.secondary-button {
+    min-height:39px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:0 14px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--panel);
+    color:#e0e0e0;
+    font-size:10px;
+    font-weight:800;
+}
+
+.refresh-button:hover,
+.secondary-button:hover {
+    border-color:var(--gold);
+    color:var(--gold);
+}
+
+/* TICKETS */
+
+.tickets-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:15px;
+}
+
+.ticket-card {
+    min-width:0;
+    overflow:hidden;
+    border:1px solid var(--border);
+    border-radius:16px;
+    background:var(--panel);
+}
+
+.ticket-top {
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+    padding:17px;
+    border-bottom:1px solid var(--border);
+    background:
+        radial-gradient(circle at 90% 0,rgba(245,199,107,.09),transparent 45%),
+        #111419;
+}
+
+.ticket-event-title {
+    font-family:"Playfair Display",serif;
+    font-size:17px;
+    line-height:1.4;
+    overflow-wrap:anywhere;
+}
+
+.ticket-event-category {
+    margin-top:7px;
+    color:var(--muted);
+    font-size:9px;
+}
+
+.status {
+    flex-shrink:0;
+    padding:6px 9px;
+    border-radius:7px;
+    font-size:8px;
+    font-weight:800;
+    text-transform:uppercase;
+}
+
+.status.active {
+    background:rgba(72,184,121,.12);
+    color:#70d99a;
+}
+
+.status.redeemed {
+    background:rgba(245,199,107,.12);
+    color:var(--gold-light);
+}
+
+.status.cancelled,
+.status.refunded {
+    background:rgba(217,75,75,.12);
+    color:#ff8888;
+}
+
+.ticket-body {
+    padding:17px;
+}
+
+.ticket-details {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.detail-label {
+    color:var(--muted);
+    font-size:9px;
+}
+
+.detail-value {
+    margin-top:5px;
+    color:#eee;
+    font-size:11px;
+    font-weight:700;
+    overflow-wrap:anywhere;
+}
+
+.ticket-divider {
+    height:1px;
+    margin:16px 0;
+    border-top:1px dashed rgba(255,255,255,.17);
+}
+
+.ticket-location {
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    margin-top:15px;
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.7;
+}
+
+.ticket-location i {
+    margin-top:2px;
+    color:var(--gold);
+}
+
+.ticket-qr-area {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:9px;
+    padding:17px 10px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:#0b0d10;
+}
+
+.qr-code {
+    min-width:170px;
+    min-height:170px;
+    display:grid;
+    place-items:center;
+    padding:9px;
+    border-radius:8px;
+    background:#fff;
+}
+
+.qr-code img,
+.qr-code canvas {
+    display:block;
+    max-width:100%;
+}
+
+.qr-caption {
+    color:#aaaeb7;
+    font-size:9px;
+    text-align:center;
+}
+
+.ticket-code {
+    color:var(--gold-light);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1px;
+    text-align:center;
+    overflow-wrap:anywhere;
+}
+
+.ticket-footer {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:13px 17px;
+    border-top:1px solid var(--border);
+}
+
+.ticket-footer small {
+    color:var(--muted);
+    font-size:9px;
+}
+
+.print-button {
+    min-height:34px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding:0 12px;
+    border:1px solid rgba(245,199,107,.25);
+    border-radius:8px;
+    background:rgba(245,199,107,.08);
+    color:var(--gold-light);
+    font-size:9px;
+    font-weight:800;
+}
+
+/* EMPTY AND LOADING */
+
+.empty-state {
+    grid-column:1/-1;
+    padding:65px 20px;
+    border:1px dashed rgba(245,199,107,.2);
+    border-radius:15px;
+    background:rgba(245,199,107,.025);
+    text-align:center;
+}
+
+.empty-state i {
+    color:var(--gold);
+    font-size:34px;
+}
+
+.empty-state h3 {
+    margin-top:14px;
+    font-family:"Playfair Display",serif;
+    font-size:20px;
+}
+
+.empty-state p {
+    max-width:400px;
+    margin:9px auto 17px;
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.8;
+}
+
+.primary-button {
+    min-height:41px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:0 16px;
+    border:1px solid var(--gold);
+    border-radius:9px;
+    background:var(--gold);
+    color:#17120a;
+    font-size:10px;
+    font-weight:800;
+}
+
+.page-message {
+    position:fixed;
+    z-index:3000;
+    right:22px;
+    bottom:22px;
+    max-width:min(430px,calc(100% - 30px));
+    padding:14px 17px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    background:#191d23;
+    color:#eee;
+    font-size:11px;
+    line-height:1.6;
+    box-shadow:0 12px 35px rgba(0,0,0,.4);
+}
+
+.page-message.error {
+    border-color:rgba(217,75,75,.4);
+    color:#ff9999;
+}
+
+.page-message.success {
+    border-color:rgba(72,184,121,.4);
+    color:#82e2a7;
+}
+
+.loading-screen {
+    position:fixed;
+    z-index:5000;
+    inset:0;
+    display:grid;
+    place-items:center;
+    background:#08090b;
+}
+
+.loading-content {
+    text-align:center;
+}
+
+.loading-spinner {
+    width:37px;
+    height:37px;
+    margin:auto;
+    border:3px solid rgba(245,199,107,.15);
+    border-top-color:var(--gold);
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+}
+
+.loading-content p {
+    margin-top:14px;
+    color:var(--muted);
+    font-size:11px;
+}
+
+@keyframes spin {
+    to {transform:rotate(360deg);}
+}
+
+.overlay {
+    position:fixed;
+    z-index:90;
+    inset:4px 0 0;
+    display:none;
+    background:rgba(0,0,0,.7);
+}
+
+.overlay.show {
+    display:block;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+    .sidebar {
+        transform:translateX(-105%);
+    }
+
+    .sidebar.open {
+        transform:translateX(0);
+    }
+
+    .main-area {
+        margin-left:0;
+    }
+
+    .menu-button {
+        display:grid;
+    }
+}
+
+@media(max-width:760px) {
+    .content {
+        padding:22px 16px 35px;
+    }
+
+    .tickets-grid {
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:550px) {
+    .topbar {
+        min-height:66px;
+        padding:10px 14px;
+    }
+
+    .page-title {
+        font-size:18px;
+    }
+
+    .content {
+        padding:20px 13px 30px;
+    }
+
+    .summary-grid {
+        gap:8px;
+    }
+
+    .summary-card {
+        padding:12px;
+    }
+
+    .summary-number {
+        font-size:23px;
+    }
+
+    .summary-label {
+        font-size:8px;
+    }
+
+    .ticket-details {
+        gap:12px;
+    }
+
+    .ticket-top {
+        padding:14px;
+    }
+
+    .ticket-body {
+        padding:14px;
+    }
+
+    .ticket-footer {
+        padding:12px 14px;
+    }
+}
+
+/* PRINT */
+
+@media print {
+    body {
+        background:#fff;
+        color:#111;
+    }
+
+    .sidebar,
+    .topbar,
+    .ghana-stripe,
+    .intro,
+    .summary-grid,
+    .toolbar,
+    .ticket-footer,
+    .page-message,
+    .overlay {
+        display:none !important;
+    }
+
+    .main-area {
+        margin:0;
+    }
+
+    .content {
+        width:100%;
+        padding:0;
+    }
+
+    .tickets-grid {
+        display:block;
+    }
+
+    .ticket-card {
+        break-inside:avoid;
+        margin-bottom:20px;
+        border:1px solid #bbb;
+        background:#fff;
+        color:#111;
+    }
+
+    .ticket-top {
+        background:#fff;
+    }
+
+    .ticket-event-title,
+    .detail-value {
+        color:#111;
+    }
+
+    .ticket-card:not(.print-this) {
+        display:none;
+    }
+}
+</style>
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+</head>
+
+<body>
+
+<div class="ghana-stripe" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<div class="loading-screen" id="loadingScreen">
+    <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <p>Loading your tickets...</p>
+    </div>
+</div>
+
+<div class="overlay" id="sidebarOverlay"></div>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <a href="dashboard.html" class="brand">
+        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo">
+        <div>
+            <div class="brand-name">GHANA CONNECT</div>
+            <div class="brand-tagline">Connect · Date · Belong</div>
+        </div>
+    </a>
+
+    <div class="nav-label">Your space</div>
+
+    <nav>
+        <ul class="sidebar-nav">
+            <li><a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
+            <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
+            <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i><span>Create a post</span></a></li>
+            <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i><span>Dating & matches</span></a></li>
+            <li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="nav-label">Explore Ghana</div>
+
+    <nav>
+        <ul class="sidebar-nav">
+            <li><a class="sidebar-link" href="events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
+            <li><a class="sidebar-link active" href="my-tickets.html"><i class="fa-solid fa-ticket"></i><span>My Tickets</span></a></li>
+            <li><a class="sidebar-link" href="communities.html"><i class="fa-solid fa-people-group"></i><span>Communities</span></a></li>
+            <li><a class="sidebar-link" href="live.html"><i class="fa-solid fa-tower-broadcast"></i><span>Live rooms</span></a></li>
+            <li><a class="sidebar-link" href="business.html"><i class="fa-solid fa-store"></i><span>Businesses</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="nav-label">Your account</div>
+
+    <nav>
+        <ul class="sidebar-nav">
+            <li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i><span>My profile</span></a></li>
+            <li><a class="sidebar-link" href="notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
+            <li><a class="sidebar-link" href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI assistant</span></a></li>
+            <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i><span>Premium plans</span></a></li>
+            <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+            <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i><span>Help & support</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar">G</div>
+        <div>
+            <div class="sidebar-user-name" id="sidebarUserName">Loading account...</div>
+            <div class="sidebar-user-plan" id="sidebarUserPlan">Checking membership...</div>
+        </div>
+        <button class="logout-button" id="logoutButton" type="button" aria-label="Log out">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+    </div>
+
+</aside>
+
+<!-- MAIN AREA -->
+
+<div class="main-area">
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div>
+                <div class="page-kicker">GHANA CONNECT</div>
+                <h1 class="page-title">My Tickets</h1>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <a class="topbar-link" href="events.html" title="Explore events">
+                <i class="fa-solid fa-calendar-days"></i>
+            </a>
+            <a class="topbar-link" href="dashboard.html" title="Home">
+                <i class="fa-solid fa-house"></i>
+            </a>
+            <a class="topbar-link" href="profile.html" title="My profile">
+                <i class="fa-solid fa-user"></i>
+            </a>
+        </div>
+    </header>
+
+    <main class="content">
+
+        <section class="intro">
+            <div class="intro-label">Your event collection</div>
+            <h2>Your tickets. Your experiences.</h2>
+            <p>
+                Keep your event tickets in one place. Open your ticket when you
+                arrive and let the event organiser scan its QR code.
+            </p>
+        </section>
+
+        <section class="summary-grid">
+            <div class="summary-card">
+                <i class="fa-solid fa-ticket"></i>
+                <div class="summary-number" id="totalTickets">0</div>
+                <div class="summary-label">All tickets</div>
+            </div>
+
+            <div class="summary-card">
+                <i class="fa-solid fa-circle-check"></i>
+                <div class="summary-number" id="activeTickets">0</div>
+                <div class="summary-label">Active tickets</div>
+            </div>
+
+            <div class="summary-card">
+                <i class="fa-solid fa-check-double"></i>
+                <div class="summary-number" id="redeemedTickets">0</div>
+                <div class="summary-label">Redeemed tickets</div>
+            </div>
+        </section>
+
+        <div class="section-heading">
+            <div>
+                <h3>Your tickets</h3>
+                <p>Tickets issued to your GHANA CONNECT account.</p>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <div class="ticket-tabs">
+                <button class="ticket-tab active" type="button" data-filter="all">All tickets</button>
+                <button class="ticket-tab" type="button" data-filter="active">Active</button>
+                <button class="ticket-tab" type="button" data-filter="redeemed">Redeemed</button>
+                <button class="ticket-tab" type="button" data-filter="other">Other</button>
+            </div>
+
+            <button class="refresh-button" id="refreshButton" type="button">
+                <i class="fa-solid fa-rotate"></i>
+                Refresh tickets
+            </button>
+        </div>
+
+        <section class="tickets-grid" id="ticketsGrid">
+            <div class="empty-state">
+                <i class="fa-solid fa-circle-notch fa-spin"></i>
+                <h3>Loading your tickets</h3>
+                <p>Please wait while we retrieve your tickets.</p>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<div class="page-message" id="pageMessage" hidden></div>
+
+<script>
+"use strict";
+
+/* =====================================================
+   SUPABASE CONFIGURATION
+===================================================== */
+
+const SUPABASE_URL =
+    "https://icmoskjyhldsqcyxhxui.supabase.co";
+
+const SUPABASE_ANON_KEY =
+    "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+
+let supabaseClient = null;
+let currentUser = null;
+let tickets = [];
+let activeFilter = "all";
+let toastTimer = null;
+let loadingTickets = false;
+
+/* =====================================================
+   HELPERS
+===================================================== */
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+function showMessage(message,type="normal") {
+    const element = $("pageMessage");
+
+    element.textContent = message;
+    element.className = "page-message";
+
+    if (type === "error") element.classList.add("error");
+    if (type === "success") element.classList.add("success");
+
+    element.hidden = false;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        element.hidden = true;
+    },5000);
+}
+
+function hideLoading() {
+    $("loadingScreen").style.display = "none";
+}
+
+function getEvent(ticket) {
+    let event = ticket.events || ticket.event || ticket.event_details || {};
+
+    if (Array.isArray(event)) {
+        event = event[0] || {};
+    }
+
+    return event;
+}
+
+function formatDate(value,timeZone) {
+    if (!value) return "Date unavailable";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Date unavailable";
+    }
+
+    try {
+        return new Intl.DateTimeFormat("en-GH", {
+            dateStyle:"medium",
+            timeStyle:"short",
+            timeZone:timeZone || undefined
+        }).format(date);
+    } catch {
+        return date.toLocaleString();
+    }
+}
+
+function formatLocation(event) {
+    const parts = [
+        event.venue_name,
+        event.venue_address,
+        event.city,
+        event.region,
+        event.country_name
+    ].filter(Boolean);
+
+    return parts.length ? parts.join(", ") : "Location not provided";
+}
+
+function normalStatus(value) {
+    return String(value || "unknown").toLowerCase();
+}
+
+function getTicketQrToken(ticket) {
+    const token =
+        ticket.qr_token ||
+        ticket.qrToken ||
+        ticket.qr_payload ||
+        ticket.qr_data ||
+        "";
+
+    // event-payments signs each ticket UUID with HMAC-SHA256.
+    // The scanner receives this 64-character raw token, never ticket_code.
+    return /^[a-f0-9]{64}$/i.test(String(token)) ? String(token) : null;
+}
+
+function getTicketCode(ticket) {
+    return ticket.ticket_code || ticket.code || ticket.id || "Not available";
+}
+
+function getTicketLabel(ticket) {
+    return ticket.ticket_label || ticket.label || "General Admission";
+}
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+function initials(name) {
+    const parts = String(name || "Member")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+
+    if (!parts.length) return "G";
+
+    return (
+        parts.length > 1
+            ? parts[0][0] + parts[parts.length - 1][0]
+            : parts[0].slice(0,2)
+    ).toUpperCase();
+}
+
+function updateSidebarProfile(profile) {
+    const name =
+        profile?.full_name ||
+        currentUser?.user_metadata?.full_name ||
+        currentUser?.user_metadata?.name ||
+        "Member";
+
+    $("sidebarUserName").textContent = name;
+    $("sidebarAvatar").textContent = initials(name);
+}
+
+const sidebar = $("sidebar");
+const sidebarOverlay = $("sidebarOverlay");
+
+function openSidebar() {
+    sidebar.classList.add("open");
+    sidebarOverlay.classList.add("show");
+}
+
+function closeSidebar() {
+    sidebar.classList.remove("open");
+    sidebarOverlay.classList.remove("show");
+}
+
+$("menuButton").addEventListener("click",openSidebar);
+sidebarOverlay.addEventListener("click",closeSidebar);
+
+document.querySelectorAll(".sidebar-link").forEach(link => {
+    link.addEventListener("click",closeSidebar);
+});
+
+/* =====================================================
+   LOAD AUTHENTICATED USER
+===================================================== */
+
+
+/* =====================================================
+   LIVE PLATFORM SUBSCRIPTION
+   Uses the existing GHANA CONNECT subscription API.
+   No hard-coded Premium/Free status and no community plan.
+===================================================== */
+async function loadSidebarSubscription() {
+    const label = $("sidebarUserPlan");
+    if (!label) return;
+
+    label.textContent = "Checking membership...";
+
+    try {
+        const { data, error } = await supabaseClient.functions.invoke(
+            "subscription-api",
+            { body: { action: "get-status" } }
+        );
+
+        if (error) throw error;
+
+        const subscription = data?.subscription || null;
+        const status = String(subscription?.status || "").toLowerCase();
+        const periodEnd = subscription?.current_period_end
+            ? new Date(subscription.current_period_end).getTime()
+            : 0;
+
+        const premiumActive =
+            status === "active" &&
+            Number.isFinite(periodEnd) &&
+            periodEnd > Date.now();
+
+        label.textContent = premiumActive ? "Premium member" : "Free member";
+        label.title = premiumActive
+            ? `Premium active until ${new Date(periodEnd).toLocaleDateString("en-GH")}`
+            : "Free membership";
+    } catch (error) {
+        console.error("Could not load GHANA CONNECT subscription:", error);
+        // A failed lookup must not be misreported as a confirmed Free plan.
+        label.textContent = "Membership unavailable";
+        label.title = "Could not verify your subscription. Refresh and try again.";
+    }
+}
+
+async function initializePage() {
+    try {
+        if (!window.supabase?.createClient) {
+            throw new Error("Supabase did not load. Check your internet connection.");
+        }
+
+        /*
+          Reuse the existing GHANA CONNECT client if another
+          page script has already created it.
+        */
+
+        supabaseClient =
+            window.ghanaConnectSupabase ||
+            window.supabase.createClient(
+                SUPABASE_URL,
+                SUPABASE_ANON_KEY
+            );
+
+        window.ghanaConnectSupabase = supabaseClient;
+
+        const {
+            data,
+            error
+        } = await supabaseClient.auth.getUser();
+
+        if (error) throw error;
+
+        currentUser = data?.user;
+
+        if (!currentUser) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        const {
+            data:profile,
+            error:profileError
+        } = await supabaseClient
+            .from("profiles")
+            .select("full_name,email")
+            .eq("id",currentUser.id)
+            .maybeSingle();
+
+        if (profileError) throw profileError;
+
+        updateSidebarProfile(profile);
+
+        // Read the actual platform-wide membership from Supabase.
+        await loadSidebarSubscription();
+        await loadTickets();
+
+    } catch (error) {
+        console.error("My Tickets initialization:",error);
+
+        $("ticketsGrid").innerHTML = `
+            <div class="empty-state">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h3>Unable to load your tickets</h3>
+                <p>${escapeHTML(error.message || "Please sign in again and try again.")}</p>
+                <button class="primary-button" onclick="window.location.reload()">
+                    Try again
+                </button>
+            </div>
+        `;
+
+        showMessage(
+            error.message || "Unable to load your account.",
+            "error"
+        );
+
+    } finally {
+        hideLoading();
+    }
+}
+
+/* =====================================================
+   LOAD TICKETS THROUGH EDGE FUNCTION
+===================================================== */
+
+async function loadTickets() {
+    if (loadingTickets) return;
+
+    loadingTickets = true;
+
+    $("ticketsGrid").innerHTML = `
+        <div class="empty-state">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+            <h3>Loading your tickets</h3>
+            <p>Checking your ticket records...</p>
+        </div>
+    `;
+
+    try {
+        const {
+            data,
+            error
+        } = await supabaseClient.functions.invoke(
+            "event-payments",
+            {
+                body: {
+                    action:"my-tickets"
+                }
+            }
+        );
+
+        if (error) {
+            let message = error.message || "Unable to retrieve tickets.";
+
+            try {
+                if (error.context && typeof error.context.json === "function") {
+                    const payload = await error.context.json();
+                    if (payload?.error) message = payload.error;
+                }
+            } catch (_) {}
+
+            throw new Error(message);
+        }
+
+        if (data?.error) {
+            throw new Error(data.error);
+        }
+
+        /*
+          Accept the normal { tickets: [] } response and
+          common wrapped response formats.
+        */
+
+        const returnedTickets =
+            data?.tickets ??
+            data?.data?.tickets ??
+            data?.results ??
+            (Array.isArray(data) ? data : null);
+
+        if (!Array.isArray(returnedTickets)) {
+            console.error("Unexpected my-tickets response:",data);
+
+            throw new Error(
+                "The ticket service returned an unexpected response. Please check the Edge Function response."
+            );
+        }
+
+        tickets = returnedTickets;
+
+        updateSummary();
+        renderTickets();
+
+    } catch (error) {
+        console.error("Loading tickets:",error);
+
+        $("ticketsGrid").innerHTML = `
+            <div class="empty-state">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h3>We couldn't retrieve your tickets</h3>
+                <p>${escapeHTML(error.message || "Please try again.")}</p>
+                <button class="primary-button" onclick="loadTickets()">
+                    <i class="fa-solid fa-rotate"></i>
+                    Try again
+                </button>
+            </div>
+        `;
+
+        showMessage(
+            error.message || "Unable to retrieve tickets.",
+            "error"
+        );
+
+    } finally {
+        loadingTickets = false;
+    }
+}
+
+/* =====================================================
+   SUMMARY
+===================================================== */
+
+function updateSummary() {
+    $("totalTickets").textContent = tickets.length;
+
+    $("activeTickets").textContent =
+        tickets.filter(ticket => normalStatus(ticket.status) === "active").length;
+
+    $("redeemedTickets").textContent =
+        tickets.filter(ticket => normalStatus(ticket.status) === "redeemed").length;
+}
+
+/* =====================================================
+   FILTERS
+===================================================== */
+
+document.querySelectorAll(".ticket-tab").forEach(button => {
+    button.addEventListener("click",() => {
+        activeFilter = button.dataset.filter;
+
+        document.querySelectorAll(".ticket-tab").forEach(tab => {
+            tab.classList.toggle(
+                "active",
+                tab.dataset.filter === activeFilter
+            );
+        });
+
+        renderTickets();
+    });
+});
+
+function filterTickets() {
+    if (activeFilter === "active") {
+        return tickets.filter(ticket => normalStatus(ticket.status) === "active");
+    }
+
+    if (activeFilter === "redeemed") {
+        return tickets.filter(ticket => normalStatus(ticket.status) === "redeemed");
+    }
+
+    if (activeFilter === "other") {
+        return tickets.filter(ticket =>
+            !["active","redeemed"].includes(normalStatus(ticket.status))
+        );
+    }
+
+    return tickets;
+}
+
+/* =====================================================
+   RENDER TICKETS
+===================================================== */
+
+function renderTickets() {
+    const grid = $("ticketsGrid");
+    const visibleTickets = filterTickets();
+
+    if (!visibleTickets.length) {
+        grid.innerHTML = `
+            <div class="empty-state">
+                <i class="fa-solid fa-ticket"></i>
+                <h3>No tickets found</h3>
+                <p>
+                    ${tickets.length
+                        ? "There are no tickets in this category."
+                        : "When you successfully purchase an event ticket, it will appear here."}
+                </p>
+                <a class="primary-button" href="events.html">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    Explore events
+                </a>
+            </div>
+        `;
+
+        return;
+    }
+
+    grid.innerHTML = visibleTickets.map((ticket,index) => {
+        const event = getEvent(ticket);
+        const status = normalStatus(ticket.status);
+
+        const eventTitle =
+            event.title ||
+            ticket.event_title ||
+            "Event details unavailable";
+
+        const date = formatDate(
+            event.starts_at || ticket.event_starts_at,
+            event.timezone
+        );
+
+        const location = formatLocation(event);
+
+        const code = getTicketCode(ticket);
+        const label = getTicketLabel(ticket);
+
+        const holder =
+            ticket.holder_name ||
+            currentUser?.user_metadata?.full_name ||
+            "Ticket holder";
+
+        const ticketNumber =
+            ticket.ticket_number ?? "—";
+
+        const issuedDate = formatDate(ticket.issued_at || ticket.created_at);
+
+        const token = getTicketQrToken(ticket);
+
+        const canUseQr =
+            status === "active" &&
+            Boolean(token);
+
+        const qrId = `ticket-qr-${index}`;
+
+        return `
+            <article class="ticket-card" data-ticket-id="${escapeHTML(ticket.id || code)}">
+
+                <div class="ticket-top">
+
+                    <div>
+                        <h3 class="ticket-event-title">
+                            ${escapeHTML(eventTitle)}
+                        </h3>
+
+                        <div class="ticket-event-category">
+                            ${escapeHTML(
+                                [event.category, event.event_format]
+                                    .filter(Boolean)
+                                    .join(" · ") || "GHANA CONNECT EVENT"
+                            )}
+                        </div>
+                    </div>
+
+                    <span class="status ${escapeHTML(status)}">
+                        ${escapeHTML(status)}
+                    </span>
+
+                </div>
+
+                <div class="ticket-body">
+
+                    <div class="ticket-details">
+
+                        <div>
+                            <div class="detail-label">Ticket type</div>
+                            <div class="detail-value">${escapeHTML(label)}</div>
+                        </div>
+
+                        <div>
+                            <div class="detail-label">Ticket number</div>
+                            <div class="detail-value">${escapeHTML(ticketNumber)}</div>
+                        </div>
+
+                        <div>
+                            <div class="detail-label">Ticket holder</div>
+                            <div class="detail-value">${escapeHTML(holder)}</div>
+                        </div>
+
+                        <div>
+                            <div class="detail-label">Event date</div>
+                            <div class="detail-value">${escapeHTML(date)}</div>
+                        </div>
+
+                    </div>
+
+                    <div class="ticket-location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>${escapeHTML(location)}</span>
+                    </div>
+
+                    <div class="ticket-divider"></div>
+
+                    ${
+                        canUseQr
+                            ? `
+                                <div class="ticket-qr-area">
+
+                                    <div class="qr-code" id="${qrId}"></div>
+
+                                    <div class="qr-caption">
+                                        Present this QR code to the event organiser
+                                    </div>
+
+                                    <div class="ticket-code">
+                                        ${escapeHTML(code)}
+                                    </div>
+                                    <div class="qr-caption">
+                                        This reference code cannot replace the QR token during entry verification.
+                                    </div>
+                                    <div class="qr-caption">
+                                        Reference code only — entry is verified by scanning the QR code above.
+                                    </div>
+
+                                </div>
+                            `
+                            : `
+                                <div class="ticket-qr-area">
+
+                                    <i class="fa-solid ${
+                                        status === "redeemed"
+                                            ? "fa-circle-check"
+                                            : "fa-ticket"
+                                    }" style="font-size:30px;color:var(--gold)"></i>
+
+                                    <div class="qr-caption">
+                                        ${
+                                            status === "redeemed"
+                                                ? "This ticket has already been redeemed."
+                                                : status === "active"
+                                                    ? "QR code is not available in the ticket response. Contact support."
+                                                    : "A usable QR code is not available for this ticket status."
+                                        }
+                                    </div>
+
+                                    <div class="ticket-code">
+                                        ${escapeHTML(code)}
+                                    </div>
+
+                                </div>
+                            `
+                    }
+
+                </div>
+
+                <div class="ticket-footer">
+                    <small>Issued: ${escapeHTML(issuedDate)}</small>
+
+                    <button
+                        class="print-button"
+                        type="button"
+                        data-print-ticket="${index}"
+                    >
+                        <i class="fa-solid fa-print"></i>
+                        Print ticket
+                    </button>
+                </div>
+
+            </article>
+        `;
+    }).join("");
+
+    /*
+      Generate QR codes locally in the browser.
+      The raw QR token is not sent to a third-party QR image service.
+    */
+
+    visibleTickets.forEach((ticket,index) => {
+        const status = normalStatus(ticket.status);
+        const token = getTicketQrToken(ticket);
+
+        if (status !== "active" || !token) return;
+
+        const target = $(`ticket-qr-${index}`);
+
+        if (!target) return;
+
+        if (!window.QRCode) {
+            target.innerHTML = '<span class="qr-error">QR generator unavailable. Refresh this page.</span>';
+            return;
+        }
+
+        new QRCode(target, {
+            text:String(token),
+            width:170,
+            height:170,
+            colorDark:"#08090b",
+            colorLight:"#ffffff",
+            correctLevel:QRCode.CorrectLevel.M
+        });
+    });
+}
+
+/* =====================================================
+   PRINT
+===================================================== */
+
+$("ticketsGrid").addEventListener("click",event => {
+    const button = event.target.closest("[data-print-ticket]");
+
+    if (!button) return;
+
+    const index = Number(button.dataset.printTicket);
+    const visibleTickets = filterTickets();
+
+    const ticket = visibleTickets[index];
+
+    if (!ticket) return;
+
+    const cards = document.querySelectorAll(".ticket-card");
+
+    cards.forEach(card => card.classList.remove("print-this"));
+
+    const card = button.closest(".ticket-card");
+
+    card.classList.add("print-this");
+
+    window.print();
+
+    setTimeout(() => {
+        card.classList.remove("print-this");
+    },1000);
+});
+
+/* =====================================================
+   REFRESH
+===================================================== */
+
+$("refreshButton").addEventListener("click",async () => {
+    const button = $("refreshButton");
+
+    button.disabled = true;
+    button.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Refreshing...';
+
+    await loadTickets();
+
+    button.disabled = false;
+    button.innerHTML = '<i class="fa-solid fa-rotate"></i> Refresh tickets';
+});
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+$("logoutButton").addEventListener("click",async () => {
+    if (!confirm("Are you sure you want to log out?")) return;
+
+    const button = $("logoutButton");
+    button.disabled = true;
+
+    try {
+        const {error} = await supabaseClient.auth.signOut();
+
+        if (error) throw error;
+
+        window.location.replace("login.html");
+
+    } catch (error) {
+        showMessage(error.message || "Unable to log out.","error");
+        button.disabled = false;
+    }
+});
+
+/* =====================================================
+   START
+===================================================== */
+
+initializePage();
+</script>
+
+</body>
+</html>

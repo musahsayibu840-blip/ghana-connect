@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="assets/js/platform-theme.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="Discover, create and share events across Ghana and the world.">
+<title>GHANA CONNECT | Events</title>
+
+<link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+    --bg:#08090b;
+    --panel:#111419;
+    --panel2:#191d23;
+    --border:rgba(255,255,255,.09);
+    --text:#f5f5f2;
+    --muted:#9a9da5;
+    --gold:#f5c76b;
+    --gold-light:#ffe6a3;
+    --green:#48b879;
+    --red:#e05b5b;
+    --sidebar-width:258px;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"DM Sans",sans-serif;
+}
+button,input,select,textarea {font:inherit}
+button,a {-webkit-tap-highlight-color:transparent}
+button {color:inherit}
+a {color:inherit;text-decoration:none}
+button:disabled {opacity:.55;cursor:not-allowed}
+.ghana-stripe {
+    position:fixed;z-index:1001;top:0;left:0;width:100%;height:4px;
+    display:grid;grid-template-columns:repeat(3,1fr)
+}
+.ghana-stripe span:nth-child(1){background:#ce3434}
+.ghana-stripe span:nth-child(2){background:#e8b83f}
+.ghana-stripe span:nth-child(3){background:#299b5a}
+
+/* SIDEBAR */
+.sidebar {
+    position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar-width);
+    display:flex;flex-direction:column;padding:24px 17px 18px;overflow-y:auto;
+    background:#0b0d10;border-right:1px solid var(--border);
+    transition:transform .25s ease
+}
+.brand {
+    display:flex;align-items:center;gap:12px;padding:5px 8px 25px;
+    border-bottom:1px solid var(--border)
+}
+.brand-logo {width:45px;height:45px;object-fit:cover;border-radius:13px}
+.brand-name {color:var(--gold);font-family:"Playfair Display",serif;font-size:18px;font-weight:800}
+.brand-tagline {margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.nav-label {padding:23px 11px 9px;color:#737782;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.sidebar-nav {display:grid;gap:5px;list-style:none}
+.sidebar-link {
+    min-height:45px;display:flex;align-items:center;gap:13px;padding:0 12px;
+    border:1px solid transparent;border-radius:11px;color:#b8bbc2;
+    font-size:13px;font-weight:600;transition:.2s
+}
+.sidebar-link i {width:19px;color:#9296a0;text-align:center}
+.sidebar-link:hover {background:var(--panel2);color:var(--text)}
+.sidebar-link.active {
+    background:rgba(245,199,107,.10);border-color:rgba(245,199,107,.17);
+    color:var(--gold-light)
+}
+.sidebar-link.active i {color:var(--gold)}
+.sidebar-spacer {flex:1;min-height:25px}
+.sidebar-user {
+    display:flex;align-items:center;gap:10px;margin-top:20px;padding:13px 8px 2px;
+    border-top:1px solid var(--border)
+}
+.avatar {
+    width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;
+    overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);
+    color:#17120a;font-size:13px;font-weight:800
+}
+.avatar img {width:100%;height:100%;object-fit:cover}
+.sidebar-user-name {
+    max-width:140px;overflow:hidden;color:#eee;font-size:12px;font-weight:700;
+    text-overflow:ellipsis;white-space:nowrap
+}
+.sidebar-user-plan {margin-top:3px;color:var(--muted);font-size:10px}
+.logout-button {
+    width:34px;height:34px;margin-left:auto;border:0;border-radius:9px;
+    background:transparent;color:#999da6;cursor:pointer
+}
+.logout-button:hover {background:rgba(217,75,75,.12);color:#ff7777}
+
+/* MAIN */
+.main-area {min-height:100vh;margin-left:var(--sidebar-width)}
+.topbar {
+    position:sticky;z-index:80;top:4px;min-height:76px;display:flex;
+    align-items:center;justify-content:space-between;gap:15px;padding:12px 30px;
+    border-bottom:1px solid var(--border);background:rgba(8,9,11,.93);
+    backdrop-filter:blur(18px)
+}
+.topbar-left,.topbar-right {display:flex;align-items:center;gap:14px}
+.menu-button {
+    width:39px;height:39px;display:none;place-items:center;border:1px solid var(--border);
+    border-radius:10px;background:var(--panel);cursor:pointer
+}
+.page-kicker {color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.7px}
+.page-title {margin-top:3px;font-family:"Playfair Display",serif;font-size:22px}
+.topbar-link {
+    width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--border);
+    border-radius:11px;background:var(--panel);color:#c7c9ce
+}
+.topbar-link:hover {color:var(--gold);border-color:rgba(245,199,107,.35)}
+.content {width:min(1300px,100%);margin:0 auto;padding:30px}
+.intro {margin-bottom:22px}
+.intro-label {color:var(--gold);font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+.intro h2 {margin-top:8px;font-family:"Playfair Display",serif;font-size:clamp(25px,3vw,35px)}
+.intro p {max-width:700px;margin-top:8px;color:var(--muted);font-size:12px;line-height:1.8}
+
+/* HERO */
+.event-hero {
+    position:relative;min-height:210px;display:flex;align-items:center;
+    justify-content:space-between;gap:25px;overflow:hidden;padding:30px;
+    border:1px solid rgba(245,199,107,.22);border-radius:20px;
+    background:radial-gradient(circle at 80% 15%,rgba(245,199,107,.15),transparent 35%),
+    linear-gradient(120deg,#171a20,#0e1116)
+}
+.hero-content {position:relative;z-index:1;max-width:690px}
+.hero-kicker {color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.8px}
+.hero-content h2 {margin-top:11px;font-family:"Playfair Display",serif;font-size:clamp(25px,3vw,37px);line-height:1.2}
+.hero-content p {max-width:570px;margin-top:11px;color:#b2b5bd;font-size:11px;line-height:1.8}
+.hero-actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:19px}
+.primary-button,.secondary-button {
+    min-height:43px;display:inline-flex;align-items:center;justify-content:center;
+    gap:9px;padding:0 16px;border-radius:10px;font-size:10px;font-weight:800;
+    cursor:pointer;transition:.2s
+}
+.primary-button {border:1px solid var(--gold);background:var(--gold);color:#17120a}
+.primary-button:hover {background:var(--gold-light)}
+.secondary-button {border:1px solid var(--border);background:rgba(255,255,255,.03);color:#e0e0e0}
+.secondary-button:hover {border-color:var(--gold);color:var(--gold)}
+.hero-side {min-width:155px;text-align:center}
+.hero-emblem {
+    width:100px;height:100px;display:grid;place-items:center;margin:auto;
+    border:1px solid rgba(245,199,107,.25);border-radius:30px;
+    background:rgba(245,199,107,.07);color:var(--gold);font-size:39px;
+    transform:rotate(-7deg)
+}
+.hero-side p {margin-top:15px;color:#d7d1c2;font-size:10px;line-height:1.7}
+
+/* TABS AND FILTERS */
+.section-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:29px 0 15px}
+.section-heading h3 {font-family:"Playfair Display",serif;font-size:20px}
+.section-heading p {margin-top:4px;color:var(--muted);font-size:10px}
+.event-tabs {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.event-tab {
+    min-height:38px;display:flex;align-items:center;gap:8px;padding:0 15px;
+    border:1px solid var(--border);border-radius:9px;background:var(--panel);
+    color:#afb2ba;font-size:10px;font-weight:700;cursor:pointer
+}
+.event-tab.active {border-color:rgba(245,199,107,.4);background:rgba(245,199,107,.10);color:var(--gold-light)}
+.filter-panel {
+    display:grid;grid-template-columns:minmax(180px,1.6fr) repeat(3,minmax(125px,1fr));
+    gap:10px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--panel)
+}
+.search-wrap {position:relative}
+.search-wrap i {position:absolute;top:50%;left:13px;transform:translateY(-50%);color:var(--muted);font-size:11px}
+.filter-input,.filter-select {
+    width:100%;height:42px;padding:0 12px;outline:none;border:1px solid var(--border);
+    border-radius:9px;background:#0c0f13;color:var(--text);font-size:10px
+}
+.search-wrap .filter-input {padding-left:34px}
+.filter-input:focus,.filter-select:focus {border-color:rgba(245,199,107,.5)}
+.filter-select option {background:#111419}
+.results-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 14px}
+.results-heading strong {font-size:12px}
+.results-count {color:var(--muted);font-size:10px}
+
+/* EVENT CARDS */
+.events-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.event-card {min-width:0;overflow:hidden;border:1px solid var(--border);border-radius:15px;background:var(--panel);transition:.2s}
+.event-card:hover {border-color:rgba(245,199,107,.3);transform:translateY(-2px)}
+.event-cover {
+    position:relative;height:165px;overflow:hidden;
+    background:radial-gradient(circle at 25% 20%,rgba(245,199,107,.22),transparent 50%),linear-gradient(135deg,#262018,#101318)
+}
+.event-cover img,.event-cover video {width:100%;height:100%;display:block;object-fit:cover}
+.cover-placeholder {width:100%;height:100%;display:grid;place-items:center;color:rgba(245,199,107,.65);font-size:42px}
+.event-category-label,.event-status-label {
+    position:absolute;padding:6px 9px;border-radius:7px;background:rgba(0,0,0,.75);
+    color:#f9dfac;font-size:8px;font-weight:800
+}
+.event-category-label {left:10px;bottom:10px;max-width:80%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.event-status-label {top:10px;right:10px;color:#eee}
+.event-card-body {padding:14px}
+.event-date {display:flex;align-items:center;gap:7px;color:var(--gold);font-size:9px;font-weight:700}
+.event-card-title {
+    display:-webkit-box;min-height:44px;overflow:hidden;margin-top:9px;
+    font-family:"Playfair Display",serif;font-size:17px;line-height:1.35;
+    -webkit-box-orient:vertical;-webkit-line-clamp:2
+}
+.event-location {display:flex;align-items:flex-start;gap:7px;margin-top:10px;color:var(--muted);font-size:9px;line-height:1.6}
+.event-location i {margin-top:2px;color:var(--gold)}
+.event-card-description {
+    min-height:42px;display:-webkit-box;overflow:hidden;margin-top:10px;color:#aeb1b9;
+    font-size:10px;line-height:1.7;-webkit-box-orient:vertical;-webkit-line-clamp:2
+}
+.event-card-footer {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid var(--border)}
+.event-price {color:var(--gold-light);font-size:11px;font-weight:800}
+.event-card-actions {display:grid;grid-template-columns:1fr 38px;gap:7px;margin-top:12px}
+.event-detail-button {min-height:37px;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:#17120a;font-size:9px;font-weight:800;cursor:pointer}
+.save-event-button {min-height:37px;display:grid;place-items:center;border:1px solid var(--border);border-radius:8px;background:transparent;color:#b8bbc2;cursor:pointer}
+.event-card-management {display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.event-card-management button {border:0;background:none;color:var(--muted);font-size:9px;cursor:pointer}
+.event-card-management button:hover {color:var(--gold)}
+.empty-state {grid-column:1/-1;padding:60px 20px;border:1px dashed rgba(245,199,107,.2);border-radius:15px;text-align:center;background:rgba(245,199,107,.025)}
+.empty-state i {color:var(--gold);font-size:32px}
+.empty-state h3 {margin-top:14px;font-family:"Playfair Display",serif;font-size:19px}
+.empty-state p {max-width:380px;margin:8px auto 0;color:var(--muted);font-size:10px;line-height:1.8}
+
+/* PROMOTION */
+.promotion-section {
+    margin-top:35px;padding:23px;border:1px solid rgba(245,199,107,.2);border-radius:17px;
+    background:radial-gradient(circle at 90% 10%,rgba(245,199,107,.09),transparent 40%),#111419
+}
+.promotion-section h3 {font-family:"Playfair Display",serif;font-size:21px}
+.promotion-section>p {max-width:650px;margin-top:8px;color:var(--muted);font-size:10px;line-height:1.8}
+.promotion-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.promotion-option {padding:15px;border:1px solid var(--border);border-radius:12px;background:#0c0f13}
+.promotion-option strong {font-size:11px}
+.promotion-option .price {margin-top:10px;color:var(--gold);font-family:"Playfair Display",serif;font-size:23px}
+.promotion-option p {margin-top:6px;color:var(--muted);font-size:9px;line-height:1.7}
+
+/* MODALS */
+.modal-overlay {
+    position:fixed;z-index:2000;inset:0;display:none;align-items:center;
+    justify-content:center;padding:18px;background:rgba(0,0,0,.78);backdrop-filter:blur(7px)
+}
+.modal-overlay.show {display:flex}
+.modal-card {
+    width:min(650px,100%);max-height:90vh;display:flex;flex-direction:column;
+    overflow:hidden;border:1px solid var(--border);border-radius:18px;background:#111419;
+    box-shadow:0 25px 80px rgba(0,0,0,.5)
+}
+.modal-card.large {width:min(760px,100%)}
+.modal-header {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 21px;border-bottom:1px solid var(--border)}
+.modal-header h3 {font-family:"Playfair Display",serif;font-size:19px}
+.modal-header p {margin-top:5px;color:var(--muted);font-size:9px}
+.modal-close {width:35px;height:35px;display:grid;place-items:center;border:1px solid var(--border);border-radius:9px;background:var(--panel2);color:#ccc;cursor:pointer}
+.modal-body {overflow-y:auto;padding:20px}
+.form-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form-field {min-width:0}
+.form-field.full {grid-column:1/-1}
+.form-field label {display:block;margin-bottom:7px;color:#dedee2;font-size:10px;font-weight:800}
+.form-field input,.form-field select,.form-field textarea {
+    width:100%;min-height:42px;padding:11px 12px;outline:none;border:1px solid var(--border);
+    border-radius:9px;background:#0b0d10;color:var(--text);font-size:10px
+}
+.form-field textarea {min-height:110px;resize:vertical;line-height:1.7}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus {border-color:rgba(245,199,107,.5)}
+.form-help {margin-top:6px;color:var(--muted);font-size:9px;line-height:1.6}
+.media-upload-box {padding:14px;border:1px dashed rgba(245,199,107,.35);border-radius:12px;background:rgba(245,199,107,.035)}
+.media-upload-box input[type="file"] {width:100%;min-height:42px;padding:8px;border:1px solid var(--border);border-radius:9px;background:#0b0d10;color:#d9dbe0;font-size:10px}
+.media-upload-hint {margin-top:8px;color:var(--muted);font-size:9px;line-height:1.7}
+.media-preview {display:none;margin-top:12px;overflow:hidden;border:1px solid var(--border);border-radius:10px;background:#08090b}
+.media-preview.show {display:block}
+.media-preview img,.media-preview video {display:block;width:100%;max-height:260px;object-fit:contain;background:#050607}
+.media-preview-bar {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;color:#c9cbd1;font-size:9px}
+.media-remove-button {border:0;background:none;color:#ff8989;font-size:9px;font-weight:700;cursor:pointer}
+.detail-cover-video {width:100%;max-height:340px;display:block;border-radius:12px;background:#090b0e}
+
+.form-footer {display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:17px;margin-top:18px;border-top:1px solid var(--border)}
+.form-submit {min-height:43px;padding:0 18px;border:1px solid var(--gold);border-radius:9px;background:var(--gold);color:#17120a;font-size:10px;font-weight:800;cursor:pointer}
+.form-submit:disabled {opacity:.5;cursor:not-allowed}
+.detail-cover {width:100%;max-height:300px;display:block;object-fit:cover;border-radius:12px;background:#090b0e}
+.detail-category {margin-top:14px;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.detail-title {margin-top:8px;font-family:"Playfair Display",serif;font-size:26px}
+.detail-description {margin-top:14px;color:#c4c6cc;font-size:11px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.detail-meta-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.detail-meta {padding:12px;border:1px solid var(--border);border-radius:10px;background:#0c0f13}
+.detail-meta i {color:var(--gold);font-size:11px}
+.detail-meta span {display:block;margin-top:7px;color:var(--muted);font-size:9px}
+.detail-meta strong {display:block;margin-top:4px;font-size:10px;overflow-wrap:anywhere}
+.detail-actions {display:flex;flex-wrap:wrap;gap:9px;margin-top:19px}
+
+/* FEEDBACK */
+.page-message {
+    position:fixed;z-index:3000;right:20px;bottom:20px;max-width:min(400px,calc(100vw - 40px));
+    padding:14px 17px;border:1px solid var(--border);border-radius:12px;background:#20252d;
+    box-shadow:0 15px 45px rgba(0,0,0,.3);color:var(--text);font-size:11px;line-height:1.6
+}
+.page-message.error {border-color:rgba(217,75,75,.5)}
+.page-message.success {border-color:rgba(72,184,121,.4)}
+.page-message[hidden] {display:none}
+.loading-screen {position:fixed;z-index:4000;inset:4px 0 0;display:grid;place-items:center;background:var(--bg)}
+.loading-content {text-align:center}
+.loading-spinner-large {width:38px;height:38px;margin:0 auto 14px;border:3px solid rgba(245,199,107,.18);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
+.loading-content p {color:var(--muted);font-size:11px}
+.overlay {position:fixed;z-index:90;inset:4px 0 0;display:none;background:rgba(0,0,0,.65)}
+.overlay.show {display:block}
+.hidden {display:none!important}
+@keyframes spin {to{transform:rotate(360deg)}}
+
+@media(max-width:1150px) {
+    .events-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .filter-panel {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1050px) {
+    .sidebar {transform:translateX(-105%)}
+    .sidebar.open {transform:translateX(0)}
+    .main-area {margin-left:0}
+    .menu-button {display:grid}
+}
+@media(max-width:760px) {
+    .content {padding:22px 16px 35px}
+    .event-hero {min-height:195px;padding:22px}
+    .hero-side {display:none}
+    .promotion-grid {grid-template-columns:1fr}
+}
+@media(max-width:550px) {
+    .topbar {min-height:66px;padding:10px 14px}
+    .page-title {font-size:18px}
+    .content {padding:19px 13px 30px}
+    .intro h2 {font-size:26px}
+    .event-hero {padding:20px}
+    .hero-content h2 {font-size:27px}
+    .hero-actions {flex-direction:column}
+    .hero-actions button {width:100%}
+    .filter-panel {grid-template-columns:1fr;padding:11px}
+    .events-grid {grid-template-columns:1fr}
+    .event-cover {height:190px}
+    .form-grid {grid-template-columns:1fr}
+    .form-field.full {grid-column:auto}
+    .detail-meta-grid {grid-template-columns:1fr}
+    .form-footer {align-items:stretch}
+    .form-submit {flex:1}
+    .page-message {right:12px;bottom:12px;left:12px;max-width:none}
+}
+</style>
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+</head>
+
+<body>
+
+<div class="ghana-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<div class="loading-screen" id="loadingScreen">
+    <div class="loading-content">
+        <div class="loading-spinner-large"></div>
+        <p>Discovering events across Ghana...</p>
+    </div>
+</div>
+
+<div class="overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="brand">
+        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo">
+        <div>
+            <div class="brand-name">GHANA CONNECT</div>
+            <div class="brand-tagline">Connect · Date · Belong</div>
+        </div>
+    </a>
+
+    <div class="nav-label">Your space</div>
+    <nav>
+        <ul class="sidebar-nav">
+            <li><a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
+            <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
+            <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i><span>Create a post</span></a></li>
+            <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i><span>Dating & matches</span></a></li>
+            <li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="nav-label">Explore Ghana</div>
+    <nav>
+        <ul class="sidebar-nav">
+            <li><a class="sidebar-link active" href="events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
+            <li><a class="sidebar-link" href="my-tickets.html"><i class="fa-solid fa-ticket"></i><span>My Tickets</span></a></li>
+            <li><a class="sidebar-link" href="manage-events.html"><i class="fa-solid fa-calendar-check"></i><span>Manage Events</span></a></li>
+            <li><a class="sidebar-link" href="organiser-dashboard.html"><i class="fa-solid fa-chart-line"></i><span>Organiser Dashboard</span></a></li>
+            <li><a class="sidebar-link" href="communities.html"><i class="fa-solid fa-people-group"></i><span>Communities</span></a></li>
+            <li><a class="sidebar-link" href="live.html"><i class="fa-solid fa-tower-broadcast"></i><span>Live rooms</span></a></li>
+            <li><a class="sidebar-link" href="business.html"><i class="fa-solid fa-store"></i><span>Businesses</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="nav-label">Account</div>
+    <nav>
+        <ul class="sidebar-nav">
+            <li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i><span>My profile</span></a></li>
+            <li><a class="sidebar-link" href="notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
+            <li><a class="sidebar-link" href="ai-assistant.html"><i class="fa-solid fa-robot"></i><span>AI assistant</span></a></li>
+            <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i><span>Premium plans</span></a></li>
+            <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+            <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-circle-question"></i><span>Help & support</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar">GC</div>
+        <div>
+            <div class="sidebar-user-name" id="sidebarUserName">Loading account...</div>
+            <div class="sidebar-user-plan" id="sidebarUserPlan">Premium Monthly</div>
+        </div>
+        <button class="logout-button" id="logoutButton" title="Log out" aria-label="Log out">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+    </div>
+</aside>
+
+<div class="main-area">
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="menu-button" id="menuButton" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+            <div>
+                <div class="page-kicker">GHANA CONNECT</div>
+                <h1 class="page-title">Events</h1>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <a class="topbar-link" href="notifications.html" title="Notifications"><i class="fa-regular fa-bell"></i></a>
+            <a class="topbar-link" href="profile.html" title="My profile"><i class="fa-regular fa-user"></i></a>
+        </div>
+    </header>
+
+    <main class="content">
+        <section class="intro">
+            <div class="intro-label">Discover · Connect · Experience</div>
+            <h2>Find your next experience.</h2>
+            <p>Discover events, meet people, support organisers and create experiences worth remembering.</p>
+        </section>
+
+        <section class="event-hero">
+            <div class="hero-content">
+                <div class="hero-kicker">YOUR COMMUNITY. YOUR EXPERIENCES.</div>
+                <h2>Something exciting is happening.</h2>
+                <p>Explore concerts, festivals, workshops, celebrations and community events. Or create an event and bring people together.</p>
+                <div class="hero-actions">
+                    <button class="primary-button" id="heroCreateButton"><i class="fa-solid fa-plus"></i> Create an event</button>
+                    <button class="secondary-button" id="heroBrowseButton"><i class="fa-solid fa-compass"></i> Explore events</button>
+                    <button class="secondary-button" id="heroManageEventsButton"><i class="fa-solid fa-calendar-check"></i> My events</button>
+                </div>
+            </div>
+            <div class="hero-side">
+                <div class="hero-emblem"><i class="fa-solid fa-calendar-star"></i></div>
+                <p>Discover what brings<br>people together.</p>
+            </div>
+        </section>
+
+        <div class="section-heading">
+            <div>
+                <h3>Explore events</h3>
+                <p>Find something happening near you.</p>
+            </div>
+        </div>
+
+        <div class="event-tabs">
+            <button class="event-tab active" data-view="discover"><i class="fa-solid fa-compass"></i> Discover</button>
+            <button class="event-tab" data-view="mine"><i class="fa-solid fa-calendar-check"></i> My events</button>
+        </div>
+
+        <section class="filter-panel">
+            <div class="search-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input class="filter-input" id="eventSearch" type="search" placeholder="Search events, places or organisers...">
+            </div>
+            <select class="filter-select" id="categoryFilter">
+                <option value="">All categories</option>
+                <option value="weddings">Weddings & engagements</option>
+                <option value="naming_outdooring">Naming ceremonies</option>
+                <option value="funerals_memorials">Funerals & memorials</option>
+                <option value="concerts_music">Concerts & music</option>
+                <option value="festivals_durbars">Festivals & durbars</option>
+                <option value="faith_community">Faith & community</option>
+                <option value="sports_fitness">Sports & fitness</option>
+                <option value="education_workshops">Education & workshops</option>
+                <option value="business_networking">Business & networking</option>
+                <option value="food_drink">Food & drink</option>
+                <option value="arts_culture">Arts & culture</option>
+                <option value="other">Other</option>
+            </select>
+            <select class="filter-select" id="regionFilter">
+                <option value="">All regions</option>
+                <option>Greater Accra</option><option>Ashanti</option><option>Northern</option>
+                <option>Savannah</option><option>Upper East</option><option>Upper West</option>
+                <option>North East</option><option>Volta</option><option>Oti</option>
+                <option>Eastern</option><option>Central</option><option>Western</option>
+                <option>Western North</option><option>Bono</option><option>Bono East</option>
+                <option>Ahafo</option>
+            </select>
+            <select class="filter-select" id="admissionFilter">
+                <option value="">All admission types</option>
+                <option value="free">Free</option>
+                <option value="paid">Paid tickets</option>
+                <option value="donation">Donation</option>
+            </select>
+        </section>
+
+        <div class="results-heading">
+            <strong id="resultsTitle">Upcoming events</strong>
+            <span class="results-count" id="resultsCount">Loading...</span>
+        </div>
+
+        <section class="events-grid" id="eventsGrid">
+            <div class="empty-state">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                <h3>Loading events</h3>
+                <p>Getting the latest events from GHANA CONNECT.</p>
+            </div>
+        </section>
+
+        <section class="promotion-section" id="eventPromotions">
+            <h3>Give your event more visibility</h3>
+            <p>Promotion is optional. You can publish an eligible event without purchasing promotion, then choose to promote it later.</p>
+            <div class="promotion-grid">
+                <div class="promotion-option"><strong>3 days</strong><div class="price">GH₵15.00</div><p>Short event visibility campaign.</p></div>
+                <div class="promotion-option"><strong>7 days</strong><div class="price">GH₵35.00</div><p>One week of promoted visibility.</p></div>
+                <div class="promotion-option"><strong>14 days</strong><div class="price">GH₵60.00</div><p>Two weeks of promoted visibility.</p></div>
+                <div class="promotion-option"><strong>20 days</strong><div class="price">GH₵85.00</div><p>Extended event visibility.</p></div>
+                <div class="promotion-option"><strong>25 days</strong><div class="price">GH₵105.00</div><p>Reach people over a longer period.</p></div>
+                <div class="promotion-option"><strong>30 days</strong><div class="price">GH₵125.00</div><p>A full month of promotion.</p></div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- CREATE EVENT MODAL -->
+<div class="modal-overlay" id="createEventModal">
+    <section class="modal-card large">
+        <header class="modal-header">
+            <div>
+                <h3>Create an event</h3>
+                <p>Your event is saved as a draft first. Publishing is a separate server-verified step.</p>
+            </div>
+            <button class="modal-close" type="button" data-close-modal="createEventModal"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <div class="modal-body">
+            <form id="createEventForm">
+                <div class="form-grid">
+                    <div class="form-field full">
+                        <label for="eventTitle">Event name *</label>
+                        <input id="eventTitle" type="text" minlength="5" maxlength="160" required placeholder="e.g. Northern Ghana Cultural Festival">
+                    </div>
+
+                    <div class="form-field full">
+                        <label for="eventDescription">Event description *</label>
+                        <textarea id="eventDescription" minlength="10" maxlength="12000" required placeholder="Tell people what the event is about..."></textarea>
+                    </div>
+
+                    <div class="form-field full">
+                        <label for="eventMedia">Event cover image or video (optional)</label>
+                        <div class="media-upload-box">
+                            <input id="eventMedia" type="file"
+                                accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm">
+                            <p class="media-upload-hint">
+                                Add one cover image or short video to make your event stand out.
+                                Supported: JPG, PNG, WEBP, GIF, MP4 and WEBM. Maximum file size: 10 MB.
+                            </p>
+                            <div class="media-preview" id="eventMediaPreview">
+                                <div id="eventMediaPreviewContent"></div>
+                                <div class="media-preview-bar">
+                                    <span id="eventMediaFileName"></span>
+                                    <button class="media-remove-button" type="button" id="removeEventMedia">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="eventCategory">Category *</label>
+                        <select id="eventCategory" required>
+                            <option value="">Choose a category</option>
+                            <option value="weddings">Weddings & engagements</option>
+                            <option value="naming_outdooring">Naming ceremonies</option>
+                            <option value="funerals_memorials">Funerals & memorials</option>
+                            <option value="concerts_music">Concerts & music</option>
+                            <option value="festivals_durbars">Festivals & durbars</option>
+                            <option value="faith_community">Faith & community</option>
+                            <option value="sports_fitness">Sports & fitness</option>
+                            <option value="education_workshops">Education & workshops</option>
+                            <option value="business_networking">Business & networking</option>
+                            <option value="food_drink">Food & drink</option>
+                            <option value="arts_culture">Arts & culture</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="eventFormat">Event format *</label>
+                        <select id="eventFormat" required>
+                            <option value="in_person">In person</option>
+                            <option value="online">Online</option>
+                            <option value="hybrid">Hybrid</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="eventAdmission">Admission type *</label>
+                        <select id="eventAdmission" required>
+                            <option value="free">Free event</option>
+                            <option value="paid">Paid tickets</option>
+                            <option value="donation">Donation-based</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field" id="eventPriceField" hidden>
+                        <label for="eventPrice">Ticket price (GH₵) *</label>
+                        <input type="number" id="eventPrice" min="0.01" step="0.01"
+                            value="0" inputmode="decimal" disabled>
+                        <p class="form-help">Enter the price for one ticket.</p>
+                    </div>
+                    <div class="form-field">
+                        <label for="eventCountry">Country *</label>
+                        <input id="eventCountry" type="text" value="Ghana" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="eventCountryCode">Two-letter country code *</label>
+                        <input id="eventCountryCode" type="text" value="GH" maxlength="2" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="eventRegion">Region / State</label>
+                        <input id="eventRegion" type="text" placeholder="e.g. Greater Accra">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="eventCity">City / Town</label>
+                        <input id="eventCity" type="text" placeholder="e.g. Accra">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="eventVenue">Venue name</label>
+                        <input id="eventVenue" type="text" placeholder="e.g. Accra International Conference Centre">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="eventAddress">Venue address</label>
+                        <input id="eventAddress" type="text" placeholder="Street, landmark or directions">
+                    </div>
+
+                    <div class="form-field" id="onlineUrlField">
+                        <label for="eventOnlineUrl">Online event link</label>
+                        <input id="eventOnlineUrl" type="url" placeholder="https://...">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="eventTicketUrl">External ticket website (optional)</label>
+                        <input id="eventTicketUrl" type="url" placeholder="https://...">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="eventStart">Start date and time *</label>
+                        <input id="eventStart" type="datetime-local" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="eventEnd">End date and time (optional)</label>
+                        <input id="eventEnd" type="datetime-local">
+                    </div>
+                </div>
+
+                <p class="form-help" style="margin-top:15px">
+                    Paid-ticket and donation events require an active GHANA CONNECT Premium membership. Free events can be created by Free and Premium members.
+                </p>
+
+                <div class="form-footer">
+                    <button class="secondary-button" type="button" data-close-modal="createEventModal">Cancel</button>
+                    <button class="form-submit" id="createEventButton" type="submit"><i class="fa-solid fa-calendar-plus"></i> Create and publish event</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>
+
+<!-- EVENT DETAIL MODAL -->
+<div class="modal-overlay" id="eventDetailModal">
+    <section class="modal-card">
+        <header class="modal-header">
+            <div>
+                <h3>Event details</h3>
+                <p>Review the event information.</p>
+            </div>
+            <button class="modal-close" type="button" data-close-modal="eventDetailModal"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <div class="modal-body" id="eventDetailBody"></div>
+    </section>
+</div>
+
+<!-- PROMOTION MODAL -->
+<div class="modal-overlay" id="promotionModal">
+    <section class="modal-card">
+        <header class="modal-header">
+            <div>
+                <h3>Promote your event</h3>
+                <p>Choose an optional promotion period.</p>
+            </div>
+            <button class="modal-close" type="button" data-close-modal="promotionModal"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <div class="modal-body">
+            <div class="form-field">
+                <label for="promotionDuration">Promotion duration</label>
+                <select id="promotionDuration">
+                    <option value="3">3 days — GH₵15.00</option>
+                    <option value="7">7 days — GH₵35.00</option>
+                    <option value="14">14 days — GH₵60.00</option>
+                    <option value="20">20 days — GH₵85.00</option>
+                    <option value="25">25 days — GH₵105.00</option>
+                    <option value="30">30 days — GH₵125.00</option>
+                </select>
+            </div>
+            <p class="form-help" style="margin-top:12px">Promotion does not replace ticket revenue. Your event remains available to visitors according to its publication status and promotion rules.</p>
+            <div class="form-footer">
+                <button class="secondary-button" type="button" data-close-modal="promotionModal">Cancel</button>
+                <button class="form-submit" id="startPromotionButton" type="button"><i class="fa-solid fa-bullhorn"></i> Continue to Paystack</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="page-message" id="pageMessage" role="status" hidden></div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   SUPABASE CONFIGURATION
+========================================================= */
+
+const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY,
+    {
+        auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
+        }
+    }
+);
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let currentUser = null;
+let currentProfile = null;
+let events = [];
+let activeEvent = null;
+let activeView = "discover";
+let activePromotionEventId = null;
+let searchTimer = null;
+let messageTimer = null;
+
+const categoryNames = {
+    weddings:"Weddings & engagements",
+    naming_outdooring:"Naming ceremonies",
+    funerals_memorials:"Funerals & memorials",
+    concerts_music:"Concerts & music",
+    festivals_durbars:"Festivals & durbars",
+    faith_community:"Faith & community",
+    sports_fitness:"Sports & fitness",
+    education_workshops:"Education & workshops",
+    business_networking:"Business & networking",
+    food_drink:"Food & drink",
+    arts_culture:"Arts & culture",
+    other:"Other"
+};
+
+const promotionPrices = {
+    3:1500,
+    7:3500,
+    14:6000,
+    20:8500,
+    25:10500,
+    30:12500
+};
+
+/* =========================================================
+   DOM REFERENCES
+========================================================= */
+
+const loadingScreen = document.getElementById("loadingScreen");
+const eventsGrid = document.getElementById("eventsGrid");
+const eventSearch = document.getElementById("eventSearch");
+const categoryFilter = document.getElementById("categoryFilter");
+const regionFilter = document.getElementById("regionFilter");
+const admissionFilter = document.getElementById("admissionFilter");
+const createEventForm = document.getElementById("createEventForm");
+
+/* =========================================================
+   GENERAL HELPERS
+========================================================= */
+
+function showMessage(message, type = "success") {
+    const box = document.getElementById("pageMessage");
+
+    box.textContent = message;
+    box.className = "page-message " + type;
+    box.hidden = false;
+
+    clearTimeout(messageTimer);
+
+    messageTimer = setTimeout(() => {
+        box.hidden = true;
+    }, 6500);
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+function validURL(value) {
+    if (!value) return false;
+
+    try {
+        const url = new URL(value);
+        return url.protocol === "https:" || url.protocol === "http:";
+    } catch {
+        return false;
+    }
+}
+
+function formatMoney(amount) {
+    return "GH₵" + Number(amount || 0).toFixed(2);
+}
+
+function formatEventDate(value, timezone) {
+    if (!value) return "Date not available";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "Date not available";
+
+    try {
+        return new Intl.DateTimeFormat("en-GH", {
+            dateStyle:"full",
+            timeStyle:"short",
+            timeZone:timezone || undefined
+        }).format(date);
+    } catch {
+        return date.toLocaleString();
+    }
+}
+
+function formatEventDateShort(value, timezone) {
+    if (!value) return "Date not available";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "Date not available";
+
+    try {
+        return new Intl.DateTimeFormat("en-GH", {
+            day:"numeric",
+            month:"short",
+            year:"numeric",
+            timeZone:timezone || undefined
+        }).format(date);
+    } catch {
+        return date.toLocaleDateString();
+    }
+}
+
+function getLocation(event) {
+    if (event.event_format === "online") return "Online event";
+
+    const parts = [
+        event.venue_name,
+        event.city,
+        event.region,
+        event.country_name
+    ].filter(Boolean);
+
+    return parts.length ? parts.join(", ") : "Location to be announced";
+}
+
+function getAdmissionType(event) {
+    return String(event?.admission_type || "free").trim().toLowerCase();
+}
+
+function isPaidEvent(event) {
+    return getAdmissionType(event) === "paid";
+}
+
+function isDonationEvent(event) {
+    return getAdmissionType(event) === "donation";
+}
+
+function isEventOpenForCheckout(event) {
+    const startsAt = new Date(event?.starts_at).getTime();
+    return String(event?.status || "").trim().toLowerCase() === "published" &&
+        Number.isFinite(startsAt) &&
+        startsAt > Date.now();
+}
+
+function getPriceLabel(event) {
+    const admission = getAdmissionType(event);
+    if (admission === "free") return "Free admission";
+    if (admission === "donation") return "Donation-based";
+    return formatMoney(event.price_from) + " per ticket";
+}
+
+function localDateTimeMinimum() {
+    const date = new Date();
+    date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+    return date.toISOString().slice(0,16);
+}
+
+function openModal(id) {
+    document.getElementById(id).classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function closeModal(id) {
+    document.getElementById(id).classList.remove("show");
+
+    if (!document.querySelector(".modal-overlay.show")) {
+        document.body.style.overflow = "";
+    }
+}
+
+async function invokeEventFunction(body) {
+    const { data, error } = await supabaseClient.functions.invoke(
+        "event-payments",
+        { body }
+    );
+
+    if (error) {
+        let detail = error.message || "The event service could not complete your request.";
+
+        try {
+            if (error.context && typeof error.context.json === "function") {
+                const response = await error.context.json();
+                if (response?.error) detail = response.error;
+            }
+        } catch (_) {}
+
+        throw new Error(detail);
+    }
+
+    if (!data) {
+        throw new Error("The event service returned an empty response.");
+    }
+
+    if (data.error || data.success === false) {
+        throw new Error(data.error || "The event request was unsuccessful.");
+    }
+
+    return data;
+}
+
+/* =========================================================
+   ACCOUNT
+========================================================= */
+
+async function loadAccount() {
+    const {
+        data:{session},
+        error
+    } = await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    if (!session?.user) {
+        window.location.replace("login.html");
+        return false;
+    }
+
+    currentUser = session.user;
+
+    const { data:profile } = await supabaseClient
+        .from("profiles")
+        .select("*")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+    currentProfile = profile || {};
+
+    const displayName =
+        currentProfile.full_name ||
+        currentProfile.display_name ||
+        currentUser.user_metadata?.full_name ||
+        currentUser.email ||
+        "GHANA CONNECT member";
+
+    document.getElementById("sidebarUserName").textContent = displayName;
+
+    const avatarUrl =
+        currentProfile.avatar_url ||
+        currentProfile.profile_photo_url ||
+        currentProfile.photo_url ||
+        currentUser.user_metadata?.avatar_url;
+
+    const avatar = document.getElementById("sidebarAvatar");
+
+    if (avatarUrl && validURL(avatarUrl)) {
+        avatar.innerHTML = `<img src="${escapeHTML(avatarUrl)}" alt="Profile photo">`;
+    } else {
+        avatar.textContent = displayName.slice(0,2).toUpperCase();
+    }
+
+    return true;
+}
+
+/* =========================================================
+   EVENT IMAGE
+========================================================= */
+
+async function resolveEventImage(event) {
+    if (event.image_url && validURL(event.image_url)) {
+        return event.image_url;
+    }
+
+    if (!event.cover_image_path) return "";
+
+    try {
+        const { data, error } = await supabaseClient.storage
+            .from("event-media")
+            .createSignedUrl(event.cover_image_path, 3600);
+
+        if (error) {
+            console.warn("Could not create event media URL:", error.message);
+            return "";
+        }
+
+        return data?.signedUrl || "";
+    } catch (error) {
+        console.warn("Could not resolve event media:", error);
+        return "";
+    }
+}
+
+function isEventVideo(event) {
+    const path = String(event?.cover_image_path || "").toLowerCase();
+    return /\.(mp4|webm|ogv|ogg)(?:$|\?)/.test(path);
+}
+
+function eventMediaMimeType(file) {
+    if (file?.type) return file.type;
+    const extension = String(file?.name || "").split(".").pop().toLowerCase();
+    const types = {
+        jpg:"image/jpeg", jpeg:"image/jpeg", png:"image/png",
+        webp:"image/webp", gif:"image/gif",
+        mp4:"video/mp4", webm:"video/webm"
+    };
+    return types[extension] || "";
+}
+
+function clearEventMediaPreview() {
+    const input = document.getElementById("eventMedia");
+    const preview = document.getElementById("eventMediaPreview");
+    const content = document.getElementById("eventMediaPreviewContent");
+
+    if (input) input.value = "";
+    if (content) {
+        const oldSource = content.querySelector("img,video");
+        if (oldSource?.dataset.objectUrl) URL.revokeObjectURL(oldSource.dataset.objectUrl);
+        content.innerHTML = "";
+    }
+    if (preview) preview.classList.remove("show");
+    const fileName = document.getElementById("eventMediaFileName");
+    if (fileName) fileName.textContent = "";
+}
+
+function validateEventMedia(file) {
+    if (!file) return true;
+
+    const allowedTypes = [
+        "image/jpeg", "image/png", "image/webp", "image/gif",
+        "video/mp4", "video/webm"
+    ];
+    const mime = eventMediaMimeType(file);
+
+    if (!allowedTypes.includes(mime)) {
+        showMessage("Choose a JPG, PNG, WEBP, GIF, MP4 or WEBM file.", "error");
+        return false;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+        showMessage("Your event media must be 10 MB or smaller.", "error");
+        return false;
+    }
+
+    if (file.size === 0) {
+        showMessage("The selected media file is empty.", "error");
+        return false;
+    }
+
+    return true;
+}
+
+function previewEventMedia() {
+    const input = document.getElementById("eventMedia");
+    const file = input.files?.[0];
+    const preview = document.getElementById("eventMediaPreview");
+    const content = document.getElementById("eventMediaPreviewContent");
+    const fileName = document.getElementById("eventMediaFileName");
+
+    if (!file) {
+        clearEventMediaPreview();
+        return;
+    }
+
+    if (!validateEventMedia(file)) {
+        clearEventMediaPreview();
+        return;
+    }
+
+    const objectUrl = URL.createObjectURL(file);
+    const isVideo = eventMediaMimeType(file).startsWith("video/");
+    const media = document.createElement(isVideo ? "video" : "img");
+    media.src = objectUrl;
+    media.dataset.objectUrl = objectUrl;
+
+    if (isVideo) {
+        media.controls = true;
+        media.muted = true;
+        media.playsInline = true;
+    } else {
+        media.alt = "Event cover preview";
+    }
+
+    content.innerHTML = "";
+    content.appendChild(media);
+    fileName.textContent = file.name + " · " + (file.size / (1024 * 1024)).toFixed(2) + " MB";
+    preview.classList.add("show");
+}
+
+async function uploadEventMedia(eventId, file) {
+    if (!file) return null;
+
+    if (!validateEventMedia(file)) {
+        throw new Error("The selected event media is not valid.");
+    }
+
+    const mimeType = eventMediaMimeType(file);
+    const extension = (file.name.split(".").pop() || "").toLowerCase();
+    const safeExtension = /^[a-z0-9]{2,5}$/.test(extension) ? extension : "bin";
+    const storagePath = `${currentUser.id}/${eventId}/${Date.now()}-${crypto.randomUUID()}.${safeExtension}`;
+
+    const { data:uploaded, error:uploadError } = await supabaseClient.storage
+        .from("event-media")
+        .upload(storagePath, file, {
+            cacheControl:"3600",
+            contentType:mimeType,
+            upsert:false
+        });
+
+    if (uploadError) {
+        throw new Error("Media upload failed: " + uploadError.message);
+    }
+
+    const { error:updateError } = await supabaseClient
+        .from("events")
+        .update({ cover_image_path:uploaded.path })
+        .eq("id", eventId)
+        .eq("organizer_id", currentUser.id);
+
+    if (updateError) {
+        await supabaseClient.storage.from("event-media").remove([uploaded.path]);
+        throw new Error("The media uploaded, but GHANA CONNECT could not attach it to the event: " + updateError.message);
+    }
+
+    return uploaded.path;
+}
+
+/* =========================================================
+   LOAD EVENTS
+========================================================= */
+
+async function loadEvents() {
+    if (!currentUser) return;
+
+    let query = supabaseClient
+        .from("events")
+        .select("*")
+        .order("starts_at", { ascending:true });
+
+    if (activeView === "mine") {
+        query = query.eq("organizer_id", currentUser.id);
+    } else {
+        query = query
+            .eq("status", "published")
+            .gte("starts_at", new Date().toISOString());
+    }
+
+    const { data, error } = await query;
+
+    if (error) throw error;
+
+    events = data || [];
+
+    await Promise.all(events.map(async event => {
+        event.image_url = await resolveEventImage(event);
+    }));
+
+    renderEvents();
+}
+
+/* =========================================================
+   RENDER EVENT CARDS
+========================================================= */
+
+function renderEvents() {
+    const search = eventSearch.value.trim().toLowerCase();
+    const category = categoryFilter.value;
+    const region = regionFilter.value.toLowerCase();
+    const admission = admissionFilter.value;
+
+    const filtered = events.filter(event => {
+        const searchable = [
+            event.title,
+            event.description,
+            event.city,
+            event.region,
+            event.venue_name,
+            event.country_name
+        ].join(" ").toLowerCase();
+
+        if (search && !searchable.includes(search)) return false;
+        if (category && event.category !== category) return false;
+
+        if (
+            region &&
+            String(event.region || "").toLowerCase() !== region
+        ) return false;
+
+        if (admission && event.admission_type !== admission) return false;
+
+        return true;
+    });
+
+    document.getElementById("resultsTitle").textContent =
+        activeView === "mine" ? "Events you organise" : "Upcoming events";
+
+    document.getElementById("resultsCount").textContent =
+        filtered.length + (filtered.length === 1 ? " event" : " events");
+
+    if (!filtered.length) {
+        const message = activeView === "mine"
+            ? "You have not created any events yet. Create your first event and invite the community."
+            : "There are no matching upcoming events at the moment. Try another category, region or search.";
+
+        eventsGrid.innerHTML = `
+            <div class="empty-state">
+                <i class="fa-regular fa-calendar-xmark"></i>
+                <h3>No events found</h3>
+                <p>${escapeHTML(message)}</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    eventsGrid.innerHTML = filtered.map(event => {
+        const categoryName =
+            categoryNames[event.category] || "Community event";
+
+        const image = event.image_url;
+        const videoMedia = image && isEventVideo(event);
+
+        const owner = event.organizer_id === currentUser.id;
+
+        const statusLabel = event.status === "draft"
+            ? "DRAFT"
+            : event.status === "cancelled"
+                ? "CANCELLED"
+                : "";
+
+        return `
+            <article class="event-card">
+                <div class="event-cover">
+                    ${
+                        image
+                            ? videoMedia
+                                ? `<video src="${escapeHTML(image)}" muted autoplay loop playsinline preload="metadata" aria-label="${escapeHTML(event.title)} video"></video>`
+                                : `<img src="${escapeHTML(image)}" alt="${escapeHTML(event.title)}" loading="lazy">`
+                            : `<div class="cover-placeholder"><i class="fa-regular fa-calendar-days"></i></div>`
+                    }
+                    <span class="event-category-label">${escapeHTML(categoryName)}</span>
+                    ${statusLabel ? `<span class="event-status-label">${statusLabel}</span>` : ""}
+                </div>
+
+                <div class="event-card-body">
+                    <div class="event-date">
+                        <i class="fa-regular fa-calendar"></i>
+                        ${escapeHTML(formatEventDateShort(event.starts_at, event.timezone))}
+                    </div>
+
+                    <h3 class="event-card-title">${escapeHTML(event.title)}</h3>
+
+                    <div class="event-location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>${escapeHTML(getLocation(event))}</span>
+                    </div>
+
+                    <p class="event-card-description">${escapeHTML(event.description)}</p>
+
+                    <div class="event-card-footer">
+                        <span class="event-price">${escapeHTML(getPriceLabel(event))}</span>
+                    </div>
+
+                    <div class="event-card-actions">
+                        <button class="event-detail-button" type="button"
+                            data-event-action="details" data-event-id="${escapeHTML(event.id)}">
+                            ${
+                                !owner && isPaidEvent(event) && isEventOpenForCheckout(event)
+                                    ? '<i class="fa-solid fa-ticket"></i> Buy ticket'
+                                    : !owner && isDonationEvent(event) && isEventOpenForCheckout(event)
+                                        ? '<i class="fa-solid fa-heart"></i> Donate'
+                                        : 'View event'
+                            }
+                        </button>
+                        <button class="save-event-button" type="button"
+                            data-event-action="share" data-event-id="${escapeHTML(event.id)}"
+                            aria-label="Share event" title="Share event">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </button>
+                    </div>
+
+                    ${
+                        owner
+                            ? `
+                                <div class="event-card-management">
+                                    ${
+                                        event.status === "draft"
+                                            ? `<button type="button" data-event-action="publish" data-event-id="${escapeHTML(event.id)}"><i class="fa-solid fa-paper-plane"></i> Publish draft</button>`
+                                            : ""
+                                    }
+                                    ${
+                                        event.status === "published"
+                                            ? `<button type="button" data-event-action="promote" data-event-id="${escapeHTML(event.id)}"><i class="fa-solid fa-bullhorn"></i> Promote event</button>`
+                                            : ""
+                                    }
+                                </div>
+                            `
+                            : ""
+                    }
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+/* =========================================================
+   EVENT DETAILS
+========================================================= */
+
+function openEventDetails(eventId) {
+    const event = events.find(item => item.id === eventId);
+
+    if (!event) {
+        showMessage("This event could not be found.", "error");
+        return;
+    }
+
+    activeEvent = event;
+
+    const owner = String(event.organizer_id || "") === String(currentUser.id || "");
+
+    const canCheckout = isEventOpenForCheckout(event) && !owner;
+
+    const isPaid = isPaidEvent(event);
+    const isDonation = isDonationEvent(event);
+
+    const externalTicketURL = validURL(event.ticket_url)
+        ? event.ticket_url
+        : "";
+
+    const onlineURL = validURL(event.online_url)
+        ? event.online_url
+        : "";
+
+    document.getElementById("eventDetailBody").innerHTML = `
+        ${
+            event.image_url
+                ? isEventVideo(event)
+                    ? `<video src="${escapeHTML(event.image_url)}" class="detail-cover-video" controls playsinline preload="metadata"></video>`
+                    : `<img src="${escapeHTML(event.image_url)}" class="detail-cover" alt="${escapeHTML(event.title)}">`
+                : `<div class="detail-cover cover-placeholder"><i class="fa-regular fa-calendar-days"></i></div>`
+        }
+
+        <div class="detail-category">${escapeHTML(categoryNames[event.category] || "Community event")}</div>
+
+        <h2 class="detail-title">${escapeHTML(event.title)}</h2>
+
+        <p class="detail-description">${escapeHTML(event.description)}</p>
+
+        <div class="detail-meta-grid">
+            <div class="detail-meta">
+                <i class="fa-regular fa-calendar"></i>
+                <span>Event date</span>
+                <strong>${escapeHTML(formatEventDate(event.starts_at, event.timezone))}</strong>
+            </div>
+
+            <div class="detail-meta">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Location</span>
+                <strong>${escapeHTML(getLocation(event))}</strong>
+            </div>
+
+            <div class="detail-meta">
+                <i class="fa-solid fa-ticket"></i>
+                <span>Admission</span>
+                <strong>${escapeHTML(getPriceLabel(event))}</strong>
+            </div>
+
+            <div class="detail-meta">
+                <i class="fa-solid fa-user"></i>
+                <span>Event format</span>
+                <strong>${escapeHTML(String(event.event_format || "in_person").replace("_"," "))}</strong>
+            </div>
+        </div>
+
+        ${
+            event.venue_address
+                ? `<div class="detail-meta" style="margin-top:10px"><i class="fa-solid fa-map-pin"></i><span>Venue address</span><strong>${escapeHTML(event.venue_address)}</strong></div>`
+                : ""
+        }
+
+        ${
+            onlineURL
+                ? `<div class="detail-meta" style="margin-top:10px"><i class="fa-solid fa-video"></i><span>Online event</span><strong><a href="${escapeHTML(onlineURL)}" target="_blank" rel="noopener noreferrer">Open event link</a></strong></div>`
+                : ""
+        }
+
+        <div class="detail-actions">
+            ${
+                canCheckout && isPaid
+                    ? `
+                        <div style="width:100%;max-width:340px">
+                            <label class="form-help" for="ticketQuantity" style="display:block;margin-bottom:7px">Number of tickets (1–10)</label>
+                            <input id="ticketQuantity" type="number" min="1" max="10" step="1" value="1"
+                                inputmode="numeric"
+                                style="width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:#0b0d10;color:var(--text)">
+                            <button class="primary-button" type="button" data-detail-action="ticket" style="margin-top:9px">
+                                <i class="fa-solid fa-lock"></i> Continue to Paystack
+                            </button>
+                        </div>
+                    `
+                    : ""
+            }
+
+            ${
+                canCheckout && isDonation
+                    ? `
+                        <div style="width:100%;max-width:340px">
+                            <label class="form-help" for="donationAmount" style="display:block;margin-bottom:7px">Donation amount (GH₵)</label>
+                            <input id="donationAmount" type="number" min="1" max="100000" step="0.01" value="1"
+                                style="width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:#0b0d10;color:var(--text)">
+                            <button class="primary-button" type="button" data-detail-action="donate" style="margin-top:9px">
+                                <i class="fa-solid fa-heart"></i> Donate with Paystack
+                            </button>
+                        </div>
+                    `
+                    : ""
+            }
+
+            ${
+                canCheckout && event.admission_type === "free"
+                    ? `<p class="form-help">This event is free to attend. The current payment service does not yet provide a free-event registration action, so this page cannot confirm an RSVP.</p>`
+                    : ""
+            }
+
+            ${
+                externalTicketURL
+                    ? `<a class="secondary-button" href="${escapeHTML(externalTicketURL)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> External ticket website</a>`
+                    : ""
+            }
+
+            <button class="secondary-button" type="button" data-detail-action="share">
+                <i class="fa-solid fa-share-nodes"></i> Share
+            </button>
+        </div>
+
+        ${
+            owner
+                ? `<p class="form-help" style="margin-top:15px">You are the organiser of this event. You cannot purchase tickets or donate to your own event.</p>`
+                : ""
+        }
+
+        ${
+            !canCheckout && !owner && (isPaid || isDonation)
+                ? `<p class="form-help" style="margin-top:14px">Checkout is unavailable because this event is not currently open for registration.</p>`
+                : ""
+        }
+
+        ${
+            isPaid
+                ? `<p class="form-help" style="margin-top:14px">Continue to Paystack to pay securely. After Paystack confirms your payment, GHANA CONNECT verifies it, issues your ticket(s), and opens My Tickets so you can view your ticket details and QR code.</p>`
+                : ""
+        }
+
+        ${
+            isDonation
+                ? `<p class="form-help" style="margin-top:14px">Donations are voluntary contributions. A donation does not create a ticket or mark you as attending.</p>`
+                : ""
+        }
+    `;
+
+    openModal("eventDetailModal");
+}
+
+/* =========================================================
+   EVENT CREATION
+========================================================= */
+
+function updateAdmissionFields() {
+    const admission = document.getElementById("eventAdmission").value;
+    const priceInput = document.getElementById("eventPrice");
+    const priceField = document.getElementById("eventPriceField");
+    const isPaid = admission === "paid";
+
+    if (!priceInput || !priceField) {
+        console.error("Event price controls are missing from the create-event form.");
+        return;
+    }
+
+    priceField.hidden = !isPaid;
+    priceInput.disabled = !isPaid;
+    priceInput.required = isPaid;
+    priceInput.min = "0.01";
+
+    if (!isPaid) {
+        priceInput.value = "0";
+        priceInput.setCustomValidity("");
+    }
+}
+
+function updateOnlineURLVisibility() {
+    const format = document.getElementById("eventFormat").value;
+    const field = document.getElementById("onlineUrlField");
+    const input = document.getElementById("eventOnlineUrl");
+
+    const required = format === "online" || format === "hybrid";
+
+    field.style.display = required ? "block" : "none";
+    input.required = required;
+}
+
+function openCreateEvent() {
+    createEventForm.reset();
+    clearEventMediaPreview();
+
+    document.getElementById("eventCountry").value = "Ghana";
+    document.getElementById("eventCountryCode").value = "GH";
+    document.getElementById("eventPrice").value = "0";
+
+    document.getElementById("eventStart").min = localDateTimeMinimum();
+    document.getElementById("eventEnd").min = localDateTimeMinimum();
+
+    updateAdmissionFields();
+    updateOnlineURLVisibility();
+
+    openModal("createEventModal");
+}
+
+async function createEvent(event) {
+    event.preventDefault();
+
+    const eventPriceInput = document.getElementById("eventPrice");
+    const eventAdmissionInput = document.getElementById("eventAdmission");
+
+    if (!eventPriceInput || !eventAdmissionInput) {
+        showMessage("The event pricing form is incomplete. Refresh the page and try again.", "error");
+        return;
+    }
+
+    eventPriceInput.setCustomValidity("");
+
+    if (eventAdmissionInput.value === "paid") {
+        const ticketPrice = Number(eventPriceInput.value);
+
+        if (!Number.isFinite(ticketPrice) || ticketPrice <= 0) {
+            eventPriceInput.setCustomValidity("Enter a ticket price greater than zero.");
+            eventPriceInput.reportValidity();
+            return;
+        }
+    }
+
+    if (!currentUser) {
+        showMessage("Please sign in before creating an event.", "error");
+        return;
+    }
+
+
+
+    const title = document.getElementById("eventTitle").value.trim();
+    const description = document.getElementById("eventDescription").value.trim();
+    const category = document.getElementById("eventCategory").value;
+    const format = document.getElementById("eventFormat").value;
+    const admission = document.getElementById("eventAdmission").value;
+
+    const price = Number(document.getElementById("eventPrice").value || 0);
+
+    const countryName = document.getElementById("eventCountry").value.trim();
+    const countryCode = document.getElementById("eventCountryCode").value.trim().toUpperCase();
+
+    const region = document.getElementById("eventRegion").value.trim();
+    const city = document.getElementById("eventCity").value.trim();
+    const venue = document.getElementById("eventVenue").value.trim();
+    const address = document.getElementById("eventAddress").value.trim();
+
+    const onlineURL = document.getElementById("eventOnlineUrl").value.trim();
+    const ticketURL = document.getElementById("eventTicketUrl").value.trim();
+
+    const startValue = document.getElementById("eventStart").value;
+    const endValue = document.getElementById("eventEnd").value;
+    const mediaInput = document.getElementById("eventMedia");
+    const mediaFile = mediaInput?.files?.[0] || null;
+
+    if (mediaFile && !validateEventMedia(mediaFile)) return;
+
+    if (title.length < 5 || title.length > 160) {
+        showMessage("The event title must contain between 5 and 160 characters.", "error");
+        return;
+    }
+
+    if (description.length < 10 || description.length > 12000) {
+        showMessage("The event description must contain between 10 and 12,000 characters.", "error");
+        return;
+    }
+
+    if (!/^[A-Z]{2}$/.test(countryCode)) {
+        showMessage("Enter a valid two-letter country code, such as GH or GB.", "error");
+        return;
+    }
+
+    if (!countryName) {
+        showMessage("Enter the event country.", "error");
+        return;
+    }
+
+    if (admission === "paid" && (!Number.isFinite(price) || price <= 0)) {
+        showMessage("Enter a ticket price greater than zero.", "error");
+        return;
+    }
+
+    if (admission !== "paid" && price !== 0) {
+        showMessage("Free and donation-based events must have a price of zero.", "error");
+        return;
+    }
+
+    if ((format === "online" || format === "hybrid") && !validURL(onlineURL)) {
+        showMessage("Enter a valid online event link beginning with http:// or https://.", "error");
+        return;
+    }
+
+    if (ticketURL && !validURL(ticketURL)) {
+        showMessage("Enter a valid external ticket website URL.", "error");
+        return;
+    }
+
+    if (format === "in_person" && !city) {
+        showMessage("Enter the city or town where the event will happen.", "error");
+        return;
+    }
+
+    const startsAt = new Date(startValue);
+
+    if (!startValue || Number.isNaN(startsAt.getTime()) || startsAt <= new Date()) {
+        showMessage("Choose a future event date and time.", "error");
+        return;
+    }
+
+    let endsAt = null;
+
+    if (endValue) {
+        endsAt = new Date(endValue);
+
+        if (Number.isNaN(endsAt.getTime()) || endsAt <= startsAt) {
+            showMessage("The event end time must be later than its start time.", "error");
+            return;
+        }
+    }
+
+    const submitButton = document.getElementById("createEventButton");
+
+    submitButton.disabled = true;
+    submitButton.innerHTML = mediaFile
+        ? '<i class="fa-solid fa-spinner fa-spin"></i> Creating event and uploading media...'
+        : '<i class="fa-solid fa-spinner fa-spin"></i> Creating event...';
+
+    try {
+        const timezone =
+            Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Accra";
+
+        const eventPayload = {
+            title,
+            description,
+            category,
+            event_format:format,
+            admission_type:admission,
+            country_code:countryCode,
+            country_name:countryName,
+            starts_at:startsAt.toISOString(),
+            ends_at:endsAt ? endsAt.toISOString() : null,
+            price_from:admission === "paid" ? price : 0,
+            online_url:onlineURL || null,
+            ticket_url:ticketURL || null,
+            region:region || null,
+            city:city || null,
+            venue_name:venue || null,
+            venue_address:address || null,
+            timezone
+        };
+
+        const created = await invokeEventFunction({
+            action:"create-event",
+            event:eventPayload
+        });
+
+        const eventId =
+            created.event_id ||
+            created.event?.id ||
+            created.id;
+
+        if (!eventId) {
+            throw new Error("The event was created, but the service did not return its event ID. Check My Events before trying again.");
+        }
+
+        if (mediaFile) {
+            submitButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Uploading event media...';
+            await uploadEventMedia(eventId, mediaFile);
+        }
+
+        try {
+            await invokeEventFunction({
+                action:"publish-event",
+                event_id:eventId
+            });
+
+            closeModal("createEventModal");
+            clearEventMediaPreview();
+            showMessage("Your event has been created and published successfully.", "success");
+
+            activeView = "mine";
+            updateTabs();
+            await loadEvents();
+
+        } catch (publishError) {
+            closeModal("createEventModal");
+            clearEventMediaPreview();
+            activeView = "mine";
+            updateTabs();
+
+            await loadEvents();
+
+            showMessage(
+                "Your event has been saved as a draft, but publishing did not complete: " +
+                publishError.message +
+                " Open My Events and try publishing the draft again.",
+                "error"
+            );
+        }
+
+    } catch (error) {
+        console.error("Create event:", error);
+        showMessage(error.message || "Unable to create the event.", "error");
+    } finally {
+        submitButton.disabled = false;
+        submitButton.innerHTML = '<i class="fa-solid fa-calendar-plus"></i> Create and publish event';
+    }
+}
+
+/* =========================================================
+   PUBLISH A SAVED DRAFT
+========================================================= */
+
+async function publishDraft(eventId) {
+    const event = events.find(item => item.id === eventId);
+
+    if (!event || event.organizer_id !== currentUser.id || event.status !== "draft") {
+        showMessage("Only your own saved draft can be published.", "error");
+        return;
+    }
+
+    try {
+        await invokeEventFunction({
+            action:"publish-event",
+            event_id:eventId
+        });
+
+        showMessage("Your event has been published.", "success");
+        await loadEvents();
+
+    } catch (error) {
+        showMessage(error.message || "Unable to publish this event.", "error");
+    }
+}
+
+/* =========================================================
+   OPTIONAL EVENT PROMOTION
+========================================================= */
+
+function openPromotionModal(eventId) {
+    const event = events.find(item => item.id === eventId);
+
+    if (!event || event.organizer_id !== currentUser.id) {
+        showMessage("You can only promote your own event.", "error");
+        return;
+    }
+
+    if (event.status !== "published") {
+        showMessage("Publish your event before purchasing promotion.", "error");
+        return;
+    }
+
+    activePromotionEventId = eventId;
+    document.getElementById("promotionDuration").value = "3";
+    openModal("promotionModal");
+}
+
+async function startPromotionPayment() {
+    if (!activePromotionEventId) return;
+
+    const duration = Number(document.getElementById("promotionDuration").value);
+    const button = document.getElementById("startPromotionButton");
+
+    if (!promotionPrices[duration]) {
+        showMessage("Choose a valid promotion duration.", "error");
+        return;
+    }
+
+    button.disabled = true;
+    button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Preparing checkout...';
+
+    try {
+        const result = await invokeEventFunction({
+            action:"initialize-promotion",
+            event_id:activePromotionEventId,
+            duration_days:duration
+        });
+
+        if (!result.authorization_url || !result.reference) {
+            throw new Error("The promotion checkout could not be started.");
+        }
+
+        window.location.assign(result.authorization_url);
+
+    } catch (error) {
+        showMessage(error.message || "Unable to start promotion payment.", "error");
+        button.disabled = false;
+        button.innerHTML = '<i class="fa-solid fa-bullhorn"></i> Continue to Paystack';
+    }
+}
+
+/* =========================================================
+   TICKET / DONATION PAYMENT
+========================================================= */
+
+async function beginEventPayment(paymentType, eventId, donationAmount, triggerButton = null) {
+    const event = events.find(item => item.id === eventId);
+
+    if (!currentUser) {
+        showMessage("Please sign in before making a payment.", "error");
+        return;
+    }
+
+    if (!event) {
+        showMessage("This event could not be found. Refresh the page and try again.", "error");
+        return;
+    }
+
+    // Prevent organisers from generating artificial ticket sales or donations
+    // for their own events. Test checkout with a separate attendee account.
+    if (String(event.organizer_id || "") === String(currentUser.id || "")) {
+        showMessage("You are the organiser of this event. Use a different GHANA CONNECT account to buy tickets or donate.", "error");
+        return;
+    }
+
+    if (!isEventOpenForCheckout(event)) {
+        showMessage("This event is not currently open for checkout.", "error");
+        return;
+    }
+
+    if (!["ticket", "donation"].includes(paymentType)) {
+        showMessage("Invalid payment type.", "error");
+        return;
+    }
+
+    const payload = {
+        action:"initialize",
+        event_id:eventId,
+        payment_type:paymentType
+    };
+
+    if (paymentType === "ticket") {
+        const quantity = Number(document.getElementById("ticketQuantity")?.value || 1);
+
+        if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+            showMessage("Choose between 1 and 10 tickets.", "error");
+            return;
+        }
+
+        payload.quantity = quantity;
+    }
+
+    if (paymentType === "donation") {
+        const amount = Number(donationAmount);
+
+        if (!Number.isFinite(amount) || amount < 1 || amount > 100000) {
+            showMessage("Enter a donation between GH₵1 and GH₵100,000.", "error");
+            return;
+        }
+
+        payload.donation_amount = amount;
+    }
+
+    const originalButtonHTML = triggerButton?.innerHTML;
+    if (triggerButton) {
+        triggerButton.disabled = true;
+        triggerButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Preparing secure checkout...';
+    }
+
+    try {
+        const result = await invokeEventFunction(payload);
+
+        if (!result.authorization_url || !result.reference) {
+            throw new Error(result.message || "Paystack did not return a checkout link. No payment has been taken.");
+        }
+
+        // Keep the event/payment reference server-side; Paystack handles the
+        // secure checkout and returns the customer to the configured callback.
+        window.location.assign(result.authorization_url);
+
+    } catch (error) {
+        console.error("Event checkout initialization:", error);
+        showMessage(error.message || "Unable to start payment. Please try again.", "error");
+        if (triggerButton) {
+            triggerButton.disabled = false;
+            triggerButton.innerHTML = originalButtonHTML;
+        }
+    }
+}
+
+/* =========================================================
+   VERIFY PAYMENT AFTER PAYSTACK REDIRECT
+========================================================= */
+
+async function verifyReturnedEventPayment() {
+    const params = new URLSearchParams(window.location.search);
+
+    const promotionReference = params.get("promotion_reference");
+    // Paystack can return the reference under "reference" (and older
+    // integrations may use "trxref"). Prefer our explicit parameter.
+    // Do not mistake a promotion's generic Paystack reference for a ticket
+    // or donation reference.
+    const paymentReference = params.get("payment_reference") ||
+        (!promotionReference ? (params.get("reference") || params.get("trxref")) : null);
+
+    if (paymentReference) {
+        let resultWasVerified = false;
+        showMessage("Checking your payment with Paystack...", "success");
+
+        try {
+            const result = await invokeEventFunction({
+                action:"verify",
+                reference:paymentReference
+            });
+
+            if (result.payment_status !== "success") {
+                throw new Error("The payment has not been confirmed. Your reference has been kept so you can retry verification.");
+            }
+
+            resultWasVerified = true;
+
+            const issuedTickets = Array.isArray(result.tickets) ? result.tickets : [];
+            const ticketWasIssued = result.ticket_issued === true || issuedTickets.length > 0;
+
+            if (ticketWasIssued) {
+                showMessage(
+                    "Payment confirmed. Your ticket(s) have been issued. Opening your ticket details...",
+                    "success"
+                );
+
+                // My Tickets retrieves the verified records from the same event-payments service.
+                window.location.replace("my-tickets.html?payment=confirmed");
+                return;
+            } else if (result.payment_type === "donation") {
+                showMessage("Your donation has been confirmed. Thank you for your support.", "success");
+            } else {
+                showMessage(result.message || "Your payment has been confirmed.", "success");
+            }
+
+        } catch (error) {
+            console.error("Ticket payment verification:", error);
+            showMessage(
+                error.message || "We could not verify this payment. Please contact support before paying again.",
+                "error"
+            );
+        }
+
+        if (resultWasVerified) {
+            params.delete("payment_reference");
+            params.delete("reference");
+            params.delete("trxref");
+
+            const cleanURL = window.location.pathname +
+                (params.toString() ? "?" + params.toString() : "") +
+                window.location.hash;
+
+            window.history.replaceState({}, document.title, cleanURL);
+        }
+    }
+
+    if (promotionReference) {
+        let promotionWasVerified = false;
+        showMessage("Checking your event promotion payment...", "success");
+
+        try {
+            const result = await invokeEventFunction({
+                action:"verify-promotion",
+                reference:promotionReference
+            });
+
+            if (result.payment_status !== "success") {
+                throw new Error("The promotion payment has not been confirmed. Your reference has been kept so you can retry verification.");
+            }
+
+            promotionWasVerified = true;
+
+            showMessage(
+                result.promotion_activated
+                    ? "Your event promotion has been activated."
+                    : "Your payment was confirmed. The promotion status is being updated.",
+                "success"
+            );
+
+            await loadEvents();
+
+        } catch (error) {
+            console.error("Promotion verification:", error);
+            showMessage(error.message || "Unable to verify your promotion payment.", "error");
+        }
+
+        if (promotionWasVerified) {
+            params.delete("promotion_reference");
+
+            const cleanURL = window.location.pathname +
+                (params.toString() ? "?" + params.toString() : "") +
+                window.location.hash;
+
+            window.history.replaceState({}, document.title, cleanURL);
+        }
+    }
+}
+
+/* =========================================================
+   SHARE EVENT
+========================================================= */
+
+async function shareEvent(eventId) {
+    const event = events.find(item => item.id === eventId);
+
+    if (!event) return;
+
+    const shareURL = new URL(window.location.href);
+    shareURL.search = "";
+    shareURL.searchParams.set("event", eventId);
+
+    const shareData = {
+        title:event.title,
+        text:"Check out this event on GHANA CONNECT.",
+        url:shareURL.toString()
+    };
+
+    try {
+        if (navigator.share) {
+            await navigator.share(shareData);
+        } else if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(shareURL.toString());
+            showMessage("Event link copied to your clipboard.", "success");
+        } else {
+            showMessage("Copy this event link: " + shareURL.toString(), "success");
+        }
+    } catch (error) {
+        if (error.name !== "AbortError") {
+            showMessage("Unable to share this event.", "error");
+        }
+    }
+}
+
+/* =========================================================
+   EVENT ACTIONS
+========================================================= */
+
+eventsGrid.addEventListener("click", async event => {
+    const button = event.target.closest("[data-event-action]");
+
+    if (!button) return;
+
+    const eventId = button.dataset.eventId;
+    const action = button.dataset.eventAction;
+
+    if (action === "details") {
+        openEventDetails(eventId);
+        return;
+    }
+
+    if (action === "share") {
+        await shareEvent(eventId);
+        return;
+    }
+
+    if (action === "publish") {
+        await publishDraft(eventId);
+        return;
+    }
+
+    if (action === "promote") {
+        openPromotionModal(eventId);
+    }
+});
+
+document.getElementById("eventDetailBody").addEventListener("click", async event => {
+    const button = event.target.closest("[data-detail-action]");
+
+    if (!button || !activeEvent) return;
+
+    const action = button.dataset.detailAction;
+
+    if (action === "ticket") {
+        await beginEventPayment("ticket", activeEvent.id, null, button);
+    }
+
+    if (action === "donate") {
+        const amount = document.getElementById("donationAmount")?.value;
+        await beginEventPayment("donation", activeEvent.id, amount, button);
+    }
+
+    if (action === "share") {
+        await shareEvent(activeEvent.id);
+    }
+});
+
+/* =========================================================
+   TABS AND FILTERS
+========================================================= */
+
+function updateTabs() {
+    document.querySelectorAll(".event-tab").forEach(button => {
+        button.classList.toggle("active", button.dataset.view === activeView);
+    });
+}
+
+document.querySelectorAll(".event-tab").forEach(button => {
+    button.addEventListener("click", async () => {
+        activeView = button.dataset.view;
+        updateTabs();
+
+        eventSearch.value = "";
+        categoryFilter.value = "";
+        regionFilter.value = "";
+        admissionFilter.value = "";
+
+        try {
+            await loadEvents();
+        } catch (error) {
+            showMessage(error.message || "Unable to load events.", "error");
+        }
+    });
+});
+
+eventSearch.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(renderEvents, 250);
+});
+
+categoryFilter.addEventListener("change", renderEvents);
+regionFilter.addEventListener("change", renderEvents);
+admissionFilter.addEventListener("change", renderEvents);
+
+/* =========================================================
+   MODAL CONTROLS
+========================================================= */
+
+document.getElementById("heroCreateButton").addEventListener("click", openCreateEvent);
+
+document.getElementById("heroBrowseButton").addEventListener("click", () => {
+    document.querySelector(".event-tabs").scrollIntoView({
+        behavior:"smooth",
+        block:"center"
+    });
+});
+
+document.getElementById("heroManageEventsButton").addEventListener("click", async () => {
+    activeView = "mine";
+    updateTabs();
+
+    try {
+        await loadEvents();
+        document.getElementById("resultsTitle").scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+    } catch (error) {
+        showMessage(error.message || "Unable to load your events.", "error");
+    }
+});
+
+createEventForm.addEventListener("submit", createEvent);
+document.getElementById("eventMedia").addEventListener("change", previewEventMedia);
+document.getElementById("removeEventMedia").addEventListener("click", clearEventMediaPreview);
+
+document.getElementById("eventAdmission").addEventListener("change", updateAdmissionFields);
+document.getElementById("eventFormat").addEventListener("change", updateOnlineURLVisibility);
+
+document.getElementById("startPromotionButton").addEventListener("click", startPromotionPayment);
+
+document.querySelectorAll("[data-close-modal]").forEach(button => {
+    button.addEventListener("click", () => {
+        closeModal(button.dataset.closeModal);
+    });
+});
+
+document.querySelectorAll(".modal-overlay").forEach(modal => {
+    modal.addEventListener("click", event => {
+        if (event.target === modal) closeModal(modal.id);
+    });
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        document.querySelectorAll(".modal-overlay.show").forEach(modal => {
+            closeModal(modal.id);
+        });
+    }
+});
+
+/* =========================================================
+   MOBILE SIDEBAR
+========================================================= */
+
+const sidebar = document.getElementById("sidebar");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+function openSidebar() {
+    sidebar.classList.add("open");
+    sidebarOverlay.classList.add("show");
+}
+
+function closeSidebar() {
+    sidebar.classList.remove("open");
+    sidebarOverlay.classList.remove("show");
+}
+
+document.getElementById("menuButton").addEventListener("click", openSidebar);
+sidebarOverlay.addEventListener("click", closeSidebar);
+
+document.querySelectorAll(".sidebar-link").forEach(link => {
+    link.addEventListener("click", closeSidebar);
+});
+
+/* =========================================================
+   LOGOUT
+========================================================= */
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+    if (!confirm("Are you sure you want to log out?")) return;
+
+    const button = document.getElementById("logoutButton");
+    button.disabled = true;
+
+    try {
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) throw error;
+
+        window.location.replace("login.html");
+
+    } catch (error) {
+        showMessage(error.message || "Unable to log out.", "error");
+        button.disabled = false;
+    }
+});
+
+/* =========================================================
+   OPEN EVENT FROM A SHARED LINK
+========================================================= */
+
+async function openSharedEvent() {
+    const eventId = new URLSearchParams(window.location.search).get("event");
+
+    if (!eventId) return;
+
+    let event = events.find(item => item.id === eventId);
+
+    if (!event) {
+        const { data, error } = await supabaseClient
+            .from("events")
+            .select("*")
+            .eq("id", eventId)
+            .eq("status", "published")
+            .maybeSingle();
+
+        if (error || !data) {
+            showMessage("This event is unavailable or is not published.", "error");
+            return;
+        }
+
+        data.image_url = await resolveEventImage(data);
+        events.push(data);
+        event = data;
+    }
+
+    openEventDetails(eventId);
+}
+
+/* =========================================================
+   START PAGE
+========================================================= */
+
+async function startEventsPage() {
+    try {
+        const authenticated = await loadAccount();
+
+        if (!authenticated) return;
+
+        await verifyReturnedEventPayment();
+        await loadEvents();
+        await openSharedEvent();
+
+    } catch (error) {
+        console.error("Events page:", error);
+        showMessage(error.message || "Unable to start the Events page.", "error");
+    } finally {
+        loadingScreen.style.display = "none";
+    }
+}
+
+startEventsPage();
+</script>
+
+</body>
+</html>

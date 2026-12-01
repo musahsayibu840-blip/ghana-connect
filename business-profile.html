@@ -1,0 +1,1286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="assets/js/platform-theme.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090b">
+  <title>Business Profile | GHANA CONNECT</title>
+  <link rel="icon" href="assets/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="assets/css/platform-theme.css">
+
+  <style>
+    :root {
+      --bg:#08090b;
+      --panel:#101216;
+      --panel2:#15181e;
+      --line:rgba(255,255,255,.085);
+      --text:#f4f4f5;
+      --muted:#9298a3;
+      --gold:#f5c76b;
+      --gold2:#ffe6a3;
+      --green:#48d597;
+      --red:#ff7777;
+      --sidebar:264px;
+    }
+
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:"DM Sans",sans-serif;
+      min-height:100vh;
+    }
+
+    a { color:inherit;text-decoration:none; }
+    button { font:inherit; }
+
+    .app { min-height:100vh; }
+
+    .sidebar {
+      position:fixed;
+      inset:0 auto 0 0;
+      width:var(--sidebar);
+      background:#0b0d10;
+      border-right:1px solid var(--line);
+      padding:22px 15px;
+      overflow-y:auto;
+      z-index:50;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:11px;
+      padding:0 10px 24px;
+      border-bottom:1px solid var(--line);
+    }
+
+    .brand img {
+      width:42px;
+      height:42px;
+      object-fit:cover;
+      border-radius:13px;
+    }
+
+    .brand-name {
+      display:block;
+      font:800 17px Manrope,sans-serif;
+      letter-spacing:.5px;
+    }
+
+    .brand-tag {
+      display:block;
+      font-size:10px;
+      color:var(--muted);
+      margin-top:3px;
+      letter-spacing:.5px;
+    }
+
+    .nav-label {
+      font-size:10px;
+      text-transform:uppercase;
+      letter-spacing:1.5px;
+      color:#69717d;
+      font-weight:800;
+      padding:22px 12px 9px;
+    }
+
+    .nav-link {
+      display:flex;
+      align-items:center;
+      gap:13px;
+      padding:11px 12px;
+      border-radius:11px;
+      color:#aeb4be;
+      font-size:13px;
+      font-weight:600;
+      margin:2px 0;
+      transition:.2s;
+    }
+
+    .nav-link i {
+      width:17px;
+      text-align:center;
+      font-size:14px;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background:rgba(245,199,107,.1);
+      color:var(--gold2);
+    }
+
+    .nav-link.active {
+      box-shadow:inset 2px 0 var(--gold);
+    }
+
+    .subnav {
+      margin:3px 0 7px 29px;
+      padding-left:11px;
+      border-left:1px solid rgba(245,199,107,.22);
+    }
+
+    .subnav .nav-link {
+      font-size:12px;
+      padding:9px 10px;
+    }
+
+    .sidebar-bottom {
+      margin-top:auto;
+      padding-top:18px;
+    }
+
+    .premium-card {
+      border:1px solid rgba(245,199,107,.2);
+      background:linear-gradient(145deg,rgba(245,199,107,.12),rgba(245,199,107,.025));
+      border-radius:15px;
+      padding:15px;
+      margin:14px 3px;
+    }
+
+    .premium-card strong { font-size:13px; }
+
+    .premium-card p {
+      font-size:11px;
+      line-height:1.5;
+      color:var(--muted);
+      margin:7px 0 12px;
+    }
+
+    .premium-card a {
+      font-size:11px;
+      color:var(--gold2);
+      font-weight:800;
+    }
+
+    .main {
+      margin-left:var(--sidebar);
+      min-height:100vh;
+    }
+
+    .topbar {
+      height:76px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 34px;
+      background:rgba(8,9,11,.88);
+      backdrop-filter:blur(14px);
+      position:sticky;
+      top:0;
+      z-index:30;
+    }
+
+    .crumb {
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .crumb b { color:#e9e9eb; }
+
+    .top-actions {
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .icon-btn {
+      width:38px;
+      height:38px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:var(--panel);
+      color:#c9cdd4;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+    }
+
+    .icon-btn:hover {
+      border-color:rgba(245,199,107,.4);
+      color:var(--gold);
+    }
+
+    .avatar {
+      width:38px;
+      height:38px;
+      border-radius:50%;
+      border:1px solid rgba(245,199,107,.35);
+      background:#29231a;
+      color:var(--gold2);
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      overflow:hidden;
+    }
+
+    .avatar img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .menu-btn { display:none; }
+
+    .content {
+      max-width:1180px;
+      margin:0 auto;
+      padding:30px 34px 60px;
+    }
+
+    .back-row {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      margin-bottom:20px;
+    }
+
+    .back-link {
+      font-size:12px;
+      color:var(--muted);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .back-link:hover { color:var(--gold2); }
+
+    .eyebrow {
+      font-size:10px;
+      text-transform:uppercase;
+      letter-spacing:1.7px;
+      color:var(--gold);
+      font-weight:800;
+    }
+
+    .page-title {
+      font:800 clamp(25px,3vw,34px) Manrope,sans-serif;
+      margin:8px 0 5px;
+      letter-spacing:-1px;
+    }
+
+    .page-subtitle {
+      font-size:13px;
+      color:var(--muted);
+      margin:0;
+      line-height:1.6;
+    }
+
+    .btn {
+      border:1px solid var(--line);
+      background:var(--panel2);
+      color:#e8e9ec;
+      border-radius:11px;
+      padding:10px 14px;
+      font-size:12px;
+      font-weight:800;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      transition:.2s;
+    }
+
+    .btn:hover {
+      border-color:rgba(245,199,107,.45);
+      transform:translateY(-1px);
+    }
+
+    .btn.gold {
+      background:linear-gradient(135deg,var(--gold2),var(--gold));
+      color:#201707;
+      border:0;
+    }
+
+    .profile-shell {
+      border:1px solid var(--line);
+      background:var(--panel);
+      border-radius:22px;
+      overflow:hidden;
+      margin-top:25px;
+    }
+
+    .cover {
+      height:260px;
+      background:linear-gradient(120deg,#28231a,#17191e 55%,#2a2418);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .cover img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .cover-fallback {
+      position:absolute;
+      inset:0;
+      display:grid;
+      place-items:center;
+      color:rgba(245,199,107,.25);
+      font-size:54px;
+    }
+
+    .profile-main { padding:0 30px 28px; }
+
+    .identity-row {
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:20px;
+      margin-top:-58px;
+      position:relative;
+      z-index:2;
+    }
+
+    .business-logo {
+      width:116px;
+      height:116px;
+      border-radius:23px;
+      background:#17191e;
+      border:5px solid var(--panel);
+      box-shadow:0 8px 28px rgba(0,0,0,.28);
+      object-fit:cover;
+      display:grid;
+      place-items:center;
+      color:var(--gold);
+      font-size:32px;
+      overflow:hidden;
+      flex:none;
+    }
+
+    .business-logo img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .identity-actions {
+      display:flex;
+      gap:9px;
+      flex-wrap:wrap;
+      padding-bottom:8px;
+    }
+
+    .business-name {
+      font:800 clamp(23px,3vw,31px) Manrope,sans-serif;
+      letter-spacing:-.7px;
+      margin:18px 0 8px;
+      overflow-wrap:anywhere;
+    }
+
+    .meta-row {
+      display:flex;
+      gap:9px;
+      align-items:center;
+      flex-wrap:wrap;
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .meta-item {
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+    }
+
+    .tag {
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 9px;
+      border:1px solid var(--line);
+      border-radius:99px;
+      background:rgba(255,255,255,.025);
+      font-size:10px;
+      color:#c7cbd2;
+      font-weight:700;
+    }
+
+    .tag.verified {
+      border-color:rgba(72,213,151,.25);
+      background:rgba(72,213,151,.08);
+      color:var(--green);
+    }
+
+    .tag.unverified { color:#a9afb9; }
+
+    .tag.pending {
+      border-color:rgba(245,199,107,.3);
+      color:var(--gold2);
+    }
+
+    .tag.rejected {
+      border-color:rgba(255,119,119,.3);
+      color:var(--red);
+    }
+
+    .profile-grid {
+      display:grid;
+      grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);
+      gap:18px;
+      margin-top:22px;
+      padding:0 30px 30px;
+    }
+
+    .section-card {
+      border:1px solid var(--line);
+      background:var(--panel);
+      border-radius:18px;
+      padding:22px;
+      min-width:0;
+    }
+
+    .section-heading {
+      font:800 15px Manrope,sans-serif;
+      margin:0 0 15px;
+    }
+
+    .description {
+      font-size:13px;
+      color:#c0c5ce;
+      line-height:1.85;
+      white-space:pre-wrap;
+      overflow-wrap:anywhere;
+    }
+
+    .empty-description {
+      color:var(--muted);
+      font-size:12px;
+      font-style:italic;
+    }
+
+    .contact-list {
+      display:grid;
+      gap:11px;
+    }
+
+    .contact-row {
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:11px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:rgba(255,255,255,.018);
+    }
+
+    .contact-icon {
+      width:32px;
+      height:32px;
+      flex:none;
+      border-radius:10px;
+      background:rgba(245,199,107,.09);
+      color:var(--gold);
+      display:grid;
+      place-items:center;
+    }
+
+    .contact-copy { min-width:0; }
+
+    .contact-label {
+      font-size:10px;
+      color:var(--muted);
+      margin-bottom:4px;
+    }
+
+    .contact-value {
+      font-size:12px;
+      font-weight:700;
+      overflow-wrap:anywhere;
+    }
+
+    .contact-value a:hover { color:var(--gold2); }
+
+    .contact-empty {
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.6;
+    }
+
+    .notice {
+      border:1px solid rgba(245,199,107,.22);
+      background:rgba(245,199,107,.07);
+      color:#e7d4a8;
+      border-radius:14px;
+      padding:14px 16px;
+      font-size:12px;
+      line-height:1.7;
+      margin-top:18px;
+      overflow-wrap:anywhere;
+    }
+
+    .notice i {
+      margin-right:7px;
+      color:var(--gold);
+    }
+
+    .notice.error {
+      border-color:rgba(255,119,119,.25);
+      background:rgba(255,119,119,.07);
+      color:#ffc2c2;
+    }
+
+    .state {
+      min-height:300px;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding:40px 20px;
+    }
+
+    .state-icon {
+      width:54px;
+      height:54px;
+      border-radius:17px;
+      background:rgba(245,199,107,.1);
+      color:var(--gold);
+      display:grid;
+      place-items:center;
+      margin:0 auto 15px;
+      font-size:20px;
+    }
+
+    .state h2 {
+      font:800 19px Manrope,sans-serif;
+      margin:0 0 8px;
+    }
+
+    .state p {
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.7;
+      max-width:440px;
+      margin:0 auto 18px;
+    }
+
+    .spinner {
+      width:25px;
+      height:25px;
+      border:2px solid rgba(245,199,107,.2);
+      border-top-color:var(--gold);
+      border-radius:50%;
+      animation:spin .8s linear infinite;
+      margin:0 auto 13px;
+    }
+
+    @keyframes spin { to { transform:rotate(360deg); } }
+
+    .footer {
+      padding:25px 0 0;
+      text-align:center;
+      color:#626975;
+      font-size:10px;
+    }
+
+    .mobile-overlay { display:none; }
+
+    @media(max-width:1050px) {
+      :root { --sidebar:235px; }
+      .content { padding-left:25px;padding-right:25px; }
+      .topbar { padding:0 25px; }
+    }
+
+    @media(max-width:800px) {
+      .sidebar {
+        transform:translateX(-100%);
+        transition:transform .25s;
+        width:270px;
+      }
+
+      .sidebar.open { transform:translateX(0); }
+
+      .mobile-overlay.show {
+        display:block;
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,.62);
+        z-index:45;
+      }
+
+      .main { margin-left:0; }
+      .menu-btn { display:grid; }
+
+      .topbar {
+        height:66px;
+        padding:0 17px;
+      }
+
+      .content { padding:23px 17px 45px; }
+      .profile-grid { grid-template-columns:1fr; }
+      .cover { height:205px; }
+      .profile-main { padding:0 18px 20px; }
+      .identity-row { align-items:flex-end; }
+      .business-logo { width:94px;height:94px;border-radius:19px; }
+      .identity-actions { padding-bottom:3px; }
+      .section-card { padding:18px; }
+    }
+
+    @media(max-width:480px) {
+      .crumb { display:none; }
+
+      .back-row { align-items:flex-start; }
+
+      .identity-row {
+        align-items:flex-start;
+        flex-direction:column;
+        gap:10px;
+        margin-top:-48px;
+      }
+
+      .business-logo { width:90px;height:90px; }
+      .identity-actions { padding:0; }
+      .business-name { margin-top:14px; }
+      .cover { height:175px; }
+      .top-actions { gap:7px; }
+      .icon-btn { width:35px;height:35px; }
+      .profile-main { padding-left:14px;padding-right:14px; }
+      .profile-grid { padding:0 14px 18px; }
+      .section-card { padding:16px; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="dashboard.html">
+      <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" onerror="this.style.display='none'">
+      <span>
+        <span class="brand-name">GHANA CONNECT</span>
+        <span class="brand-tag">Connect · Date · Belong</span>
+      </span>
+    </a>
+
+    <div class="nav-label">Main menu</div>
+    <a class="nav-link" href="dashboard.html"><i class="fa-solid fa-house"></i>Home feed</a>
+    <a class="nav-link" href="discover.html"><i class="fa-solid fa-compass"></i>Discover people</a>
+    <a class="nav-link" href="create.html"><i class="fa-solid fa-square-plus"></i>Create post</a>
+    <a class="nav-link" href="matches.html"><i class="fa-solid fa-heart"></i>Dating & matches</a>
+    <a class="nav-link" href="messages.html"><i class="fa-solid fa-message"></i>Messages</a>
+    <a class="nav-link" href="events.html"><i class="fa-solid fa-calendar-days"></i>Events</a>
+    <a class="nav-link" href="my-tickets.html"><i class="fa-solid fa-ticket"></i>My Tickets</a>
+    <a class="nav-link" href="communities.html"><i class="fa-solid fa-users"></i>Communities</a>
+    <a class="nav-link" href="live.html"><i class="fa-solid fa-tower-broadcast"></i>Live rooms</a>
+
+    <div class="nav-label">Business center</div>
+    <a class="nav-link active" href="business.html"><i class="fa-solid fa-store"></i>Discover businesses</a>
+
+    <div class="subnav">
+      <a class="nav-link" href="business-create.html"><i class="fa-solid fa-circle-plus"></i>Register a business</a>
+      <a class="nav-link" href="my-businesses.html"><i class="fa-solid fa-briefcase"></i>My businesses</a>
+      <a class="nav-link" href="business-dashboard.html"><i class="fa-solid fa-chart-line"></i>Business dashboard</a>
+    </div>
+
+    <div class="nav-label">Your account</div>
+    <a class="nav-link" href="profile.html"><i class="fa-solid fa-user"></i>My profile</a>
+    <a class="nav-link" href="notifications.html"><i class="fa-solid fa-bell"></i>Notifications</a>
+    <a class="nav-link" href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i>AI assistant</a>
+    <a class="nav-link" href="premium.html"><i class="fa-solid fa-crown"></i>Premium plans</a>
+    <a class="nav-link" href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a>
+    <a class="nav-link" href="support.html"><i class="fa-solid fa-circle-question"></i>Help & support</a>
+
+    <div class="sidebar-bottom">
+      <div class="premium-card">
+        <strong><i class="fa-solid fa-gem" style="color:var(--gold)"></i> GHANA CONNECT Premium</strong>
+        <p>Unlock more ways to connect, grow and belong.</p>
+        <a href="premium.html">Explore Premium <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:14px">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="crumb">
+          Business Center <span style="padding:0 7px;color:#555">/</span>
+          <b>Business profile</b>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a class="icon-btn" href="messages.html" aria-label="Messages"><i class="fa-regular fa-message"></i></a>
+        <a class="icon-btn" href="notifications.html" aria-label="Notifications"><i class="fa-regular fa-bell"></i></a>
+        <a class="avatar" id="userAvatar" href="profile.html" aria-label="My profile">G</a>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="back-row">
+        <a class="back-link" href="business.html">
+          <i class="fa-solid fa-arrow-left"></i> Back to business directory
+        </a>
+        <a class="btn" href="my-businesses.html">
+          <i class="fa-solid fa-briefcase"></i> My businesses
+        </a>
+      </div>
+
+      <div class="eyebrow">Business Center</div>
+      <h1 class="page-title">Business profile</h1>
+      <p class="page-subtitle">Learn about this business and contact it directly.</p>
+
+      <div id="pageState" class="profile-shell">
+        <div class="state">
+          <div>
+            <div class="spinner"></div>
+            <h2>Loading business profile</h2>
+            <p>Please wait while we retrieve the business details.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        © <span id="year"></span> GHANA CONNECT · Connect · Date · Belong
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+
+  const $ = id => document.getElementById(id);
+
+  const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY,
+    {
+      auth: {
+        autoRefreshToken: true,
+        persistSession: true,
+        detectSessionInUrl: true
+      }
+    }
+  );
+
+  $("year").textContent = new Date().getFullYear();
+
+  $("menuBtn").addEventListener("click", () => {
+    $("sidebar").classList.add("open");
+    $("mobileOverlay").classList.add("show");
+  });
+
+  $("mobileOverlay").addEventListener("click", closeMenu);
+
+  function closeMenu() {
+    $("sidebar").classList.remove("open");
+    $("mobileOverlay").classList.remove("show");
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    }[ch]));
+  }
+
+  function validBusinessId(value) {
+    // Accept standard UUIDs without unnecessarily restricting UUID versions.
+    return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value || "");
+  }
+
+  function cleanPhone(value) {
+    return String(value || "").replace(/[^\d+]/g, "");
+  }
+
+  function whatsappNumber(value) {
+    let number = String(value || "").replace(/\D/g, "");
+
+    // Convert Ghana local mobile numbers to international format.
+    if (number.startsWith("0") && number.length === 10) {
+      number = "233" + number.substring(1);
+    }
+
+    if (number.startsWith("2330")) {
+      number = "233" + number.substring(4);
+    }
+
+    return number;
+  }
+
+  function validHttpUrl(value) {
+    if (!value) return "";
+
+    let raw = String(value).trim();
+
+    if (!/^https?:\/\//i.test(raw)) {
+      raw = "https://" + raw;
+    }
+
+    try {
+      const url = new URL(raw);
+
+      if (!["http:", "https:"].includes(url.protocol)) return "";
+
+      return url.href;
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function mediaUrl(value) {
+    if (!value) return "";
+
+    const raw = String(value).trim();
+
+    if (/^https?:\/\//i.test(raw)) {
+      return validHttpUrl(raw);
+    }
+
+    const { data, error } = supabase.storage
+      .from("business-media")
+      .getPublicUrl(raw);
+
+    if (error) {
+      console.warn("Business media URL error:", error.message);
+    }
+
+    return data?.publicUrl || "";
+  }
+
+  async function getSession() {
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error) {
+      console.warn("Session check:", error.message);
+    }
+
+    let session = data?.session || null;
+
+    if (
+      session?.expires_at &&
+      session.expires_at * 1000 < Date.now() + 90000
+    ) {
+      const refreshed = await supabase.auth.refreshSession();
+
+      if (!refreshed.error) {
+        session = refreshed.data.session;
+      }
+    }
+
+    return session;
+  }
+
+  async function loadAvatar(session) {
+    const link = $("userAvatar");
+
+    if (!session?.user) {
+      link.textContent = "G";
+      return;
+    }
+
+    const user = session.user;
+    const meta = user.user_metadata || {};
+
+    const fallback = String(
+      meta.full_name || meta.name || user.email || "G"
+    ).trim().charAt(0).toUpperCase();
+
+    link.textContent = fallback;
+
+    try {
+      const { data, error } = await supabase
+        .from("profiles")
+        .select("avatar_url,profile_photo,photo_url,avatar")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      const photo =
+        data?.avatar_url ||
+        data?.profile_photo ||
+        data?.photo_url ||
+        data?.avatar ||
+        meta.avatar_url ||
+        meta.picture;
+
+      if (!photo) return;
+
+      let url = photo;
+
+      if (!/^https?:\/\//i.test(photo)) {
+        const signed = await supabase.storage
+          .from("profile-photos")
+          .createSignedUrl(photo, 3600);
+
+        url = signed.data?.signedUrl || "";
+      }
+
+      if (url) {
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "Profile";
+        img.onerror = () => {
+          link.textContent = fallback;
+        };
+
+        link.replaceChildren(img);
+      }
+    } catch (error) {
+      console.warn("Avatar could not be loaded:", error.message);
+    }
+  }
+
+  function state(title, message, icon = "fa-store", action = "") {
+    $("pageState").innerHTML = `
+      <div class="state">
+        <div>
+          <div class="state-icon"><i class="fa-solid ${icon}"></i></div>
+          <h2>${escapeHtml(title)}</h2>
+          <p>${escapeHtml(message)}</p>
+          ${action}
+        </div>
+      </div>
+    `;
+  }
+
+  function contactRow(icon, label, value, href = "", external = false) {
+    if (!value) return "";
+
+    const shown = escapeHtml(value);
+
+    const link = href
+      ? `<a href="${escapeHtml(href)}" ${external ? 'target="_blank" rel="noopener noreferrer"' : ""}>${shown}</a>`
+      : shown;
+
+    return `
+      <div class="contact-row">
+        <div class="contact-icon"><i class="${icon.startsWith("fa-brands") ? "fa-brands" : "fa-solid"} ${icon.replace(/^fa-brands |^fa-solid /, "")}"></i></div>
+        <div class="contact-copy">
+          <div class="contact-label">${escapeHtml(label)}</div>
+          <div class="contact-value">${link}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function statusInfo(status) {
+    const normalized = String(status || "").trim().toLowerCase();
+
+    if (normalized === "approved") {
+      return {
+        label: "Approved",
+        className: "verified",
+        icon: "fa-circle-check"
+      };
+    }
+
+    if (normalized === "rejected") {
+      return {
+        label: "Rejected",
+        className: "rejected",
+        icon: "fa-circle-xmark"
+      };
+    }
+
+    if (normalized === "pending") {
+      return {
+        label: "Pending review",
+        className: "pending",
+        icon: "fa-clock"
+      };
+    }
+
+    return {
+      label: "Awaiting review",
+      className: "pending",
+      icon: "fa-clock"
+    };
+  }
+
+  function renderBusiness(business, isOwner) {
+    const logo = mediaUrl(business.logo_url);
+    const cover = mediaUrl(business.cover_url);
+
+    const name = escapeHtml(business.name || "Business");
+    const category = escapeHtml(business.category || "Business");
+
+    const location = [
+      business.city,
+      business.region,
+      business.country
+    ].filter(Boolean).map(escapeHtml).join(", ");
+
+    const status = statusInfo(business.status);
+
+    // Only show the verification badge when the listing is approved
+    // and the stored verification state is verified.
+    const isVerified =
+      String(business.status || "").toLowerCase() === "approved" &&
+      String(business.verification_status || "").toLowerCase() === "verified";
+
+    const phone = cleanPhone(business.phone);
+    const wa = whatsappNumber(business.whatsapp);
+    const website = validHttpUrl(business.website);
+    const email = String(business.email || "").trim();
+
+    const logoHtml = logo
+      ? `<img src="${escapeHtml(logo)}" alt="${name} logo" onerror="this.remove()">`
+      : `<i class="fa-solid fa-store"></i>`;
+
+    const coverHtml = cover
+      ? `<img src="${escapeHtml(cover)}" alt="${name} cover" onerror="this.remove()">`
+      : `<div class="cover-fallback"><i class="fa-solid fa-store"></i></div>`;
+
+    const contactItems = [
+      contactRow("fa-phone", "Phone", business.phone, phone ? `tel:${phone}` : ""),
+      contactRow("fa-brands fa-whatsapp", "WhatsApp", business.whatsapp, wa ? `https://wa.me/${wa}` : "", true),
+      contactRow("fa-envelope", "Email", email, email ? `mailto:${email}` : ""),
+      contactRow("fa-globe", "Website", business.website, website, true),
+      contactRow(
+        "fa-location-dot",
+        "Address",
+        [business.address, business.city, business.region, business.country]
+          .filter(Boolean).join(", ")
+      )
+    ].filter(Boolean).join("");
+
+    const description = business.description
+      ? `<div class="description">${escapeHtml(business.description)}</div>`
+      : `<div class="empty-description">This business has not added a description yet.</div>`;
+
+    const businessId = encodeURIComponent(business.id);
+
+    const ownerActions = isOwner
+      ? `
+        <a class="btn" href="business-create.html?id=${businessId}">
+          <i class="fa-solid fa-pen"></i> Edit business
+        </a>
+        <a class="btn gold" href="business-dashboard.html?id=${businessId}">
+          <i class="fa-solid fa-gear"></i> Manage listing
+        </a>
+      `
+      : "";
+
+    let ownerNotice = "";
+
+    if (isOwner && business.status !== "approved") {
+      ownerNotice = `
+        <div class="notice">
+          <i class="fa-solid ${status.icon}"></i>
+          Your listing is currently <strong>${escapeHtml(status.label)}</strong>.
+          It is not publicly visible until it has been approved.
+        </div>
+      `;
+    }
+
+    if (isOwner && business.status === "rejected" && business.rejection_reason) {
+      ownerNotice += `
+        <div class="notice error">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <strong>Review feedback:</strong>
+          ${escapeHtml(business.rejection_reason)}
+        </div>
+      `;
+    }
+
+    const verificationTag = isVerified
+      ? `<span class="tag verified"><i class="fa-solid fa-circle-check"></i> Verified business</span>`
+      : `<span class="tag unverified"><i class="fa-regular fa-circle-check"></i> Not independently verified</span>`;
+
+    $("pageState").innerHTML = `
+      <div class="cover">${coverHtml}</div>
+
+      <div class="profile-main">
+        <div class="identity-row">
+          <div class="business-logo">${logoHtml}</div>
+
+          <div class="identity-actions">
+            <a class="btn" href="business.html">
+              <i class="fa-solid fa-store"></i> Explore businesses
+            </a>
+            ${ownerActions}
+          </div>
+        </div>
+
+        <h2 class="business-name">${name}</h2>
+
+        <div class="meta-row">
+          <span class="tag">${category}</span>
+
+          ${location
+            ? `<span class="meta-item"><i class="fa-solid fa-location-dot"></i>${location}</span>`
+            : ""}
+
+          ${isOwner
+            ? `<span class="tag ${status.className}"><i class="fa-solid ${status.icon}"></i>${escapeHtml(status.label)}</span>`
+            : ""}
+
+          ${verificationTag}
+        </div>
+
+        ${ownerNotice}
+      </div>
+
+      <div class="profile-grid">
+        <section class="section-card">
+          <h3 class="section-heading">About this business</h3>
+          ${description}
+        </section>
+
+        <section class="section-card">
+          <h3 class="section-heading">Contact information</h3>
+
+          ${contactItems
+            ? `<div class="contact-list">${contactItems}</div>`
+            : `<div class="contact-empty">This business has not provided contact details yet.</div>`
+          }
+        </section>
+      </div>
+    `;
+  }
+
+  async function fetchBusiness(businessId) {
+    const columns = [
+      "id",
+      "owner_id",
+      "name",
+      "category",
+      "description",
+      "phone",
+      "whatsapp",
+      "email",
+      "website",
+      "address",
+      "city",
+      "region",
+      "country",
+      "logo_url",
+      "cover_url",
+      "status",
+      "rejection_reason",
+      "verification_status"
+    ].join(",");
+
+    return await supabase
+      .from("businesses")
+      .select(columns)
+      .eq("id", businessId)
+      .maybeSingle();
+  }
+
+  async function load() {
+    const params = new URLSearchParams(window.location.search);
+    const businessId = params.get("id");
+
+    const session = await getSession();
+    await loadAvatar(session);
+
+    if (!validBusinessId(businessId)) {
+      state(
+        "Business not found",
+        "This page needs a valid business ID. Return to the business directory and select a listing.",
+        "fa-circle-exclamation",
+        `<a class="btn gold" href="business.html">Go to business directory</a>`
+      );
+      return;
+    }
+
+    let result = await fetchBusiness(businessId);
+
+    if (
+      result.error &&
+      (
+        result.error.code === "PGRST303" ||
+        /jwt expired/i.test(result.error.message || "")
+      )
+    ) {
+      const refreshed = await supabase.auth.refreshSession();
+
+      if (!refreshed.error) {
+        result = await fetchBusiness(businessId);
+      }
+    }
+
+    if (result.error) {
+      console.error("Business profile load error:", result.error);
+
+      state(
+        "Could not load this profile",
+        "There was a problem loading the business. Refresh the page and try again.",
+        "fa-triangle-exclamation",
+        `<button class="btn gold" id="retryLoad">Try again</button>`
+      );
+
+      $("retryLoad")?.addEventListener("click", () => load());
+      return;
+    }
+
+    const business = result.data;
+
+    if (!business) {
+      state(
+        "Business profile unavailable",
+        "This business may not exist, may have been removed, or may not be publicly approved yet.",
+        "fa-store",
+        `<a class="btn gold" href="business.html">Browse businesses</a>`
+      );
+      return;
+    }
+
+    const isOwner =
+      Boolean(session?.user?.id) &&
+      session.user.id === business.owner_id;
+
+    // Defense in depth: never render a non-approved listing to another user.
+    // RLS must enforce this too; frontend checks are not a security boundary.
+    if (!isOwner && business.status !== "approved") {
+      state(
+        "Business profile unavailable",
+        "This business is not currently available in the public directory.",
+        "fa-lock",
+        `<a class="btn gold" href="business.html">Browse businesses</a>`
+      );
+      return;
+    }
+
+    renderBusiness(business, isOwner);
+  }
+
+  load().catch(error => {
+    console.error("Unexpected profile error:", error);
+
+    state(
+      "Something went wrong",
+      "An unexpected error occurred while loading this profile. Please try again.",
+      "fa-triangle-exclamation",
+      `<button class="btn gold" id="retryUnexpected">Try again</button>`
+    );
+
+    $("retryUnexpected")?.addEventListener("click", () => load());
+  });
+})();
+</script>
+</body>
+</html>

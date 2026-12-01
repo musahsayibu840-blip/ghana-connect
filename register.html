@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="assets/js/platform-theme.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="Create your GHANA CONNECT account.">
+<title>Create Account | GHANA CONNECT</title>
+<link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+  --bg:#08090b; --panel2:#171a1e; --gold:#fcd116; --gold-light:#ffe6a3;
+  --red:#ce1126; --green:#006b3f; --white:#f7f5ef; --muted:#9a9da5;
+  --border:rgba(255,255,255,.09); --danger:#ff7474; --success:#48d597;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;padding:30px 15px;color:var(--white);font-family:'DM Sans',sans-serif;
+  background:radial-gradient(ellipse at 10% 0%,rgba(206,17,38,.10),transparent 35%),
+             radial-gradient(ellipse at 90% 20%,rgba(0,107,63,.10),transparent 35%),var(--bg);
+}
+button,select,input{font:inherit}
+.page{width:100%;max-width:680px;margin:auto}
+.container{background:rgba(17,19,22,.97);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 25px 90px rgba(0,0,0,.4)}
+.flag-line{height:5px;background:linear-gradient(to right,var(--red) 0 33.33%,var(--gold) 33.33% 66.66%,var(--green) 66.66% 100%)}
+.kente-strip{height:7px;opacity:.7;background:repeating-linear-gradient(90deg,#ce1126 0 10px,#fcd116 10px 20px,#006b3f 20px 30px,#111316 30px 40px)}
+.content{padding:32px 38px 35px}
+
+.brand-header{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white);font-size:18px;font-weight:800;letter-spacing:1.2px}
+.brand img{width:44px;height:44px;object-fit:cover;border-radius:12px}
+.brand small{display:block;margin-top:4px;color:var(--gold);font-size:9px;letter-spacing:2px}
+.login-link{color:var(--muted);font-size:12px;text-decoration:none}
+.login-link a{color:var(--gold);font-weight:700;text-decoration:none}
+.login-link a:hover{text-decoration:underline}
+
+.intro{margin:34px 0 24px}
+.eyebrow{margin-bottom:9px;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:2px}
+h1{margin-bottom:10px;font-family:'Playfair Display',serif;font-size:clamp(27px,5vw,36px);line-height:1.2}
+h1 span{color:var(--gold)}
+.intro-text{color:var(--muted);font-size:13px;line-height:1.8}
+
+.form-card{margin-bottom:17px;padding:23px;background:var(--panel2);border:1px solid var(--border);border-radius:17px}
+.section-header{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.section-icon{flex-shrink:0;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:rgba(252,209,22,.09);color:var(--gold)}
+.section-header h2{margin-bottom:3px;font-size:15px}
+.section-header p{color:var(--muted);font-size:11px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column}
+.field.full{grid-column:1/-1}
+.field label{margin-bottom:8px;font-size:12px;font-weight:700}
+.field small{margin-top:7px;color:var(--muted);font-size:10px;line-height:1.5}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=date],select{
+  width:100%;min-height:47px;padding:0 14px;color:var(--white);background:#0d0f12;
+  border:1px solid #33373d;border-radius:10px;outline:none;transition:.2s;font-size:13px;
+}
+select{cursor:pointer}
+select option{background:#111316;color:#fff}
+input::placeholder{color:#696d75}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(252,209,22,.08)}
+input[type=date]{color-scheme:dark}
+.invalid{border-color:var(--danger) !important}
+
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:48px}
+.pw-toggle{position:absolute;top:0;right:0;width:46px;height:47px;border:0;background:none;color:var(--muted);cursor:pointer}
+.pw-toggle:hover{color:var(--gold)}
+.strength{height:4px;margin-top:9px;border-radius:4px;background:#292c31;overflow:hidden}
+.strength i{display:block;height:100%;width:0;transition:width .25s,background .25s}
+.strength-text{margin-top:6px;font-size:10px;color:var(--muted)}
+
+.phone-row{display:grid;grid-template-columns:130px 1fr;gap:10px}
+
+.check{display:flex;gap:13px;align-items:flex-start;margin-bottom:14px;font-size:12px;line-height:1.7;cursor:pointer}
+.check:last-child{margin-bottom:0}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--gold);flex:0 0 auto}
+.check a{color:var(--gold)}
+
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+
+.message{display:none;margin:18px 0;padding:13px 15px;border-radius:10px;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.message.error{display:block;color:#ffaaaa;border:1px solid rgba(255,116,116,.25);background:rgba(255,116,116,.08)}
+.message.success{display:block;color:var(--success);border:1px solid rgba(72,213,151,.25);background:rgba(72,213,151,.08)}
+.message.info{display:block;color:var(--gold-light);border:1px solid rgba(252,209,22,.25);background:rgba(252,209,22,.07)}
+
+.submit{
+  width:100%;min-height:52px;margin-top:6px;border:none;border-radius:10px;cursor:pointer;
+  color:#18140a;background:linear-gradient(110deg,#fcd116,#ffe6a3);font-size:13px;font-weight:800;
+}
+.submit:hover:not(:disabled){filter:brightness(1.05)}
+.submit:disabled{opacity:.6;cursor:not-allowed}
+
+.footer{margin-top:26px;text-align:center;color:var(--muted);font-size:10px;line-height:1.8}
+.footer i{margin-right:5px;color:var(--gold)}
+.footer-brand{display:block;margin-top:12px;color:var(--gold);font-weight:800;letter-spacing:1.5px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+@media(max-width:650px){
+  body{padding:12px 9px}
+  .content{padding:23px 17px 27px}
+  .form-card{padding:17px}
+  .grid{grid-template-columns:1fr}
+  .brand-header{flex-wrap:wrap}
+}
+</style>
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+</head>
+
+<body>
+<main class="page">
+<div class="container">
+<div class="flag-line"></div>
+<div class="kente-strip"></div>
+
+<div class="content">
+
+<header class="brand-header">
+  <a href="welcome.html" class="brand">
+    <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" id="brandLogo">
+    <span>GHANA CONNECT<small>CONNECT &bull; DATE &bull; BELONG</small></span>
+  </a>
+  <div class="login-link">Already a member? <a href="login.html">Log in</a></div>
+</header>
+
+<section class="intro">
+  <p class="eyebrow">AKWAABA &bull; WELCOME</p>
+  <h1>Create your <span>account</span></h1>
+  <p class="intro-text">Join a community for Ghanaians at home and abroad. It takes about two minutes. You must be 18 or older.</p>
+</section>
+
+<div id="pageStatus" class="message" role="alert"></div>
+
+<form id="registerForm" novalidate autocomplete="on">
+
+  <section class="form-card">
+    <div class="section-header">
+      <div class="section-icon"><i class="fa-regular fa-user"></i></div>
+      <div><h2>Your account</h2><p>Use an email you can open now.</p></div>
+    </div>
+    <div class="grid">
+      <div class="field full">
+        <label for="fullName">Full name</label>
+        <input type="text" id="fullName" maxlength="100" placeholder="Your full name" autocomplete="name" required>
+      </div>
+      <div class="field full">
+        <label for="email">Email address</label>
+        <input type="email" id="email" maxlength="150" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+        <small>We send a 6-digit code to this address. One email can only be used for one account.</small>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="password" placeholder="At least 8 characters" autocomplete="new-password" required>
+          <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+        </div>
+        <div class="strength"><i id="strengthBar"></i></div>
+        <div class="strength-text" id="strengthText">Use letters and numbers</div>
+      </div>
+      <div class="field">
+        <label for="confirmPassword">Confirm password</label>
+        <input type="password" id="confirmPassword" placeholder="Type it again" autocomplete="new-password" required>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-card">
+    <div class="section-header">
+      <div class="section-icon"><i class="fa-regular fa-heart"></i></div>
+      <div><h2>About you</h2><p>This helps us show you the right people.</p></div>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label for="dob">Date of birth</label>
+        <input type="date" id="dob" required>
+      </div>
+      <div class="field">
+        <label for="gender">Gender</label>
+        <select id="gender" required>
+          <option value="">Select gender</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+          <option value="prefer-not-to-say">Prefer not to say</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="goal">What are you looking for?</label>
+        <select id="goal" required>
+          <option value="">Select one</option>
+          <option value="marriage">Marriage</option>
+          <option value="serious-relationship">Serious relationship</option>
+          <option value="dating">Dating</option>
+          <option value="friendship">Friendship</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-card">
+    <div class="section-header">
+      <div class="section-icon"><i class="fa-solid fa-location-dot"></i></div>
+      <div><h2>Where you live</h2><p>And how to reach you.</p></div>
+    </div>
+    <div class="grid">
+      <div class="field full">
+        <label for="country">Country where you live now</label>
+        <select id="country" required><option value="">Select country</option></select>
+      </div>
+      <div class="field full">
+        <label for="phone">Phone number</label>
+        <div class="phone-row">
+          <select id="dialCode" aria-label="Country code"></select>
+          <input type="tel" id="phone" placeholder="24 123 4567" autocomplete="tel-national" inputmode="tel" required>
+        </div>
+        <small>We use your phone number for account safety. It is never shown on your profile.</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-card">
+    <div class="section-header">
+      <div class="section-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <div><h2>Before you join</h2><p>Two quick confirmations.</p></div>
+    </div>
+    <label class="check"><input type="checkbox" id="heritage">
+      <span>I am Ghanaian or of Ghanaian heritage, and I am 18 or older.</span></label>
+    <label class="check"><input type="checkbox" id="terms">
+      <span>I agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and
+      <a href="safety.html" target="_blank" rel="noopener">Safety Rules</a>.</span></label>
+  </section>
+
+  <!-- Hidden trap for automatic sign-up robots. Real people never see or fill this. -->
+  <div class="hp" aria-hidden="true">
+    <label for="website">Leave this field empty</label>
+    <input type="text" id="website" tabindex="-1" autocomplete="off">
+  </div>
+
+  <div id="message" class="message" role="alert"></div>
+
+  <button type="submit" class="submit" id="submitBtn">Create account <i class="fa-solid fa-arrow-right"></i></button>
+</form>
+
+<footer class="footer">
+  <i class="fa-solid fa-lock"></i> Your details are private and protected.
+  <span class="footer-brand">GHANA CONNECT &#9733; ROOTED IN GHANA. CONNECTED TO THE WORLD.</span>
+</footer>
+
+</div>
+</div>
+</main>
+
+<script>
+"use strict";
+
+/* =========================================
+   GHANA CONNECT - REGISTER
+   The publishable key is meant to be public.
+   NEVER paste a secret key or service_role key here.
+========================================= */
+
+var SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+
+var PAGE_VERIFY = "otp.html";
+var PAGE_LOGIN = "login.html";
+
+var COUNTRIES = [
+  { code: "GH", name: "Ghana", dial: "+233" },
+  { code: "GB", name: "United Kingdom", dial: "+44" },
+  { code: "US", name: "United States", dial: "+1" },
+  { code: "CA", name: "Canada", dial: "+1" },
+  { code: "DE", name: "Germany", dial: "+49" },
+  { code: "NL", name: "Netherlands", dial: "+31" },
+  { code: "IT", name: "Italy", dial: "+39" },
+  { code: "FR", name: "France", dial: "+33" },
+  { code: "ES", name: "Spain", dial: "+34" },
+  { code: "IE", name: "Ireland", dial: "+353" },
+  { code: "BE", name: "Belgium", dial: "+32" },
+  { code: "CH", name: "Switzerland", dial: "+41" },
+  { code: "SE", name: "Sweden", dial: "+46" },
+  { code: "NO", name: "Norway", dial: "+47" },
+  { code: "DK", name: "Denmark", dial: "+45" },
+  { code: "AU", name: "Australia", dial: "+61" },
+  { code: "AE", name: "United Arab Emirates", dial: "+971" },
+  { code: "QA", name: "Qatar", dial: "+974" },
+  { code: "ZA", name: "South Africa", dial: "+27" },
+  { code: "NG", name: "Nigeria", dial: "+234" },
+  { code: "CI", name: "C\u00f4te d'Ivoire", dial: "+225" },
+  { code: "TG", name: "Togo", dial: "+228" },
+  { code: "BF", name: "Burkina Faso", dial: "+226" },
+  { code: "OTHER", name: "Other country", dial: "" }
+];
+
+var form = document.getElementById("registerForm");
+var messageBox = document.getElementById("message");
+var pageStatus = document.getElementById("pageStatus");
+var submitBtn = document.getElementById("submitBtn");
+var fullName = document.getElementById("fullName");
+var email = document.getElementById("email");
+var password = document.getElementById("password");
+var confirmPassword = document.getElementById("confirmPassword");
+var dob = document.getElementById("dob");
+var gender = document.getElementById("gender");
+var goal = document.getElementById("goal");
+var country = document.getElementById("country");
+var dialCode = document.getElementById("dialCode");
+var phone = document.getElementById("phone");
+var heritage = document.getElementById("heritage");
+var terms = document.getElementById("terms");
+var website = document.getElementById("website");
+var pwToggle = document.getElementById("pwToggle");
+var strengthBar = document.getElementById("strengthBar");
+var strengthText = document.getElementById("strengthText");
+var brandLogo = document.getElementById("brandLogo");
+
+var SUBMIT_HTML = 'Create account <i class="fa-solid fa-arrow-right"></i>';
+
+function showMessage(text, type) { messageBox.textContent = text; messageBox.className = "message " + (type || "error"); }
+function clearMessage() { messageBox.textContent = ""; messageBox.className = "message"; }
+function showPageStatus(text, type) { pageStatus.textContent = text; pageStatus.className = "message " + (type || "error"); }
+
+brandLogo.addEventListener("error", function () { brandLogo.style.display = "none"; });
+
+if (!window.supabase || typeof window.supabase.createClient !== "function") {
+  showPageStatus("We could not load the sign-up service. Check your internet connection and refresh the page.");
+  submitBtn.disabled = true;
+  throw new Error("Supabase library did not load.");
+}
+
+var supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
+});
+
+/* ---------- Fill the country lists ---------- */
+
+COUNTRIES.forEach(function (item) {
+  var option = document.createElement("option");
+  option.value = item.code;
+  option.textContent = item.name;
+  country.appendChild(option);
+});
+
+COUNTRIES.filter(function (item) { return item.dial; }).forEach(function (item) {
+  var option = document.createElement("option");
+  option.value = item.dial;
+  option.textContent = item.code + " " + item.dial;
+  dialCode.appendChild(option);
+});
+dialCode.value = "+233";
+
+/* ---------- Date of birth limits (18 or older) ---------- */
+
+function toIsoDate(date) {
+  var m = String(date.getMonth() + 1).padStart(2, "0");
+  var d = String(date.getDate()).padStart(2, "0");
+  return date.getFullYear() + "-" + m + "-" + d;
+}
+(function setDobLimits() {
+  var today = new Date();
+  var latest = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+  var earliest = new Date(today.getFullYear() - 100, today.getMonth(), today.getDate());
+  dob.max = toIsoDate(latest);
+  dob.min = toIsoDate(earliest);
+})();
+
+function ageFrom(isoDate) {
+  var parts = isoDate.split("-");
+  if (parts.length !== 3) { return -1; }
+  var birth = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  if (isNaN(birth.getTime())) { return -1; }
+  var today = new Date();
+  var age = today.getFullYear() - birth.getFullYear();
+  var monthDiff = today.getMonth() - birth.getMonth();
+  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) { age -= 1; }
+  return age;
+}
+
+/* ---------- Password: show/hide and strength ---------- */
+
+pwToggle.addEventListener("click", function () {
+  var hidden = password.type === "password";
+  password.type = hidden ? "text" : "password";
+  confirmPassword.type = hidden ? "text" : "password";
+  pwToggle.innerHTML = hidden ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+  pwToggle.setAttribute("aria-label", hidden ? "Hide password" : "Show password");
+});
+
+function passwordScore(value) {
+  var score = 0;
+  if (value.length >= 8) { score += 1; }
+  if (value.length >= 12) { score += 1; }
+  if (/[a-z]/.test(value) && /[A-Z]/.test(value)) { score += 1; }
+  if (/[0-9]/.test(value)) { score += 1; }
+  if (/[^A-Za-z0-9]/.test(value)) { score += 1; }
+  return score;
+}
+
+password.addEventListener("input", function () {
+  var score = passwordScore(password.value);
+  var levels = [
+    { w: "10%", c: "#ff7474", t: "Too short" },
+    { w: "25%", c: "#ff7474", t: "Weak" },
+    { w: "50%", c: "#ffb347", t: "Fair" },
+    { w: "75%", c: "#d7e24a", t: "Good" },
+    { w: "100%", c: "#48d597", t: "Strong" },
+    { w: "100%", c: "#48d597", t: "Very strong" }
+  ];
+  var level = password.value ? levels[score] : { w: "0%", c: "#292c31", t: "Use letters and numbers" };
+  strengthBar.style.width = level.w;
+  strengthBar.style.background = level.c;
+  strengthText.textContent = level.t;
+});
+
+/* ---------- Phone number ---------- */
+
+country.addEventListener("change", function () {
+  var match = COUNTRIES.filter(function (item) { return item.code === country.value && item.dial; })[0];
+  if (match && !phone.value) { dialCode.value = match.dial; }
+});
+
+function buildPhone(dial, raw) {
+  var digits = String(raw || "").replace(/\D/g, "").replace(/^0+/, "");
+  if (digits.length < 7 || digits.length > 12) { return null; }
+  return dial + digits;
+}
+
+/* ---------- Check everything before sending ---------- */
+
+function markInvalid(element, text) {
+  element.classList.add("invalid");
+  showMessage(text);
+  element.focus();
+  return false;
+}
+
+function validateForm() {
+  [fullName, email, password, confirmPassword, dob, gender, goal, country, phone].forEach(function (el) {
+    el.classList.remove("invalid");
+  });
+
+  var name = fullName.value.trim().replace(/\s+/g, " ");
+  if (name.length < 3 || name.indexOf(" ") === -1) {
+    return markInvalid(fullName, "Please enter your first and last name.");
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+    return markInvalid(email, "Please enter a valid email address.");
+  }
+  if (password.value.length < 8 || !/[A-Za-z]/.test(password.value) || !/[0-9]/.test(password.value)) {
+    return markInvalid(password, "Your password needs at least 8 characters, with letters and numbers.");
+  }
+  if (password.value !== confirmPassword.value) {
+    return markInvalid(confirmPassword, "The two passwords do not match.");
+  }
+  if (!dob.value) { return markInvalid(dob, "Please enter your date of birth."); }
+  var age = ageFrom(dob.value);
+  if (age < 18) { return markInvalid(dob, "You must be 18 or older to join Ghana Connect."); }
+  if (age > 100) { return markInvalid(dob, "Please check your date of birth."); }
+  if (!gender.value) { return markInvalid(gender, "Please select your gender."); }
+  if (!goal.value) { return markInvalid(goal, "Please tell us what you are looking for."); }
+  if (!country.value) { return markInvalid(country, "Please select the country where you live."); }
+  if (!buildPhone(dialCode.value || "+", phone.value)) {
+    return markInvalid(phone, "Please enter a valid phone number (7 to 12 digits).");
+  }
+  if (!heritage.checked) { showMessage("Please confirm that you are Ghanaian or of Ghanaian heritage, and 18 or older."); heritage.focus(); return false; }
+  if (!terms.checked) { showMessage("Please agree to the Privacy Policy and Safety Rules."); terms.focus(); return false; }
+  return true;
+}
+
+/* ---------- Friendly messages for sign-up problems ---------- */
+
+var DUPLICATE_TEXT = "We could not create this account. If you already have an account with this email, please log in or reset your password. Each email address can only be used once.";
+
+function describeSignUpError(error) {
+  var code = String(error.code || "").toLowerCase();
+  var text = String(error.message || "").toLowerCase();
+
+  if (code === "user_already_exists" || text.indexOf("already registered") !== -1) { return DUPLICATE_TEXT; }
+  if (code === "weak_password" || text.indexOf("password") !== -1) { return "Please choose a stronger password with letters and numbers."; }
+  if (code.indexOf("rate_limit") !== -1 || error.status === 429) { return "Too many attempts. Please wait a few minutes and try again."; }
+  if (text.indexOf("database error") !== -1) { return DUPLICATE_TEXT; }
+  if (text.indexOf("fetch") !== -1 || text.indexOf("network") !== -1) { return "We could not reach the server. Check your internet connection and try again."; }
+  return "We could not create your account. Please check your details and try again.";
+}
+
+/* ---------- Send the form ---------- */
+
+form.addEventListener("submit", async function (event) {
+  event.preventDefault();
+  clearMessage();
+
+  /* A real person never fills the hidden field. Robots do. */
+  if (website.value) { return; }
+  if (!validateForm()) { return; }
+
+  var selected = COUNTRIES.filter(function (item) { return item.code === country.value; })[0];
+  var cleanEmail = email.value.trim().toLowerCase();
+
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating account...';
+
+  try {
+    var result = await supabaseClient.auth.signUp({
+      email: cleanEmail,
+      password: password.value,
+      options: {
+        emailRedirectTo: window.location.origin + "/" + PAGE_LOGIN,
+        data: {
+          full_name: fullName.value.trim().replace(/\s+/g, " "),
+          country: selected.code,
+          country_name: selected.name,
+          phone: buildPhone(dialCode.value, phone.value),
+          date_of_birth: dob.value,
+          gender: gender.value,
+          relationship_goal: goal.value
+        }
+      }
+    });
+
+    if (result.error) {
+      console.error("Sign-up error:", result.error.code || result.error.message);
+      showMessage(describeSignUpError(result.error));
+      return;
+    }
+
+    /* If the email already exists, Supabase pretends it worked but returns no identities. */
+    var user = result.data && result.data.user;
+    if (!user || (Array.isArray(user.identities) && user.identities.length === 0)) {
+      showMessage(DUPLICATE_TEXT);
+      return;
+    }
+
+    try { sessionStorage.setItem("gc_pending_email", cleanEmail); } catch (storageError) { /* ignore */ }
+
+    showMessage("Account created. Opening the verification page...", "success");
+    window.location.assign(PAGE_VERIFY);
+  } catch (error) {
+    console.error("Sign-up failed:", error);
+    showMessage("Something went wrong. Check your internet connection and try again.");
+  } finally {
+    if (!/Opening/.test(messageBox.textContent)) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = SUBMIT_HTML;
+    }
+  }
+});
+
+/* ---------- Already logged in? Go through the login page, which routes people. ---------- */
+
+(async function checkSession() {
+  try {
+    var result = await supabaseClient.auth.getSession();
+    if (result.data && result.data.session && result.data.session.user.email_confirmed_at) {
+      window.location.replace(PAGE_LOGIN);
+    }
+  } catch (error) {
+    console.error("Session check failed:", error);
+  }
+})();
+</script>
+</body>
+</html>

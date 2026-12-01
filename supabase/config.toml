@@ -1,0 +1,9 @@
+project_id = "icmoskjyhldsqcyxhxui"
+
+[functions.subscription-api]
+verify_jwt = true
+
+# Paystack cannot send a Supabase user JWT. This endpoint verifies the
+# Paystack HMAC signature itself before processing the event.
+[functions.paystack-webhook]
+verify_jwt = false

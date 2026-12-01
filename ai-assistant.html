@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="assets/js/platform-theme.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="Your GHANA CONNECT AI assistant. Ask questions, get ideas and have useful conversations.">
+  <title>GHANA CONNECT | AI Assistant</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="assets/css/platform-theme.css">
+  <style>
+    :root{--bg:#08090b;--panel:#111419;--panel2:#191d23;--border:rgba(255,255,255,.09);--text:#f5f5f2;--muted:#9a9da5;--gold:#f5c76b;--gold-light:#ffe6a3;--green:#48b879;--red:#d94b4b;--sidebar-width:258px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
+    body{min-height:100vh}button,a,textarea{font:inherit;-webkit-tap-highlight-color:transparent}button{color:inherit;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}a{color:inherit;text-decoration:none}
+    .ghana-stripe{position:fixed;z-index:1001;top:0;left:0;width:100%;height:4px;display:grid;grid-template-columns:repeat(3,1fr)}.ghana-stripe span:nth-child(1){background:#ce3434}.ghana-stripe span:nth-child(2){background:#e8b83f}.ghana-stripe span:nth-child(3){background:#299b5a}
+    .sidebar{position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar-width);display:flex;flex-direction:column;padding:24px 17px 18px;overflow-y:auto;background:#0b0d10;border-right:1px solid var(--border);transition:transform .25s ease}
+    .brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px;border-bottom:1px solid var(--border)}.brand-logo{width:45px;height:45px;flex:0 0 45px;object-fit:cover;border-radius:13px}.brand-name{color:var(--gold);font-family:"Playfair Display",serif;font-size:18px;font-weight:800}.brand-tagline{margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+    .nav-label{padding:23px 11px 9px;color:#737782;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.sidebar-nav{display:grid;gap:5px;list-style:none}.sidebar-link,.sidebar-toggle{width:100%;min-height:45px;display:flex;align-items:center;gap:13px;padding:0 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:#b8bbc2;font-size:13px;font-weight:600;text-align:left;transition:.2s}.sidebar-link i,.sidebar-toggle i:first-child{width:19px;color:#9296a0;text-align:center}.sidebar-link:hover,.sidebar-toggle:hover{background:var(--panel2);color:var(--text)}.sidebar-link.active{background:rgba(245,199,107,.10);border-color:rgba(245,199,107,.17);color:var(--gold-light)}.sidebar-link.active i{color:var(--gold)}.sidebar-toggle .chevron{margin-left:auto;color:#777d87;font-size:10px;transition:transform .2s}.sidebar-toggle[aria-expanded="true"] .chevron{transform:rotate(180deg)}.sidebar-subnav{display:none;margin:2px 0 5px 28px;padding-left:10px;border-left:1px solid var(--border)}.sidebar-subnav.open{display:block}.sidebar-subnav .sidebar-link{min-height:38px;font-size:11px;padding-left:10px}.sidebar-spacer{flex:1;min-height:25px}
+    .sidebar-user{display:flex;align-items:center;gap:10px;margin-top:5px;padding:13px 8px 2px;border-top:1px solid var(--border)}.avatar{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-size:13px;font-weight:800}.sidebar-user-name{max-width:140px;overflow:hidden;color:#eee;font-size:12px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}.sidebar-user-plan{margin-top:3px;color:var(--muted);font-size:10px}.logout-button{width:34px;height:34px;margin-left:auto;border:0;border-radius:9px;background:transparent;color:#999da6}.logout-button:hover{background:rgba(217,75,75,.12);color:#ff7777}
+    .main-area{min-height:100vh;margin-left:var(--sidebar-width)}.topbar{position:sticky;z-index:80;top:4px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 30px;border-bottom:1px solid var(--border);background:rgba(8,9,11,.93);backdrop-filter:blur(18px)}.topbar-left{display:flex;align-items:center;gap:14px}.menu-button{width:39px;height:39px;display:none;place-items:center;border:1px solid var(--border);border-radius:10px;background:var(--panel)}.page-kicker{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.7px}.page-title{margin-top:3px;font-family:"Playfair Display",serif;font-size:22px}.topbar-right{display:flex;align-items:center;gap:10px}.topbar-link{position:relative;width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--border);border-radius:11px;background:var(--panel);color:#c7c9ce}.topbar-link:hover{color:var(--gold);border-color:rgba(245,199,107,.35)}.topbar-avatar{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-size:11px;font-weight:800}
+    .content{width:min(1500px,100%);margin:0 auto;padding:25px 28px 30px}.page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:20px}.eyebrow{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.page-heading h1{margin-top:7px;font-family:"Playfair Display",serif;font-size:clamp(27px,3vw,35px)}.page-heading p{max-width:720px;margin-top:8px;color:var(--muted);font-size:12px;line-height:1.75}.heading-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{min-height:39px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 13px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:#e8ebef;font-size:11px;font-weight:800;transition:.2s}.btn:hover{border-color:rgba(245,199,107,.4);color:var(--gold-light)}.btn.primary{border:0;background:var(--gold);color:#17120a}.btn.ghost-danger:hover{border-color:#74303a;color:#ff9ca5}
+    .notice{display:none;margin-bottom:14px;padding:12px 14px;border:1px solid var(--border);border-radius:11px;font-size:12px;line-height:1.6}.notice.show{display:block}.notice.error{border-color:#7e2632;background:#2a1116;color:#ffd8dd}.notice.info{background:var(--panel);color:#e6e8eb}.notice.success{border-color:#1c6848;background:#0d2119;color:#c8ffe4}
+    .workspace{height:calc(100vh - 245px);min-height:530px;display:grid;grid-template-columns:260px minmax(0,1fr);overflow:hidden;border:1px solid var(--border);border-radius:17px;background:var(--panel);box-shadow:0 18px 55px #0002}
+    .chat-rail{min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--border);background:#0e1115}.rail-head{padding:16px;border-bottom:1px solid var(--border)}.new-chat{width:100%;min-height:42px;border:0;border-radius:10px;background:var(--gold);color:#17120a;font-size:11px;font-weight:800}.new-chat:hover{background:var(--gold-light)}.rail-caption{padding:17px 15px 9px;color:#777f8b;font-size:9px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.conversation-list{min-height:0;flex:1;overflow:auto;padding:0 8px 12px}.conversation-item{width:100%;display:flex;align-items:center;gap:9px;margin-bottom:4px;padding:11px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#bfc3ca;text-align:left}.conversation-item:hover{background:#191d23}.conversation-item.active{border-color:rgba(245,199,107,.17);background:rgba(245,199,107,.08);color:var(--gold-light)}.conversation-item .conv-icon{color:#8b929e;font-size:11px}.conversation-item.active .conv-icon{color:var(--gold)}.conversation-title{min-width:0;flex:1;overflow:hidden;font-size:11px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}.conversation-date{color:#747b86;font-size:9px}.rail-foot{padding:13px 14px;border-top:1px solid var(--border);color:#777f8b;font-size:10px;line-height:1.6}.usage-mini{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;color:#c5c8ce}.usage-mini strong{color:var(--gold)}.usage-track{height:5px;overflow:hidden;border-radius:99px;background:#282d35}.usage-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b68a3e,var(--gold-light));transition:width .25s}
+    .chat-panel{min-width:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% -20%,rgba(245,199,107,.055),transparent 48%),#111419}.chat-head{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 19px;border-bottom:1px solid var(--border)}.assistant-identity{display:flex;align-items:center;gap:11px;min-width:0}.ai-mark{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid rgba(245,199,107,.25);border-radius:12px;background:linear-gradient(145deg,rgba(245,199,107,.19),rgba(245,199,107,.04));color:var(--gold);font-size:16px}.assistant-name{font-size:12px;font-weight:800}.assistant-status{display:flex;align-items:center;gap:6px;margin-top:4px;color:#9299a5;font-size:10px}.online-dot{width:6px;height:6px;border-radius:50%;background:#48b879;box-shadow:0 0 9px #48b87988}.chat-head-actions{display:flex;gap:7px}.icon-btn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--border);border-radius:9px;background:#171b21;color:#aeb4bf}.icon-btn:hover{border-color:rgba(245,199,107,.3);color:var(--gold)}
+    .messages{min-height:0;flex:1;overflow-y:auto;padding:24px clamp(14px,4vw,54px) 20px;scroll-behavior:smooth}.welcome{max-width:650px;margin:7vh auto 25px;text-align:center}.welcome-logo{width:60px;height:60px;margin:0 auto 17px;display:grid;place-items:center;border:1px solid rgba(245,199,107,.23);border-radius:19px;background:rgba(245,199,107,.08);color:var(--gold);font-size:25px}.welcome h2{font-family:"Playfair Display",serif;font-size:clamp(23px,3vw,31px)}.welcome p{max-width:530px;margin:10px auto 20px;color:#a1a7b1;font-size:12px;line-height:1.8}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:22px}.suggestion{min-height:66px;padding:12px 13px;border:1px solid var(--border);border-radius:12px;background:#171b21;color:#d9dce1;text-align:left;font-size:11px;line-height:1.55;transition:.2s}.suggestion:hover{border-color:rgba(245,199,107,.35);background:#1c2027}.suggestion i{display:block;margin-bottom:7px;color:var(--gold)}
+    .message-row{display:flex;gap:10px;margin:0 auto 19px;max-width:850px;align-items:flex-start}.message-row.user{justify-content:flex-end}.message-avatar{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:10px;background:rgba(245,199,107,.13);color:var(--gold);font-size:12px}.message-row.user .message-avatar{order:2;background:#263b32;color:#8de0b0}.message-content{max-width:min(78%,700px);min-width:0}.message-meta{display:flex;align-items:center;gap:8px;margin:0 2px 6px;color:#818995;font-size:9px}.message-row.user .message-meta{justify-content:flex-end}.message-bubble{padding:12px 15px;border:1px solid rgba(255,255,255,.075);border-radius:4px 14px 14px 14px;background:#1a1f26;color:#e7e9ed;font-size:12px;line-height:1.8;overflow-wrap:anywhere;white-space:pre-wrap}.message-row.user .message-bubble{border-color:rgba(72,184,121,.2);border-radius:14px 4px 14px 14px;background:linear-gradient(145deg,#173126,#14251e);color:#e1f6e9}.message-row.assistant .message-bubble{border-color:rgba(245,199,107,.13);background:linear-gradient(145deg,#1b1d20,#171a1f)}.message-bubble a{color:var(--gold-light);text-decoration:underline}.typing{display:flex;align-items:center;gap:5px;padding:4px 2px}.typing span{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:bounce 1s infinite ease-in-out}.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-5px);opacity:1}}
+    .composer-wrap{padding:13px clamp(12px,4vw,48px) 16px;border-top:1px solid var(--border);background:rgba(12,15,19,.72)}.composer{max-width:850px;margin:0 auto}.composer-box{display:flex;align-items:flex-end;gap:10px;padding:10px 11px 10px 15px;border:1px solid rgba(245,199,107,.2);border-radius:15px;background:#0d1014;box-shadow:0 8px 30px #0002}.composer-box:focus-within{border-color:rgba(245,199,107,.55);box-shadow:0 0 0 3px rgba(245,199,107,.06)}.composer textarea{width:100%;min-height:26px;max-height:150px;resize:none;border:0;outline:0;background:transparent;color:#f4f4f1;font-size:12px;line-height:1.65}.composer textarea::placeholder{color:#707783}.send-btn{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border:0;border-radius:11px;background:var(--gold);color:#17120a;transition:.2s}.send-btn:hover{background:var(--gold-light);transform:translateY(-1px)}.composer-note{display:flex;justify-content:space-between;gap:10px;margin:8px 3px 0;color:#707783;font-size:9px;line-height:1.5}.composer-note strong{color:#aeb3bd;font-weight:600}
+    .toast{position:fixed;z-index:200;right:22px;bottom:22px;max-width:min(390px,calc(100vw - 30px));padding:13px 16px;border:1px solid #343c48;border-radius:11px;background:#171c23;color:#fff;box-shadow:0 12px 35px #0008;font-size:11px;line-height:1.5;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s}.toast.show{opacity:1;transform:translateY(0)}.sidebar-overlay{display:none}
+    @media(max-width:1050px){.workspace{grid-template-columns:225px minmax(0,1fr)}.content{padding:22px 18px}}
+    @media(max-width:760px){.sidebar{transform:translateX(-105%);box-shadow:20px 0 50px #0008}.sidebar.open{transform:translateX(0)}.sidebar-overlay.show{display:block;position:fixed;z-index:90;inset:4px 0 0;background:rgba(0,0,0,.62)}.main-area{margin-left:0}.menu-button{display:grid}.topbar{padding:11px 16px}.content{padding:19px 12px}.page-heading{display:block}.heading-actions{margin-top:13px}.workspace{height:calc(100vh - 230px);min-height:500px;grid-template-columns:1fr;position:relative}.chat-rail{display:none}.chat-head{padding:10px 13px}.messages{padding:18px 12px}.message-content{max-width:86%}.composer-wrap{padding:11px 10px 13px}.page-title{font-size:19px}}
+    @media(max-width:480px){.topbar-right{gap:6px}.topbar-link,.topbar-avatar{width:35px;height:35px;min-width:35px}.topbar-right .topbar-link:first-child{display:none}.suggestions{grid-template-columns:1fr}.welcome{margin-top:4vh}.welcome p{font-size:11px}.workspace{height:calc(100vh - 235px);min-height:470px}.message-bubble{font-size:11px;padding:10px 12px}.composer-note{font-size:8px}}
+  </style>
+</head>
+<body>
+  <div class="ghana-stripe"><span></span><span></span><span></span></div>
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <a class="brand" href="dashboard.html"><img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo"><div><div class="brand-name">GHANA CONNECT</div><div class="brand-tagline">Connect · Date · Belong</div></div></a>
+    <div class="nav-label">Your space</div>
+    <nav><ul class="sidebar-nav">
+      <li><a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
+      <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
+      <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i><span>Create a post</span></a></li>
+      <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i><span>Dating &amp; matches</span></a></li>
+      <li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a></li>
+    </ul></nav>
+    <div class="nav-label">Explore Ghana</div>
+    <nav><ul class="sidebar-nav">
+      <li><a class="sidebar-link" href="events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
+      <li><a class="sidebar-link" href="my-tickets.html"><i class="fa-solid fa-ticket"></i><span>My Tickets</span></a></li>
+      <li><a class="sidebar-link" href="communities.html"><i class="fa-solid fa-people-group"></i><span>Communities</span></a></li>
+    </ul></nav>
+    <button class="sidebar-toggle" id="liveToggle" type="button" aria-expanded="false" aria-controls="liveSub"><i class="fa-solid fa-tower-broadcast"></i><span>Live Rooms</span><i class="fa-solid fa-chevron-down chevron"></i></button>
+    <div class="sidebar-subnav" id="liveSub">
+      <a class="sidebar-link" href="live.html"><i class="fa-solid fa-compass"></i><span>Discover rooms</span></a>
+      <a class="sidebar-link" href="create-live.html"><i class="fa-solid fa-plus"></i><span>Create a room</span></a>
+      <a class="sidebar-link" href="my-live-sessions.html"><i class="fa-solid fa-calendar-check"></i><span>My sessions</span></a>
+    </div>
+    <nav><ul class="sidebar-nav"><li><a class="sidebar-link" href="business.html"><i class="fa-solid fa-store"></i><span>Businesses</span></a></li></ul></nav>
+    <div class="nav-label">Your account</div>
+    <nav><ul class="sidebar-nav">
+      <li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i><span>My profile</span></a></li>
+      <li><a class="sidebar-link" href="notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
+      <li><a class="sidebar-link active" href="ai-assistant.html" aria-current="page"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI assistant</span></a></li>
+      <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i><span>Premium plans</span></a></li>
+      <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+      <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i><span>Help &amp; support</span></a></li>
+    </ul></nav>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-user"><div class="avatar" id="sidebarAvatar">G</div><div><div class="sidebar-user-name" id="sidebarUserName">Loading account...</div><div class="sidebar-user-plan" id="sidebarUserPlan">Checking membership...</div></div><button class="logout-button" id="logoutButton" type="button" aria-label="Log out" title="Log out"><i class="fa-solid fa-right-from-bracket"></i></button></div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar"><div class="topbar-left"><button class="menu-button" id="menuButton" type="button" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button><div><div class="page-kicker">GHANA CONNECT</div><h1 class="page-title">AI Assistant</h1></div></div>
+      <div class="topbar-right"><a class="topbar-link" href="messages.html" title="Messages" aria-label="Messages"><i class="fa-regular fa-message"></i></a><a class="topbar-link" href="notifications.html" title="Notifications" aria-label="Notifications"><i class="fa-regular fa-bell"></i></a><a class="topbar-avatar" id="topAvatar" href="profile.html" title="My profile" aria-label="My profile">G</a></div>
+    </header>
+    <main class="content">
+      <section class="page-heading"><div><div class="eyebrow">YOUR PERSONAL AI SPACE</div><h1>Think better. Create more.</h1><p>Ask questions, develop ideas, write messages, learn new things and work through everyday decisions. Your conversations are kept separate from your GHANA CONNECT member messages.</p></div>
+        <div class="heading-actions"><button class="btn" id="exportChatBtn" type="button"><i class="fa-solid fa-download"></i>Export chat</button><button class="btn ghost-danger" id="deleteChatBtn" type="button"><i class="fa-regular fa-trash-can"></i>Delete chat</button></div>
+      </section>
+      <div class="notice" id="pageNotice" role="status" aria-live="polite"></div>
+      <section class="workspace" aria-label="AI chat workspace">
+        <aside class="chat-rail">
+          <div class="rail-head"><button class="new-chat" id="newChatBtn" type="button"><i class="fa-solid fa-plus"></i> &nbsp;New conversation</button></div>
+          <div class="rail-caption">Your AI conversations</div>
+          <div class="conversation-list" id="conversationList"></div>
+          <div class="rail-foot"><div class="usage-mini"><span>Daily AI messages</span><strong id="usageText">—</strong></div><div class="usage-track"><div class="usage-fill" id="usageFill"></div></div><div id="planUsageNote" style="margin-top:8px">Usage updates after each successful reply.</div></div>
+        </aside>
+        <section class="chat-panel">
+          <div class="chat-head"><div class="assistant-identity"><div class="ai-mark"><i class="fa-solid fa-wand-magic-sparkles"></i></div><div><div class="assistant-name">GHANA CONNECT AI</div><div class="assistant-status"><span class="online-dot"></span><span id="assistantStatus">Ready to help</span></div></div></div><div class="chat-head-actions"><button class="icon-btn" id="newChatMobileBtn" type="button" title="New conversation" aria-label="New conversation"><i class="fa-solid fa-plus"></i></button></div></div>
+          <div class="messages" id="messages" aria-live="polite">
+            <div class="welcome" id="welcome">
+              <div class="welcome-logo"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <h2>What would you like to work on?</h2>
+              <p>I'm here to help you think clearly, communicate confidently and turn ideas into practical next steps. Start with a question or choose a prompt below.</p>
+              <div class="suggestions">
+                <button class="suggestion" type="button" data-prompt="Help me write a confident, respectful first message to someone I would like to know better."><i class="fa-regular fa-message"></i>Write a thoughtful message</button>
+                <button class="suggestion" type="button" data-prompt="Teach me a useful concept step by step, with a simple example and a short exercise."><i class="fa-solid fa-graduation-cap"></i>Teach me something new</button>
+                <button class="suggestion" type="button" data-prompt="Help me evaluate an idea. Challenge my assumptions, identify risks and suggest a practical plan."><i class="fa-solid fa-lightbulb"></i>Stress-test an idea</button>
+                <button class="suggestion" type="button" data-prompt="Help me plan my week with realistic priorities and clear actions."><i class="fa-regular fa-calendar-check"></i>Plan my next steps</button>
+              </div>
+            </div>
+          </div>
+          <div class="composer-wrap"><form class="composer" id="chatForm"><div class="composer-box"><textarea id="messageInput" rows="1" maxlength="4000" placeholder="Message GHANA CONNECT AI..." aria-label="Message GHANA CONNECT AI"></textarea><button class="send-btn" id="sendBtn" type="submit" aria-label="Send message"><i class="fa-solid fa-arrow-up"></i></button></div><div class="composer-note"><span>Enter to send · Shift + Enter for a new line</span><span><strong id="charCount">0</strong>/4000</span></div></form></div>
+        </section>
+      </section>
+      <footer style="margin:20px 0 4px;text-align:center;color:#737782;font-size:9px;line-height:1.8">GHANA CONNECT · CONNECT · DATE · BELONG</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+  const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+  const AI_FUNCTION = "ai-assistant";
+  const SUBSCRIPTION_FUNCTION = "subscription-api";
+  const STORAGE_PREFIX = "ghana_connect_ai_chats_v1:";
+  const $ = id => document.getElementById(id);
+  let db = window.ghanaConnectSupabase || window.supabaseClient || null;
+  if (!db) {
+    if (!window.supabase?.createClient) {
+      $("messages").innerHTML = '<div class="notice error show">Supabase could not load. Check your internet connection and refresh.</div>';
+      return;
+    }
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,flowType:"pkce"}
+    });
+  }
+  window.ghanaConnectSupabase = db;
+  window.supabaseClient = db;
+
+  let currentUser = null;
+  let conversations = [];
+  let activeConversationId = null;
+  let sending = false;
+  let toastTimer = null;
+  let dailyUsage = {used:null,limit:5,plan:"free"};
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function initials(value) {
+    const parts = String(value || "Member").trim().split(/\s+/).filter(Boolean);
+    return (parts.length > 1 ? parts[0][0] + parts[parts.length-1][0] : (parts[0] || "M").slice(0,2)).toUpperCase();
+  }
+  function toast(message) {
+    $("toast").textContent = message;
+    $("toast").classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $("toast").classList.remove("show"), 3200);
+  }
+  function showNotice(message,type="info") {
+    $("pageNotice").textContent = message;
+    $("pageNotice").className = `notice show ${type}`;
+  }
+  function hideNotice() {$("pageNotice").className = "notice";}
+  function localDate(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    return date.toLocaleDateString("en-GH",{day:"numeric",month:"short"});
+  }
+  function relativeTime(value) {
+    const d = new Date(value), seconds = Math.max(0,(Date.now()-d.getTime())/1000);
+    if (!Number.isFinite(seconds)) return "";
+    if (seconds < 60) return "now";
+    if (seconds < 3600) return `${Math.floor(seconds/60)}m`;
+    if (seconds < 86400) return `${Math.floor(seconds/3600)}h`;
+    return localDate(value);
+  }
+  function storageKey() { return STORAGE_PREFIX + currentUser.id; }
+  function saveConversations() {
+    try { localStorage.setItem(storageKey(),JSON.stringify(conversations)); }
+    catch(error) { console.warn("AI chat history could not be saved locally:",error); toast("Chat history could not be saved in this browser."); }
+  }
+  function loadConversations() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(storageKey()) || "[]");
+      conversations = Array.isArray(parsed) ? parsed.filter(c => c && typeof c.id==="string" && Array.isArray(c.messages)) : [];
+    } catch (_) { conversations = []; }
+    conversations.sort((a,b) => new Date(b.updatedAt||b.createdAt)-new Date(a.updatedAt||a.createdAt));
+    if (!conversations.length) createConversation(false);
+    else activeConversationId = conversations[0].id;
+    renderConversationList();
+    renderMessages();
+  }
+  function activeConversation() { return conversations.find(c => c.id===activeConversationId) || null; }
+  function makeId() { return (window.crypto?.randomUUID?.() || `chat_${Date.now()}_${Math.random().toString(36).slice(2)}`); }
+  function createConversation(shouldSave=true) {
+    const conversation = {id:makeId(),title:"New conversation",createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),messages:[]};
+    conversations.unshift(conversation);
+    activeConversationId = conversation.id;
+    if (shouldSave) saveConversations();
+    renderConversationList();
+    renderMessages();
+    $("messageInput").focus();
+  }
+  function titleFromMessage(text) {
+    const clean = String(text||"").replace(/\s+/g," ").trim();
+    return clean.length > 38 ? clean.slice(0,38).trim()+"…" : clean || "New conversation";
+  }
+  function renderConversationList() {
+    const root = $("conversationList");
+    if (!conversations.length) {
+      root.innerHTML = '<div style="padding:12px;color:#777f8b;font-size:10px;line-height:1.6">Your conversations will appear here.</div>';
+      return;
+    }
+    root.innerHTML = conversations.map(c => `
+      <button class="conversation-item ${c.id===activeConversationId?"active":""}" type="button" data-conversation="${escapeHtml(c.id)}" title="${escapeHtml(c.title)}">
+        <i class="fa-regular fa-message conv-icon"></i><span class="conversation-title">${escapeHtml(c.title||"New conversation")}</span><span class="conversation-date">${escapeHtml(relativeTime(c.updatedAt||c.createdAt))}</span>
+      </button>`).join("");
+  }
+  function formatAssistantText(text) {
+    // Escape all model output first; only add conservative line breaks and emphasis.
+    return escapeHtml(text).replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,"<code style=\"padding:1px 4px;border-radius:4px;background:#0b0d11;color:#ffe6a3\">$1</code>").replace(/\n/g,"<br>");
+  }
+  function renderMessages() {
+    const root = $("messages");
+    const conversation = activeConversation();
+    if (!conversation || !conversation.messages.length) {
+      root.innerHTML = `
+        <div class="welcome" id="welcome">
+          <div class="welcome-logo"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h2>What would you like to work on?</h2>
+          <p>I'm here to help you think clearly, communicate confidently and turn ideas into practical next steps. Start with a question or choose a prompt below.</p>
+          <div class="suggestions">
+            <button class="suggestion" type="button" data-prompt="Help me write a confident, respectful first message to someone I would like to know better."><i class="fa-regular fa-message"></i>Write a thoughtful message</button>
+            <button class="suggestion" type="button" data-prompt="Teach me a useful concept step by step, with a simple example and a short exercise."><i class="fa-solid fa-graduation-cap"></i>Teach me something new</button>
+            <button class="suggestion" type="button" data-prompt="Help me evaluate an idea. Challenge my assumptions, identify risks and suggest a practical plan."><i class="fa-solid fa-lightbulb"></i>Stress-test an idea</button>
+            <button class="suggestion" type="button" data-prompt="Help me plan my week with realistic priorities and clear actions."><i class="fa-regular fa-calendar-check"></i>Plan my next steps</button>
+          </div>
+        </div>`;
+      return;
+    }
+    root.innerHTML = conversation.messages.map(message => {
+      const isUser = message.role==="user";
+      const label = isUser ? "You" : "GHANA CONNECT AI";
+      const avatar = isUser ? '<i class="fa-solid fa-user"></i>' : '<i class="fa-solid fa-wand-magic-sparkles"></i>';
+      const content = isUser ? escapeHtml(message.content).replace(/\n/g,"<br>") : formatAssistantText(message.content);
+      return `<article class="message-row ${isUser?"user":"assistant"}"><div class="message-avatar">${avatar}</div><div class="message-content"><div class="message-meta"><span>${label}</span><span>·</span><span>${escapeHtml(relativeTime(message.createdAt)||"")}</span></div><div class="message-bubble">${content}</div></div></article>`;
+    }).join("");
+    root.scrollTop = root.scrollHeight;
+  }
+  function updateUsage(data={}) {
+    const limit = Number(data.daily_limit ?? dailyUsage.limit ?? 5);
+    const used = Number(data.used_today ?? dailyUsage.used);
+    if (Number.isFinite(limit) && limit>0) dailyUsage.limit=limit;
+    if (Number.isFinite(used) && used>=0) dailyUsage.used=used;
+    if (data.plan) dailyUsage.plan=String(data.plan);
+    const shownUsed = dailyUsage.used===null ? "—" : dailyUsage.used;
+    $("usageText").textContent = `${shownUsed} / ${dailyUsage.limit}`;
+    $("usageFill").style.width = `${Math.min(100,(dailyUsage.used||0)/dailyUsage.limit*100)}%`;
+    $("planUsageNote").textContent = dailyUsage.plan==="premium" ? "Premium allowance · 30 messages per UTC day" : "Free allowance · 5 messages per UTC day";
+  }
+  async function loadSidebarSubscription() {
+    $("sidebarUserPlan").textContent = "Checking membership...";
+    try {
+      const {data,error} = await db.functions.invoke(SUBSCRIPTION_FUNCTION,{body:{action:"get-status"}});
+      if (error) throw error;
+      if (!data || data.success===false) throw new Error(data?.error||"Membership unavailable");
+      const status=String(data.subscription?.status||"free").toLowerCase();
+      const active=status==="active" || status==="past_due";
+      $("sidebarUserPlan").textContent=active?"Premium member":"Free member";
+      return data.subscription||null;
+    } catch(error) {
+      console.warn("Membership status lookup failed:",error);
+      $("sidebarUserPlan").textContent="Membership unavailable";
+      return null;
+    }
+  }
+  async function setupAccount() {
+    const {data,error}=await db.auth.getUser();
+    if(error) throw error;
+    currentUser=data?.user||null;
+    if(!currentUser) {
+      window.location.replace(`index.html?next=${encodeURIComponent("ai-assistant.html")}`);
+      return false;
+    }
+    let profile=null;
+    const result=await db.from("profiles").select("full_name").eq("id",currentUser.id).maybeSingle();
+    if(result.error) console.warn("Profile lookup failed:",result.error.message);
+    profile=result.data;
+    const name=profile?.full_name||currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||currentUser.email||"Member";
+    const letters=initials(name);
+    $("sidebarUserName").textContent=name;
+    $("sidebarAvatar").textContent=letters;
+    $("topAvatar").textContent=letters;
+    $("logoutButton").addEventListener("click",async()=>{
+      $("logoutButton").disabled=true;
+      const {error:logoutError}=await db.auth.signOut();
+      if(logoutError){$("logoutButton").disabled=false;toast(`Could not log out: ${logoutError.message}`);return;}
+      window.location.replace("index.html");
+    });
+    return true;
+  }
+  function showTyping() {
+    const root=$("messages");
+    const row=document.createElement("article");
+    row.className="message-row assistant";
+    row.id="typingIndicator";
+    row.innerHTML='<div class="message-avatar"><i class="fa-solid fa-wand-magic-sparkles"></i></div><div class="message-content"><div class="message-meta"><span>GHANA CONNECT AI</span><span>·</span><span>Thinking</span></div><div class="message-bubble"><div class="typing"><span></span><span></span><span></span></div></div></div>';
+    root.appendChild(row);root.scrollTop=root.scrollHeight;
+  }
+  function removeTyping() { $("typingIndicator")?.remove(); }
+  async function invokeAI(message) {
+    const {data,error}=await db.functions.invoke(AI_FUNCTION,{body:{message}});
+    if (!error) return data;
+    let details=null;
+    try {
+      if (error.context instanceof Response) details=await error.context.clone().json();
+      else if (typeof error.context?.json==="function") details=await error.context.json();
+    } catch (_) {}
+    const messageText=details?.error||error.message||"The AI request failed.";
+    const err=new Error(messageText);
+    err.status=error.context?.status||0;
+    err.code=details?.code||"";
+    err.payload=details;
+    throw err;
+  }
+  async function sendMessage(rawText) {
+    const message=String(rawText||"").trim();
+    if(!message||sending)return;
+    if(message.length>4000){toast("Your message is too long. Maximum length is 4,000 characters.");return;}
+    let conversation=activeConversation();
+    if(!conversation){createConversation();conversation=activeConversation();}
+    hideNotice();
+    sending=true;
+    $("sendBtn").disabled=true;
+    $("messageInput").disabled=true;
+    $("assistantStatus").textContent="Generating a response...";
+    conversation.messages.push({role:"user",content:message,createdAt:new Date().toISOString()});
+    if(conversation.messages.filter(m=>m.role==="user").length===1)conversation.title=titleFromMessage(message);
+    conversation.updatedAt=new Date().toISOString();
+    saveConversations();renderConversationList();renderMessages();
+    $("messageInput").value="";resizeInput();$("charCount").textContent="0";
+    showTyping();
+    try {
+      const result=await invokeAI(message);
+      removeTyping();
+      if(!result||result.success!==true||typeof result.reply!=="string") {
+        const err=new Error(result?.error||"The AI returned an unexpected response.");
+        err.status=Number(result?.status||0);err.code=result?.code||"";throw err;
+      }
+      conversation.messages.push({role:"assistant",content:result.reply,createdAt:new Date().toISOString()});
+      conversation.updatedAt=new Date().toISOString();
+      updateUsage(result);
+      saveConversations();renderConversationList();renderMessages();
+      $("assistantStatus").textContent="Ready to help";
+    } catch(error) {
+      removeTyping();
+      console.error("GHANA CONNECT AI request failed:",error);
+      const failure=error.message||"The AI could not complete your request.";
+      // Keep the user's prompt in the conversation, but do not fabricate an AI answer.
+      showNotice(failure,"error");
+      $("assistantStatus").textContent="Response unavailable";
+      if(error.status===429 || error.code==="DAILY_LIMIT_REACHED") {
+        if(error.payload) updateUsage(error.payload);
+        toast("Your daily AI message allowance may have been reached.");
+      } else {
+        toast(failure);
+      }
+    } finally {
+      sending=false;
+      $("sendBtn").disabled=false;
+      $("messageInput").disabled=false;
+      $("messageInput").focus();
+      $("assistantStatus").textContent=$("pageNotice").classList.contains("show")?"Check the message above":"Ready to help";
+    }
+  }
+  function resizeInput() {
+    const input=$("messageInput");
+    input.style.height="auto";
+    input.style.height=Math.min(input.scrollHeight,150)+"px";
+  }
+  function exportChat() {
+    const c=activeConversation();
+    if(!c||!c.messages.length){toast("There is no conversation to export yet.");return;}
+    const lines=[`GHANA CONNECT AI — ${c.title}`,`Exported: ${new Date().toLocaleString()}`,""];
+    c.messages.forEach(m=>lines.push(`${m.role==="user"?"YOU":"GHANA CONNECT AI"}\n${m.content}\n`));
+    const blob=new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");a.href=url;a.download=`ghana-connect-ai-${new Date().toISOString().slice(0,10)}.txt`;a.click();URL.revokeObjectURL(url);
+    toast("Conversation exported.");
+  }
+  function deleteActiveChat() {
+    const c=activeConversation();
+    if(!c){toast("No conversation selected.");return;}
+    if(!window.confirm("Delete this AI conversation from this browser? This cannot be undone."))return;
+    conversations=conversations.filter(item=>item.id!==c.id);
+    if(!conversations.length)createConversation(false);
+    else activeConversationId=conversations[0].id;
+    saveConversations();renderConversationList();renderMessages();toast("Conversation deleted from this browser.");
+  }
+  function setupSidebar() {
+    const sidebar=$("sidebar"),overlay=$("sidebarOverlay");
+    const close=()=>{sidebar.classList.remove("open");overlay.classList.remove("show");};
+    $("menuButton").addEventListener("click",()=>{sidebar.classList.add("open");overlay.classList.add("show");});
+    overlay.addEventListener("click",close);
+    document.querySelectorAll(".sidebar-link").forEach(link=>link.addEventListener("click",close));
+    $("liveToggle").addEventListener("click",()=>{const open=$("liveSub").classList.toggle("open");$("liveToggle").setAttribute("aria-expanded",String(open));});
+  }
+  function bindControls() {
+    $("newChatBtn").addEventListener("click",()=>createConversation());
+    $("newChatMobileBtn").addEventListener("click",()=>createConversation());
+    $("conversationList").addEventListener("click",event=>{
+      const button=event.target.closest("[data-conversation]");
+      if(!button)return;
+      activeConversationId=button.dataset.conversation;
+      renderConversationList();renderMessages();hideNotice();
+    });
+    $("chatForm").addEventListener("submit",event=>{event.preventDefault();sendMessage($("messageInput").value);});
+    $("messageInput").addEventListener("input",()=>{$("charCount").textContent=String($("messageInput").value.length);resizeInput();});
+    $("messageInput").addEventListener("keydown",event=>{
+      if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();$("chatForm").requestSubmit();}
+    });
+    $("messages").addEventListener("click",event=>{
+      const prompt=event.target.closest("[data-prompt]")?.dataset.prompt;
+      if(prompt)sendMessage(prompt);
+    });
+    $("exportChatBtn").addEventListener("click",exportChat);
+    $("deleteChatBtn").addEventListener("click",deleteActiveChat);
+  }
+  async function init() {
+    setupSidebar();bindControls();
+    try {
+      const signedIn=await setupAccount();
+      if(!signedIn)return;
+      loadConversations();
+      await loadSidebarSubscription();
+      updateUsage();
+      db.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT")window.location.replace("index.html");});
+    } catch(error) {
+      console.error("AI assistant initialization failed:",error);
+      showNotice(error.message||"Unable to initialize the AI assistant. Refresh and try again.","error");
+    }
+  }
+  window.addEventListener("beforeunload",()=>{if(currentUser)saveConversations();});
+  init();
+})();
+</script>
+<script src="messages-badge.js"></script>
+</body>
+</html>

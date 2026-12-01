@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <script src="assets/js/platform-theme.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="Open a GHANA CONNECT live room.">
+  <title>Live Room | GHANA CONNECT</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/platform-theme.css">
+  <style>
+    :root{--bg:#08090b;--panel:#111419;--line:rgba(255,255,255,.09);--text:#f5f5f2;--muted:#9a9da5;--gold:#f5c76b}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
+    .bar{height:4px;background:linear-gradient(90deg,#ce1126 0 33.3%,#fcd116 33.3% 66.6%,#006b3f 66.6%)}
+    .wrap{width:min(900px,calc(100% - 32px));margin:42px auto}
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}.brand img{width:44px;height:44px;object-fit:cover;border-radius:12px}.brand strong{letter-spacing:1.3px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;margin-top:3px}
+    .panel{padding:clamp(20px,4vw,36px);border:1px solid var(--line);border-radius:20px;background:var(--panel)}
+    .eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:800;text-transform:uppercase}
+    h1{font-size:clamp(25px,4vw,38px);margin:10px 0}p{color:var(--muted);line-height:1.7}
+    .meta{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.chip{border:1px solid var(--line);border-radius:30px;padding:7px 11px;font-size:11px;color:var(--muted)}
+    .notice{border:1px solid rgba(245,199,107,.22);background:rgba(245,199,107,.06);border-radius:12px;padding:14px;color:var(--text);font-size:13px;line-height:1.6}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#191d23;color:var(--text);text-decoration:none;font-weight:700;font-size:12px}.btn.primary{background:var(--gold);color:#17120a;border-color:var(--gold)}
+    .status{font-size:12px;margin-top:14px;color:var(--muted)}html[data-theme="light"] body{--bg:#f4f6f8;--panel:#fff;--line:rgba(20,28,38,.13);--text:#202630;--muted:#68717d}
+    html[data-theme="light"] .panel{box-shadow:0 12px 32px rgba(25,35,45,.07)}
+  </style>
+</head>
+<body>
+<div class="bar" aria-hidden="true"></div>
+<main class="wrap">
+  <div class="brand"><img src="assets/logo.jpeg" alt="GHANA CONNECT logo"><div><strong>GHANA CONNECT</strong><small>CONNECT · DATE · BELONG</small></div></div>
+  <section class="panel" aria-live="polite">
+    <div class="eyebrow">Live rooms</div>
+    <h1 id="roomTitle">Opening live room…</h1>
+    <p id="roomDescription">Checking your session and room access.</p>
+    <div class="meta" id="roomMeta"></div>
+    <div class="notice" id="roomNotice">A room will only become interactive when its approved audio/video broadcasting provider and server-side access controls are configured.</div>
+    <div class="status" id="roomStatus" role="status">Loading room information…</div>
+    <div class="actions">
+      <a class="btn" href="live.html">Back to Live Rooms</a>
+      <a class="btn" href="my-live-sessions.html">My Live Sessions</a>
+    </div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  "use strict";
+  const SUPABASE_URL="https://icmoskjyhldsqcyxhxui.supabase.co";
+  const SUPABASE_KEY="sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+  const select="id,host_user_id,title,description,category,language,format,visibility,status,scheduled_at,cover_path,created_at";
+  const $=id=>document.getElementById(id);
+  const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  async function init(){
+    const id=new URLSearchParams(location.search).get("id");
+    if(!id){$("roomTitle").textContent="Room not found";$("roomDescription").textContent="This link does not contain a valid room ID.";$("roomStatus").textContent="No room ID supplied.";return;}
+    if(!window.supabase?.createClient){$("roomStatus").textContent="The room service could not load. Check your connection and refresh.";return;}
+    const db=window.ghanaConnectSupabase||window.supabaseClient||window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    window.ghanaConnectSupabase=db;window.supabaseClient=window.supabaseClient||db;
+    const {data:auth,error:authError}=await db.auth.getUser();
+    if(authError||!auth?.user){location.replace("login.html");return;}
+    const {data:room,error}=await db.from("live_rooms").select(select).eq("id",id).maybeSingle();
+    if(error)throw error;
+    if(!room){$("roomTitle").textContent="Room unavailable";$("roomDescription").textContent="This room may have ended, the link may be incorrect, or you may not have permission to access it.";$("roomStatus").textContent="No accessible room was returned.";return;}
+    $("roomTitle").textContent=room.title||"GHANA CONNECT Live Room";
+    $("roomDescription").textContent=room.description||"Join the host for a live conversation on GHANA CONNECT.";
+    $("roomMeta").innerHTML=[
+      room.category&&`<span class="chip">${esc(room.category)}</span>`,
+      room.language&&`<span class="chip">${esc(room.language)}</span>`,
+      room.format&&`<span class="chip">${esc(room.format)}</span>`,
+      room.status&&`<span class="chip">${esc(room.status)}</span>`,
+      room.scheduled_at&&`<span class="chip">${esc(new Date(room.scheduled_at).toLocaleString())}</span>`
+    ].filter(Boolean).join("");
+    $("roomStatus").textContent="Room details loaded. Live audio/video joining is not enabled by the current project implementation.";
+  }
+  init().catch(error=>{console.error("Live room loading failed:",error);$("roomTitle").textContent="Unable to open this room";$("roomDescription").textContent="We could not load this room. Please return to Live Rooms and try again.";$("roomStatus").textContent="Room access or service error.";});
+})();
+</script>
+</body>
+</html>

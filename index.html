@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="assets/js/platform-theme.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="GHANA CONNECT — Connect, Date and Belong. A home for Ghanaian connections around the world.">
+
+  <title>GHANA CONNECT | Connect • Date • Belong</title>
+<link rel="icon" href="assets/logo.jpeg" type="image/jpeg">
+  <style>
+    :root {
+      --red: #CE1126;
+      --gold: #FCD116;
+      --green: #006B3F;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      background: #080808;
+      color: var(--white);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    .intro {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #080808;
+    }
+
+    /* Background slideshow */
+
+    .background {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: #111;
+    }
+
+    .background img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 1.2s ease,
+                  transform 3s ease;
+    }
+
+    .background img.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Image overlay */
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(0,0,0,.48) 0%,
+          rgba(0,0,0,.52) 40%,
+          rgba(0,0,0,.88) 100%
+        ),
+        linear-gradient(
+          90deg,
+          rgba(0,0,0,.25),
+          transparent,
+          rgba(0,0,0,.25)
+        );
+    }
+
+    /* Main content */
+
+    .content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 760px;
+      padding: 25px 22px;
+      text-align: center;
+      animation: appear 1.2s ease both;
+    }
+
+    /* Brand logo */
+
+    .logo-container {
+      width: 145px;
+      height: 145px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 22px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 10px 45px rgba(0,0,0,.35);
+    }
+
+    .logo-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 5px;
+    }
+
+    .country-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 17px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 50px;
+      background: rgba(0,0,0,.35);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .star {
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    h1 {
+      font-size: clamp(35px, 7vw, 65px);
+      font-weight: 900;
+      letter-spacing: -2.5px;
+      line-height: 1.05;
+      text-shadow: 0 5px 25px rgba(0,0,0,.7);
+    }
+
+    h1 span {
+      color: var(--gold);
+    }
+
+    .tagline {
+      margin-top: 15px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .tagline .red-text {
+      color: #ff5365;
+    }
+
+    .tagline .gold-text {
+      color: var(--gold);
+    }
+
+    .tagline .green-text {
+      color: #48d597;
+    }
+
+    .message {
+      min-height: 45px;
+      max-width: 440px;
+      margin: 25px auto 30px;
+      color: #eeeeee;
+      font-size: 14px;
+      line-height: 1.8;
+      text-shadow: 0 2px 12px #000;
+      transition: opacity .4s ease;
+    }
+
+    /* Loading progress */
+
+    .loading-area {
+      width: min(280px, 85%);
+      margin: 0 auto;
+    }
+
+    .progress-track {
+      height: 3px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: rgba(255,255,255,.25);
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        var(--red),
+        var(--gold),
+        var(--green)
+      );
+      animation: progress 10s linear forwards;
+    }
+
+    .loading-info {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      color: rgba(255,255,255,.8);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .continue {
+      display: inline-block;
+      margin-top: 25px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+    }
+
+    .continue:hover {
+      opacity: .7;
+    }
+
+    /* Ghana flag colours */
+
+    .ghana-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      z-index: 3;
+      display: flex;
+      width: 100%;
+      height: 4px;
+    }
+
+    .ghana-line span {
+      flex: 1;
+    }
+
+    .flag-red { background: var(--red); }
+    .flag-gold { background: var(--gold); }
+    .flag-green { background: var(--green); }
+
+    @keyframes progress {
+      to { width: 100%; }
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .logo-container {
+        width: 115px;
+        height: 115px;
+        margin-bottom: 20px;
+        border-radius: 18px;
+      }
+
+      h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .tagline {
+        font-size: 11px;
+        letter-spacing: 2px;
+      }
+
+      .message {
+        font-size: 12px;
+        margin: 20px auto 25px;
+      }
+
+      .content {
+        padding: 20px 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .content {
+        animation: none;
+      }
+
+      .background img {
+        transition: none;
+      }
+
+      .progress-fill {
+        animation: none;
+        width: 100%;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+</head>
+
+<body>
+
+  <main class="intro">
+
+    <div class="background">
+      <img id="photoA"
+           src="assets/loading/pic1.jpeg"
+           class="active"
+           alt="Ghana national flag">
+
+      <img id="photoB"
+           src="assets/loading/pic2.jpeg"
+           alt="Ghana landmark">
+    </div>
+
+    <div class="overlay"></div>
+
+    <section class="content">
+
+      <div class="logo-container">
+        <img src="assets/logo.jpeg"
+             alt="GHANA CONNECT logo">
+      </div>
+
+      <div class="country-label">
+        <span class="star">★</span>
+        MADE FOR GHANAIANS
+        <span class="star">★</span>
+      </div>
+
+      <h1>GHANA <span>CONNECT</span></h1>
+
+      <p class="tagline">
+        <span class="red-text">CONNECT</span>
+        •
+        <span class="gold-text">DATE</span>
+        •
+        <span class="green-text">BELONG</span>
+      </p>
+
+      <p class="message" id="message">
+        One nation. Millions of stories. Endless connections.
+      </p>
+
+      <div class="loading-area">
+
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+
+        <div class="loading-info">
+          <span>Preparing your experience</span>
+          <span id="percentage">0%</span>
+        </div>
+
+      </div>
+
+      <a class="continue" href="welcome.html">
+        ENTER GHANA CONNECT →
+      </a>
+
+    </section>
+
+    <div class="ghana-line">
+      <span class="flag-red"></span>
+      <span class="flag-gold"></span>
+      <span class="flag-green"></span>
+    </div>
+
+  </main>
+
+  <script>
+    const photos = [
+      "assets/loading/pic1.jpeg",
+      "assets/loading/pic2.jpeg",
+      "assets/loading/pic3.jpeg",
+      "assets/loading/pic4.jpeg",
+      "assets/loading/pic5.jpeg"
+    ];
+
+    const messages = [
+      "One nation. Millions of stories. Endless connections.",
+      "Celebrating our Ghanaian identity and heritage.",
+      "From Accra to the world, connection has no borders.",
+      "Where Ghanaian hearts, friendships and communities meet.",
+      "Your people. Your culture. Your connection."
+    ];
+
+    const photoA = document.getElementById("photoA");
+    const photoB = document.getElementById("photoB");
+    const message = document.getElementById("message");
+    const percentage = document.getElementById("percentage");
+
+    let currentIndex = 0;
+    let activeLayer = 0;
+
+    // Preload photographs to make transitions smoother.
+    photos.forEach((src) => {
+      const image = new Image();
+      image.src = src;
+    });
+
+    function changePhoto() {
+      const nextIndex = (currentIndex + 1) % photos.length;
+      const nextLayer = activeLayer === 0 ? 1 : 0;
+
+      const nextImage = nextLayer === 0 ? photoA : photoB;
+      const currentImage = activeLayer === 0 ? photoA : photoB;
+
+      const showNextImage = () => {
+        nextImage.classList.add("active");
+        currentImage.classList.remove("active");
+
+        currentIndex = nextIndex;
+        activeLayer = nextLayer;
+
+        message.style.opacity = "0";
+
+        setTimeout(() => {
+          message.textContent = messages[currentIndex];
+          message.style.opacity = "1";
+        }, 350);
+      };
+
+      nextImage.onload = showNextImage;
+
+      if (nextImage.src === new URL(photos[nextIndex], location.href).href
+          && nextImage.complete && nextImage.naturalWidth > 0) {
+        showNextImage();
+      } else {
+        nextImage.src = photos[nextIndex];
+      }
+    }
+
+    // Change photograph every two seconds.
+    const slideshow = setInterval(changePhoto, 2000);
+
+    // Display loading percentage.
+    const startTime = Date.now();
+
+    const progressTimer = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(100, Math.floor(elapsed / 100));
+
+      percentage.textContent = progress + "%";
+
+      if (progress >= 100) {
+        clearInterval(progressTimer);
+      }
+    }, 100);
+
+    // Redirect after ten seconds.
+    setTimeout(() => {
+      clearInterval(slideshow);
+      clearInterval(progressTimer);
+      window.location.replace("welcome.html");
+    }, 10000);
+  </script>
+
+</body>
+</html>

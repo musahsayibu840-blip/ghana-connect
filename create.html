@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="assets/js/platform-theme.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08090b">
+    <meta name="description" content="Create and share updates with GHANA CONNECT.">
+
+    <title>GHANA CONNECT | Create a Post</title>
+
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --bg: #08090b;
+            --panel: #111419;
+            --panel-light: #191d23;
+            --border: rgba(255,255,255,.09);
+            --text: #f5f5f2;
+            --muted: #9a9da5;
+            --gold: #f5c76b;
+            --gold-light: #ffe6a3;
+            --green: #48b879;
+            --red: #d94b4b;
+            --sidebar-width: 258px;
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "DM Sans", sans-serif;
+        }
+
+        button, input, textarea, select {
+            font: inherit;
+        }
+
+        button, a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            color: inherit;
+        }
+
+        .ghana-stripe {
+            position: fixed;
+            z-index: 1001;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .ghana-stripe span:nth-child(1) { background: #ce3434; }
+        .ghana-stripe span:nth-child(2) { background: #e8b83f; }
+        .ghana-stripe span:nth-child(3) { background: #299b5a; }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            z-index: 100;
+            top: 4px;
+            bottom: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            display: flex;
+            flex-direction: column;
+            padding: 24px 17px 18px;
+            overflow-y: auto;
+            background: #0b0d10;
+            border-right: 1px solid var(--border);
+            transition: transform .25s ease;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 8px 25px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand-logo {
+            width: 45px;
+            height: 45px;
+            flex: 0 0 45px;
+            object-fit: cover;
+            border-radius: 13px;
+        }
+
+        .brand-name {
+            color: var(--gold);
+            font-family: "Playfair Display", serif;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .brand-tagline {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 9px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-label {
+            padding: 23px 11px 9px;
+            color: #737782;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .sidebar-nav {
+            display: grid;
+            gap: 5px;
+            list-style: none;
+        }
+
+        .sidebar-link {
+            min-height: 45px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 0 12px;
+            border: 1px solid transparent;
+            border-radius: 11px;
+            color: #b8bbc2;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .sidebar-link i {
+            width: 19px;
+            color: #9296a0;
+            text-align: center;
+        }
+
+        .sidebar-link:hover {
+            background: var(--panel-light);
+            color: var(--text);
+        }
+
+        .sidebar-link.active {
+            background: rgba(245,199,107,.10);
+            border-color: rgba(245,199,107,.17);
+            color: var(--gold-light);
+        }
+
+        .sidebar-link.active i {
+            color: var(--gold);
+        }
+
+        .sidebar-spacer {
+            flex: 1;
+            min-height: 25px;
+        }
+
+        .sidebar-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 13px 8px 2px;
+            border-top: 1px solid var(--border);
+        }
+
+        .avatar {
+            width: 39px;
+            height: 39px;
+            flex: 0 0 39px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #5b4520, #c59a48);
+            color: #17120a;
+            font-weight: 800;
+        }
+
+        .sidebar-user-name {
+            max-width: 140px;
+            overflow: hidden;
+            color: #eee;
+            font-size: 12px;
+            font-weight: 700;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .sidebar-user-plan {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .logout-button {
+            width: 34px;
+            height: 34px;
+            margin-left: auto;
+            border: 0;
+            border-radius: 9px;
+            background: transparent;
+            color: #999da6;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background: rgba(217,75,75,.12);
+            color: #ff7777;
+        }
+
+        /* MAIN */
+
+        .main-area {
+            min-height: 100vh;
+            margin-left: var(--sidebar-width);
+        }
+
+        .topbar {
+            position: sticky;
+            z-index: 80;
+            top: 4px;
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 30px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(8,9,11,.93);
+            backdrop-filter: blur(18px);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .menu-button {
+            width: 39px;
+            height: 39px;
+            display: none;
+            place-items: center;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--panel);
+            cursor: pointer;
+        }
+
+        .page-kicker {
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.7px;
+        }
+
+        .page-title {
+            margin-top: 3px;
+            font-family: "Playfair Display", serif;
+            font-size: 22px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .topbar-link {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: var(--panel);
+            color: #c7c9ce;
+        }
+
+        .topbar-link:hover {
+            color: var(--gold);
+            border-color: rgba(245,199,107,.35);
+        }
+
+        /* CONTENT */
+
+        .content {
+            width: min(1100px, 100%);
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .intro {
+            margin-bottom: 23px;
+        }
+
+        .intro-label {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+        }
+
+        .intro h2 {
+            margin-top: 8px;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(25px, 3vw, 34px);
+        }
+
+        .intro p {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .create-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 270px;
+            align-items: start;
+            gap: 20px;
+        }
+
+        .composer-card,
+        .side-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--panel);
+        }
+
+        .composer-card {
+            padding: 23px;
+        }
+
+        .author-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .author-avatar {
+            width: 47px;
+            height: 47px;
+            flex-basis: 47px;
+            font-size: 16px;
+        }
+
+        .author-name {
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .author-caption {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .form-section {
+            margin-top: 22px;
+        }
+
+        .field-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 11px;
+        }
+
+        .field-heading label {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .character-count {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .character-count.warning {
+            color: var(--red);
+        }
+
+        .post-text {
+            width: 100%;
+            min-height: 190px;
+            resize: vertical;
+            padding: 17px;
+            outline: none;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: #0c0f13;
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .post-text::placeholder {
+            color: #747985;
+        }
+
+        .post-text:focus {
+            border-color: rgba(245,199,107,.5);
+        }
+
+        .media-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 11px;
+        }
+
+        .media-heading strong {
+            font-size: 12px;
+        }
+
+        .media-heading span {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .upload-zone {
+            min-height: 145px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 20px;
+            border: 1px dashed rgba(245,199,107,.35);
+            border-radius: 14px;
+            background: rgba(245,199,107,.035);
+            text-align: center;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .upload-zone:hover,
+        .upload-zone.dragging {
+            border-color: var(--gold);
+            background: rgba(245,199,107,.08);
+        }
+
+        .upload-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: rgba(245,199,107,.12);
+            color: var(--gold);
+            font-size: 17px;
+        }
+
+        .upload-zone strong {
+            font-size: 12px;
+        }
+
+        .upload-zone small {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .upload-zone input {
+            display: none;
+        }
+
+        .media-preview {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 13px;
+        }
+
+        .media-item {
+            position: relative;
+            min-width: 0;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #08090b;
+        }
+
+        .media-item img,
+        .media-item video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .media-type {
+            position: absolute;
+            right: 7px;
+            bottom: 7px;
+            padding: 5px 7px;
+            border-radius: 6px;
+            background: rgba(0,0,0,.75);
+            color: white;
+            font-size: 9px;
+        }
+
+        .remove-media {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            width: 27px;
+            height: 27px;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(0,0,0,.78);
+            color: white;
+            cursor: pointer;
+        }
+
+        .remove-media:hover {
+            background: var(--red);
+        }
+
+        .media-empty {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        /* VISIBILITY */
+
+        .visibility-box {
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #0c0f13;
+        }
+
+        .visibility-box label {
+            display: block;
+            margin-bottom: 9px;
+            color: #d9dbe0;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .visibility-select {
+            width: 100%;
+            height: 43px;
+            padding: 0 12px;
+            outline: none;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--panel-light);
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        .visibility-description {
+            margin-top: 9px;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        /* BUTTONS */
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 23px;
+            padding-top: 19px;
+            border-top: 1px solid var(--border);
+        }
+
+        .cancel-button,
+        .publish-button {
+            min-height: 45px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 0 18px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .cancel-button {
+            border: 1px solid var(--border);
+            background: transparent;
+            color: #c5c7cd;
+        }
+
+        .cancel-button:hover {
+            background: var(--panel-light);
+        }
+
+        .publish-button {
+            min-width: 150px;
+            border: 1px solid var(--gold);
+            background: var(--gold);
+            color: #17120a;
+        }
+
+        .publish-button:hover:not(:disabled) {
+            background: var(--gold-light);
+            transform: translateY(-1px);
+        }
+
+        .publish-button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .publish-spinner {
+            width: 15px;
+            height: 15px;
+            display: none;
+            border: 2px solid rgba(0,0,0,.25);
+            border-top-color: #17120a;
+            border-radius: 50%;
+            animation: spin .7s linear infinite;
+        }
+
+        .publish-button.loading .publish-spinner {
+            display: inline-block;
+        }
+
+        .publish-button.loading .publish-icon {
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .upload-status {
+            display: none;
+            margin-top: 14px;
+            padding: 12px;
+            border: 1px solid rgba(245,199,107,.2);
+            border-radius: 10px;
+            background: rgba(245,199,107,.06);
+            color: var(--gold-light);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .upload-status.show {
+            display: block;
+        }
+
+        /* SIDE INFORMATION */
+
+        .side-column {
+            display: grid;
+            gap: 14px;
+        }
+
+        .side-card {
+            padding: 18px;
+        }
+
+        .side-card h3 {
+            font-family: "Playfair Display", serif;
+            font-size: 16px;
+        }
+
+        .side-card > p {
+            margin-top: 9px;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        .tip-list {
+            display: grid;
+            gap: 14px;
+            margin-top: 17px;
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .tip-icon {
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: rgba(245,199,107,.10);
+            color: var(--gold);
+            font-size: 11px;
+        }
+
+        .tip-item strong {
+            display: block;
+            font-size: 10px;
+        }
+
+        .tip-item small {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+        .privacy-card {
+            border-color: rgba(72,184,121,.2);
+        }
+
+        .privacy-card .tip-icon {
+            background: rgba(72,184,121,.10);
+            color: var(--green);
+        }
+
+        /* NOTICES */
+
+        .page-message {
+            position: fixed;
+            z-index: 3000;
+            right: 20px;
+            bottom: 20px;
+            max-width: min(400px, calc(100vw - 40px));
+            padding: 14px 17px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #20252d;
+            box-shadow: 0 15px 45px rgba(0,0,0,.3);
+            color: var(--text);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .page-message.error {
+            border-color: rgba(217,75,75,.5);
+        }
+
+        .page-message.success {
+            border-color: rgba(72,184,121,.4);
+        }
+
+        .page-message[hidden] {
+            display: none;
+        }
+
+        .loading-screen {
+            position: fixed;
+            z-index: 4000;
+            inset: 4px 0 0;
+            display: grid;
+            place-items: center;
+            background: var(--bg);
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-spinner-large {
+            width: 38px;
+            height: 38px;
+            margin: 0 auto 14px;
+            border: 3px solid rgba(245,199,107,.18);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin .8s linear infinite;
+        }
+
+        .loading-content p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .overlay {
+            position: fixed;
+            z-index: 90;
+            inset: 4px 0 0;
+            display: none;
+            background: rgba(0,0,0,.65);
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        @media (max-width: 1050px) {
+            .sidebar {
+                transform: translateX(-105%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-area {
+                margin-left: 0;
+            }
+
+            .menu-button {
+                display: grid;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .content {
+                padding: 22px 16px 35px;
+            }
+
+            .create-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .side-column {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .topbar {
+                min-height: 66px;
+                padding: 10px 14px;
+            }
+
+            .page-title {
+                font-size: 18px;
+            }
+
+            .content {
+                padding: 19px 13px 30px;
+            }
+
+            .composer-card {
+                padding: 16px;
+            }
+
+            .post-text {
+                min-height: 165px;
+                font-size: 13px;
+            }
+
+            .media-preview {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .side-column {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .form-actions {
+                align-items: stretch;
+            }
+
+            .cancel-button,
+            .publish-button {
+                flex: 1;
+                padding: 0 10px;
+            }
+
+            .publish-button {
+                min-width: 0;
+            }
+        }
+
+
+        /* Shared GHANA CONNECT light-theme coverage for the post composer. */
+        html[data-theme="light"] {
+            color-scheme: light;
+        }
+        html[data-theme="light"] body {
+            background: #f4f6f8;
+            color: #202630;
+        }
+        html[data-theme="light"] .sidebar {
+            background: #ffffff;
+            border-right-color: #e1e5e9;
+        }
+        html[data-theme="light"] .sidebar-link { color: #4f5965; }
+        html[data-theme="light"] .sidebar-link i { color: #75808c; }
+        html[data-theme="light"] .sidebar-link:hover { background: #f1f3f6; color: #202630; }
+        html[data-theme="light"] .sidebar-link.active { background: #fff4dc; border-color: #ead6aa; color: #80560c; }
+        html[data-theme="light"] .sidebar-link.active i { color: #9a6810; }
+        html[data-theme="light"] .brand-tagline,
+        html[data-theme="light"] .nav-label { color: #78818c; }
+        html[data-theme="light"] .brand-name { color: #8b5e0b; }
+        html[data-theme="light"] .sidebar-user { border-top-color: #e1e5e9; }
+        html[data-theme="light"] .sidebar-user-name { color: #202630; }
+        html[data-theme="light"] .sidebar-user-plan,
+        html[data-theme="light"] .author-caption,
+        html[data-theme="light"] .intro p,
+        html[data-theme="light"] .media-heading span,
+        html[data-theme="light"] .media-empty,
+        html[data-theme="light"] .visibility-description,
+        html[data-theme="light"] .side-card > p,
+        html[data-theme="light"] .tip-item small { color: #68717d; }
+        html[data-theme="light"] .topbar {
+            background: rgba(255,255,255,.94);
+            border-bottom-color: #e1e5e9;
+        }
+        html[data-theme="light"] .page-title,
+        html[data-theme="light"] .intro h2,
+        html[data-theme="light"] .side-card h3,
+        html[data-theme="light"] .author-name,
+        html[data-theme="light"] .field-heading label,
+        html[data-theme="light"] .media-heading strong { color: #202630; }
+        html[data-theme="light"] .menu-button,
+        html[data-theme="light"] .topbar-link { background: #fff; color: #46515e; border-color: #d9dee4; }
+        html[data-theme="light"] .composer-card,
+        html[data-theme="light"] .side-card { background: #fff; border-color: #e0e4e9; }
+        html[data-theme="light"] .author-row,
+        html[data-theme="light"] .form-actions { border-color: #e1e5e9; }
+        html[data-theme="light"] .post-text,
+        html[data-theme="light"] .visibility-box,
+        html[data-theme="light"] .visibility-select {
+            background: #f6f7f9;
+            color: #202630;
+            border-color: #d9dee4;
+        }
+        html[data-theme="light"] .post-text::placeholder { color: #89929d; }
+        html[data-theme="light"] .visibility-box label { color: #36414d; }
+        html[data-theme="light"] .visibility-select option { background: #fff; color: #202630; }
+        html[data-theme="light"] .upload-zone { background: #fffaf0; border-color: #e5c987; }
+        html[data-theme="light"] .upload-zone:hover,
+        html[data-theme="light"] .upload-zone.dragging { background: #fff4dc; }
+        html[data-theme="light"] .upload-zone strong { color: #202630; }
+        html[data-theme="light"] .media-item { background: #f6f7f9; border-color: #e1e5e9; }
+        html[data-theme="light"] .cancel-button { color: #46515e; border-color: #d9dee4; }
+        html[data-theme="light"] .cancel-button:hover { background: #f1f3f6; }
+        html[data-theme="light"] .upload-status { background: #fff8e8; color: #76520d; border-color: #ead6aa; }
+        html[data-theme="light"] .page-message { background: #fff; color: #202630; border-color: #dce1e7; }
+        html[data-theme="light"] .loading-screen { background: #f4f6f8; }
+        html[data-theme="light"] .loading-content p { color: #68717d; }
+        html[data-theme="light"] .character-count { color: #68717d; }
+        html[data-theme="light"] .tip-icon { background: #fff4dc; color: #8b5e0b; }
+        html[data-theme="light"] .privacy-card .tip-icon { background: #e8f6ee; color: #21804b; }
+        html[data-theme="light"] .logout-button { color: #68717d; }
+        html[data-theme="light"] .logout-button:hover { background: #fff0f0; color: #b52e2e; }
+        html[data-theme="light"] .overlay { background: rgba(25,32,42,.35); }
+
+    .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+</head>
+
+<body>
+
+    <div class="ghana-stripe" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner-large"></div>
+            <p>Preparing your post editor...</p>
+        </div>
+    </div>
+
+    <div class="overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="dashboard.html" class="brand">
+            <img
+                src="assets/logo.jpeg"
+                alt="GHANA CONNECT logo"
+                class="brand-logo"
+            >
+
+            <div>
+                <div class="brand-name">GHANA CONNECT</div>
+                <div class="brand-tagline">Connect · Date · Belong</div>
+            </div>
+        </a>
+
+        <div class="nav-label">Your space</div>
+
+        <nav>
+            <ul class="sidebar-nav">
+                <li>
+                    <a class="sidebar-link" href="dashboard.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home feed</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="sidebar-link" href="discover.html">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>Discover people</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="sidebar-link active" href="create.html">
+                        <i class="fa-solid fa-square-plus"></i>
+                        <span>Create a post</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="sidebar-link" href="matches.html">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Dating & matches</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="sidebar-link" href="messages.html">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>Messages</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="nav-label">Explore Ghana</div>
+
+        <nav>
+            <ul class="sidebar-nav">
+                <li>
+                    <a class="sidebar-link" href="events.html">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>Events</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="sidebar-link" href="communities.html">
+                        <i class="fa-solid fa-people-group"></i>
+                        <span>Communities</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="sidebar-link" href="live.html">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                        <span>Live rooms</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="sidebar-link" href="business.html">
+                        <i class="fa-solid fa-store"></i>
+                        <span>Businesses</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="nav-label">Your account</div>
+
+        <nav>
+            <ul class="sidebar-nav">
+                <li>
+                    <a class="sidebar-link" href="profile.html">
+                        <i class="fa-solid fa-user"></i>
+                        <span>My profile</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="sidebar-link" href="notifications.html">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>Notifications</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="sidebar-link" href="premium.html">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>Premium plans</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="sidebar-link" href="settings.html">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a class="sidebar-link" href="support.html">
+                        <i class="fa-solid fa-headset"></i>
+                        <span>Help & support</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-user">
+            <div class="avatar" id="sidebarAvatar">G</div>
+
+            <div>
+                <div class="sidebar-user-name" id="sidebarUserName">
+                    Loading account...
+                </div>
+
+                <div class="sidebar-user-plan" id="sidebarUserPlan">Checking membership...</div>
+            </div>
+
+            <button
+                class="logout-button"
+                id="logoutButton"
+                type="button"
+                aria-label="Log out"
+                title="Log out"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </div>
+
+    </aside>
+
+    <div class="main-area">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    class="menu-button"
+                    id="menuButton"
+                    type="button"
+                    aria-label="Open navigation"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <div class="page-kicker">GHANA CONNECT</div>
+                    <h1 class="page-title">Create a post</h1>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+                <a class="topbar-link" href="dashboard.html" title="Home">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+
+                <a class="topbar-link" href="profile.html" title="My profile">
+                    <i class="fa-solid fa-user"></i>
+                </a>
+            </div>
+
+        </header>
+
+        <main class="content">
+
+            <section class="intro">
+                <div class="intro-label">Share your world</div>
+
+                <h2>Create something worth sharing.</h2>
+
+                <p>
+                    Share your thoughts, photos and videos with the GHANA CONNECT community.
+                </p>
+            </section>
+
+            <div class="create-layout">
+
+                <section class="composer-card">
+
+                    <div class="author-row">
+
+                        <div class="avatar author-avatar" id="authorAvatar">
+                            G
+                        </div>
+
+                        <div>
+                            <div class="author-name" id="authorName">
+                                Loading member...
+                            </div>
+
+                            <div class="author-caption">
+                                Creating a new post
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <form id="postForm">
+
+                        <!-- POST TEXT -->
+
+                        <div class="form-section">
+
+                            <div class="field-heading">
+                                <label for="postContent">
+                                    What's on your mind?
+                                </label>
+
+                                <span class="character-count" id="characterCount">
+                                    0 / 5000
+                                </span>
+                            </div>
+
+                            <textarea
+                                class="post-text"
+                                id="postContent"
+                                maxlength="5000"
+                                placeholder="Share something with your community..."
+                            ></textarea>
+
+                        </div>
+
+                        <!-- MEDIA UPLOAD -->
+
+                        <div class="form-section">
+
+                            <div class="media-heading">
+                                <strong>
+                                    <i class="fa-regular fa-image"></i>
+                                    Photos and videos
+                                </strong>
+
+                                <span id="mediaCount">0 / 10 selected</span>
+                            </div>
+
+                            <label
+                                class="upload-zone"
+                                id="uploadZone"
+                                for="mediaInput"
+                            >
+
+                                <span class="upload-icon" aria-hidden="true">
+                                    <i class="fa-solid fa-plus"></i>
+                                </span>
+                                <span class="visually-hidden">Add photos or videos</span>
+
+                                <input
+                                    type="file"
+                                    id="mediaInput"
+                                    accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
+                                    multiple
+                                >
+
+                            </label>
+
+                            <div class="media-preview" id="mediaPreview"></div>
+
+                            <p class="media-empty" id="mediaEmpty">
+                                You have not selected any media yet.
+                            </p>
+
+                        </div>
+
+                        <!-- VISIBILITY -->
+
+                        <div class="form-section">
+
+                            <div class="visibility-box">
+
+                                <label for="postVisibility">
+                                    <i class="fa-solid fa-earth-africa"></i>
+                                    Who can see this post?
+                                </label>
+
+                                <select
+                                    class="visibility-select"
+                                    id="postVisibility"
+                                >
+                                    <option value="public">
+                                        Public — visible to members
+                                    </option>
+
+                                    <option value="only_me">
+                                        Only me — private to you
+                                    </option>
+                                </select>
+
+                                <p
+                                    class="visibility-description"
+                                    id="visibilityDescription"
+                                >
+                                    Your published post can be viewed by authenticated GHANA CONNECT members.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- UPLOAD STATUS -->
+
+                        <div
+                            class="upload-status"
+                            id="uploadStatus"
+                            role="status"
+                        ></div>
+
+                        <!-- ACTIONS -->
+
+                        <div class="form-actions">
+
+                            <a href="dashboard.html" class="cancel-button">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                Cancel
+                            </a>
+
+                            <button
+                                class="publish-button"
+                                id="publishButton"
+                                type="submit"
+                            >
+                                <span class="publish-spinner"></span>
+
+                                <i class="fa-solid fa-paper-plane publish-icon"></i>
+
+                                <span id="publishButtonText">
+                                    Publish post
+                                </span>
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- SIDE INFORMATION -->
+
+                <aside class="side-column">
+
+                    <section class="side-card">
+
+                        <h3>Tips for a good post</h3>
+
+                        <p>
+                            A thoughtful post can start a conversation and help people connect.
+                        </p>
+
+                        <div class="tip-list">
+
+                            <div class="tip-item">
+                                <span class="tip-icon">
+                                    <i class="fa-solid fa-pen"></i>
+                                </span>
+
+                                <span>
+                                    <strong>Be yourself</strong>
+                                    <small>Share something genuine and interesting.</small>
+                                </span>
+                            </div>
+
+                            <div class="tip-item">
+                                <span class="tip-icon">
+                                    <i class="fa-solid fa-camera"></i>
+                                </span>
+
+                                <span>
+                                    <strong>Use good media</strong>
+                                    <small>Choose clear photos and videos.</small>
+                                </span>
+                            </div>
+
+                            <div class="tip-item">
+                                <span class="tip-icon">
+                                    <i class="fa-solid fa-comments"></i>
+                                </span>
+
+                                <span>
+                                    <strong>Start conversations</strong>
+                                    <small>Ask questions and respect different opinions.</small>
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <section class="side-card privacy-card">
+
+                        <h3>
+                            <i class="fa-solid fa-shield-halved"></i>
+                            Your privacy matters
+                        </h3>
+
+                        <p>
+                            Choose your audience before publishing. Do not share passwords,
+                            financial details, private documents or another person's
+                            personal information without permission.
+                        </p>
+
+                        <div class="tip-list">
+
+                            <div class="tip-item">
+                                <span class="tip-icon">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+
+                                <span>
+                                    <strong>Private media storage</strong>
+                                    <small>Your uploaded files are stored in a private bucket.</small>
+                                </span>
+                            </div>
+
+                            <div class="tip-item">
+                                <span class="tip-icon">
+                                    <i class="fa-solid fa-user-shield"></i>
+                                </span>
+
+                                <span>
+                                    <strong>Account ownership</strong>
+                                    <small>Your post is saved under your authenticated account.</small>
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <div class="page-message" id="pageMessage" role="status" hidden></div>
+
+
+    <!-- SUPABASE LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<script src="messages-badge.js"></script>
+
+    <script>
+        "use strict";
+
+        /* =====================================================
+           GHANA CONNECT — CREATE POST
+           Uses the shared Supabase Auth client, existing posts /
+           post_media schema, and existing platform subscription API.
+           ===================================================== */
+
+        const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+        const BUCKET_NAME = "post-media";
+        const MAX_FILE_SIZE = 50 * 1024 * 1024;
+        const MAX_FILES = 10;
+        const MAX_TEXT_LENGTH = 5000;
+        const SIGNED_URL_TTL_SECONDS = 3600;
+
+        const ALLOWED_FILES = Object.freeze({
+            "image/jpeg": "image",
+            "image/png": "image",
+            "image/webp": "image",
+            "video/mp4": "video",
+            "video/webm": "video"
+        });
+
+        let supabaseClient = null;
+        let currentUser = null;
+        let selectedFiles = [];
+        let publishing = false;
+        let authSubscription = null;
+        let messageTimer = null;
+
+        const $ = id => document.getElementById(id);
+        const loadingScreen = $("loadingScreen");
+        const pageMessage = $("pageMessage");
+        const postForm = $("postForm");
+        const postContent = $("postContent");
+        const mediaInput = $("mediaInput");
+        const mediaPreview = $("mediaPreview");
+        const mediaEmpty = $("mediaEmpty");
+        const mediaCount = $("mediaCount");
+        const publishButton = $("publishButton");
+        const publishButtonText = $("publishButtonText");
+        const uploadStatus = $("uploadStatus");
+        const uploadZone = $("uploadZone");
+        const visibilitySelect = $("postVisibility");
+
+        function showMessage(message, type = "normal") {
+            pageMessage.textContent = String(message || "Something went wrong.");
+            pageMessage.className = "page-message";
+            if (type === "error") pageMessage.classList.add("error");
+            if (type === "success") pageMessage.classList.add("success");
+            pageMessage.hidden = false;
+            window.clearTimeout(messageTimer);
+            messageTimer = window.setTimeout(() => {
+                pageMessage.hidden = true;
+            }, 6000);
+        }
+
+        function hideLoading() {
+            if (loadingScreen) loadingScreen.style.display = "none";
+        }
+
+        function showUploadStatus(message) {
+            uploadStatus.textContent = String(message || "");
+            uploadStatus.classList.add("show");
+        }
+
+        function hideUploadStatus() {
+            uploadStatus.classList.remove("show");
+            uploadStatus.textContent = "";
+        }
+
+        function initialsFromName(name) {
+            const parts = String(name || "Member").trim().split(/\s+/).filter(Boolean);
+            if (!parts.length) return "G";
+            return parts.length === 1
+                ? parts[0].slice(0, 1).toUpperCase()
+                : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        function setAvatar(elementId, name) {
+            const element = $(elementId);
+            if (element) element.textContent = initialsFromName(name);
+        }
+
+        function getSupabaseClient() {
+            if (window.ghanaConnectSupabase) return window.ghanaConnectSupabase;
+            if (!window.supabase?.createClient) {
+                throw new Error("Supabase did not load. Check your connection and refresh the page.");
+            }
+            const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            window.ghanaConnectSupabase = client;
+            return client;
+        }
+
+        async function loadMembershipStatus() {
+            const label = $("sidebarUserPlan");
+            if (!label || !supabaseClient) return;
+            label.textContent = "Checking membership...";
+
+            try {
+                const { data, error } = await supabaseClient.functions.invoke("subscription-api", {
+                    body: { action: "get-status" }
+                });
+                if (error) throw error;
+                if (!data || data.success === false) {
+                    throw new Error(data?.error || "Membership status could not be confirmed.");
+                }
+
+                const subscription = data.subscription || null;
+                const status = String(subscription?.status || "free").toLowerCase();
+                label.textContent = status === "active"
+                    ? "Premium member"
+                    : "Free member";
+                label.title = subscription?.plan_name || (status === "active" ? "Premium" : "Free");
+            } catch (error) {
+                console.warn("Membership status could not be verified:", error);
+                label.textContent = "Membership unavailable";
+                label.title = "Your membership status could not be verified. This does not mean your account is Free.";
+            }
+        }
+
+        async function loadUser() {
+            supabaseClient = getSupabaseClient();
+
+            const { data: authData, error: authError } = await supabaseClient.auth.getUser();
+            if (authError) throw authError;
+
+            currentUser = authData?.user || null;
+            if (!currentUser) {
+                window.location.replace("login.html");
+                return false;
+            }
+
+            let displayName =
+                currentUser.user_metadata?.full_name ||
+                currentUser.user_metadata?.name ||
+                currentUser.email?.split("@")[0] ||
+                "Member";
+
+            const { data: profile, error: profileError } = await supabaseClient
+                .from("profiles")
+                .select("full_name")
+                .eq("id", currentUser.id)
+                .maybeSingle();
+
+            if (profileError) {
+                console.warn("Profile name could not be loaded; using Auth fallback:", profileError.message);
+            } else if (profile?.full_name?.trim()) {
+                displayName = profile.full_name.trim();
+            }
+
+            $("authorName").textContent = displayName;
+            $("sidebarUserName").textContent = displayName;
+            setAvatar("authorAvatar", displayName);
+            setAvatar("sidebarAvatar", displayName);
+
+            await loadMembershipStatus();
+            return true;
+        }
+
+        function validateFile(file) {
+            if (!file || !ALLOWED_FILES[file.type]) {
+                return (file?.name || "This file") + " has an unsupported format. Use JPEG, PNG, WebP, MP4 or WebM.";
+            }
+            if (!file.size) return file.name + " is empty.";
+            if (file.size > MAX_FILE_SIZE) return file.name + " is larger than the 50 MB per-file limit.";
+            return null;
+        }
+
+        function addFiles(fileList) {
+            if (publishing) return;
+            for (const file of Array.from(fileList || [])) {
+                if (selectedFiles.length >= MAX_FILES) {
+                    showMessage("You can select a maximum of 10 media files.", "error");
+                    break;
+                }
+
+                const validationError = validateFile(file);
+                if (validationError) {
+                    showMessage(validationError, "error");
+                    continue;
+                }
+
+                const duplicate = selectedFiles.some(item =>
+                    item.file.name === file.name &&
+                    item.file.size === file.size &&
+                    item.file.lastModified === file.lastModified
+                );
+                if (duplicate) {
+                    showMessage(file.name + " is already selected.", "error");
+                    continue;
+                }
+
+                selectedFiles.push({
+                    id: crypto.randomUUID(),
+                    file,
+                    previewUrl: URL.createObjectURL(file),
+                    mediaType: ALLOWED_FILES[file.type]
+                });
+            }
+
+            renderMediaPreview();
+            mediaInput.value = "";
+        }
+
+        function renderMediaPreview() {
+            mediaPreview.replaceChildren();
+            mediaCount.textContent = selectedFiles.length + " / " + MAX_FILES + " selected";
+            mediaEmpty.style.display = selectedFiles.length ? "none" : "block";
+
+            selectedFiles.forEach(item => {
+                const wrapper = document.createElement("div");
+                wrapper.className = "media-item";
+
+                const mediaElement = document.createElement(item.mediaType === "image" ? "img" : "video");
+                mediaElement.src = item.previewUrl;
+                if (item.mediaType === "image") {
+                    mediaElement.alt = item.file.name;
+                } else {
+                    mediaElement.muted = true;
+                    mediaElement.playsInline = true;
+                    mediaElement.preload = "metadata";
+                }
+
+                const typeLabel = document.createElement("span");
+                typeLabel.className = "media-type";
+                typeLabel.textContent = item.mediaType === "image" ? "PHOTO" : "VIDEO";
+
+                const removeButton = document.createElement("button");
+                removeButton.type = "button";
+                removeButton.className = "remove-media";
+                removeButton.title = "Remove file";
+                removeButton.setAttribute("aria-label", "Remove " + item.file.name);
+                removeButton.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
+                removeButton.addEventListener("click", () => removeFile(item.id));
+
+                wrapper.append(mediaElement, typeLabel, removeButton);
+                mediaPreview.appendChild(wrapper);
+            });
+        }
+
+        function removeFile(fileId) {
+            const item = selectedFiles.find(file => file.id === fileId);
+            if (item) URL.revokeObjectURL(item.previewUrl);
+            selectedFiles = selectedFiles.filter(file => file.id !== fileId);
+            renderMediaPreview();
+        }
+
+        function clearSelectedFiles() {
+            selectedFiles.forEach(item => URL.revokeObjectURL(item.previewUrl));
+            selectedFiles = [];
+            renderMediaPreview();
+        }
+
+        postContent.addEventListener("input", () => {
+            const length = postContent.value.length;
+            const counter = $("characterCount");
+            counter.textContent = length + " / " + MAX_TEXT_LENGTH;
+            counter.classList.toggle("warning", length >= 4800);
+        });
+
+        visibilitySelect.addEventListener("change", () => {
+            $("visibilityDescription").textContent = visibilitySelect.value === "only_me"
+                ? "Only your account can view this post. It will not appear in the public feed."
+                : "Your published post can be viewed by authenticated GHANA CONNECT members.";
+        });
+
+        function createStoragePath(userId, postId, file) {
+            const extension = file.name.includes(".")
+                ? file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "")
+                : "file";
+            return userId + "/" + postId + "/" + crypto.randomUUID() + "." + (extension || "file");
+        }
+
+        /*
+         * `uploadedObjects` is owned by publishPost and mutated as each
+         * upload succeeds. This ensures partial uploads remain known if a
+         * later upload or the post_media insert fails.
+         */
+        async function uploadPostMedia(postId, uploadedObjects) {
+            const mediaRecords = [];
+
+            for (let index = 0; index < selectedFiles.length; index++) {
+                const item = selectedFiles[index];
+                showUploadStatus("Uploading file " + (index + 1) + " of " + selectedFiles.length + ": " + item.file.name);
+
+                const storagePath = createStoragePath(currentUser.id, postId, item.file);
+                const { error: uploadError } = await supabaseClient.storage
+                    .from(BUCKET_NAME)
+                    .upload(storagePath, item.file, {
+                        cacheControl: "3600",
+                        contentType: item.file.type,
+                        upsert: false
+                    });
+
+                if (uploadError) {
+                    throw new Error("Could not upload " + item.file.name + ": " + uploadError.message);
+                }
+
+                uploadedObjects.push(storagePath);
+                mediaRecords.push({
+                    post_id: postId,
+                    user_id: currentUser.id,
+                    storage_path: storagePath,
+                    media_type: item.mediaType,
+                    mime_type: item.file.type,
+                    file_size: item.file.size,
+                    position: index
+                });
+            }
+
+            if (mediaRecords.length) {
+                showUploadStatus("Saving media information...");
+                const { error: mediaInsertError } = await supabaseClient
+                    .from("post_media")
+                    .insert(mediaRecords);
+                if (mediaInsertError) {
+                    throw new Error("The files uploaded, but their media records could not be saved: " + mediaInsertError.message);
+                }
+            }
+        }
+
+        async function cleanupFailedPost(postId, uploadedObjects) {
+            const cleanupProblems = [];
+
+            if (postId) {
+                const { error: mediaDeleteError } = await supabaseClient
+                    .from("post_media")
+                    .delete()
+                    .eq("post_id", postId)
+                    .eq("user_id", currentUser.id);
+                if (mediaDeleteError) cleanupProblems.push("media records: " + mediaDeleteError.message);
+            }
+
+            if (uploadedObjects.length) {
+                const { error: storageError } = await supabaseClient.storage
+                    .from(BUCKET_NAME)
+                    .remove(uploadedObjects);
+                if (storageError) cleanupProblems.push("uploaded files: " + storageError.message);
+            }
+
+            if (postId) {
+                const { error: postDeleteError } = await supabaseClient
+                    .from("posts")
+                    .delete()
+                    .eq("id", postId)
+                    .eq("user_id", currentUser.id);
+                if (postDeleteError) cleanupProblems.push("post record: " + postDeleteError.message);
+            }
+
+            return cleanupProblems;
+        }
+
+        async function publishPost(event) {
+            event.preventDefault();
+            if (publishing) return;
+
+            if (!currentUser || !supabaseClient) {
+                showMessage("Your session is missing. Please log in again.", "error");
+                return;
+            }
+
+            const content = postContent.value.trim();
+            const visibility = visibilitySelect.value;
+
+            if (!content && !selectedFiles.length) {
+                showMessage("Write something or select at least one photo or video before publishing.", "error");
+                return;
+            }
+            if (content.length > MAX_TEXT_LENGTH) {
+                showMessage("Your post is too long.", "error");
+                return;
+            }
+            if (!["public", "only_me"].includes(visibility)) {
+                showMessage("Choose a valid post visibility setting.", "error");
+                return;
+            }
+            for (const item of selectedFiles) {
+                const validationError = validateFile(item.file);
+                if (validationError) {
+                    showMessage(validationError, "error");
+                    return;
+                }
+            }
+
+            publishing = true;
+            publishButton.disabled = true;
+            publishButton.classList.add("loading");
+            publishButtonText.textContent = "Publishing...";
+            mediaInput.disabled = true;
+            postContent.disabled = true;
+            visibilitySelect.disabled = true;
+
+            let postId = null;
+            const uploadedObjects = [];
+
+            try {
+                hideUploadStatus();
+                showUploadStatus("Creating your post...");
+
+                const { data: postData, error: postError } = await supabaseClient
+                    .from("posts")
+                    .insert({
+                        user_id: currentUser.id,
+                        content,
+                        visibility,
+                        status: "published"
+                    })
+                    .select("id")
+                    .single();
+
+                if (postError) throw new Error("Could not create your post: " + postError.message);
+                if (!postData?.id) throw new Error("The post was created, but the database did not return its ID.");
+                postId = postData.id;
+
+                if (selectedFiles.length) {
+                    await uploadPostMedia(postId, uploadedObjects);
+                }
+
+                showUploadStatus("Your post has been published successfully.");
+                showMessage("Your post has been published!", "success");
+                clearSelectedFiles();
+
+                window.setTimeout(() => {
+                    window.location.href = "dashboard.html";
+                }, 1300);
+            } catch (error) {
+                console.error("Post publishing error:", error);
+                let cleanupProblems = [];
+                if (postId || uploadedObjects.length) {
+                    cleanupProblems = await cleanupFailedPost(postId, uploadedObjects);
+                }
+
+                const cleanupNote = cleanupProblems.length
+                    ? " Cleanup needs attention: " + cleanupProblems.join("; ") + "."
+                    : "";
+                showUploadStatus("Publishing was not confirmed. Please review the error and try again." + cleanupNote);
+                showMessage((error.message || "Something went wrong while publishing your post.") + cleanupNote, "error");
+
+                publishing = false;
+                publishButton.disabled = false;
+                publishButton.classList.remove("loading");
+                publishButtonText.textContent = "Publish post";
+                mediaInput.disabled = false;
+                postContent.disabled = false;
+                visibilitySelect.disabled = false;
+            }
+        }
+
+        mediaInput.addEventListener("change", event => addFiles(event.target.files));
+        uploadZone.addEventListener("dragover", event => {
+            event.preventDefault();
+            uploadZone.classList.add("dragging");
+        });
+        uploadZone.addEventListener("dragleave", () => uploadZone.classList.remove("dragging"));
+        uploadZone.addEventListener("drop", event => {
+            event.preventDefault();
+            uploadZone.classList.remove("dragging");
+            addFiles(event.dataTransfer?.files);
+        });
+        postForm.addEventListener("submit", publishPost);
+
+        const sidebar = $("sidebar");
+        const sidebarOverlay = $("sidebarOverlay");
+        const menuButton = $("menuButton");
+
+        function openSidebar() {
+            sidebar.classList.add("open");
+            sidebarOverlay.classList.add("show");
+            menuButton.setAttribute("aria-expanded", "true");
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove("open");
+            sidebarOverlay.classList.remove("show");
+            menuButton.setAttribute("aria-expanded", "false");
+        }
+
+        menuButton.addEventListener("click", openSidebar);
+        sidebarOverlay.addEventListener("click", closeSidebar);
+        document.querySelectorAll(".sidebar-link").forEach(link => link.addEventListener("click", closeSidebar));
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") closeSidebar();
+        });
+
+        async function logoutUser() {
+            const button = $("logoutButton");
+            button.disabled = true;
+            try {
+                const { error } = await supabaseClient.auth.signOut();
+                if (error) throw error;
+                window.location.replace("login.html");
+            } catch (error) {
+                console.error("Logout error:", error);
+                showMessage("We could not log you out. Please try again.", "error");
+                button.disabled = false;
+            }
+        }
+
+        $("logoutButton").addEventListener("click", logoutUser);
+
+        async function startPage() {
+            try {
+                const authenticated = await loadUser();
+                if (!authenticated) return;
+
+                const { data } = supabaseClient.auth.onAuthStateChange(event => {
+                    if (event === "SIGNED_OUT") {
+                        window.location.replace("login.html");
+                    }
+                });
+                authSubscription = data?.subscription || null;
+                hideLoading();
+            } catch (error) {
+                console.error("Create page loading error:", error);
+                hideLoading();
+                showMessage(error.message || "Could not prepare the post editor.", "error");
+                if (/jwt|session|auth/i.test(String(error.message || ""))) {
+                    window.setTimeout(() => window.location.replace("login.html"), 1800);
+                }
+            }
+        }
+
+        window.addEventListener("beforeunload", () => {
+            selectedFiles.forEach(item => URL.revokeObjectURL(item.previewUrl));
+            if (authSubscription) authSubscription.unsubscribe();
+        });
+
+        startPage();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<script src="assets/js/platform-theme.js"></script>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+Ghana Connect | Safety
+</title>
+
+
+<link rel="stylesheet"
+
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",Arial,sans-serif;
+
+}
+
+
+
+:root{
+
+--red:#CE1126;
+--gold:#FCD116;
+--green:#006B3F;
+
+}
+
+
+
+body{
+
+min-height:100vh;
+
+padding:30px;
+
+background:
+
+linear-gradient(
+135deg,
+var(--red),
+var(--gold),
+var(--green)
+);
+
+}
+
+
+
+
+
+.container{
+
+max-width:900px;
+
+margin:auto;
+
+background:white;
+
+border-radius:30px;
+
+padding:40px;
+
+box-shadow:
+
+0 20px 60px rgba(0,0,0,.25);
+
+}
+
+
+
+
+
+
+
+.header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:30px;
+
+}
+
+
+
+.logo{
+
+font-size:32px;
+
+font-weight:900;
+
+color:var(--green);
+
+}
+
+
+
+.back-btn{
+
+background:var(--green);
+
+color:white;
+
+padding:12px 20px;
+
+border-radius:25px;
+
+text-decoration:none;
+
+font-weight:bold;
+
+}
+
+
+
+
+
+
+
+.hero{
+
+text-align:center;
+
+margin-bottom:35px;
+
+}
+
+
+
+.hero h1{
+
+font-size:40px;
+
+color:var(--green);
+
+margin-bottom:15px;
+
+}
+
+
+
+.hero p{
+
+color:#666;
+
+font-size:18px;
+
+line-height:1.7;
+
+}
+
+
+
+
+
+
+
+.safety-grid{
+
+display:grid;
+
+grid-template-columns:
+
+repeat(auto-fit,minmax(230px,1fr));
+
+gap:20px;
+
+}
+
+
+
+
+
+.card{
+
+background:#f7f7f7;
+
+padding:25px;
+
+border-radius:20px;
+
+}
+
+
+
+.card i{
+
+font-size:35px;
+
+color:var(--gold);
+
+}
+
+
+
+.card h3{
+
+margin:15px 0;
+
+color:var(--green);
+
+}
+
+
+
+.card p{
+
+color:#555;
+
+line-height:1.7;
+
+}
+
+
+
+
+
+
+
+
+
+.section{
+
+margin-top:30px;
+
+background:#f7f7f7;
+
+padding:25px;
+
+border-radius:20px;
+
+}
+
+
+
+.section h2{
+
+color:var(--green);
+
+margin-bottom:15px;
+
+}
+
+
+
+.section ul{
+
+margin-left:20px;
+
+line-height:1.9;
+
+color:#555;
+
+}
+
+
+
+
+
+
+.warning{
+
+background:#fff3cd;
+
+border-left:6px solid var(--gold);
+
+padding:20px;
+
+border-radius:15px;
+
+margin-top:25px;
+
+}
+
+
+
+.warning h3{
+
+color:#856404;
+
+margin-bottom:10px;
+
+}
+
+
+
+.warning p{
+
+color:#555;
+
+line-height:1.7;
+
+}
+
+
+
+
+
+
+
+footer{
+
+margin-top:40px;
+
+background:#111;
+
+color:white;
+
+padding:20px;
+
+border-radius:15px;
+
+text-align:center;
+
+}
+
+
+
+footer a{
+
+color:var(--gold);
+
+text-decoration:none;
+
+margin:0 10px;
+
+}
+
+
+
+
+
+
+
+@media(max-width:600px){
+
+
+.container{
+
+padding:25px;
+
+}
+
+
+
+.header{
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+
+
+.hero h1{
+
+font-size:30px;
+
+}
+
+
+}
+
+
+
+</style>
+
+
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+</head>
+
+
+
+<body>
+
+
+
+
+
+<div class="container">
+
+
+
+
+
+
+<div class="header">
+
+
+<a href="login.html" class="back-btn">
+
+<i class="fas fa-arrow-left"></i>
+
+Login
+
+</a>
+
+
+
+<div class="logo">
+
+GHANA CONNECT
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<section class="hero">
+
+
+<h1>
+
+Safety Center
+
+</h1>
+
+
+<p>
+
+Your safety is our priority.
+Learn how to stay protected while connecting with people.
+
+</p>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section class="safety-grid">
+
+
+
+
+
+<div class="card">
+
+
+<i class="fas fa-id-card"></i>
+
+
+<h3>
+
+Verified Members
+
+</h3>
+
+
+<p>
+
+Ghana Connect is designed to support identity verification
+to reduce fake accounts and improve trust.
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<i class="fas fa-user-shield"></i>
+
+
+<h3>
+
+Protect Your Information
+
+</h3>
+
+
+<p>
+
+Never share passwords, Ghana Card details, banking information
+or private documents with other users.
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<i class="fas fa-triangle-exclamation"></i>
+
+
+<h3>
+
+Avoid Scams
+
+</h3>
+
+
+<p>
+
+Be careful with users requesting money, emergency payments
+or suspicious offers.
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<i class="fas fa-flag"></i>
+
+
+<h3>
+
+Report Users
+
+</h3>
+
+
+<p>
+
+Report suspicious accounts, harassment, fake profiles
+or unsafe behavior.
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section class="section">
+
+
+<h2>
+
+Meeting Someone Safely
+
+</h2>
+
+
+<ul>
+
+
+<li>
+
+Take time to know someone before trusting them.
+
+</li>
+
+
+<li>
+
+Use Ghana Connect messaging before sharing personal contacts.
+
+</li>
+
+
+<li>
+
+Meet in public places when meeting offline.
+
+</li>
+
+
+<li>
+
+Tell a trusted person before meeting someone new.
+
+</li>
+
+
+<li>
+
+Trust your feelings and leave unsafe situations.
+
+</li>
+
+
+</ul>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<section class="section">
+
+
+<h2>
+
+Community Rules
+
+</h2>
+
+
+<ul>
+
+
+<li>
+
+Respect other members.
+
+</li>
+
+
+<li>
+
+No fake identities.
+
+</li>
+
+
+<li>
+
+No harassment or abusive messages.
+
+</li>
+
+
+<li>
+
+No fraud, scams or illegal activities.
+
+</li>
+
+
+<li>
+
+Use the report system when necessary.
+
+</li>
+
+
+</ul>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<div class="warning">
+
+
+<h3>
+
+Important Safety Notice
+
+</h3>
+
+
+<p>
+
+Ghana Connect helps people connect, but users should always
+make careful decisions when communicating online or meeting
+someone in person.
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<footer>
+
+
+<p>
+
+© GHANA CONNECT. All Rights Reserved.
+
+</p>
+
+
+<br>
+
+
+<a href="about.html">
+
+About
+
+</a>
+
+
+<a href="privacy.html">
+
+Privacy
+
+</a>
+
+
+<a href="contact.html">
+
+Contact
+
+</a>
+
+
+
+</footer>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+</body>
+
+
+</html>

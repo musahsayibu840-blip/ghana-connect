@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="assets/js/platform-theme.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<title>About You | GHANA CONNECT</title>
+<link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+    --bg:#08090b;
+    --panel:#111316;
+    --panel2:#171a1e;
+    --gold:#fcd116;
+    --gold-light:#ffe6a3;
+    --red:#ce1126;
+    --green:#006b3f;
+    --white:#f7f5ef;
+    --muted:#9a9da5;
+    --border:rgba(255,255,255,.09);
+    --danger:#ff7474;
+    --success:#48d597;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+    min-height:100vh;
+    padding:30px 15px;
+    color:var(--white);
+    font-family:'DM Sans',sans-serif;
+    background:
+        radial-gradient(ellipse at 10% 0%,rgba(206,17,38,.10),transparent 35%),
+        radial-gradient(ellipse at 90% 20%,rgba(0,107,63,.10),transparent 35%),
+        var(--bg);
+}
+button,select,textarea {font:inherit}
+.page {width:100%;max-width:850px;margin:auto}
+.container {
+    background:rgba(17,19,22,.97);
+    border:1px solid var(--border);
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 25px 90px rgba(0,0,0,.4);
+}
+.flag-line {
+    height:5px;
+    background:linear-gradient(to right,var(--red) 0 33.33%,var(--gold) 33.33% 66.66%,var(--green) 66.66% 100%);
+}
+.kente-strip {
+    height:7px;
+    opacity:.7;
+    background:repeating-linear-gradient(90deg,#ce1126 0 10px,#fcd116 10px 20px,#006b3f 20px 30px,#111316 30px 40px);
+}
+.content {padding:32px 38px 35px}
+.brand-header {display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand {
+    display:flex;align-items:center;gap:12px;
+    text-decoration:none;color:var(--white);
+    font-size:18px;font-weight:800;letter-spacing:1.2px;
+}
+.brand img {width:44px;height:44px;object-fit:cover;border-radius:12px}
+.brand small {
+    display:block;margin-top:4px;color:var(--gold);
+    font-size:9px;letter-spacing:2px;
+}
+.step-badge {
+    padding:9px 14px;text-align:center;
+    border:1px solid rgba(252,209,22,.28);
+    background:rgba(252,209,22,.07);border-radius:12px;
+}
+.step-badge span {display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
+.step-badge strong {display:block;color:var(--gold);font-size:23px}
+.progress-area {margin-top:32px}
+.progress-label {display:flex;justify-content:space-between;margin-bottom:10px;color:var(--muted);font-size:12px}
+.progress-label strong {color:var(--gold)}
+.progress-track {height:5px;background:#292c31;border-radius:20px;overflow:hidden}
+.progress-fill {width:66.66%;height:100%;background:linear-gradient(90deg,var(--red),var(--gold),var(--green))}
+.progress-dots {display:flex;justify-content:space-between;margin-top:12px}
+.progress-dots span {
+    width:27px;height:27px;display:grid;place-items:center;
+    border-radius:50%;background:#272a2f;color:var(--muted);
+    font-size:11px;font-weight:700;
+}
+.progress-dots .done {background:var(--green);color:white}
+.progress-dots .active {background:var(--gold);color:#17130a}
+.intro {display:flex;gap:17px;margin:38px 0 28px}
+.intro-icon {
+    flex-shrink:0;width:49px;height:49px;display:grid;place-items:center;
+    border-radius:15px;color:var(--gold);
+    background:rgba(252,209,22,.10);border:1px solid rgba(252,209,22,.18);
+}
+.eyebrow {margin-bottom:9px;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:2px}
+h1 {margin-bottom:10px;font-family:'Playfair Display',serif;font-size:clamp(27px,5vw,37px);line-height:1.2}
+h1 span {color:var(--gold)}
+.intro-text {max-width:590px;color:var(--muted);font-size:13px;line-height:1.8}
+.form-card {
+    margin-bottom:17px;padding:23px;
+    background:var(--panel2);border:1px solid var(--border);border-radius:17px;
+}
+.section-header {display:flex;align-items:center;gap:13px;margin-bottom:23px}
+.section-icon {
+    flex-shrink:0;width:40px;height:40px;display:grid;place-items:center;
+    border-radius:12px;background:rgba(252,209,22,.09);color:var(--gold);
+}
+.section-header h2 {margin-bottom:4px;font-size:16px}
+.section-header p {color:var(--muted);font-size:11px}
+.field-label {display:block;margin-bottom:9px;font-size:12px;font-weight:700}
+textarea,select {
+    width:100%;padding:13px 14px;color:var(--white);
+    background:#0d0f12;border:1px solid #33373d;border-radius:10px;outline:none;transition:.2s;
+}
+textarea {min-height:130px;resize:vertical;font-size:13px;line-height:1.7}
+textarea::placeholder {color:#696d75}
+textarea:focus,select:focus {border-color:var(--gold);box-shadow:0 0 0 3px rgba(252,209,22,.08)}
+select {min-height:47px;cursor:pointer;font-size:12px}
+select option {background:#111316;color:white}
+.counter {display:flex;justify-content:flex-end;gap:4px;margin-top:8px;color:var(--muted);font-size:10px}
+.choice-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.choice-card {position:relative;cursor:pointer}
+.choice-card input,.interest input {position:absolute;opacity:0;width:1px;height:1px}
+.choice-content {
+    min-height:125px;display:flex;flex-direction:column;align-items:flex-start;
+    padding:17px 14px;background:#101215;border:1px solid #30343a;border-radius:12px;transition:.2s;
+}
+.choice-content i {margin-bottom:13px;color:var(--gold);font-size:19px}
+.choice-content strong {margin-bottom:6px;font-size:12px}
+.choice-content small {color:var(--muted);font-size:10px;line-height:1.5}
+.choice-check {display:none;position:absolute;top:10px;right:10px;color:var(--gold)}
+.choice-card:has(input:checked) .choice-content {background:rgba(252,209,22,.07);border-color:var(--gold)}
+.choice-card:has(input:checked) .choice-check {display:block}
+.preference-grid {display:grid;grid-template-columns:repeat(2,1fr);gap:19px}
+.field.full {grid-column:1/-1}
+.field label {display:block;margin-bottom:9px;font-size:11px;font-weight:700}
+.interest-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.interest {cursor:pointer}
+.interest span {
+    min-height:45px;display:flex;align-items:center;gap:9px;padding:10px 12px;
+    background:#101215;border:1px solid #30343a;border-radius:10px;font-size:11px;transition:.2s;
+}
+.interest span i {color:var(--gold)}
+.interest:has(input:checked) span {background:rgba(252,209,22,.08);border-color:var(--gold)}
+.message {
+    display:none;margin:18px 0;padding:13px 15px;border-radius:10px;
+    font-size:12px;line-height:1.6;overflow-wrap:anywhere;
+}
+.message.error {display:block;color:#ffaaaa;border:1px solid rgba(255,116,116,.25);background:rgba(255,116,116,.08)}
+.message.success {display:block;color:var(--success);border:1px solid rgba(72,213,151,.25);background:rgba(72,213,151,.08)}
+.step-buttons {display:flex;justify-content:space-between;gap:14px;margin-top:25px}
+.back-btn,.continue-btn {
+    min-height:49px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;
+    gap:10px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer;
+}
+.back-btn {color:var(--white);background:transparent;border:1px solid #383c42}
+.continue-btn {min-width:190px;color:#18140a;background:linear-gradient(110deg,#fcd116,#ffe6a3);border:none}
+.continue-btn:disabled {opacity:.6;cursor:not-allowed}
+.footer {margin-top:29px;text-align:center;color:var(--muted);font-size:10px;line-height:1.8}
+.footer i {margin-right:5px;color:var(--gold)}
+.footer-brand {display:block;margin-top:12px;color:var(--gold);font-weight:800;letter-spacing:1.5px}
+@media(max-width:650px) {
+    body {padding:12px 9px}
+    .content {padding:23px 17px 27px}
+    .form-card {padding:17px}
+    .choice-grid {grid-template-columns:1fr}
+    .choice-content {min-height:auto;flex-direction:row;align-items:center;gap:12px}
+    .choice-content i {margin:0}
+    .choice-content small {margin-left:auto;text-align:right}
+    .interest-grid {grid-template-columns:repeat(2,1fr)}
+    .step-buttons {flex-direction:column-reverse}
+    .back-btn,.continue-btn {width:100%}
+}
+@media(max-width:390px) {
+    .interest-grid,.preference-grid {grid-template-columns:1fr}
+    .field.full {grid-column:auto}
+    .choice-content small {display:none}
+}
+</style>
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+</head>
+
+<body>
+<main class="page">
+<div class="container">
+<div class="flag-line"></div>
+<div class="kente-strip"></div>
+
+<div class="content">
+<header class="brand-header">
+    <a href="welcome.html" class="brand">
+        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo">
+        <span>GHANA CONNECT<small>CONNECT • DATE • BELONG</small></span>
+    </a>
+    <div class="step-badge">
+        <span>STEP</span><strong>02</strong><span>OF 03</span>
+    </div>
+</header>
+
+<div class="progress-area">
+    <div class="progress-label">
+        <span>Personality & Preferences</span><strong>66%</strong>
+    </div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+    <div class="progress-dots">
+        <span class="done"><i class="fa-solid fa-check"></i></span>
+        <span class="active">2</span><span>3</span>
+    </div>
+</div>
+
+<section class="intro">
+    <div class="intro-icon"><i class="fa-solid fa-star"></i></div>
+    <div>
+        <p class="eyebrow">PERSONALIZE YOUR PROFILE</p>
+        <h1>Tell us what makes you, <span>you.</span></h1>
+        <p class="intro-text">
+            Your preferences help us create meaningful connections
+            based on personality, lifestyle and what you're looking for.
+            Share only what you're comfortable sharing.
+        </p>
+    </div>
+</section>
+
+<div id="pageStatus" class="message" role="alert"></div>
+
+<form id="stepTwoForm">
+
+<section class="form-card">
+    <div class="section-header">
+        <div class="section-icon"><i class="fa-regular fa-user"></i></div>
+        <div><h2>About You</h2><p>Give people a glimpse of your personality.</p></div>
+    </div>
+    <label class="field-label" for="bio">Your Bio</label>
+    <textarea id="bio" maxlength="500" placeholder="Tell people about yourself, your values, interests and what makes you unique..."></textarea>
+    <div class="counter"><span id="bioCount">0</span><span>/ 500</span></div>
+</section>
+
+<section class="form-card">
+    <div class="section-header">
+        <div class="section-icon"><i class="fa-regular fa-heart"></i></div>
+        <div><h2>What are you looking for?</h2><p>Choose the type of connection you want.</p></div>
+    </div>
+    <div class="choice-grid">
+        <label class="choice-card">
+            <input type="radio" name="relationshipGoal" value="Marriage" required>
+            <span class="choice-content"><i class="fa-solid fa-ring"></i><strong>Marriage</strong><small>Looking for a lifelong partner</small></span>
+            <span class="choice-check"><i class="fa-solid fa-check"></i></span>
+        </label>
+        <label class="choice-card">
+            <input type="radio" name="relationshipGoal" value="Serious Relationship">
+            <span class="choice-content"><i class="fa-solid fa-heart"></i><strong>Serious Relationship</strong><small>Looking for something meaningful</small></span>
+            <span class="choice-check"><i class="fa-solid fa-check"></i></span>
+        </label>
+        <label class="choice-card">
+            <input type="radio" name="relationshipGoal" value="Friendship">
+            <span class="choice-content"><i class="fa-solid fa-users"></i><strong>Friendship</strong><small>Build genuine connections</small></span>
+            <span class="choice-check"><i class="fa-solid fa-check"></i></span>
+        </label>
+    </div>
+</section>
+
+<section class="form-card">
+    <div class="section-header">
+        <div class="section-icon"><i class="fa-solid fa-sliders"></i></div>
+        <div><h2>Partner Preferences</h2><p>Tell us what you're comfortable with.</p></div>
+    </div>
+    <div class="preference-grid">
+        <div class="field">
+            <label for="preferredGender">Partner Gender</label>
+            <select id="preferredGender">
+                <option value="">Any Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="preferredAge">Preferred Age</label>
+            <select id="preferredAge">
+                <option value="18 - 25">18 - 25</option>
+                <option value="26 - 35">26 - 35</option>
+                <option value="36 - 45">36 - 45</option>
+                <option value="46+">46+</option>
+            </select>
+        </div>
+        <div class="field full">
+            <label for="preferredRegion">Preferred Location</label>
+            <select id="preferredRegion">
+                <option value="Anywhere">Anywhere</option>
+                <option value="Ghana">Ghana</option>
+                <option value="West Africa">West Africa</option>
+                <option value="Africa">Anywhere in Africa</option>
+                <option value="Europe">Europe</option>
+                <option value="North America">North America</option>
+                <option value="Asia">Asia</option>
+                <option value="Worldwide">Worldwide</option>
+            </select>
+        </div>
+    </div>
+</section>
+
+<section class="form-card">
+    <div class="section-header">
+        <div class="section-icon"><i class="fa-regular fa-star"></i></div>
+        <div><h2>Your Interests</h2><p>Select the things you genuinely enjoy.</p></div>
+    </div>
+    <div class="interest-grid">
+        <label class="interest"><input type="checkbox" name="interests" value="Business"><span><i class="fa-solid fa-briefcase"></i> Business</span></label>
+        <label class="interest"><input type="checkbox" name="interests" value="Travel"><span><i class="fa-solid fa-plane"></i> Travel</span></label>
+        <label class="interest"><input type="checkbox" name="interests" value="Spirituality"><span><i class="fa-solid fa-book-open"></i> Spirituality</span></label>
+        <label class="interest"><input type="checkbox" name="interests" value="Sports"><span><i class="fa-solid fa-dumbbell"></i> Sports</span></label>
+        <label class="interest"><input type="checkbox" name="interests" value="Music"><span><i class="fa-solid fa-music"></i> Music</span></label>
+        <label class="interest"><input type="checkbox" name="interests" value="Cooking"><span><i class="fa-solid fa-utensils"></i> Cooking</span></label>
+        <label class="interest"><input type="checkbox" name="interests" value="Family"><span><i class="fa-solid fa-house"></i> Family</span></label>
+    </div>
+</section>
+
+<section class="form-card">
+    <div class="section-header">
+        <div class="section-icon"><i class="fa-solid fa-leaf"></i></div>
+        <div><h2>Lifestyle</h2><p>A few details about your everyday life.</p></div>
+    </div>
+    <div class="preference-grid">
+        <div class="field">
+            <label for="smoking">Smoking</label>
+            <select id="smoking">
+                <option value="Never">Never</option>
+                <option value="Sometimes">Sometimes</option>
+                <option value="Yes">Yes</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="drinking">Drinking</label>
+            <select id="drinking">
+                <option value="Never">Never</option>
+                <option value="Sometimes">Sometimes</option>
+                <option value="Yes">Yes</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+        </div>
+        <div class="field full">
+            <label for="children">Children</label>
+            <select id="children">
+                <option value="Have Children">I have children</option>
+                <option value="Want Children">I want children</option>
+                <option value="Do Not Want Children">I don't want children</option>
+                <option value="Open to Children">I'm open to children</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+        </div>
+    </div>
+</section>
+
+<div id="message" class="message" role="alert"></div>
+
+<div class="step-buttons">
+    <a href="profile-setup.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back</a>
+    <button type="submit" class="continue-btn" id="continueBtn">
+        Continue to Step 3 <i class="fa-solid fa-arrow-right"></i>
+    </button>
+</div>
+</form>
+
+<footer class="footer">
+    <i class="fa-solid fa-lock"></i>
+    Your preferences are private and used to improve your experience.
+    <span class="footer-brand">GHANA CONNECT ★ ROOTED IN GHANA. CONNECTED TO THE WORLD.</span>
+</footer>
+</div>
+</div>
+</main>
+
+
+<script>
+"use strict";
+
+/* =========================================
+   GHANA CONNECT - PROFILE STEP 2
+   Saves to the profiles table (not to browser storage).
+   The publishable key is meant to be public.
+   NEVER paste a secret key or service_role key here.
+========================================= */
+
+var SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+
+var PAGE_LOGIN = "login.html";
+var PAGE_DASHBOARD = "dashboard.html";
+var PAGE_STEP_3 = "profile-step3.html";
+
+/* The cards show nice names; the database stores short codes */
+var GOAL_TO_CODE = {
+    "Marriage": "marriage",
+    "Serious Relationship": "serious-relationship",
+    "Friendship": "friendship"
+};
+var CODE_TO_GOAL = {
+    "marriage": "Marriage",
+    "serious-relationship": "Serious Relationship",
+    "friendship": "Friendship"
+};
+
+var form = document.getElementById("stepTwoForm");
+var messageBox = document.getElementById("message");
+var pageStatus = document.getElementById("pageStatus");
+var continueBtn = document.getElementById("continueBtn");
+var bioInput = document.getElementById("bio");
+var bioCount = document.getElementById("bioCount");
+
+var CONTINUE_HTML = 'Continue to Step 3 <i class="fa-solid fa-arrow-right"></i>';
+
+var uid = null;
+var profile = null;
+var pageReady = false;
+
+function showMessage(message, type) {
+    messageBox.textContent = message;
+    messageBox.className = "message " + (type || "error");
+}
+
+function showPageStatus(message, type) {
+    pageStatus.textContent = message;
+    pageStatus.className = "message " + (type || "error");
+}
+
+function hidePageStatus() {
+    pageStatus.textContent = "";
+    pageStatus.className = "message";
+}
+
+if (!window.supabase || typeof window.supabase.createClient !== "function") {
+    showPageStatus("We could not load the service. Check your internet connection and refresh the page.");
+    continueBtn.disabled = true;
+    throw new Error("Supabase library did not load.");
+}
+
+var supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
+});
+
+function getRelationshipGoal() {
+    var selected = document.querySelector('input[name="relationshipGoal"]:checked');
+    return selected ? selected.value : "";
+}
+
+function getInterests() {
+    return Array.prototype.slice
+        .call(document.querySelectorAll('input[name="interests"]:checked'))
+        .map(function (item) { return item.value; });
+}
+
+function setSelect(id, value, fallback) {
+    var element = document.getElementById(id);
+    element.value = value;
+    if (element.value !== value) { element.value = fallback; }
+}
+
+bioInput.addEventListener("input", function () {
+    bioCount.textContent = bioInput.value.length;
+});
+
+/* ---------- Fill the form with what is already saved ---------- */
+
+function fillForm(saved) {
+    bioInput.value = saved.bio || "";
+    bioCount.textContent = bioInput.value.length;
+
+    var goalName = CODE_TO_GOAL[saved.relationship_goal] || "";
+    document.querySelectorAll('input[name="relationshipGoal"]').forEach(function (item) {
+        item.checked = item.value === goalName;
+    });
+
+    setSelect("preferredGender", saved.preferred_gender || "", "");
+    setSelect("preferredAge", saved.preferred_age || "18 - 25", "18 - 25");
+    setSelect("preferredRegion", saved.preferred_region || "Anywhere", "Anywhere");
+    setSelect("smoking", saved.smoking || "Never", "Never");
+    setSelect("drinking", saved.drinking || "Never", "Never");
+    setSelect("children", saved.children || "Have Children", "Have Children");
+
+    var interests = Array.isArray(saved.interests) ? saved.interests : [];
+    document.querySelectorAll('input[name="interests"]').forEach(function (item) {
+        item.checked = interests.indexOf(item.value) !== -1;
+    });
+}
+
+/* ---------- Start: check login, load the saved profile ---------- */
+
+async function initializePage() {
+    continueBtn.disabled = true;
+    hidePageStatus();
+
+    try {
+        var sessionResult = await supabaseClient.auth.getSession();
+        var session = sessionResult.data && sessionResult.data.session;
+
+        if (!session || !session.user || !session.user.email_confirmed_at) {
+            window.location.replace(PAGE_LOGIN);
+            return;
+        }
+
+        uid = session.user.id;
+
+        var result = await supabaseClient
+            .from("profiles")
+            .select("id, profile_completed, setup_step, bio, relationship_goal, interests, smoking, drinking, children, preferred_gender, preferred_age, preferred_region")
+            .eq("id", uid)
+            .maybeSingle();
+
+        if (result.error || !result.data) {
+            console.error("Profile load error:", result.error && result.error.message);
+            showPageStatus("We could not load your profile. Please refresh the page or log in again.");
+            return;
+        }
+
+        profile = result.data;
+
+        if (profile.profile_completed === true) {
+            window.location.replace(PAGE_DASHBOARD);
+            return;
+        }
+
+        fillForm(profile);
+        pageReady = true;
+        continueBtn.disabled = false;
+    } catch (error) {
+        console.error("Step 2 start error:", error);
+        showPageStatus("Something went wrong while loading this page. Please refresh.");
+    }
+}
+
+/* ---------- Save step 2 ---------- */
+
+form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    messageBox.className = "message";
+    messageBox.textContent = "";
+
+    if (!pageReady || !uid) {
+        showMessage("This page is not ready yet. Refresh the page and try again.");
+        return;
+    }
+
+    var goalName = getRelationshipGoal();
+    var goalCode = GOAL_TO_CODE[goalName];
+
+    if (!goalCode) {
+        showMessage("Please choose what type of connection you are looking for.");
+        return;
+    }
+
+    var bio = bioInput.value.trim();
+    if (bio.length > 500) {
+        showMessage("Your bio can be at most 500 characters.");
+        return;
+    }
+
+    var changes = {
+        bio: bio || null,
+        relationship_goal: goalCode,
+        interests: getInterests(),
+        smoking: document.getElementById("smoking").value,
+        drinking: document.getElementById("drinking").value,
+        children: document.getElementById("children").value,
+        preferred_gender: document.getElementById("preferredGender").value || null,
+        preferred_age: document.getElementById("preferredAge").value,
+        preferred_region: document.getElementById("preferredRegion").value,
+        setup_step: Math.max(profile.setup_step || 0, 2)
+    };
+
+    continueBtn.disabled = true;
+    continueBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+    try {
+        var save = await supabaseClient
+            .from("profiles")
+            .update(changes)
+            .eq("id", uid)
+            .select("id")
+            .single();
+
+        if (save.error || !save.data) {
+            console.error("Step 2 save error:", save.error && save.error.message);
+            showMessage("We could not save your answers. Please try again.");
+            continueBtn.disabled = false;
+            continueBtn.innerHTML = CONTINUE_HTML;
+            return;
+        }
+
+        showMessage("Saved. Opening Step 3...", "success");
+        window.location.assign(PAGE_STEP_3);
+    } catch (error) {
+        console.error("Step 2 save failed:", error);
+        showMessage("Something went wrong. Check your internet connection and try again.");
+        continueBtn.disabled = false;
+        continueBtn.innerHTML = CONTINUE_HTML;
+    }
+});
+
+initializePage();
+</script>
+</body>
+</html>

@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="assets/js/platform-theme.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="Discover approved businesses across Ghana on GHANA CONNECT.">
+<title>GHANA CONNECT | Businesses</title>
+<link rel="icon" href="assets/logo.jpeg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--bg:#08090b;--panel:#111419;--panel2:#171b21;--line:rgba(255,255,255,.09);--text:#f5f5f2;--muted:#9a9da5;--gold:#f5c76b;--gold2:#ffe6a3;--sidebar:258px}
+*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer;color:inherit}img{max-width:100%}
+.stripe{position:fixed;z-index:1200;inset:0 0 auto;height:4px;display:grid;grid-template-columns:repeat(3,1fr)}.stripe span:nth-child(1){background:#ce3434}.stripe span:nth-child(2){background:#e8b83f}.stripe span:nth-child(3){background:#299b5a}
+.sidebar{position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar);display:flex;flex-direction:column;padding:23px 16px 17px;background:#0b0d10;border-right:1px solid var(--line);overflow:auto;transition:transform .25s}.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 23px;border-bottom:1px solid var(--line)}.brand img{width:44px;height:44px;object-fit:cover;border-radius:13px}.brand b{font:800 19px 'Playfair Display',serif;color:var(--gold)}.brand small{display:block;margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1.1px;text-transform:uppercase}.nav-label{padding:22px 11px 9px;color:#737782;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.nav{display:grid;gap:5px;list-style:none}.nav a{min-height:44px;display:flex;align-items:center;gap:13px;padding:0 12px;border:1px solid transparent;border-radius:11px;color:#b8bbc2;font-size:12px;font-weight:600}.nav a i{width:19px;color:#9296a0;text-align:center}.nav a:hover{background:var(--panel2)}.nav a.active{background:rgba(245,199,107,.1);border-color:rgba(245,199,107,.17);color:var(--gold2)}.nav a.active i{color:var(--gold)}.push{flex:1;min-height:20px}.userbox{display:flex;align-items:center;gap:10px;margin-top:18px;padding:13px 7px 2px;border-top:1px solid var(--line)}.avatar{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-weight:800}.avatar img{width:100%;height:100%;object-fit:cover}.user-name{max-width:135px;overflow:hidden;font-size:12px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}.membership-mini{max-width:185px;margin-top:3px;color:var(--gold2);font-size:9px;line-height:1.45}.membership-mini[data-membership-state="error"]{color:#ff9999}.membership-mini[data-membership-state="free"],.membership-mini[data-membership-state="guest"]{color:var(--muted)}.logout{margin-left:auto;width:34px;height:34px;border:0;border-radius:9px;background:transparent;color:#999da6}
+.main{min-height:100vh;margin-left:var(--sidebar)}.topbar{position:sticky;z-index:80;top:4px;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 30px;background:rgba(8,9,11,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}.top-left,.top-right{display:flex;align-items:center;gap:12px}.menu{display:none;width:39px;height:39px;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.kicker{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.7px}.page-title{margin-top:3px;font:700 22px 'Playfair Display',serif}.icon-link{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:#c7c9ce}.account{display:flex;align-items:center;gap:9px}.account small{display:block;color:var(--muted);font-size:10px}.account strong{font-size:11px}.content{width:min(1500px,100%);margin:auto;padding:27px 30px 48px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:190px;padding:31px;border:1px solid rgba(245,199,107,.19);border-radius:21px;background:radial-gradient(circle at 85% 15%,rgba(245,199,107,.17),transparent 34%),linear-gradient(120deg,#1c1912,#15191d 70%,#111419)}.hero-copy{max-width:700px}.eyebrow{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h2{margin-top:10px;font:700 clamp(27px,3vw,39px)/1.15 'Playfair Display',serif}.hero h2 span{color:var(--gold2)}.hero p{margin-top:12px;color:#b8bbc2;font-size:12px;line-height:1.8}.actions{display:flex;flex-wrap:wrap;gap:9px}.btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 15px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);font-size:11px;font-weight:800}.btn.gold{border-color:var(--gold);background:var(--gold);color:#17120a}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:20px;align-items:start}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:5px 0 15px}.section-head h2{font:700 21px 'Playfair Display',serif}.section-head p{margin-top:5px;color:var(--muted);font-size:10px}.controls{display:flex;gap:8px;margin-bottom:13px}.search{position:relative;flex:1}.search i{position:absolute;top:50%;left:14px;color:#858994;transform:translateY(-50%)}.search input,.select{width:100%;height:43px;padding:0 14px 0 41px;outline:none;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font-size:11px}.select{width:auto;min-width:145px;padding:0 12px}.chips{display:flex;gap:7px;overflow:auto;padding:2px 0 13px}.chip{flex:0 0 auto;min-height:33px;padding:0 12px;border:1px solid var(--line);border-radius:30px;background:var(--panel);color:#b9bdc5;font-size:10px;font-weight:700}.chip.active{border-color:rgba(245,199,107,.35);background:rgba(245,199,107,.1);color:var(--gold2)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--panel);transition:transform .18s,border-color .18s}.card:hover{transform:translateY(-3px);border-color:rgba(245,199,107,.28)}.cover{height:112px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#252117,#171b21 65%,#111419)}.cover>img{width:100%;height:100%;object-fit:cover}.logo{position:absolute;left:15px;bottom:-20px;width:56px;height:56px;display:grid;place-items:center;overflow:hidden;border:3px solid var(--panel);border-radius:14px;background:linear-gradient(135deg,#61491f,#d3a84e);color:#17120a;font-weight:900}.logo img{width:100%;height:100%;object-fit:cover}.card-body{padding:29px 15px 14px}.tag{display:inline-flex;padding:5px 8px;border-radius:6px;background:rgba(245,199,107,.1);color:var(--gold2);font-size:9px;font-weight:800}.card h3{margin-top:8px;font-size:13px;overflow-wrap:anywhere}.location{margin-top:7px;color:var(--muted);font-size:10px}.desc{min-height:48px;margin-top:10px;color:#b7bac2;font-size:10px;line-height:1.65}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}.card-foot small{color:var(--muted);font-size:9px}.text-btn{border:0;background:none;color:var(--gold);font-size:10px;font-weight:800}.empty{grid-column:1/-1;padding:38px 20px;border:1px dashed rgba(255,255,255,.15);border-radius:16px;text-align:center}.empty i{color:var(--gold);font-size:24px}.empty h3{margin-top:12px;font:700 18px 'Playfair Display',serif}.empty p{margin:8px auto 14px;color:var(--muted);font-size:10px;line-height:1.7}.side{display:grid;gap:14px}.panel{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.panel h3{font:700 16px 'Playfair Display',serif}.panel p,.panel li{margin-top:9px;color:var(--muted);font-size:10px;line-height:1.7}.panel ul{padding-left:16px}.panel .btn{width:100%;margin-top:15px}
+.notice{position:fixed;z-index:2000;right:20px;bottom:20px;max-width:min(440px,calc(100vw - 40px));padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#20252d;box-shadow:0 18px 50px #0008;font-size:11px;line-height:1.6}.notice.error{border-color:rgba(217,75,75,.4)}.notice[hidden]{display:none}.loading{position:fixed;z-index:3000;inset:4px 0 0;display:grid;place-items:center;background:var(--bg)}.loading p{color:var(--muted);font-size:11px}.spinner{width:38px;height:38px;margin:0 auto 14px;border:3px solid rgba(245,199,107,.18);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.overlay{position:fixed;z-index:90;inset:4px 0 0;display:none;background:#000a}
+@media(max-width:1150px){.layout{grid-template-columns:minmax(0,1fr) 250px}.grid{grid-template-columns:1fr}}@media(max-width:950px){.sidebar{transform:translateX(-105%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.menu{display:grid}.overlay.show{display:block}.layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.topbar{min-height:65px;padding:10px 14px}.page-title{font-size:18px}.account-info{display:none}.content{padding:18px 14px 35px}.hero{align-items:flex-start;flex-direction:column;padding:22px 19px}.hero h2{font-size:28px}.actions{width:100%}.actions .btn{flex:1}.side{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.controls{flex-wrap:wrap}.select{flex:0 0 135px}}
+</style>
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+</head>
+<body>
+<div class="stripe"><span></span><span></span><span></span></div>
+<div class="loading" id="loading"><div><div class="spinner"></div><p>Connecting to GHANA CONNECT…</p></div></div>
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="dashboard.html"><img src="assets/logo.jpeg" alt="GHANA CONNECT" onerror="this.style.display='none'"><div><b>GHANA CONNECT</b><small>Connect · Date · Belong</small></div></a>
+<div class="nav-label">Your space</div>
+<ul class="nav">
+<li><a href="dashboard.html"><i class="fa-solid fa-house"></i>Home feed</a></li>
+<li><a href="discover.html"><i class="fa-solid fa-compass"></i>Discover people</a></li>
+<li><a href="create.html"><i class="fa-solid fa-square-plus"></i>Create a post</a></li>
+<li><a href="matches.html"><i class="fa-solid fa-heart"></i>Dating & matches</a></li>
+<li><a href="messages.html"><i class="fa-solid fa-comments"></i>Messages</a></li>
+</ul>
+<div class="nav-label">Explore Ghana</div>
+<ul class="nav">
+<li><a href="events.html"><i class="fa-solid fa-calendar-days"></i>Events</a></li>
+<li><a href="my-tickets.html"><i class="fa-solid fa-ticket"></i>My Tickets</a></li>
+<li><a href="communities.html"><i class="fa-solid fa-people-group"></i>Communities</a></li>
+<li><a href="live.html"><i class="fa-solid fa-tower-broadcast"></i>Live rooms</a></li>
+<li><a class="active" href="business.html"><i class="fa-solid fa-store"></i>Businesses</a></li>
+</ul>
+<div class="nav-label">Your business</div>
+<ul class="nav">
+<li><a href="business-create.html"><i class="fa-solid fa-circle-plus"></i>Register a business</a></li>
+<li><a href="my-businesses.html"><i class="fa-solid fa-briefcase"></i>My businesses</a></li>
+<li><a href="business-dashboard.html"><i class="fa-solid fa-chart-line"></i>Business dashboard</a></li>
+</ul>
+<div class="nav-label">Your account</div>
+<ul class="nav">
+<li><a href="profile.html"><i class="fa-solid fa-user"></i>My profile</a></li>
+<li><a href="notifications.html"><i class="fa-solid fa-bell"></i>Notifications</a></li>
+<li><a href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i>AI assistant</a></li>
+<li><a href="premium.html"><i class="fa-solid fa-crown"></i>Premium plans</a></li>
+<li><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
+<li><a href="support.html"><i class="fa-solid fa-headset"></i>Help & support</a></li>
+</ul>
+<div class="push"></div>
+<div class="userbox">
+<a href="profile.html" class="avatar" id="sideAvatar" aria-label="Open my profile">?</a>
+<div style="min-width:0"><a href="profile.html" class="user-name" id="sideName">MY ACCOUNT</a><div class="membership-mini" id="sidebarSubscription" data-membership-state="loading">Checking membership…</div></div>
+<button class="logout" id="logout" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button>
+</div>
+</aside>
+
+<div class="main">
+<header class="topbar">
+<div class="top-left"><button class="menu" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button><div><div class="kicker">GHANA CONNECT</div><h1 class="page-title">Businesses</h1></div></div>
+<div class="top-right">
+<a class="icon-link" href="notifications.html" aria-label="Notifications"><i class="fa-regular fa-bell"></i></a>
+<a class="icon-link" href="messages.html" aria-label="Messages"><i class="fa-regular fa-comment-dots"></i></a>
+<a class="account" href="profile.html"><span class="avatar" id="headAvatar">?</span><span class="account-info"><strong id="headName">My account</strong><small class="membership-mini" id="headMembershipStatus" data-membership-state="loading">Checking membership…</small></span></a>
+</div>
+</header>
+
+<main class="content">
+<section class="hero">
+<div class="hero-copy">
+<div class="eyebrow">Discover local talent & trusted services</div>
+<h2>Good businesses deserve <span>to be discovered.</span></h2>
+<p>Explore Ghanaian brands, find services and shops, and connect directly with the people building great things. Search approved business listings and visit each business profile for its contact details.</p>
+</div>
+<div class="actions"><a class="btn gold" href="business-create.html"><i class="fa-solid fa-store"></i> Register your business</a><a class="btn" href="my-businesses.html"><i class="fa-solid fa-briefcase"></i> My listings</a></div>
+</section>
+
+<div class="layout">
+<section>
+<div class="section-head"><div><h2>Explore businesses</h2><p>Only approved public listings appear in this directory.</p></div></div>
+<div class="controls">
+<div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="search" type="search" placeholder="Search business, category or location…" autocomplete="off"></div>
+<select class="select" id="sort" aria-label="Sort businesses"><option value="recent">Recently added</option><option value="name">Name A–Z</option></select>
+</div>
+<div class="chips" id="chips">
+<button class="chip active" data-cat="all">All businesses</button>
+<button class="chip" data-cat="Fashion & clothing">Fashion</button>
+<button class="chip" data-cat="Food & drinks">Food & drinks</button>
+<button class="chip" data-cat="Beauty & wellness">Beauty</button>
+<button class="chip" data-cat="Technology">Technology</button>
+<button class="chip" data-cat="Transport & delivery">Transport</button>
+<button class="chip" data-cat="Education">Education</button>
+<button class="chip" data-cat="Professional services">Professional services</button>
+<button class="chip" data-cat="Home & construction">Home & construction</button>
+<button class="chip" data-cat="Retail & shopping">Retail</button>
+<button class="chip" data-cat="Agriculture">Agriculture</button>
+<button class="chip" data-cat="Other">Other</button>
+</div>
+<div class="grid" id="grid"><div class="empty"><i class="fa-solid fa-store"></i><h3>Loading businesses</h3><p>Connecting to the directory…</p></div></div>
+</section>
+
+<aside class="side">
+<section class="panel">
+<h3>Put your business on the map</h3>
+<p>Create a public business profile with your description, location, logo and contact details. Your listing will appear in this directory after it is approved.</p>
+<ul><li>Use your real business name and accurate details.</li><li>Add a clear logo and cover photo.</li><li>Keep your contact information up to date.</li></ul>
+<a class="btn gold" href="business-create.html">Create business profile</a>
+</section>
+<section class="panel">
+<h3>Connect with confidence</h3>
+<p>Approval means a listing passed the platform's submission review. It does not automatically prove legal registration or independently verify ownership.</p>
+<p>Confirm a business's identity and terms before sending money.</p>
+</section>
+</aside>
+</div>
+
+<footer style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:17px;border-top:1px solid var(--line);color:#777c85;font-size:9px">
+<span>© <span id="year"></span> GHANA CONNECT. Built for connection.</span>
+<span><a href="about.html">About</a> · <a href="safety.html">Safety</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></span>
+</footer>
+</main>
+</div>
+
+<div class="notice" id="notice" role="status" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+
+const SUPABASE_URL='https://icmoskjyhldsqcyxhxui.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO';
+const PROFILE_BUCKET='profile-photos';
+const BUSINESS_BUCKET='business-media';
+
+let db=null;
+let currentUser=null;
+let currentProfile={};
+let businesses=[];
+let activeCategory='all';
+let renderVersion=0;
+
+const $=id=>document.getElementById(id);
+
+function initials(value){
+ return String(value||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'GC';
+}
+
+function escapeHTML(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function notice(message,error=false){
+ const el=$('notice');
+ el.textContent=message;
+ el.classList.toggle('error',error);
+ el.hidden=false;
+ clearTimeout(notice.timer);
+ notice.timer=setTimeout(()=>el.hidden=true,6500);
+}
+
+function setAvatar(id,name,url){
+ const el=$(id);
+ el.replaceChildren();
+ if(url){
+  const img=document.createElement('img');
+  img.src=url;
+  img.alt='Profile picture';
+  img.onerror=()=>{el.textContent=initials(name)};
+  el.append(img);
+ }else{
+  el.textContent=initials(name);
+ }
+}
+
+function profilePhotoValue(profile,user){
+ const keys=['avatar_url','profile_photo_url','photo_url','profile_picture_url','profile_picture','avatar','image_url','picture','photo','profile_image'];
+ for(const key of keys){
+  const value=profile?.[key];
+  if(typeof value==='string'&&value.trim())return value.trim();
+ }
+ const meta=user?.user_metadata||{};
+ return meta.avatar_url||meta.picture||meta.photo_url||meta.profile_picture_url||meta.image_url||'';
+}
+
+async function resolveStorageImage(bucket,value){
+ if(!value)return '';
+ const raw=String(value).trim();
+ if(/^https?:\/\//i.test(raw)||raw.startsWith('data:'))return raw;
+
+ let path=raw.replace(/^\/+/,'');
+ path=path.replace(new RegExp('^'+bucket.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'/'),'');
+ try{
+  const {data,error}=await db.storage.from(bucket).createSignedUrl(path,3600);
+  if(!error&&data?.signedUrl)return data.signedUrl;
+ }catch(error){
+  console.warn('Signed storage URL failed:',error);
+ }
+
+ try{
+  const {data}=db.storage.from(bucket).getPublicUrl(path);
+  return data?.publicUrl||'';
+ }catch(error){
+  console.warn('Public storage URL failed:',error);
+  return '';
+ }
+}
+
+async function loadAccount(){
+ let {data,error}=await db.auth.getUser();
+
+ if(error&&(/jwt expired|invalid jwt|token/i.test(error.message||''))){
+  const refreshed=await db.auth.refreshSession();
+  if(!refreshed.error){
+   const retry=await db.auth.getUser();
+   data=retry.data;
+   error=retry.error;
+  }
+ }
+
+ if(error)console.warn('Account lookup:',error.message);
+ currentUser=data?.user||null;
+
+ if(!currentUser){
+  currentProfile={};
+  $('headName').textContent='Guest';
+  $('sideName').textContent='GUEST';
+  setAvatar('headAvatar','Guest','');
+  setAvatar('sideAvatar','Guest','');
+  await loadActualSubscription();
+  return;
+ }
+
+ let profile=null;
+ const {data:profileData,error:profileError}=await db
+  .from('profiles')
+  .select('*')
+  .eq('id',currentUser.id)
+  .maybeSingle();
+
+ if(profileError)console.warn('Profile lookup:',profileError.message);
+ profile=profileData;
+
+ if(!profile){
+  const {data:publicProfile,error:publicError}=await db
+   .from('public_profiles')
+   .select('*')
+   .eq('id',currentUser.id)
+   .maybeSingle();
+
+  if(!publicError)profile=publicProfile;
+ }
+
+ currentProfile=profile||{};
+ const metadata=currentUser.user_metadata||{};
+ const name=currentProfile.full_name||
+  currentProfile.display_name||
+  currentProfile.username||
+  metadata.full_name||
+  metadata.name||
+  metadata.username||
+  currentUser.email?.split('@')[0]||
+  'My account';
+
+ const photo=await resolveStorageImage(PROFILE_BUCKET,profilePhotoValue(currentProfile,currentUser));
+
+ $('headName').textContent=name;
+ $('sideName').textContent=name.toUpperCase();
+ setAvatar('headAvatar',name,photo);
+ setAvatar('sideAvatar',name,photo);
+
+ await loadActualSubscription();
+}
+
+async function loadActualSubscription(){
+ const targets=[$('sidebarSubscription'),$('headMembershipStatus')].filter(Boolean);
+
+ const setStatus=(label,detail='',state='unknown')=>{
+  targets.forEach(el=>{
+   el.textContent=detail?`${label} · ${detail}`:label;
+   el.dataset.membershipState=state;
+   el.title=detail?`${label} — ${detail}`:label;
+  });
+ };
+
+ if(!currentUser){
+  setStatus('Guest account','Sign in to view membership','guest');
+  return;
+ }
+
+ setStatus('Checking membership…','','loading');
+
+ try{
+  const {data,error}=await db.functions.invoke('subscription-api',{
+   body:{action:'get-status'}
+  });
+
+  if(error)throw error;
+  if(!data||data.success===false||data.error){
+   throw new Error(data?.message||data?.error||'Subscription status was not returned.');
+  }
+
+  const sub=data.subscription??data.data?.subscription??data.data??data;
+  if(!sub||typeof sub!=='object')throw new Error('Unexpected subscription response.');
+
+  const status=String(sub.status??sub.subscription_status??'').toLowerCase();
+  const expiryValue=sub.current_period_end??sub.currentPeriodEnd??sub.period_end??sub.expires_at??null;
+  const expiry=expiryValue?new Date(expiryValue):null;
+  const validExpiry=!expiryValue||(expiry&&Number.isFinite(expiry.getTime())&&expiry.getTime()>Date.now());
+  const isActive=status==='active'&&validExpiry;
+
+  if(isActive){
+   const rawName=sub.plan_name||sub.plan?.name||sub.subscription_plan?.name||sub.plan_code||'Premium';
+   const planName=String(rawName).replace(/[_-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+   setStatus(planName,'Active membership','active');
+  }else{
+   setStatus('Free member','No active paid plan','free');
+  }
+ }catch(error){
+  console.error('Subscription lookup failed:',error);
+  setStatus('Membership unavailable','Refresh or contact support','error');
+ }
+}
+
+function businessLocation(business){
+ return [business.city,business.region,business.country].filter(Boolean).join(', ')||'Location not provided';
+}
+
+function normalizeCategory(value){
+ return String(value||'').trim().toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,' ').trim();
+}
+
+function categoryMatches(businessCategory,selectedCategory){
+ if(selectedCategory==='all')return true;
+
+ const actual=normalizeCategory(businessCategory);
+ const selected=normalizeCategory(selectedCategory);
+
+ if(actual===selected)return true;
+
+ const aliases={
+  'fashion clothing':['fashion','clothing','fashion and clothing'],
+  'food drinks':['food','drinks','food and drinks','food beverages'],
+  'beauty wellness':['beauty','wellness','beauty and wellness'],
+  'transport delivery':['transport','delivery','transport and delivery'],
+  'professional services':['professional','professional services'],
+  'home construction':['home','construction','home and construction'],
+  'retail shopping':['retail','shopping','retail and shopping']
+ };
+
+ return (aliases[selected]||[]).some(alias=>actual===normalizeCategory(alias));
+}
+
+function makeEmpty(title,message){
+ const el=document.createElement('div');
+ el.className='empty';
+
+ const icon=document.createElement('i');
+ icon.className='fa-solid fa-store';
+
+ const heading=document.createElement('h3');
+ heading.textContent=title;
+
+ const paragraph=document.createElement('p');
+ paragraph.textContent=message;
+
+ el.append(icon,heading,paragraph);
+ return el;
+}
+
+async function makeBusinessCard(business){
+ const card=document.createElement('article');
+ card.className='card';
+ card.tabIndex=0;
+ card.setAttribute('role','link');
+ card.setAttribute('aria-label',`View ${business.name||'business'} profile`);
+
+ const openProfile=()=>{
+  if(!business.id){
+   notice('This business listing has no valid profile ID.',true);
+   return;
+  }
+  location.href='business-profile.html?id='+encodeURIComponent(business.id);
+ };
+
+ const cover=document.createElement('div');
+ cover.className='cover';
+
+ const logo=document.createElement('div');
+ logo.className='logo';
+ logo.textContent=initials(business.name);
+
+ const [coverUrl,logoUrl]=await Promise.all([
+  resolveStorageImage(BUSINESS_BUCKET,business.cover_url),
+  resolveStorageImage(BUSINESS_BUCKET,business.logo_url)
+ ]);
+
+ if(coverUrl){
+  const image=document.createElement('img');
+  image.src=coverUrl;
+  image.alt=(business.name||'Business')+' cover';
+  image.loading='lazy';
+  image.onerror=()=>image.remove();
+  cover.append(image);
+ }
+
+ if(logoUrl){
+  const image=document.createElement('img');
+  image.src=logoUrl;
+  image.alt=(business.name||'Business')+' logo';
+  image.loading='lazy';
+  image.onerror=()=>{logo.replaceChildren();logo.textContent=initials(business.name)};
+  logo.replaceChildren(image);
+ }
+
+ cover.append(logo);
+
+ const body=document.createElement('div');
+ body.className='card-body';
+
+ const tag=document.createElement('span');
+ tag.className='tag';
+ tag.textContent=business.category||'Business';
+
+ const name=document.createElement('h3');
+ name.textContent=business.name||'Unnamed business';
+
+ const address=document.createElement('div');
+ address.className='location';
+ const locationIcon=document.createElement('i');
+ locationIcon.className='fa-solid fa-location-dot';
+ address.append(locationIcon,document.createTextNode(' '+businessLocation(business)));
+
+ const description=document.createElement('p');
+ description.className='desc';
+ const fullDescription=String(business.description||'');
+ description.textContent=fullDescription.length>145?fullDescription.slice(0,145)+'…':fullDescription;
+
+ const footer=document.createElement('div');
+ footer.className='card-foot';
+
+ const approval=document.createElement('small');
+ approval.textContent='APPROVED LISTING';
+
+ const view=document.createElement('button');
+ view.className='text-btn';
+ view.type='button';
+ view.innerHTML='View business <i class="fa-solid fa-arrow-right"></i>';
+ view.addEventListener('click',openProfile);
+
+ footer.append(approval,view);
+ body.append(tag,name,address,description,footer);
+ card.append(cover,body);
+
+ card.addEventListener('click',event=>{
+  if(event.target.closest('button'))return;
+  openProfile();
+ });
+
+ card.addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){
+   event.preventDefault();
+   openProfile();
+  }
+ });
+
+ return card;
+}
+
+async function render(){
+ const version=++renderVersion;
+ const queryText=$('search').value.trim().toLowerCase();
+
+ let rows=businesses.filter(business=>{
+  const categoryOk=categoryMatches(business.category,activeCategory);
+  const searchable=[
+   business.name,
+   business.category,
+   business.description,
+   business.address,
+   business.city,
+   business.region,
+   business.country
+  ].filter(Boolean).join(' ').toLowerCase();
+
+  return categoryOk&&searchable.includes(queryText);
+ });
+
+ if($('sort').value==='name'){
+  rows.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));
+ }else{
+  rows.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+ }
+
+ const grid=$('grid');
+ grid.replaceChildren();
+
+ if(!rows.length){
+  grid.append(makeEmpty(
+   businesses.length?'No matching businesses':'No approved businesses yet',
+   businesses.length?'Try another search term or category.':'Approved business listings will appear here when they are published.'
+  ));
+
+  const link=document.createElement('a');
+  link.className='btn gold';
+  link.href='business-create.html';
+  link.textContent='Register your business';
+  grid.firstElementChild.append(link);
+  return;
+ }
+
+ const cards=await Promise.all(rows.map(makeBusinessCard));
+ if(version!==renderVersion)return;
+
+ cards.forEach(card=>grid.append(card));
+}
+
+async function loadBusinesses(){
+ const fetchBusinesses=()=>db
+  .from('businesses')
+  .select('id,name,category,description,address,city,region,country,logo_url,cover_url,status,created_at')
+  .eq('status','approved')
+  .order('created_at',{ascending:false})
+  .limit(300);
+
+ let {data,error}=await fetchBusinesses();
+
+ if(error&&(/jwt expired|invalid jwt/i.test(error.message||'')||error.code==='PGRST303')){
+  const refreshed=await db.auth.refreshSession();
+  if(!refreshed.error){
+   const retry=await fetchBusinesses();
+   data=retry.data;
+   error=retry.error;
+  }
+ }
+
+ if(error)throw error;
+
+ businesses=(data||[]).filter(b=>b.status==='approved');
+ await render();
+}
+
+$('search').addEventListener('input',()=>render());
+$('sort').addEventListener('change',()=>render());
+
+$('chips').addEventListener('click',event=>{
+ const button=event.target.closest('[data-cat]');
+ if(!button)return;
+
+ activeCategory=button.dataset.cat;
+ document.querySelectorAll('.chip').forEach(chip=>{
+  chip.classList.toggle('active',chip===button);
+ });
+ render();
+});
+
+const sidebar=$('sidebar');
+const overlay=$('overlay');
+
+$('menuBtn').addEventListener('click',()=>{
+ sidebar.classList.add('open');
+ overlay.classList.add('show');
+});
+
+function closeSidebar(){
+ sidebar.classList.remove('open');
+ overlay.classList.remove('show');
+}
+
+overlay.addEventListener('click',closeSidebar);
+document.querySelectorAll('.nav a').forEach(link=>link.addEventListener('click',closeSidebar));
+
+$('logout').addEventListener('click',async()=>{
+ const button=$('logout');
+ button.disabled=true;
+
+ try{
+  const {error}=await db.auth.signOut();
+  if(error)throw error;
+  location.replace('login.html');
+ }catch(error){
+  notice(error.message||'Could not sign out.',true);
+  button.disabled=false;
+ }
+});
+
+$('year').textContent=new Date().getFullYear();
+
+(async()=>{
+ try{
+  if(!window.supabase?.createClient){
+   throw new Error('Supabase library did not load. Refresh and try again.');
+  }
+
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+   auth:{
+    autoRefreshToken:true,
+    persistSession:true,
+    detectSessionInUrl:true
+   }
+  });
+
+  await loadAccount();
+  await loadBusinesses();
+
+  db.auth.onAuthStateChange((event,session)=>{
+   if(event==='SIGNED_OUT'){
+    currentUser=null;
+    currentProfile={};
+    $('headName').textContent='Guest';
+    $('sideName').textContent='GUEST';
+    setAvatar('headAvatar','Guest','');
+    setAvatar('sideAvatar','Guest','');
+    Promise.resolve().then(loadActualSubscription);
+   }else if(event==='SIGNED_IN'&&session?.user){
+    Promise.resolve().then(async()=>{
+     try{
+      await loadAccount();
+     }catch(error){
+      console.warn('Could not refresh account display:',error);
+     }
+    });
+   }
+  });
+
+ }catch(error){
+  console.error('Business directory error:',error);
+  notice(error.message||'Could not load the business directory.',true);
+
+  const grid=$('grid');
+  grid.replaceChildren();
+
+  const empty=makeEmpty('Directory could not load',error.message||'Please refresh and try again.');
+  const retry=document.createElement('button');
+  retry.className='btn gold';
+  retry.type='button';
+  retry.textContent='Try again';
+  retry.addEventListener('click',()=>location.reload());
+  empty.append(retry);
+  grid.append(empty);
+
+ }finally{
+  $('loading').style.display='none';
+ }
+})();
+</script>
+</body>
+</html>
+

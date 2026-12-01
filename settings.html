@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="Manage your GHANA CONNECT account, membership, privacy and preferences.">
+<title>GHANA CONNECT | Settings</title>
+
+<script>
+try {
+    const theme = localStorage.getItem("ghana_connect_theme");
+    if (theme === "light" || theme === "dark") {
+        document.documentElement.dataset.theme = theme;
+    }
+} catch (error) {}
+</script>
+
+<script src="assets/js/platform-theme.js"></script>
+<link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+
+<style>
+:root {
+    --bg:#08090b;
+    --panel:#111419;
+    --panel-light:#171b21;
+    --border:rgba(255,255,255,.08);
+    --text:#f5f5f2;
+    --muted:#9a9da5;
+    --gold:#f5c76b;
+    --gold-light:#ffe6a3;
+    --green:#48b879;
+    --red:#d94b4b;
+    --sidebar-width:258px;
+    --radius:18px;
+    --shadow:0 15px 45px rgba(0,0,0,.24);
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
+body {
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"DM Sans",sans-serif;
+}
+
+button,input,select {
+    font:inherit;
+}
+
+button,a {
+    -webkit-tap-highlight-color:transparent;
+}
+
+button {
+    color:inherit;
+    cursor:pointer;
+}
+
+a {
+    color:inherit;
+    text-decoration:none;
+}
+
+.ghana-stripe {
+    position:fixed;
+    z-index:1001;
+    inset:0 0 auto;
+    height:4px;
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+}
+
+.ghana-stripe span:nth-child(1){background:#ce3434}
+.ghana-stripe span:nth-child(2){background:#e8b83f}
+.ghana-stripe span:nth-child(3){background:#299b5a}
+
+.sidebar {
+    position:fixed;
+    z-index:100;
+    top:4px;
+    bottom:0;
+    left:0;
+    width:var(--sidebar-width);
+    display:flex;
+    flex-direction:column;
+    padding:24px 17px 18px;
+    background:#0b0d10;
+    border-right:1px solid var(--border);
+    overflow-y:auto;
+    transition:transform .25s;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:5px 8px 25px;
+    border-bottom:1px solid var(--border);
+}
+
+.brand-logo {
+    width:45px;
+    height:45px;
+    flex:0 0 45px;
+    object-fit:cover;
+    border-radius:13px;
+    background:var(--panel-light);
+}
+
+.brand-name {
+    color:var(--gold);
+    font-family:"Playfair Display",serif;
+    font-size:19px;
+    font-weight:800;
+}
+
+.brand-tagline {
+    margin-top:3px;
+    color:var(--muted);
+    font-size:9px;
+    letter-spacing:1.15px;
+    text-transform:uppercase;
+}
+
+.nav-label {
+    padding:23px 11px 9px;
+    color:#737782;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+}
+
+.sidebar-nav {
+    display:grid;
+    gap:5px;
+    list-style:none;
+}
+
+.sidebar-link {
+    min-height:45px;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:0 12px;
+    border:1px solid transparent;
+    border-radius:11px;
+    color:#b8bbc2;
+    font-size:13px;
+    font-weight:600;
+}
+
+.sidebar-link i {
+    width:19px;
+    color:#9296a0;
+    text-align:center;
+}
+
+.sidebar-link:hover {
+    background:var(--panel-light);
+    color:var(--text);
+}
+
+.sidebar-link.active {
+    background:rgba(245,199,107,.10);
+    border-color:rgba(245,199,107,.17);
+    color:var(--gold-light);
+}
+
+.sidebar-link.active i {
+    color:var(--gold);
+}
+
+.sidebar-spacer {
+    flex:1;
+    min-height:25px;
+}
+
+.sidebar-user {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:20px;
+    padding:13px 8px 2px;
+    border-top:1px solid var(--border);
+}
+
+.avatar {
+    width:38px;
+    height:38px;
+    flex:0 0 38px;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    border-radius:50%;
+    background:linear-gradient(135deg,#5b4520,#c59a48);
+    color:#17120a;
+    font-weight:800;
+}
+
+.avatar img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.sidebar-user-name {
+    max-width:135px;
+    overflow:hidden;
+    font-size:12px;
+    font-weight:700;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.sidebar-user-plan {
+    margin-top:3px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+.logout-button {
+    width:34px;
+    height:34px;
+    margin-left:auto;
+    border:0;
+    border-radius:9px;
+    background:transparent;
+    color:#999da6;
+}
+
+.logout-button:hover {
+    background:rgba(217,75,75,.12);
+    color:#ff7777;
+}
+
+.main-area {
+    min-height:100vh;
+    margin-left:var(--sidebar-width);
+}
+
+.topbar {
+    position:sticky;
+    z-index:80;
+    top:4px;
+    min-height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:12px 30px;
+    background:rgba(8,9,11,.94);
+    border-bottom:1px solid var(--border);
+    backdrop-filter:blur(18px);
+}
+
+.topbar-left {
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.menu-button {
+    width:39px;
+    height:39px;
+    display:none;
+    place-items:center;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--panel);
+}
+
+.page-kicker {
+    color:var(--gold);
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1.7px;
+}
+
+.page-title {
+    margin-top:3px;
+    font-family:"Playfair Display",serif;
+    font-size:22px;
+}
+
+.topbar-right {
+    display:flex;
+    align-items:center;
+    gap:9px;
+}
+
+.icon-link {
+    position:relative;
+    width:39px;
+    height:39px;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--border);
+    border-radius:11px;
+    background:var(--panel);
+    color:#c7c9ce;
+}
+
+.icon-link:hover {
+    border-color:rgba(245,199,107,.35);
+    color:var(--gold);
+}
+
+.topbar-profile {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin-left:5px;
+}
+
+.topbar-profile .avatar {
+    width:36px;
+    height:36px;
+    flex-basis:36px;
+}
+
+.topbar-profile-name {
+    max-width:140px;
+    overflow:hidden;
+    font-size:11px;
+    font-weight:700;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.topbar-profile-caption {
+    margin-top:2px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+.content {
+    width:min(1120px,100%);
+    margin:auto;
+    padding:28px 30px 50px;
+}
+
+.intro {
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:20px;
+    margin-bottom:22px;
+}
+
+.intro h1 {
+    font-family:"Playfair Display",serif;
+    font-size:clamp(27px,3vw,36px);
+}
+
+.intro p {
+    max-width:650px;
+    margin-top:8px;
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+}
+
+.account-chip {
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 12px;
+    border:1px solid var(--border);
+    border-radius:30px;
+    background:var(--panel);
+    color:#c9cbd0;
+    font-size:10px;
+    white-space:nowrap;
+}
+
+.account-chip i {
+    color:var(--green);
+}
+
+.settings-layout {
+    display:grid;
+    grid-template-columns:225px minmax(0,1fr);
+    align-items:start;
+    gap:18px;
+}
+
+.settings-nav,
+.settings-card {
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    background:var(--panel);
+}
+
+.settings-nav {
+    position:sticky;
+    top:94px;
+    padding:9px;
+}
+
+.settings-nav a {
+    min-height:43px;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:0 12px;
+    border-radius:10px;
+    color:#b8bbc2;
+    font-size:11px;
+    font-weight:700;
+}
+
+.settings-nav a i {
+    width:17px;
+    color:#8d929b;
+    text-align:center;
+}
+
+.settings-nav a:hover,
+.settings-nav a.active {
+    background:rgba(245,199,107,.1);
+    color:var(--gold-light);
+}
+
+.settings-nav a.active i {
+    color:var(--gold);
+}
+
+.settings-main {
+    display:grid;
+    gap:16px;
+    min-width:0;
+}
+
+.settings-card {
+    padding:21px;
+    scroll-margin-top:95px;
+}
+
+.card-heading {
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:15px;
+    padding-bottom:16px;
+    border-bottom:1px solid var(--border);
+}
+
+.card-heading h2 {
+    font-family:"Playfair Display",serif;
+    font-size:19px;
+}
+
+.card-heading p {
+    margin-top:5px;
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.6;
+}
+
+.heading-icon {
+    width:37px;
+    height:37px;
+    flex:0 0 37px;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    background:rgba(245,199,107,.11);
+    color:var(--gold);
+}
+
+.account-row {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:17px 0;
+}
+
+.account-avatar {
+    width:54px;
+    height:54px;
+    flex:0 0 54px;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    border:2px solid rgba(245,199,107,.22);
+    border-radius:50%;
+    background:linear-gradient(135deg,#5b4520,#c59a48);
+    color:#17120a;
+    font-size:17px;
+    font-weight:800;
+}
+
+.account-avatar img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.account-info {
+    min-width:0;
+    flex:1;
+}
+
+.account-info strong {
+    display:block;
+    overflow:hidden;
+    font-size:13px;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.account-info span {
+    display:block;
+    margin-top:4px;
+    overflow-wrap:anywhere;
+    color:var(--muted);
+    font-size:10px;
+}
+
+.button-primary,
+.button-secondary,
+.button-danger {
+    min-height:39px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:0 14px;
+    border-radius:10px;
+    font-size:10px;
+    font-weight:800;
+    text-decoration:none;
+}
+
+.button-primary {
+    border:1px solid var(--gold);
+    background:var(--gold);
+    color:#17120a;
+}
+
+.button-primary:hover {
+    background:var(--gold-light);
+}
+
+.button-secondary {
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.035);
+    color:var(--text);
+}
+
+.button-secondary:hover {
+    border-color:rgba(245,199,107,.4);
+    color:var(--gold-light);
+}
+
+.button-danger {
+    border:1px solid rgba(217,75,75,.3);
+    background:rgba(217,75,75,.08);
+    color:#ff9292;
+}
+
+.button-primary:disabled,
+.button-secondary:disabled,
+.button-danger:disabled {
+    opacity:.55;
+    cursor:not-allowed;
+}
+
+.detail-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:11px;
+}
+
+.detail-box {
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:#0e1115;
+}
+
+.detail-box small {
+    display:block;
+    color:var(--muted);
+    font-size:9px;
+}
+
+.detail-box strong {
+    display:block;
+    margin-top:6px;
+    overflow-wrap:anywhere;
+    font-size:11px;
+}
+
+.field-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    padding:16px 0;
+    border-bottom:1px solid rgba(255,255,255,.055);
+}
+
+.field-row:last-child {
+    border-bottom:0;
+}
+
+.field-copy {
+    min-width:0;
+}
+
+.field-copy strong {
+    display:block;
+    font-size:11px;
+}
+
+.field-copy p {
+    max-width:520px;
+    margin-top:5px;
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.6;
+}
+
+.field-control {
+    width:min(240px,45%);
+    flex:0 0 auto;
+}
+
+.field-control select,
+.field-control input {
+    width:100%;
+    height:40px;
+    padding:0 11px;
+    outline:none;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:#0b0d10;
+    color:var(--text);
+    font-size:11px;
+}
+
+.field-control select:focus,
+.field-control input:focus {
+    border-color:rgba(245,199,107,.55);
+}
+
+.toggle {
+    position:relative;
+    width:44px;
+    height:25px;
+    flex:0 0 44px;
+    border:1px solid #424750;
+    border-radius:30px;
+    background:#292e36;
+    transition:.2s;
+}
+
+.toggle::after {
+    position:absolute;
+    top:3px;
+    left:3px;
+    width:17px;
+    height:17px;
+    border-radius:50%;
+    background:#aeb2bb;
+    content:"";
+    transition:.2s;
+}
+
+.toggle[aria-checked="true"] {
+    border-color:rgba(245,199,107,.7);
+    background:rgba(245,199,107,.25);
+}
+
+.toggle[aria-checked="true"]::after {
+    left:22px;
+    background:var(--gold);
+}
+
+.toggle:disabled {
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+.save-row {
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:14px;
+}
+
+.muted-note {
+    padding:12px 13px;
+    border:1px solid rgba(245,199,107,.14);
+    border-radius:11px;
+    background:rgba(245,199,107,.045);
+    color:#b9b3a5;
+    font-size:10px;
+    line-height:1.65;
+}
+
+.muted-note i {
+    margin-right:7px;
+    color:var(--gold);
+}
+
+.privacy-status {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:6px 9px;
+    border-radius:30px;
+    background:rgba(72,184,121,.09);
+    color:#9bd9b5;
+    font-size:9px;
+    font-weight:700;
+}
+
+.privacy-status.off {
+    background:rgba(217,75,75,.09);
+    color:#f0a0a0;
+}
+
+.action-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:15px 0;
+    border-bottom:1px solid rgba(255,255,255,.055);
+}
+
+.action-row:last-child {
+    border-bottom:0;
+}
+
+.action-row strong {
+    display:block;
+    font-size:11px;
+}
+
+.action-row p {
+    margin-top:5px;
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.6;
+}
+
+.action-row .button-secondary,
+.action-row .button-danger {
+    flex:0 0 auto;
+}
+
+/* Membership section */
+
+.membership-panel {
+    padding:17px 0 0;
+}
+
+.membership-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+    padding-bottom:16px;
+}
+
+.membership-plan {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.membership-crown {
+    width:48px;
+    height:48px;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(245,199,107,.2);
+    border-radius:14px;
+    background:rgba(245,199,107,.1);
+    color:var(--gold);
+    font-size:19px;
+}
+
+.membership-plan-name {
+    font-family:"Playfair Display",serif;
+    font-size:19px;
+}
+
+.membership-plan-caption {
+    margin-top:4px;
+    color:var(--muted);
+    font-size:10px;
+}
+
+.membership-status {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:7px 11px;
+    border:1px solid rgba(72,184,121,.2);
+    border-radius:30px;
+    background:rgba(72,184,121,.09);
+    color:#9bd9b5;
+    font-size:10px;
+    font-weight:800;
+    text-transform:capitalize;
+}
+
+.membership-status.pending {
+    border-color:rgba(245,199,107,.2);
+    background:rgba(245,199,107,.08);
+    color:var(--gold-light);
+}
+
+.membership-status.past_due,
+.membership-status.unavailable {
+    border-color:rgba(217,75,75,.2);
+    background:rgba(217,75,75,.08);
+    color:#f0a0a0;
+}
+
+.membership-status.free {
+    border-color:var(--border);
+    background:rgba(255,255,255,.04);
+    color:#c2c5cc;
+}
+
+.membership-details {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:11px;
+    margin-bottom:16px;
+}
+
+.membership-detail {
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:#0e1115;
+}
+
+.membership-detail small {
+    display:block;
+    color:var(--muted);
+    font-size:9px;
+}
+
+.membership-detail strong {
+    display:block;
+    margin-top:6px;
+    overflow-wrap:anywhere;
+    font-size:11px;
+}
+
+.membership-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    padding-bottom:16px;
+}
+
+.history-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:17px 0 11px;
+    border-top:1px solid var(--border);
+}
+
+.history-heading h3 {
+    font-size:12px;
+}
+
+.history-heading span {
+    color:var(--muted);
+    font-size:9px;
+}
+
+.payment-list {
+    display:grid;
+    gap:9px;
+}
+
+.payment-item {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    background:rgba(255,255,255,.02);
+}
+
+.payment-main {
+    min-width:0;
+}
+
+.payment-main strong {
+    display:block;
+    overflow-wrap:anywhere;
+    font-size:10px;
+}
+
+.payment-main small {
+    display:block;
+    margin-top:5px;
+    color:var(--muted);
+    font-size:9px;
+}
+
+.payment-side {
+    flex:0 0 auto;
+    text-align:right;
+}
+
+.payment-amount {
+    font-size:11px;
+    font-weight:800;
+}
+
+.payment-state {
+    display:inline-block;
+    margin-top:5px;
+    color:#9bd9b5;
+    font-size:9px;
+    font-weight:800;
+    text-transform:capitalize;
+}
+
+.payment-state.failed,
+.payment-state.abandoned {
+    color:#f0a0a0;
+}
+
+.empty-history {
+    padding:18px 12px;
+    border:1px dashed var(--border);
+    border-radius:11px;
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.6;
+    text-align:center;
+}
+
+.footer {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:12px;
+    margin-top:35px;
+    padding-top:18px;
+    border-top:1px solid var(--border);
+    color:#777c85;
+    font-size:9px;
+}
+
+.footer-links {
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+}
+
+.footer a:hover {
+    color:var(--gold);
+}
+
+.page-message {
+    position:fixed;
+    z-index:2000;
+    right:20px;
+    bottom:20px;
+    max-width:min(390px,calc(100vw - 40px));
+    padding:13px 16px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:#20252d;
+    box-shadow:var(--shadow);
+    font-size:12px;
+    line-height:1.5;
+}
+
+.page-message.error {
+    border-color:rgba(217,75,75,.4);
+}
+
+.page-message[hidden] {
+    display:none;
+}
+
+.loading-screen {
+    position:fixed;
+    z-index:3000;
+    inset:4px 0 0;
+    display:grid;
+    place-items:center;
+    background:var(--bg);
+}
+
+.loading-content {
+    text-align:center;
+}
+
+.loading-spinner {
+    width:38px;
+    height:38px;
+    margin:0 auto 14px;
+    border:3px solid rgba(245,199,107,.18);
+    border-top-color:var(--gold);
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+}
+
+.loading-content p {
+    color:var(--muted);
+    font-size:11px;
+}
+
+@keyframes spin {
+    to { transform:rotate(360deg); }
+}
+
+.overlay {
+    position:fixed;
+    z-index:90;
+    inset:4px 0 0;
+    display:none;
+    background:rgba(0,0,0,.65);
+}
+
+.live-nav-group {
+    display:grid;
+    gap:4px;
+}
+
+.live-nav-toggle {
+    width:100%;
+    min-height:45px;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:0 12px;
+    border:1px solid transparent;
+    border-radius:11px;
+    background:transparent;
+    color:#b8bbc2;
+    font-size:13px;
+    font-weight:600;
+    text-align:left;
+}
+
+.live-nav-toggle>i:first-child {
+    width:19px;
+    color:#9296a0;
+    text-align:center;
+}
+
+.live-nav-toggle:hover,
+.live-nav-toggle[aria-expanded="true"] {
+    background:var(--panel-light);
+    color:var(--text);
+}
+
+.live-nav-toggle .chevron {
+    margin-left:auto;
+    font-size:10px;
+    transition:transform .2s;
+}
+
+.live-nav-toggle[aria-expanded="true"] .chevron {
+    transform:rotate(180deg);
+}
+
+.live-nav-submenu {
+    display:none;
+    margin:0 0 5px 30px;
+    padding-left:12px;
+    border-left:1px solid rgba(245,199,107,.2);
+    gap:3px;
+}
+
+.live-nav-submenu.open {
+    display:grid;
+}
+
+.live-nav-submenu .sidebar-link {
+    min-height:37px;
+    padding-left:10px;
+    font-size:11px;
+}
+
+.live-nav-submenu .sidebar-link i {
+    font-size:11px;
+}
+
+@media(max-width:950px) {
+    .sidebar { transform:translateX(-105%); }
+    .sidebar.open { transform:translateX(0); }
+    .main-area { margin-left:0; }
+    .menu-button { display:grid; }
+    .overlay.show { display:block; }
+    .settings-layout { grid-template-columns:1fr; }
+    .settings-nav {
+        position:static;
+        display:flex;
+        gap:5px;
+        overflow-x:auto;
+    }
+    .settings-nav a { flex:0 0 auto; }
+    .settings-nav a span { white-space:nowrap; }
+}
+
+@media(max-width:650px) {
+    .topbar { min-height:66px; padding:10px 14px; }
+    .page-title { font-size:18px; }
+    .topbar-profile-info { display:none; }
+    .content { padding:19px 14px 35px; }
+    .intro { align-items:flex-start; flex-direction:column; }
+    .settings-card { padding:16px; }
+    .detail-grid,
+    .membership-details { grid-template-columns:1fr 1fr; }
+    .account-row { flex-wrap:wrap; }
+    .account-row .button-secondary { margin-left:67px; }
+    .field-row { align-items:flex-start; gap:12px; }
+    .field-control { width:45%; }
+    .field-copy p { font-size:9px; }
+    .action-row { align-items:flex-start; flex-direction:column; }
+    .footer { flex-direction:column; }
+}
+
+@media(max-width:390px) {
+    .detail-grid,
+    .membership-details { grid-template-columns:1fr; }
+    .field-row { flex-direction:column; }
+    .field-control { width:100%; }
+    .account-row .button-secondary { margin-left:0; }
+}
+
+/* Light appearance */
+html[data-theme="light"] {
+    color-scheme:light;
+    --bg:#f4f6f8;
+    --panel:#fff;
+    --panel-light:#edf0f3;
+    --border:rgba(20,28,38,.12);
+    --text:#202630;
+    --muted:#68717d;
+    --gold:#9a6810;
+    --gold-light:#80560c;
+    --green:#187747;
+    --red:#c83e3e;
+    --shadow:0 12px 32px rgba(25,35,45,.09);
+}
+
+html[data-theme="light"] body { background:var(--bg); color:var(--text); }
+html[data-theme="light"] .sidebar { background:#fff; border-right-color:var(--border); }
+html[data-theme="light"] .topbar { background:rgba(255,255,255,.94); border-bottom-color:var(--border); }
+html[data-theme="light"] .sidebar-link { color:#4d5662; }
+html[data-theme="light"] .sidebar-link i,
+html[data-theme="light"] .icon-link { color:#66717d; }
+html[data-theme="light"] .sidebar-link:hover,
+html[data-theme="light"] .icon-link:hover { background:#f1f3f5; color:#202630; }
+html[data-theme="light"] .sidebar-link.active { background:rgba(154,104,16,.10); border-color:rgba(154,104,16,.20); color:#80560c; }
+html[data-theme="light"] .sidebar-link.active i { color:#9a6810; }
+html[data-theme="light"] .brand-name { color:#8b5e0b; }
+html[data-theme="light"] .brand-tagline,
+html[data-theme="light"] .nav-label { color:#78818c; }
+html[data-theme="light"] .icon-link,
+html[data-theme="light"] .menu-button { background:#fff; border-color:#d9dee4; }
+html[data-theme="light"] .settings-nav,
+html[data-theme="light"] .settings-card,
+html[data-theme="light"] .account-chip { background:#fff; color:#202630; border-color:#e0e4e9; }
+html[data-theme="light"] .settings-nav a { color:#59636f; }
+html[data-theme="light"] .settings-nav a.active { background:#fff4dc; color:#80560c; }
+html[data-theme="light"] .field-control select,
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea { background:#fff; color:#202630; border-color:#d9dee4; }
+html[data-theme="light"] .muted-note { background:#f5f7f9; color:#68717d; border-color:#e1e5e9; }
+html[data-theme="light"] .sidebar-user { border-top-color:#e1e5e9; }
+html[data-theme="light"] .sidebar-user-plan,
+html[data-theme="light"] .topbar-profile-caption { color:#68717d; }
+html[data-theme="light"] .detail-box,
+html[data-theme="light"] .membership-detail { background:#f7f8fa; }
+html[data-theme="light"] .payment-item { background:#fafbfc; }
+html[data-theme="light"] .membership-status.free { color:#59636f; }
+</style>
+</head>
+
+<body>
+<div class="ghana-stripe"><span></span><span></span><span></span></div>
+<div class="overlay" id="sidebarOverlay"></div>
+
+<div class="loading-screen" id="loadingScreen">
+    <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <p>Loading your account settings...</p>
+    </div>
+</div>
+
+<aside class="sidebar" id="sidebar">
+    <a href="dashboard.html" class="brand">
+        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo" onerror="this.style.display='none'">
+        <div>
+            <div class="brand-name">GHANA CONNECT</div>
+            <div class="brand-tagline">Connect · Date · Belong</div>
+        </div>
+    </a>
+
+    <div class="nav-label">Your space</div>
+    <nav>
+        <ul class="sidebar-nav">
+            <li><a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
+            <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
+            <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i><span>Create a post</span></a></li>
+            <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i><span>Dating & matches</span></a></li>
+            <li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="nav-label">Explore Ghana</div>
+    <nav>
+        <ul class="sidebar-nav">
+            <li><a class="sidebar-link" href="events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
+            <li><a class="sidebar-link" href="my-tickets.html"><i class="fa-solid fa-ticket"></i><span>My Tickets</span></a></li>
+            <li><a class="sidebar-link" href="communities.html"><i class="fa-solid fa-people-group"></i><span>Communities</span></a></li>
+
+            <li class="live-nav-group">
+                <button class="live-nav-toggle" id="liveNavToggle" type="button" aria-expanded="false" aria-controls="liveNavSubmenu">
+                    <i class="fa-solid fa-tower-broadcast"></i>
+                    <span>Live Rooms</span>
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </button>
+                <ul class="sidebar-nav live-nav-submenu" id="liveNavSubmenu">
+                    <li><a class="sidebar-link" href="live.html"><i class="fa-solid fa-compass"></i><span>Discover rooms</span></a></li>
+                    <li><a class="sidebar-link" href="create-live.html"><i class="fa-solid fa-plus"></i><span>Create a room</span></a></li>
+                    <li><a class="sidebar-link" href="my-live-sessions.html"><i class="fa-solid fa-microphone-lines"></i><span>My sessions</span></a></li>
+                </ul>
+            </li>
+
+            <li><a class="sidebar-link" href="business.html"><i class="fa-solid fa-store"></i><span>Businesses</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="nav-label">Your account</div>
+    <nav>
+        <ul class="sidebar-nav">
+            <li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i><span>My profile</span></a></li>
+            <li><a class="sidebar-link" href="notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
+            <li><a class="sidebar-link" href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI assistant</span></a></li>
+            <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i><span>Premium plans</span></a></li>
+            <li><a class="sidebar-link active" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+            <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i><span>Help & support</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar">G</div>
+        <div>
+            <div class="sidebar-user-name" id="sidebarUserName">Loading account...</div>
+            <div class="sidebar-user-plan" id="sidebarPlan">Checking membership...</div>
+        </div>
+        <button class="logout-button" id="logoutButton" type="button" aria-label="Log out" title="Log out">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+    </div>
+</aside>
+
+<div class="main-area">
+<header class="topbar">
+    <div class="topbar-left">
+        <button class="menu-button" id="menuToggle" type="button" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div>
+            <div class="page-kicker">YOUR ACCOUNT</div>
+            <div class="page-title">Settings</div>
+        </div>
+    </div>
+
+    <div class="topbar-right">
+        <a class="icon-link" href="messages.html" title="Messages"><i class="fa-regular fa-message"></i></a>
+        <a class="icon-link" href="notifications.html" title="Notifications"><i class="fa-regular fa-bell"></i></a>
+        <div class="topbar-profile">
+            <div class="avatar" id="headerAvatar">G</div>
+            <div class="topbar-profile-info">
+                <div class="topbar-profile-name" id="headerUserName">Your account</div>
+                <div class="topbar-profile-caption">GHANA CONNECT</div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="content">
+    <section class="intro">
+        <div>
+            <h1>Account settings</h1>
+            <p>Manage your account details, membership, privacy and sign-in security. Your membership information is retrieved from the GHANA CONNECT subscription service.</p>
+        </div>
+        <div class="account-chip">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="accountStatusText">Account connected</span>
+        </div>
+    </section>
+
+    <div class="settings-layout">
+        <nav class="settings-nav" aria-label="Settings sections">
+            <a class="active" href="#account"><i class="fa-regular fa-user"></i><span>Account</span></a>
+            <a href="#membership"><i class="fa-solid fa-crown"></i><span>Membership</span></a>
+            <a href="#preferences"><i class="fa-solid fa-sliders"></i><span>Preferences</span></a>
+            <a href="#privacy"><i class="fa-solid fa-eye"></i><span>Privacy</span></a>
+            <a href="#security"><i class="fa-solid fa-shield-halved"></i><span>Security</span></a>
+            <a href="#connected"><i class="fa-solid fa-link"></i><span>Connected pages</span></a>
+        </nav>
+
+        <div class="settings-main">
+
+            <!-- ACCOUNT -->
+            <section class="settings-card" id="account">
+                <div class="card-heading">
+                    <div>
+                        <h2>Account information</h2>
+                        <p>Your identity and account status from Supabase.</p>
+                    </div>
+                    <div class="heading-icon"><i class="fa-regular fa-id-card"></i></div>
+                </div>
+
+                <div class="account-row">
+                    <div class="account-avatar" id="largeAvatar">G</div>
+                    <div class="account-info">
+                        <strong id="accountName">Loading...</strong>
+                        <span id="accountEmail">Loading email...</span>
+                    </div>
+                    <a class="button-secondary" href="profile.html">
+                        <i class="fa-solid fa-pen"></i> Edit profile
+                    </a>
+                </div>
+
+                <div class="detail-grid">
+                    <div class="detail-box">
+                        <small>Email verification</small>
+                        <strong id="emailVerification">Checking...</strong>
+                    </div>
+                    <div class="detail-box">
+                        <small>Member since</small>
+                        <strong id="memberSince">Checking...</strong>
+                    </div>
+                    <div class="detail-box">
+                        <small>Account ID</small>
+                        <strong id="accountId">—</strong>
+                    </div>
+                    <div class="detail-box">
+                        <small>Account provider</small>
+                        <strong id="accountProvider">Supabase Auth</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MEMBERSHIP -->
+            <section class="settings-card" id="membership">
+                <div class="card-heading">
+                    <div>
+                        <h2>GHANA CONNECT membership</h2>
+                        <p>Your platform-wide subscription status, billing period and payment records.</p>
+                    </div>
+                    <div class="heading-icon"><i class="fa-solid fa-crown"></i></div>
+                </div>
+
+                <div class="membership-panel">
+                    <div class="membership-top">
+                        <div class="membership-plan">
+                            <div class="membership-crown"><i class="fa-solid fa-crown"></i></div>
+                            <div>
+                                <div class="membership-plan-name" id="membershipPlanName">Checking membership...</div>
+                                <div class="membership-plan-caption" id="membershipPlanCaption">Retrieving your subscription details</div>
+                            </div>
+                        </div>
+                        <span class="membership-status" id="membershipStatus">
+                            <i class="fa-solid fa-circle-notch fa-spin"></i> Loading
+                        </span>
+                    </div>
+
+                    <div class="membership-details">
+                        <div class="membership-detail">
+                            <small>Billing interval</small>
+                            <strong id="membershipInterval">Checking...</strong>
+                        </div>
+                        <div class="membership-detail">
+                            <small>Membership started</small>
+                            <strong id="membershipStart">Checking...</strong>
+                        </div>
+                        <div class="membership-detail">
+                            <small>Current period ends</small>
+                            <strong id="membershipEnd">Checking...</strong>
+                        </div>
+                        <div class="membership-detail">
+                            <small>Renewal arrangement</small>
+                            <strong id="membershipRenewal">Checking...</strong>
+                        </div>
+                    </div>
+
+                    <div class="membership-actions">
+                        <a class="button-primary" href="premium.html">
+                            <i class="fa-solid fa-crown"></i> Manage membership
+                        </a>
+                        <button class="button-secondary" id="refreshMembership" type="button">
+                            <i class="fa-solid fa-rotate"></i> Refresh membership
+                        </button>
+                    </div>
+
+                    <div class="muted-note" id="membershipNotice">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Membership information is retrieved from the subscription service.
+                    </div>
+
+                    <div class="history-heading">
+                        <h3>Payment history</h3>
+                        <span id="paymentHistoryCount">Loading records...</span>
+                    </div>
+
+                    <div class="payment-list" id="paymentHistory">
+                        <div class="empty-history">
+                            Loading your payment records...
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PREFERENCES -->
+            <section class="settings-card" id="preferences">
+                <div class="card-heading">
+                    <div>
+                        <h2>Preferences</h2>
+                        <p>Choose your preferred appearance and time zone.</p>
+                    </div>
+                    <div class="heading-icon"><i class="fa-solid fa-sliders"></i></div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-copy">
+                        <strong>Appearance</strong>
+                        <p>Choose the interface style used across GHANA CONNECT pages that support this preference.</p>
+                    </div>
+                    <div class="field-control">
+                        <select id="themeSelect" aria-label="Choose appearance">
+                            <option value="dark">Dark mode</option>
+                            <option value="light">Light mode</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-copy">
+                        <strong>Time zone</strong>
+                        <p>Saved to your authenticated GHANA CONNECT account metadata.</p>
+                    </div>
+                    <div class="field-control">
+                        <select id="timezoneSelect" aria-label="Choose time zone">
+                            <option value="Africa/Accra">Africa/Accra (Ghana)</option>
+                            <option value="Africa/Lagos">Africa/Lagos</option>
+                            <option value="Africa/Nairobi">Africa/Nairobi</option>
+                            <option value="Europe/London">Europe/London</option>
+                            <option value="Europe/Paris">Europe/Paris</option>
+                            <option value="America/Toronto">America/Toronto</option>
+                            <option value="America/New_York">America/New York</option>
+                            <option value="Australia/Sydney">Australia/Sydney</option>
+                            <option value="UTC">UTC</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="save-row">
+                    <span id="preferenceStatus" style="margin-right:auto;color:var(--muted);font-size:10px" aria-live="polite">
+                        Current preference: account default
+                    </span>
+                    <button class="button-primary" id="savePreferences" type="button">
+                        <i class="fa-solid fa-check"></i> Save preferences
+                    </button>
+                </div>
+
+                <div class="muted-note" style="margin-top:15px">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Your appearance choice is saved to your GHANA CONNECT account. Other pages must support the shared preference to apply it.
+                </div>
+            </section>
+
+            <!-- PRIVACY -->
+            <section class="settings-card" id="privacy">
+                <div class="card-heading">
+                    <div>
+                        <h2>Privacy and discoverability</h2>
+                        <p>Control whether your public profile can be discovered by other members.</p>
+                    </div>
+                    <div class="heading-icon"><i class="fa-solid fa-user-shield"></i></div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-copy">
+                        <strong>Allow people to discover my profile</strong>
+                        <p>When enabled, your public profile's discoverable setting is on. This does not make private profile fields public.</p>
+                        <div style="margin-top:9px">
+                            <span class="privacy-status" id="discoverabilityStatus">
+                                <i class="fa-solid fa-circle-check"></i> Checking status
+                            </span>
+                        </div>
+                    </div>
+                    <button class="toggle" id="discoverabilityToggle" type="button" role="switch" aria-checked="false" aria-label="Allow people to discover my profile" disabled></button>
+                </div>
+
+                <div class="muted-note">
+                    <i class="fa-solid fa-lock"></i>
+                    This control updates the <code>public_profiles.discoverable</code> field for your own user record. If your database policy blocks the update, the page reports the error rather than pretending the change was saved.
+                </div>
+            </section>
+
+            <!-- SECURITY -->
+            <section class="settings-card" id="security">
+                <div class="card-heading">
+                    <div>
+                        <h2>Sign-in and security</h2>
+                        <p>Manage the security actions currently supported by your account.</p>
+                    </div>
+                    <div class="heading-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                </div>
+
+                <div class="action-row">
+                    <div>
+                        <strong>Reset your password</strong>
+                        <p>Send a password reset email to the email address on your account.</p>
+                    </div>
+                    <button class="button-secondary" id="resetPassword" type="button">
+                        <i class="fa-regular fa-envelope"></i> Send reset email
+                    </button>
+                </div>
+
+                <div class="action-row">
+                    <div>
+                        <strong>Email address</strong>
+                        <p id="securityEmail">Your account email will appear here.</p>
+                    </div>
+                    <span class="privacy-status" id="securityEmailStatus">Checking</span>
+                </div>
+
+                <div class="action-row">
+                    <div>
+                        <strong>Sign out of this device</strong>
+                        <p>End the current authenticated session on this browser.</p>
+                    </div>
+                    <button class="button-danger" id="securityLogout" type="button">
+                        <i class="fa-solid fa-right-from-bracket"></i> Log out
+                    </button>
+                </div>
+
+                <div class="muted-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Two-factor authentication, a device/session manager and account deletion are not activated here because a verified backend flow for those actions has not been confirmed.
+                </div>
+            </section>
+
+            <!-- CONNECTED PAGES -->
+            <section class="settings-card" id="connected">
+                <div class="card-heading">
+                    <div>
+                        <h2>Connected parts of GHANA CONNECT</h2>
+                        <p>Quick access to the pages that manage different parts of your account.</p>
+                    </div>
+                    <div class="heading-icon"><i class="fa-solid fa-link"></i></div>
+                </div>
+
+                <div class="action-row">
+                    <div>
+                        <strong>My profile</strong>
+                        <p>Update your name, personal information and profile details.</p>
+                    </div>
+                    <a class="button-secondary" href="profile.html">Open profile <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+
+                <div class="action-row">
+                    <div>
+                        <strong>Notifications</strong>
+                        <p>View notifications generated by the platform.</p>
+                    </div>
+                    <a class="button-secondary" href="notifications.html">Open notifications <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+
+                <div class="action-row">
+                    <div>
+                        <strong>Premium membership</strong>
+                        <p>View the platform-wide GHANA CONNECT membership plans and payment options.</p>
+                    </div>
+                    <a class="button-secondary" href="premium.html">View membership <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+
+                <div class="action-row">
+                    <div>
+                        <strong>Help and support</strong>
+                        <p>Get help with your account or report a problem.</p>
+                    </div>
+                    <a class="button-secondary" href="support.html">Get support <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <span>© <span id="currentYear"></span> GHANA CONNECT. Built for connection.</span>
+        <div class="footer-links">
+            <a href="about.html">About</a>
+            <a href="safety.html">Safety</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="terms.html">Terms</a>
+            <a href="support.html">Support</a>
+        </div>
+    </footer>
+</main>
+</div>
+
+<div class="page-message" id="pageMessage" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="messages-badge.js"></script>
+
+<script>
+"use strict";
+
+/* -------------------------------------------------------
+   SUPABASE CONFIGURATION
+------------------------------------------------------- */
+
+const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+
+window.ghanaConnectSupabase = window.ghanaConnectSupabase ||
+    window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const supabaseClient = window.ghanaConnectSupabase;
+
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let currentProfile = null;
+
+let discoverabilityAvailable = false;
+let discoverable = false;
+
+let currentSubscription = null;
+let subscriptionAvailable = false;
+
+/* -------------------------------------------------------
+   GENERAL HELPERS
+------------------------------------------------------- */
+
+function showMessage(message, isError = false) {
+    const box = $("pageMessage");
+
+    box.textContent = message;
+    box.classList.toggle("error", isError);
+    box.hidden = false;
+
+    clearTimeout(showMessage.timer);
+
+    showMessage.timer = setTimeout(() => {
+        box.hidden = true;
+    }, 5000);
+}
+
+function hideLoading() {
+    $("loadingScreen").style.display = "none";
+}
+
+function initials(name) {
+    if (!name) return "G";
+
+    const parts = String(name).trim().split(/\s+/).filter(Boolean);
+
+    return parts.length > 1
+        ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+        : parts[0][0].toUpperCase();
+}
+
+function setAvatar(id, name, photoUrl) {
+    const element = $(id);
+
+    if (!element) return;
+
+    element.replaceChildren();
+
+    if (photoUrl) {
+        const img = document.createElement("img");
+
+        img.src = photoUrl;
+        img.alt = "Profile photo";
+
+        img.onerror = () => {
+            element.textContent = initials(name);
+        };
+
+        element.appendChild(img);
+    } else {
+        element.textContent = initials(name);
+    }
+}
+
+function safeDate(value) {
+    if (!value) return "Not available";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Not available";
+    }
+
+    return new Intl.DateTimeFormat("en", {
+        dateStyle: "medium"
+    }).format(date);
+}
+
+function safeDateTime(value) {
+    if (!value) return "Not available";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Not available";
+    }
+
+    return new Intl.DateTimeFormat("en", {
+        dateStyle: "medium",
+        timeStyle: "short"
+    }).format(date);
+}
+
+function getDisplayName(user, profile) {
+    return profile?.full_name ||
+        user.user_metadata?.full_name ||
+        user.user_metadata?.name ||
+        user.email?.split("@")[0] ||
+        "GHANA CONNECT member";
+}
+
+function applyAppearance(theme, persistCache = true) {
+    const selected = theme === "light" ? "light" : "dark";
+
+    document.documentElement.dataset.theme = selected;
+
+    if (persistCache) {
+        try {
+            localStorage.setItem("ghana_connect_theme", selected);
+        } catch (error) {}
+    }
+
+    /*
+      Other pages that listen for this event can respond
+      to appearance changes without reloading.
+    */
+    window.dispatchEvent(new CustomEvent("ghana-connect-theme-change", {
+        detail: { theme: selected }
+    }));
+}
+
+/* -------------------------------------------------------
+   ACCOUNT
+------------------------------------------------------- */
+
+async function loadAccount() {
+    const { data: authData, error: authError } =
+        await supabaseClient.auth.getUser();
+
+    if (authError) throw authError;
+
+    currentUser = authData?.user;
+
+    if (!currentUser) {
+        window.location.replace("login.html");
+        return false;
+    }
+
+    const { data: profile, error: profileError } =
+        await supabaseClient
+            .from("profiles")
+            .select("id,full_name,email")
+            .eq("id", currentUser.id)
+            .maybeSingle();
+
+    if (profileError) {
+        console.warn("Profile details could not be loaded:", profileError.message);
+    }
+
+    currentProfile = profile || {};
+
+    const name = getDisplayName(currentUser, currentProfile);
+
+    const photo =
+        currentUser.user_metadata?.avatar_url ||
+        currentUser.user_metadata?.picture ||
+        "";
+
+    $("accountName").textContent = name;
+    $("accountEmail").textContent =
+        currentUser.email || currentProfile.email || "No email available";
+
+    $("headerUserName").textContent = name;
+    $("sidebarUserName").textContent = name;
+    $("securityEmail").textContent =
+        currentUser.email || "No email address is available.";
+
+    $("accountId").textContent = currentUser.id;
+    $("memberSince").textContent = safeDate(currentUser.created_at);
+
+    const verified = Boolean(currentUser.email_confirmed_at);
+
+    $("emailVerification").textContent =
+        verified ? "Verified" : "Not verified";
+
+    $("securityEmailStatus").textContent =
+        verified ? "Verified" : "Not verified";
+
+    $("securityEmailStatus").classList.toggle("off", !verified);
+
+    const provider = currentUser.app_metadata?.provider || "email";
+
+    $("accountProvider").textContent =
+        provider.charAt(0).toUpperCase() + provider.slice(1);
+
+    setAvatar("headerAvatar", name, photo);
+    setAvatar("sidebarAvatar", name, photo);
+    setAvatar("largeAvatar", name, photo);
+
+    const savedPrefs =
+        currentUser.user_metadata?.ghana_connect_preferences || {};
+
+    const savedTheme =
+        savedPrefs.theme === "light" ? "light" : "dark";
+
+    $("themeSelect").value = savedTheme;
+    applyAppearance(savedTheme);
+
+    const validZones = [...$("timezoneSelect").options].map(option => option.value);
+
+    $("timezoneSelect").value =
+        validZones.includes(savedPrefs.timezone)
+            ? savedPrefs.timezone
+            : "Africa/Accra";
+
+    $("preferenceStatus").textContent =
+        savedPrefs.timezone
+            ? "Saved preference: " + savedPrefs.timezone
+            : "No saved preference yet; using Africa/Accra.";
+
+    await Promise.allSettled([
+        loadDiscoverability(),
+        loadSubscriptionData()
+    ]);
+
+    return true;
+}
+
+/* -------------------------------------------------------
+   SUBSCRIPTION API
+   Do not query subscription tables directly here.
+------------------------------------------------------- */
+
+async function callSubscriptionAPI(action) {
+    if (!currentUser) {
+        throw new Error("Your login session is unavailable. Please sign in again.");
+    }
+
+    const { data, error } = await supabaseClient.functions.invoke(
+        "subscription-api",
+        {
+            body: { action }
+        }
+    );
+
+    if (error) {
+        console.error("Subscription API request failed:", error);
+        throw new Error(
+            error.message || "Could not contact the membership service."
+        );
+    }
+
+    if (!data || data.success !== true) {
+        throw new Error(
+            data?.error || "The membership service returned an invalid response."
+        );
+    }
+
+    return data;
+}
+
+function setMembershipStatus(status, label) {
+    const element = $("membershipStatus");
+
+    element.className = "membership-status";
+
+    if (status === "pending") {
+        element.classList.add("pending");
+    } else if (status === "past_due" || status === "unavailable") {
+        element.classList.add(status);
+    } else if (status === "free") {
+        element.classList.add("free");
+    }
+
+    const icons = {
+        active: "fa-circle-check",
+        free: "fa-user",
+        pending: "fa-clock",
+        past_due: "fa-triangle-exclamation",
+        unavailable: "fa-circle-exclamation"
+    };
+
+    const icon = icons[status] || "fa-circle-info";
+
+    element.replaceChildren();
+
+    const iconElement = document.createElement("i");
+    iconElement.className = "fa-solid " + icon;
+
+    const textElement = document.createElement("span");
+    textElement.textContent = label || status.replaceAll("_", " ");
+
+    element.append(iconElement, textElement);
+}
+
+function setMembershipUnavailable(message) {
+    subscriptionAvailable = false;
+    currentSubscription = null;
+
+    $("membershipPlanName").textContent = "Membership unavailable";
+    $("membershipPlanCaption").textContent =
+        "We could not confirm your current membership.";
+
+    $("membershipInterval").textContent = "Not available";
+    $("membershipStart").textContent = "Not available";
+    $("membershipEnd").textContent = "Not available";
+    $("membershipRenewal").textContent = "Not available";
+
+    $("sidebarPlan").textContent = "Membership unavailable";
+
+    setMembershipStatus("unavailable", "Unable to verify");
+
+    $("membershipNotice").innerHTML =
+        '<i class="fa-solid fa-circle-exclamation"></i> ' +
+        "We could not retrieve your membership status. " +
+        "This does not mean your subscription is Free. " +
+        "Please refresh or try again later.";
+
+    if (message) {
+        console.warn("Membership status unavailable:", message);
+    }
+}
+
+function formatBillingInterval(interval) {
+    if (!interval || interval === "free") return "No paid billing interval";
+
+    const labels = {
+        monthly: "Monthly",
+        yearly: "Yearly"
+    };
+
+    return labels[interval] || String(interval);
+}
+
+function renderMembership(subscription) {
+    currentSubscription = subscription;
+    subscriptionAvailable = true;
+
+    const status = String(subscription.status || "unknown").toLowerCase();
+
+    const planName = subscription.plan_name || "Premium";
+
+    $("membershipPlanName").textContent = planName;
+
+    $("membershipPlanCaption").textContent =
+        subscription.plan_code
+            ? "Plan: " + subscription.plan_code
+            : "Your GHANA CONNECT membership";
+
+    $("membershipInterval").textContent =
+        formatBillingInterval(subscription.billing_interval);
+
+    $("membershipStart").textContent =
+        safeDate(subscription.current_period_start || subscription.started_at);
+
+    $("membershipEnd").textContent =
+        safeDate(subscription.current_period_end);
+
+    /*
+      This project uses manual Paystack renewal.
+      Do not describe it as automatic recurring billing.
+    */
+    $("membershipRenewal").textContent =
+        status === "active"
+            ? "Manual renewal — pay again when ready"
+            : status === "free"
+                ? "Not applicable"
+                : status === "pending"
+                    ? "Payment pending"
+                    : status === "past_due"
+                        ? "Payment needs attention"
+                        : "Check membership";
+
+    if (status === "active") {
+        setMembershipStatus("active", "Active");
+        $("sidebarPlan").textContent = "Premium member";
+
+        $("membershipNotice").innerHTML =
+            '<i class="fa-solid fa-circle-check"></i> ' +
+            "Your Premium membership is active. Your current access period is shown above. " +
+            "GHANA CONNECT currently uses manual Paystack renewal; automatic recurring charges are not enabled by this API.";
+
+
+    } else if (status === "past_due") {
+        setMembershipStatus("past_due", "Past due");
+        $("sidebarPlan").textContent = "Payment needs attention";
+
+        $("membershipNotice").innerHTML =
+            '<i class="fa-solid fa-triangle-exclamation"></i> ' +
+            "Your subscription is marked as past due. Visit Premium membership to review the available payment options.";
+
+    } else if (status === "pending") {
+        setMembershipStatus("pending", "Payment pending");
+        $("sidebarPlan").textContent = "Payment pending";
+
+        $("membershipNotice").innerHTML =
+            '<i class="fa-solid fa-clock"></i> ' +
+            "A membership payment is pending. Premium access should not be assumed until the payment has been verified.";
+
+    } else if (status === "free") {
+        $("membershipPlanName").textContent = "Free";
+        $("membershipPlanCaption").textContent =
+            "You are currently using the free GHANA CONNECT membership.";
+
+        $("membershipInterval").textContent = "Free";
+        $("membershipStart").textContent = "Not applicable";
+        $("membershipEnd").textContent = "No paid period";
+        $("membershipRenewal").textContent = "Not applicable";
+
+        setMembershipStatus("free", "Free plan");
+        $("sidebarPlan").textContent = "Free member";
+
+        $("membershipNotice").innerHTML =
+            '<i class="fa-solid fa-circle-info"></i> ' +
+            "You are on the Free plan. You can view available Premium plans and upgrade whenever you choose.";
+
+    } else {
+        setMembershipStatus("unavailable", "Unrecognised status");
+        $("sidebarPlan").textContent = "Membership status unknown";
+
+        $("membershipNotice").innerHTML =
+            '<i class="fa-solid fa-circle-exclamation"></i> ' +
+            "The subscription service returned a status this page does not recognise. Please contact support before making another payment.";
+    }
+}
+
+function formatMoney(amountMinor, currency) {
+    const amount = Number(amountMinor);
+
+    if (!Number.isFinite(amount)) return "Amount unavailable";
+
+    const code = String(currency || "GHS").toUpperCase();
+
+    try {
+        return new Intl.NumberFormat("en", {
+            style: "currency",
+            currency: code
+        }).format(amount / 100);
+    } catch (error) {
+        return (amount / 100).toFixed(2) + " " + code;
+    }
+}
+
+function renderPaymentHistory(payments) {
+    const container = $("paymentHistory");
+
+    container.replaceChildren();
+
+    const list = Array.isArray(payments) ? payments : [];
+
+    $("paymentHistoryCount").textContent =
+        list.length + (list.length === 1 ? " record" : " records");
+
+    if (!list.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-history";
+        empty.textContent =
+            "No subscription payment records were found for this account.";
+        container.appendChild(empty);
+        return;
+    }
+
+    list.forEach(payment => {
+        const item = document.createElement("div");
+        item.className = "payment-item";
+
+        const main = document.createElement("div");
+        main.className = "payment-main";
+
+        const title = document.createElement("strong");
+        title.textContent = payment.plan_name || "GHANA CONNECT subscription";
+
+        const date = document.createElement("small");
+        date.textContent =
+            safeDateTime(payment.paid_at || payment.created_at);
+
+        const reference = document.createElement("small");
+        reference.textContent =
+            payment.provider_reference
+                ? "Reference: " + payment.provider_reference
+                : "Payment reference unavailable";
+
+        main.append(title, date, reference);
+
+        const side = document.createElement("div");
+        side.className = "payment-side";
+
+        const amount = document.createElement("div");
+        amount.className = "payment-amount";
+        amount.textContent =
+            formatMoney(payment.amount_minor, payment.currency);
+
+        const state = document.createElement("span");
+        state.className = "payment-state";
+
+        const paymentStatus = String(payment.status || "unknown").toLowerCase();
+
+        state.textContent = paymentStatus;
+        if (paymentStatus !== "success") {
+            state.classList.add(paymentStatus);
+        }
+
+        side.append(amount, state);
+        item.append(main, side);
+
+        container.appendChild(item);
+    });
+}
+
+async function loadSubscriptionData() {
+    $("membershipPlanName").textContent = "Checking membership...";
+    $("membershipPlanCaption").textContent =
+        "Retrieving your subscription details";
+
+    $("membershipStatus").textContent = "Loading";
+
+    $("membershipInterval").textContent = "Checking...";
+    $("membershipStart").textContent = "Checking...";
+    $("membershipEnd").textContent = "Checking...";
+    $("membershipRenewal").textContent = "Checking...";
+
+    $("paymentHistory").innerHTML =
+        '<div class="empty-history">Loading your payment records...</div>';
+
+    $("paymentHistoryCount").textContent = "Loading records...";
+
+    try {
+        const statusResult = await callSubscriptionAPI("get-status");
+
+        if (!statusResult.subscription) {
+            throw new Error("The subscription service did not return a membership record.");
+        }
+
+        renderMembership(statusResult.subscription);
+
+    } catch (error) {
+        setMembershipUnavailable(error.message);
+        $("paymentHistory").innerHTML =
+            '<div class="empty-history">Payment history is unavailable because the membership service could not be reached.</div>';
+        $("paymentHistoryCount").textContent = "Unavailable";
+        return;
+    }
+
+    try {
+        const historyResult = await callSubscriptionAPI("payment-history");
+
+        renderPaymentHistory(historyResult.payments);
+
+    } catch (error) {
+        console.error("Payment history could not be loaded:", error);
+
+        $("paymentHistory").innerHTML =
+            '<div class="empty-history">Your membership status loaded, but payment history could not be retrieved. Please refresh and try again.</div>';
+
+        $("paymentHistoryCount").textContent = "Unavailable";
+    }
+}
+
+async function refreshMembership() {
+    const button = $("refreshMembership");
+
+    button.disabled = true;
+    button.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Refreshing...';
+
+    try {
+        await loadSubscriptionData();
+
+        if (subscriptionAvailable) {
+            showMessage("Membership information refreshed.");
+        } else {
+            showMessage(
+                "Membership could not be verified. Your status has not been changed.",
+                true
+            );
+        }
+    } finally {
+        button.disabled = false;
+        button.innerHTML =
+            '<i class="fa-solid fa-rotate"></i> Refresh membership';
+    }
+}
+
+/* -------------------------------------------------------
+   PRIVACY / DISCOVERABILITY
+------------------------------------------------------- */
+
+function setDiscoverabilityUI(value) {
+    discoverable = Boolean(value);
+
+    const toggle = $("discoverabilityToggle");
+
+    toggle.setAttribute("aria-checked", String(discoverable));
+    toggle.disabled = !discoverabilityAvailable;
+
+    const status = $("discoverabilityStatus");
+
+    status.classList.toggle("off", !discoverable);
+
+    status.innerHTML = discoverable
+        ? '<i class="fa-solid fa-circle-check"></i> Discoverable'
+        : '<i class="fa-solid fa-eye-slash"></i> Not discoverable';
+}
+
+async function loadDiscoverability() {
+    const toggle = $("discoverabilityToggle");
+
+    toggle.disabled = true;
+
+    const { data, error } = await supabaseClient
+        .from("public_profiles")
+        .select("user_id,discoverable")
+        .eq("user_id", currentUser.id)
+        .maybeSingle();
+
+    if (error) {
+        discoverabilityAvailable = false;
+        setDiscoverabilityUI(false);
+
+        $("discoverabilityStatus").textContent =
+            "Could not load privacy setting";
+
+        console.warn(
+            "Discoverability setting could not be loaded:",
+            error.message
+        );
+
+        return;
+    }
+
+    if (!data) {
+        discoverabilityAvailable = false;
+        setDiscoverabilityUI(false);
+
+        $("discoverabilityStatus").textContent =
+            "Public profile record not found";
+
+        return;
+    }
+
+    discoverabilityAvailable = true;
+    setDiscoverabilityUI(data.discoverable === true);
+}
+
+async function toggleDiscoverability() {
+    if (!discoverabilityAvailable) return;
+
+    const nextValue = !discoverable;
+    const toggle = $("discoverabilityToggle");
+
+    toggle.disabled = true;
+
+    try {
+        const { data, error } = await supabaseClient
+            .from("public_profiles")
+            .update({ discoverable: nextValue })
+            .eq("user_id", currentUser.id)
+            .select("user_id,discoverable")
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (!data) {
+            throw new Error(
+                "No public profile row was updated. Check the public_profiles row and its RLS update policy."
+            );
+        }
+
+        setDiscoverabilityUI(data.discoverable);
+
+        showMessage(
+            data.discoverable
+                ? "Your profile can now be discovered."
+                : "Your profile is no longer marked as discoverable."
+        );
+
+    } catch (error) {
+        console.error("Discoverability update failed:", error);
+
+        showMessage(
+            error.message || "Could not update your privacy setting.",
+            true
+        );
+
+        setDiscoverabilityUI(discoverable);
+
+    } finally {
+        toggle.disabled = !discoverabilityAvailable;
+    }
+}
+
+/* -------------------------------------------------------
+   PREFERENCES
+------------------------------------------------------- */
+
+async function savePreferences() {
+    const button = $("savePreferences");
+
+    const timezone = $("timezoneSelect").value;
+    const theme = $("themeSelect").value === "light" ? "light" : "dark";
+
+    button.disabled = true;
+    button.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+    try {
+        const existing =
+            currentUser.user_metadata?.ghana_connect_preferences || {};
+
+        const { data, error } = await supabaseClient.auth.updateUser({
+            data: {
+                ghana_connect_preferences: {
+                    ...existing,
+                    timezone,
+                    theme
+                }
+            }
+        });
+
+        if (error) throw error;
+
+        currentUser = data.user || currentUser;
+
+        applyAppearance(theme);
+
+        $("preferenceStatus").textContent =
+            "Saved: " +
+            (theme === "light" ? "Light mode" : "Dark mode") +
+            " · " + timezone;
+
+        showMessage(
+            "Appearance and time zone preferences saved to your GHANA CONNECT account."
+        );
+
+    } catch (error) {
+        console.error("Preference save failed:", error);
+
+        showMessage(
+            error.message || "Could not save your preferences.",
+            true
+        );
+
+    } finally {
+        button.disabled = false;
+        button.innerHTML =
+            '<i class="fa-solid fa-check"></i> Save preferences';
+    }
+}
+
+/* -------------------------------------------------------
+   PASSWORD RESET
+------------------------------------------------------- */
+
+async function sendPasswordReset() {
+    const button = $("resetPassword");
+
+    if (!currentUser?.email) {
+        showMessage(
+            "No email address is available for this account.",
+            true
+        );
+        return;
+    }
+
+    button.disabled = true;
+    button.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+
+    try {
+        const { error } =
+            await supabaseClient.auth.resetPasswordForEmail(
+                currentUser.email
+            );
+
+        if (error) throw error;
+
+        showMessage(
+            "Password reset email requested. Check your inbox and spam folder."
+        );
+
+    } catch (error) {
+        console.error("Password reset request failed:", error);
+
+        showMessage(
+            error.message || "Could not send the password reset email.",
+            true
+        );
+
+    } finally {
+        button.disabled = false;
+        button.innerHTML =
+            '<i class="fa-regular fa-envelope"></i> Send reset email';
+    }
+}
+
+/* -------------------------------------------------------
+   LOGOUT
+------------------------------------------------------- */
+
+async function logout() {
+    if (!confirm("Are you sure you want to log out of GHANA CONNECT?")) {
+        return;
+    }
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        showMessage(error.message || "Could not log out.", true);
+        return;
+    }
+
+    window.location.replace("login.html");
+}
+
+/* -------------------------------------------------------
+   NAVIGATION
+------------------------------------------------------- */
+
+function setupNavigation() {
+    const sidebar = $("sidebar");
+    const overlay = $("sidebarOverlay");
+
+    const closeSidebar = () => {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+    };
+
+    $("menuToggle").addEventListener("click", () => {
+        sidebar.classList.toggle("open");
+        overlay.classList.toggle("show");
+    });
+
+    overlay.addEventListener("click", closeSidebar);
+
+    const liveToggle = $("liveNavToggle");
+    const liveSubmenu = $("liveNavSubmenu");
+
+    liveToggle?.addEventListener("click", () => {
+        const expanded =
+            liveToggle.getAttribute("aria-expanded") === "true";
+
+        liveToggle.setAttribute(
+            "aria-expanded",
+            String(!expanded)
+        );
+
+        liveSubmenu.classList.toggle("open", !expanded);
+    });
+
+    document.querySelectorAll(".settings-nav a").forEach(link => {
+        link.addEventListener("click", () => {
+            document.querySelectorAll(".settings-nav a").forEach(item => {
+                item.classList.remove("active");
+            });
+
+            link.classList.add("active");
+        });
+    });
+
+    $("logoutButton").addEventListener("click", logout);
+    $("securityLogout").addEventListener("click", logout);
+}
+
+/* -------------------------------------------------------
+   INITIALIZATION
+------------------------------------------------------- */
+
+async function init() {
+    $("currentYear").textContent = new Date().getFullYear();
+
+    setupNavigation();
+
+    $("savePreferences").addEventListener("click", savePreferences);
+
+    $("themeSelect").addEventListener("change", () => {
+        applyAppearance($("themeSelect").value, false);
+    });
+
+    $("discoverabilityToggle").addEventListener(
+        "click",
+        toggleDiscoverability
+    );
+
+    $("resetPassword").addEventListener(
+        "click",
+        sendPasswordReset
+    );
+
+    $("refreshMembership").addEventListener(
+        "click",
+        refreshMembership
+    );
+
+    try {
+        const loaded = await loadAccount();
+
+        if (loaded) {
+            hideLoading();
+        }
+
+    } catch (error) {
+        console.error("Settings initialization failed:", error);
+
+        hideLoading();
+
+        showMessage(
+            error.message ||
+            "Could not load your account settings. Refresh and try again.",
+            true
+        );
+    }
+}
+
+init();
+</script>
+</body>
+</html>

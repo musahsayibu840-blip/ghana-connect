@@ -1,0 +1,1457 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="assets/js/platform-theme.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="Create a community on GHANA CONNECT.">
+<title>GHANA CONNECT | Create Community</title>
+
+<link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+    --bg:#08090b;
+    --panel:#111419;
+    --panel2:#191d23;
+    --border:rgba(255,255,255,.09);
+    --text:#f5f5f2;
+    --muted:#9a9da5;
+    --gold:#f5c76b;
+    --gold-light:#ffe6a3;
+    --green:#48b879;
+    --red:#e15a5a;
+    --sidebar-width:258px;
+    --radius:17px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"DM Sans",sans-serif;
+}
+button,input,select,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+button:disabled{opacity:.55;cursor:not-allowed}
+.hidden{display:none!important}
+
+.ghana-stripe{
+    position:fixed;z-index:1001;inset:0 0 auto;
+    height:4px;display:grid;grid-template-columns:repeat(3,1fr)
+}
+.ghana-stripe span:nth-child(1){background:#ce3434}
+.ghana-stripe span:nth-child(2){background:#e8b83f}
+.ghana-stripe span:nth-child(3){background:#299b5a}
+
+/* SHARED DASHBOARD SIDEBAR */
+.sidebar{
+    position:fixed;z-index:100;top:4px;bottom:0;left:0;
+    width:var(--sidebar-width);
+    display:flex;flex-direction:column;
+    padding:24px 17px 18px;
+    background:#0b0d10;
+    border-right:1px solid var(--border);
+    overflow-y:auto;
+    transition:transform .25s ease;
+}
+.brand{
+    display:flex;align-items:center;gap:12px;
+    padding:5px 8px 25px;
+    border-bottom:1px solid var(--border);
+}
+.brand-logo{
+    width:45px;height:45px;flex:0 0 45px;
+    object-fit:cover;border-radius:13px;
+}
+.brand-name{
+    color:var(--gold);
+    font-family:"Playfair Display",serif;
+    font-size:18px;font-weight:800;
+}
+.brand-tagline{
+    margin-top:3px;color:var(--muted);
+    font-size:9px;letter-spacing:1px;text-transform:uppercase;
+}
+.nav-label{
+    padding:23px 11px 9px;
+    color:#737782;font-size:10px;font-weight:800;
+    letter-spacing:1.5px;text-transform:uppercase;
+}
+.sidebar-nav{display:grid;gap:5px;list-style:none}
+.sidebar-link{
+    min-height:45px;display:flex;align-items:center;gap:13px;
+    padding:0 12px;border:1px solid transparent;
+    border-radius:11px;color:#b8bbc2;
+    font-size:13px;font-weight:600;transition:.2s;
+}
+.sidebar-link i{width:19px;color:#9296a0;text-align:center}
+.sidebar-link:hover{background:var(--panel2);color:var(--text)}
+.sidebar-link.active{
+    background:rgba(245,199,107,.10);
+    border-color:rgba(245,199,107,.17);
+    color:var(--gold-light);
+}
+.sidebar-link.active i{color:var(--gold)}
+.sidebar-spacer{flex:1;min-height:25px}
+.sidebar-user{
+    display:flex;align-items:center;gap:10px;
+    margin-top:20px;padding:13px 8px 2px;
+    border-top:1px solid var(--border);
+}
+.avatar{
+    width:40px;height:40px;flex:0 0 40px;
+    display:grid;place-items:center;overflow:hidden;
+    border-radius:50%;
+    background:linear-gradient(135deg,#5b4520,#c59a48);
+    color:#17120a;font-size:13px;font-weight:800;
+}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.sidebar-user-name{
+    max-width:140px;overflow:hidden;
+    color:#eee;font-size:12px;font-weight:700;
+    text-overflow:ellipsis;white-space:nowrap;
+}
+.sidebar-user-plan{margin-top:3px;color:var(--muted);font-size:10px}
+.logout-button{
+    width:34px;height:34px;margin-left:auto;
+    border:0;border-radius:9px;background:transparent;color:#999da6;
+}
+.logout-button:hover{background:rgba(217,75,75,.12);color:#ff7777}
+
+/* SHARED DASHBOARD TOPBAR */
+.main-area{min-height:100vh;margin-left:var(--sidebar-width)}
+.topbar{
+    position:sticky;z-index:80;top:4px;
+    min-height:76px;display:flex;align-items:center;
+    justify-content:space-between;gap:20px;padding:12px 30px;
+    background:rgba(8,9,11,.94);
+    border-bottom:1px solid var(--border);
+    backdrop-filter:blur(18px);
+}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.menu-button{
+    width:39px;height:39px;display:none;place-items:center;
+    border:1px solid var(--border);border-radius:10px;
+    background:var(--panel);
+}
+.page-kicker{
+    color:var(--gold);font-size:9px;
+    font-weight:800;letter-spacing:1.7px;
+}
+.page-title{
+    margin-top:3px;
+    font-family:"Playfair Display",serif;font-size:22px;
+}
+.topbar-right{display:flex;align-items:center;gap:9px}
+.icon-link{
+    position:relative;width:39px;height:39px;
+    display:grid;place-items:center;
+    border:1px solid var(--border);border-radius:11px;
+    background:var(--panel);color:#c7c9ce;
+}
+.icon-link:hover{border-color:rgba(245,199,107,.35);color:var(--gold)}
+.topbar-profile{display:flex;align-items:center;gap:9px;margin-left:5px}
+.topbar-profile .avatar{width:36px;height:36px;flex-basis:36px}
+.topbar-profile-name{
+    max-width:120px;overflow:hidden;
+    font-size:11px;font-weight:700;
+    text-overflow:ellipsis;white-space:nowrap;
+}
+.topbar-profile-caption{margin-top:2px;color:var(--muted);font-size:10px}
+
+/* PAGE */
+.content{
+    width:min(1250px,100%);
+    margin:auto;padding:30px 32px 50px;
+}
+.back-link{
+    display:inline-flex;align-items:center;gap:8px;
+    margin-bottom:23px;color:var(--muted);font-size:11px;
+}
+.back-link:hover{color:var(--gold)}
+.intro{margin-bottom:24px}
+.intro-label{
+    color:var(--gold);font-size:10px;font-weight:800;
+    letter-spacing:2px;text-transform:uppercase;
+}
+.intro h2{
+    margin-top:9px;font-family:"Playfair Display",serif;
+    font-size:clamp(26px,4vw,36px);
+}
+.intro p{
+    max-width:720px;margin-top:9px;color:var(--muted);
+    font-size:12px;line-height:1.8;
+}
+.main-layout{
+    display:grid;grid-template-columns:minmax(0,1fr) 285px;
+    align-items:start;gap:20px;
+}
+.form-card,.side-card{
+    border:1px solid var(--border);
+    border-radius:17px;background:var(--panel);
+}
+.form-card{padding:23px}
+.side-stack{display:grid;gap:15px}
+.side-card{padding:19px}
+.side-card h3{
+    font-family:"Playfair Display",serif;font-size:16px;
+}
+.side-card>p{
+    margin-top:8px;color:var(--muted);
+    font-size:10px;line-height:1.8;
+}
+.section{
+    padding-bottom:24px;margin-bottom:24px;
+    border-bottom:1px solid var(--border);
+}
+.section:last-of-type{border-bottom:0;margin-bottom:0}
+.section-heading{
+    display:flex;align-items:flex-start;gap:12px;margin-bottom:20px;
+}
+.section-number{
+    width:32px;height:32px;flex:0 0 32px;
+    display:grid;place-items:center;
+    border-radius:10px;background:rgba(245,199,107,.10);
+    color:var(--gold);font-size:11px;font-weight:800;
+}
+.section-heading h3{font-size:14px;font-weight:800}
+.section-heading p{
+    margin-top:5px;color:var(--muted);
+    font-size:10px;line-height:1.65;
+}
+.field{margin-bottom:17px}
+.field:last-child{margin-bottom:0}
+.field label,.field-label{
+    display:block;margin-bottom:8px;
+    color:#e7e7e7;font-size:11px;font-weight:700;
+}
+.optional{margin-left:5px;color:#777;font-size:9px;font-weight:500}
+.input,.textarea,.select{
+    width:100%;border:1px solid var(--border);
+    border-radius:10px;outline:none;
+    background:#0b0d10;color:var(--text);
+    font-size:12px;transition:.2s;
+}
+.input,.select{min-height:44px;padding:0 13px}
+.textarea{min-height:112px;padding:12px 13px;resize:vertical;line-height:1.7}
+.input::placeholder,.textarea::placeholder{color:#686d76}
+.input:focus,.textarea:focus,.select:focus{
+    border-color:rgba(245,199,107,.6);
+    box-shadow:0 0 0 3px rgba(245,199,107,.06);
+}
+.field-hint{margin-top:7px;color:#858994;font-size:10px;line-height:1.6}
+.field-error{display:none;margin-top:6px;color:#ff8585;font-size:10px}
+.char-count{text-align:right;margin-top:6px;color:#858994;font-size:10px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.slug-wrap{
+    display:flex;align-items:center;overflow:hidden;
+    border:1px solid var(--border);border-radius:10px;background:#0b0d10;
+}
+.slug-prefix{
+    padding-left:12px;color:#858994;font-size:10px;white-space:nowrap;
+}
+.slug-wrap input{border:0;background:transparent;box-shadow:none!important;min-width:0}
+
+/* IMAGE UPLOAD */
+.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.upload-box{
+    position:relative;min-height:155px;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    padding:14px;text-align:center;
+    border:1px dashed rgba(255,255,255,.2);
+    border-radius:13px;background:#0b0d10;transition:.2s;
+}
+.upload-box:hover{border-color:rgba(245,199,107,.6)}
+.upload-box input{
+    position:absolute;inset:0;z-index:3;
+    width:100%;height:100%;opacity:0;cursor:pointer;
+}
+.upload-placeholder{pointer-events:none}
+.upload-icon{margin-bottom:9px;color:var(--gold);font-size:24px}
+.upload-title{font-size:11px;font-weight:800}
+.upload-sub{margin-top:5px;color:var(--muted);font-size:9px;line-height:1.5}
+.upload-preview{
+    position:absolute;inset:0;width:100%;height:100%;
+    display:none;object-fit:cover;
+}
+.upload-box.has-image .upload-preview{display:block}
+.upload-box.has-image .upload-placeholder{display:none}
+.upload-overlay{
+    display:none;position:absolute;z-index:4;right:9px;bottom:9px;
+    padding:6px 9px;border-radius:7px;
+    background:rgba(0,0,0,.75);font-size:9px;
+}
+.upload-box.has-image .upload-overlay{display:block}
+.remove-image{
+    display:none;position:absolute;z-index:5;top:8px;right:8px;
+    width:25px;height:25px;border:0;border-radius:50%;
+    background:rgba(0,0,0,.8);color:white;
+}
+.upload-box.has-image .remove-image{display:grid;place-items:center}
+
+/* JOIN OPTIONS */
+.choice-list{display:grid;gap:10px}
+.choice{
+    display:flex;align-items:flex-start;gap:11px;
+    padding:14px;border:1px solid var(--border);
+    border-radius:12px;background:#0b0d10;cursor:pointer;
+}
+.choice.selected{
+    border-color:rgba(245,199,107,.5);
+    background:rgba(245,199,107,.055);
+}
+.choice input{margin-top:3px;accent-color:var(--gold)}
+.choice-content{flex:1}
+.choice-title{font-size:11px;font-weight:800}
+.choice-description{
+    margin-top:5px;color:var(--muted);
+    font-size:10px;line-height:1.65;
+}
+.choice-tag{
+    padding:5px 8px;border-radius:20px;
+    background:rgba(245,199,107,.1);
+    color:var(--gold);font-size:9px;white-space:nowrap;
+}
+
+/* GUIDANCE */
+.tip-list{display:grid;gap:14px;margin-top:16px}
+.tip{display:flex;gap:10px;align-items:flex-start}
+.tip-icon{
+    width:29px;height:29px;flex:0 0 29px;
+    display:grid;place-items:center;border-radius:9px;
+    background:rgba(245,199,107,.09);color:var(--gold);
+}
+.tip strong{display:block;font-size:10px}
+.tip span{
+    display:block;margin-top:4px;color:var(--muted);
+    font-size:9px;line-height:1.6;
+}
+.notice{
+    margin-top:14px;padding:12px;
+    border:1px solid rgba(72,184,121,.2);
+    border-radius:10px;background:rgba(72,184,121,.06);
+    color:#a4dbba;font-size:10px;line-height:1.7;
+}
+.notice strong{color:#d0f1dc}
+.form-actions{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:10px;margin-top:22px;padding-top:20px;
+    border-top:1px solid var(--border);
+}
+.button{
+    min-height:42px;display:inline-flex;align-items:center;
+    justify-content:center;gap:9px;padding:0 16px;
+    border:1px solid var(--border);border-radius:10px;
+    background:var(--panel2);color:var(--text);
+    font-size:11px;font-weight:800;transition:.2s;
+}
+.button:hover{border-color:rgba(245,199,107,.4)}
+.button.primary{
+    border-color:var(--gold);background:var(--gold);color:#19130a;
+}
+.button.primary:hover{background:var(--gold-light)}
+.button:disabled{opacity:.55;cursor:not-allowed}
+.error-banner,.success-banner{
+    display:none;margin-bottom:17px;padding:13px 14px;
+    border-radius:10px;font-size:11px;line-height:1.7;
+}
+.error-banner{
+    border:1px solid rgba(225,90,90,.3);
+    background:rgba(225,90,90,.08);color:#ffaaaa;
+}
+.success-banner{
+    border:1px solid rgba(72,184,121,.25);
+    background:rgba(72,184,121,.08);color:#a4dbba;
+}
+
+/* STATUS / LOADING */
+.loading-screen{
+    position:fixed;z-index:3000;inset:4px 0 0;
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:13px;background:#08090b;
+    color:var(--muted);font-size:11px;
+}
+.spinner{
+    width:31px;height:31px;border:2px solid #343840;
+    border-top-color:var(--gold);border-radius:50%;
+    animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.message{
+    position:fixed;z-index:500;right:22px;bottom:22px;
+    max-width:min(420px,calc(100vw - 40px));
+    padding:14px 17px;border:1px solid var(--border);
+    border-radius:12px;background:#20242a;
+    box-shadow:0 12px 35px rgba(0,0,0,.4);
+    color:white;font-size:11px;line-height:1.6;
+}
+.message.error{border-color:rgba(225,90,90,.5);color:#ffaaaa}
+.message[hidden]{display:none!important}
+.footer{
+    padding-top:25px;text-align:center;
+    color:#626670;font-size:9px;
+}
+.overlay{
+    display:none;position:fixed;z-index:90;inset:4px 0 0;
+    background:rgba(0,0,0,.65);
+}
+.overlay.show{display:block}
+
+@media(max-width:1050px){
+    .main-layout{grid-template-columns:minmax(0,1fr) 250px}
+    .content{padding:25px 22px 45px}
+}
+@media(max-width:850px){
+    .sidebar{transform:translateX(-105%)}
+    .sidebar.open{transform:translateX(0)}
+    .main-area{margin-left:0}
+    .menu-button{display:grid}
+    .topbar{padding:12px 19px}
+    .main-layout{grid-template-columns:1fr}
+    .side-stack{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+    .topbar{min-height:66px;padding:10px 14px}
+    .topbar-profile-info{display:none}
+    .content{padding:20px 14px 35px}
+    .page-title{font-size:19px}
+    .form-card{padding:16px}
+    .side-stack{grid-template-columns:1fr}
+    .two-col,.upload-grid{grid-template-columns:1fr}
+    .slug-prefix{font-size:8px}
+    .form-actions{flex-direction:column-reverse;align-items:stretch}
+    .form-actions .button{width:100%}
+    .choice{padding:12px}
+}
+</style>
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+</head>
+
+<body>
+
+<div class="ghana-stripe"><span></span><span></span><span></span></div>
+
+<div class="loading-screen" id="loadingScreen">
+    <div class="spinner"></div>
+    <span>Preparing your community creator...</span>
+</div>
+
+<div class="overlay" id="sidebarOverlay"></div>
+
+<!-- SAME GHANA CONNECT DASHBOARD SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <a href="dashboard.html" class="brand">
+        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo">
+        <div>
+            <div class="brand-name">GHANA CONNECT</div>
+            <div class="brand-tagline">Connect · Date · Belong</div>
+        </div>
+    </a>
+
+    <div class="nav-label">Your space</div>
+    <nav>
+        <ul class="sidebar-nav">
+            <li><a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
+            <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
+            <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i><span>Create a post</span></a></li>
+            <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i><span>Dating & matches</span></a></li>
+            <li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="nav-label">Explore Ghana</div>
+    <nav>
+        <ul class="sidebar-nav">
+            <li><a class="sidebar-link" href="events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
+            <li><a class="sidebar-link active" href="communities.html"><i class="fa-solid fa-people-group"></i><span>Communities</span></a></li>
+            <li><a class="sidebar-link" href="live.html"><i class="fa-solid fa-tower-broadcast"></i><span>Live rooms</span></a></li>
+            <li><a class="sidebar-link" href="business.html"><i class="fa-solid fa-store"></i><span>Businesses</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="nav-label">Your account</div>
+    <nav>
+        <ul class="sidebar-nav">
+            <li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i><span>My profile</span></a></li>
+            <li><a class="sidebar-link" href="notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
+            <li><a class="sidebar-link" href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI assistant</span></a></li>
+            <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i><span>Premium plans</span></a></li>
+            <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+            <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i><span>Help & support</span></a></li>
+        </ul>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar">G</div>
+        <div>
+            <div class="sidebar-user-name" id="sidebarUserName">Loading account...</div>
+            <div class="sidebar-user-plan" id="sidebarPlan">Member</div>
+        </div>
+        <button class="logout-button" id="logoutButton" type="button" aria-label="Log out">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+    </div>
+</aside>
+
+<div class="main-area">
+
+<header class="topbar">
+    <div class="topbar-left">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div>
+            <div class="page-kicker">GHANA CONNECT</div>
+            <h1 class="page-title">Create community</h1>
+        </div>
+    </div>
+
+    <div class="topbar-right">
+        <a class="icon-link" href="notifications.html" title="Notifications">
+            <i class="fa-regular fa-bell"></i>
+        </a>
+        <a class="icon-link" href="messages.html" title="Messages">
+            <i class="fa-regular fa-comment-dots"></i>
+        </a>
+        <a class="topbar-profile" href="profile.html">
+            <div class="avatar" id="headerAvatar">G</div>
+            <div class="topbar-profile-info">
+                <div class="topbar-profile-name" id="headerUserName">Member</div>
+                <div class="topbar-profile-caption">My account</div>
+            </div>
+        </a>
+    </div>
+</header>
+
+<main class="content">
+
+    <a href="communities.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> Back to communities
+    </a>
+
+    <section class="intro">
+        <div class="intro-label">Build your community</div>
+        <h2>Create a place to belong.</h2>
+        <p>
+            Bring people together around an interest, passion, profession
+            or shared goal. Give your community an identity and decide
+            how people can join.
+        </p>
+    </section>
+
+    <div class="main-layout">
+
+        <section class="form-card">
+
+            <div class="error-banner" id="errorBanner" role="alert"></div>
+            <div class="success-banner" id="successBanner" role="status"></div>
+
+            <form id="communityForm" novalidate>
+
+                <!-- IDENTITY -->
+                <section class="section">
+                    <div class="section-heading">
+                        <div class="section-number">01</div>
+                        <div>
+                            <h3>Community identity</h3>
+                            <p>Tell people what your community is about.</p>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="communityName">Community name *</label>
+                        <input class="input" id="communityName" maxlength="80"
+                               placeholder="e.g. Ghana Tech Innovators" required>
+                        <div class="field-hint">Use a clear name that members can easily recognise.</div>
+                    </div>
+
+                    <div class="field">
+                        <label for="communitySlug">Community link *</label>
+                        <div class="slug-wrap">
+                            <span class="slug-prefix">ghana-connect/community/</span>
+                            <input class="input" id="communitySlug" maxlength="90"
+                                   placeholder="ghana-tech-innovators" required>
+                        </div>
+                        <div class="field-hint">Your unique community address. You can edit it before creating.</div>
+                    </div>
+
+                    <div class="field">
+                        <label for="communityDescription">Description *</label>
+                        <textarea class="textarea" id="communityDescription"
+                                  maxlength="2000" required
+                                  placeholder="Explain what this community is about, who it is for and what members can expect..."></textarea>
+                        <div class="char-count"><span id="descriptionCount">0</span>/2,000</div>
+                    </div>
+
+                    <div class="two-col">
+                        <div class="field">
+                            <label for="communityCategory">Category *</label>
+                            <select class="select" id="communityCategory" required>
+                                <option value="">Loading categories...</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="communityLanguage">Main language</label>
+                            <select class="select" id="communityLanguage">
+                                <option value="en">English</option>
+                                <option value="tw">Twi</option>
+                                <option value="ee">Ewe</option>
+                                <option value="dag">Dagbani</option>
+                                <option value="ha">Hausa</option>
+                                <option value="fr">French</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- APPEARANCE -->
+                <section class="section">
+                    <div class="section-heading">
+                        <div class="section-number">02</div>
+                        <div>
+                            <h3>Community appearance</h3>
+                            <p>Images are optional. You can add them now or later.</p>
+                        </div>
+                    </div>
+
+                    <div class="upload-grid">
+                        <div class="field">
+                            <div class="field-label">Profile picture <span class="optional">Optional</span></div>
+                            <div class="upload-box" id="avatarBox">
+                                <input type="file" id="avatarFile"
+                                       accept="image/jpeg,image/png,image/webp,image/gif"
+                                       aria-label="Choose community profile picture">
+                                <div class="upload-placeholder">
+                                    <div class="upload-icon"><i class="fa-regular fa-image"></i></div>
+                                    <div class="upload-title">Add profile picture</div>
+                                    <div class="upload-sub">JPG, PNG, WebP or GIF<br>Maximum 10 MB</div>
+                                </div>
+                                <img class="upload-preview" id="avatarPreview" alt="Profile preview">
+                                <span class="upload-overlay">Change image</span>
+                                <button class="remove-image" id="removeAvatar" type="button" aria-label="Remove profile picture">×</button>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <div class="field-label">Cover image <span class="optional">Optional</span></div>
+                            <div class="upload-box" id="coverBox">
+                                <input type="file" id="coverFile"
+                                       accept="image/jpeg,image/png,image/webp,image/gif"
+                                       aria-label="Choose community cover image">
+                                <div class="upload-placeholder">
+                                    <div class="upload-icon"><i class="fa-regular fa-images"></i></div>
+                                    <div class="upload-title">Add cover image</div>
+                                    <div class="upload-sub">JPG, PNG, WebP or GIF<br>Maximum 10 MB</div>
+                                </div>
+                                <img class="upload-preview" id="coverPreview" alt="Cover preview">
+                                <span class="upload-overlay">Change image</span>
+                                <button class="remove-image" id="removeCover" type="button" aria-label="Remove cover image">×</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-hint">
+                        Images are stored in the private community-media bucket.
+                        Storage access rules must allow the upload path.
+                    </div>
+                </section>
+
+                <!-- PRIVACY -->
+                <section class="section">
+                    <div class="section-heading">
+                        <div class="section-number">03</div>
+                        <div>
+                            <h3>Privacy and joining</h3>
+                            <p>Choose how people can discover and join your community.</p>
+                        </div>
+                    </div>
+
+                    <div class="choice-list">
+                        <label class="choice selected">
+                            <input type="radio" name="joinMode" value="public" checked>
+                            <div class="choice-content">
+                                <div class="choice-title">Public community</div>
+                                <div class="choice-description">
+                                    Anyone can discover the community and join directly.
+                                </div>
+                            </div>
+                            <span class="choice-tag">Recommended</span>
+                        </label>
+
+                        <label class="choice">
+                            <input type="radio" name="joinMode" value="private">
+                            <div class="choice-content">
+                                <div class="choice-title">Private community</div>
+                                <div class="choice-description">
+                                    People can discover the community, but they must request access.
+                                    An authorised manager reviews requests.
+                                </div>
+                            </div>
+                        </label>
+
+                        <label class="choice">
+                            <input type="radio" name="joinMode" value="invite">
+                            <div class="choice-content">
+                                <div class="choice-title">Invite-only community</div>
+                                <div class="choice-description">
+                                    People need an invitation before they can join.
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- LOCATION -->
+                <section class="section">
+                    <div class="section-heading">
+                        <div class="section-number">04</div>
+                        <div>
+                            <h3>Location</h3>
+                            <p>Where is your community mainly based? This is optional.</p>
+                        </div>
+                    </div>
+
+                    <div class="two-col">
+                        <div class="field">
+                            <label for="communityCountry">Country</label>
+                            <select class="select" id="communityCountry">
+                                <option value="GH" selected>Ghana</option>
+                                <option value="NG">Nigeria</option>
+                                <option value="TG">Togo</option>
+                                <option value="BF">Burkina Faso</option>
+                                <option value="CI">Côte d'Ivoire</option>
+                                <option value="KE">Kenya</option>
+                                <option value="ZA">South Africa</option>
+                                <option value="GB">United Kingdom</option>
+                                <option value="US">United States</option>
+                                <option value="CA">Canada</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="communityLocation">City or area <span class="optional">Optional</span></label>
+                            <input class="input" id="communityLocation"
+                                   maxlength="120" placeholder="e.g. Tamale">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RULES NOTICE -->
+                <section class="section">
+                    <div class="section-heading">
+                        <div class="section-number">05</div>
+                        <div>
+                            <h3>Community rules</h3>
+                            <p>Rules are optional. You can add them after creating your community.</p>
+                        </div>
+                    </div>
+                    <div class="notice">
+                        You do not need to add rules to create your community.
+                        We will connect the rule editor after confirming the exact
+                        columns in your existing <strong>community_rules</strong> table.
+                    </div>
+                </section>
+
+                <div class="form-actions">
+                    <a class="button" href="communities.html">
+                        <i class="fa-solid fa-arrow-left"></i> Cancel
+                    </a>
+                    <button class="button primary" id="createButton" type="submit">
+                        <span id="createButtonText">Create community</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- RIGHT SIDE GUIDANCE -->
+        <aside class="side-stack">
+
+            <div class="side-card">
+                <h3>Build a great community</h3>
+                <div class="tip-list">
+                    <div class="tip">
+                        <div class="tip-icon"><i class="fa-solid fa-heading"></i></div>
+                        <div>
+                            <strong>Choose a clear name</strong>
+                            <span>Make it easy for people to understand your community.</span>
+                        </div>
+                    </div>
+                    <div class="tip">
+                        <div class="tip-icon"><i class="fa-solid fa-align-left"></i></div>
+                        <div>
+                            <strong>Write a useful description</strong>
+                            <span>Explain who should join and what members can do.</span>
+                        </div>
+                    </div>
+                    <div class="tip">
+                        <div class="tip-icon"><i class="fa-solid fa-image"></i></div>
+                        <div>
+                            <strong>Add good images</strong>
+                            <span>Use images that represent your community clearly.</span>
+                        </div>
+                    </div>
+                    <div class="tip">
+                        <div class="tip-icon"><i class="fa-solid fa-handshake"></i></div>
+                        <div>
+                            <strong>Welcome members</strong>
+                            <span>Build a respectful and helpful environment.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="side-card">
+                <h3>Community access</h3>
+                <p>
+                    Public, private and invite-only communities follow their own
+                    joining rules. Community creation and normal participation
+                    are not charged separately.
+                </p>
+                <div class="notice">
+                    <strong>No community membership fees.</strong><br>
+                    GHANA CONNECT has one platform-wide Premium subscription.
+                    It does not make ordinary community joining or discussions
+                    pay-to-use.
+                </div>
+            </div>
+
+            <div class="side-card">
+                <h3>What happens next?</h3>
+                <p>
+                    Your account becomes the community owner. After creation,
+                    you will be redirected to the community details page to
+                    review the community and begin managing it.
+                </p>
+            </div>
+
+        </aside>
+    </div>
+
+    <div class="footer">
+        © <span id="year"></span> GHANA CONNECT · Connect · Date · Belong
+    </div>
+
+</main>
+</div>
+
+<div class="message" id="pageMessage" role="status" hidden></div>
+
+<!-- SHARED SUPABASE CLIENT -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+window.ghanaConnectSupabase = window.ghanaConnectSupabase ||
+    window.supabase.createClient(
+        "https://icmoskjyhldsqcyxhxui.supabase.co",
+        "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO"
+    );
+</script>
+
+<!-- SHARED MESSAGE BADGE -->
+<script src="messages-badge.js"></script>
+
+<script>
+"use strict";
+
+const supabaseClient = window.ghanaConnectSupabase;
+const MEDIA_BUCKET = "community-media";
+const MAX_IMAGE_SIZE = 10 * 1024 * 1024;
+
+let currentUser = null;
+let currentProfile = null;
+let categories = [];
+let avatarFile = null;
+let coverFile = null;
+let avatarObjectUrl = null;
+let coverObjectUrl = null;
+let slugManuallyEdited = false;
+let submitting = false;
+
+async function loadSidebarSubscription() {
+    const label = document.getElementById("sidebarPlan");
+    if (!label || !supabaseClient || !currentUser) return;
+
+    label.textContent = "Checking membership...";
+    label.removeAttribute("title");
+
+    try {
+        const { data, error } = await supabaseClient.functions.invoke(
+            "subscription-api",
+            { body: { action: "get-status" } }
+        );
+
+        if (error) throw error;
+
+        const subscription = data?.subscription || null;
+        const status = String(subscription?.status || "").toLowerCase();
+        const periodEnd = subscription?.current_period_end
+            ? new Date(subscription.current_period_end).getTime()
+            : NaN;
+
+        const isPremium =
+            status === "active" &&
+            Number.isFinite(periodEnd) &&
+            periodEnd > Date.now();
+
+        if (isPremium) {
+            label.textContent = "Premium member";
+            label.title = "Your GHANA CONNECT Premium subscription is active until " +
+                new Date(periodEnd).toLocaleDateString();
+        } else {
+            label.textContent = "Free member";
+            label.title = "No active, unexpired Premium subscription was found.";
+        }
+    } catch (error) {
+        console.error("Subscription status lookup:", error);
+        label.textContent = "Membership unavailable";
+        label.title = "Could not verify your subscription. Please refresh or try again.";
+    }
+}
+
+const $ = id => document.getElementById(id);
+
+function showMessage(message, isError = false) {
+    const box = $("pageMessage");
+    box.textContent = message;
+    box.classList.toggle("error", isError);
+    box.hidden = false;
+
+    clearTimeout(showMessage.timer);
+    showMessage.timer = setTimeout(() => {
+        box.hidden = true;
+    }, 6000);
+}
+
+function hideLoading() {
+    $("loadingScreen").style.display = "none";
+}
+
+function initials(name) {
+    const words = (name || "Member").trim().split(/\s+/).filter(Boolean);
+    return words.length > 1
+        ? (words[0][0] + words[words.length - 1][0]).toUpperCase()
+        : (words[0]?.[0] || "G").toUpperCase();
+}
+
+function setAvatar(id, name, photoUrl) {
+    const target = $(id);
+    if (!target) return;
+
+    target.replaceChildren();
+
+    if (photoUrl) {
+        const img = document.createElement("img");
+        img.src = photoUrl;
+        img.alt = "Profile photo";
+        img.onerror = () => {
+            target.textContent = initials(name);
+        };
+        target.appendChild(img);
+    } else {
+        target.textContent = initials(name);
+    }
+}
+
+function slugify(value) {
+    return value.toLowerCase().trim()
+        .normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 90);
+}
+
+function showFormError(message) {
+    const box = $("errorBanner");
+    box.textContent = message;
+    box.style.display = "block";
+    $("successBanner").style.display = "none";
+    box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function clearFormMessages() {
+    $("errorBanner").style.display = "none";
+    $("successBanner").style.display = "none";
+}
+
+async function loadAccount() {
+    const {data,error} = await supabaseClient.auth.getUser();
+
+    if (error) throw error;
+
+    currentUser = data?.user;
+
+    if (!currentUser) {
+        window.location.replace("login.html");
+        return false;
+    }
+
+    const {data:profile,error:profileError} = await supabaseClient
+        .from("profiles")
+        .select("id,full_name,profile_completed")
+        .eq("id",currentUser.id)
+        .maybeSingle();
+
+    if (profileError) throw profileError;
+
+    currentProfile = profile || {};
+
+    const name =
+        currentProfile.full_name ||
+        currentUser.user_metadata?.full_name ||
+        currentUser.user_metadata?.name ||
+        currentUser.email?.split("@")[0] ||
+        "Member";
+
+    const photo =
+        currentUser.user_metadata?.avatar_url ||
+        currentUser.user_metadata?.picture ||
+        "";
+
+    $("sidebarUserName").textContent = name;
+    $("headerUserName").textContent = name;
+
+    setAvatar("sidebarAvatar",name,photo);
+    setAvatar("headerAvatar",name,photo);
+
+    await loadSidebarSubscription();
+
+    if (currentProfile.profile_completed === false) {
+        showMessage("Please complete your profile first.");
+        setTimeout(() => {
+            window.location.href = "profile-setup.html";
+        },1500);
+        return false;
+    }
+
+    return true;
+}
+
+async function loadCategories() {
+    const select = $("communityCategory");
+
+    const {data,error} = await supabaseClient
+        .from("community_categories")
+        .select("id,name,slug,description,sort_order,is_active")
+        .eq("is_active",true)
+        .order("sort_order",{ascending:true})
+        .order("name",{ascending:true});
+
+    if (error) {
+        console.error("Category loading:",error);
+        throw new Error("Community categories could not be loaded. Please check the community_categories table.");
+    }
+
+    categories = data || [];
+
+    if (!categories.length) {
+        select.innerHTML = '<option value="">No active categories available</option>';
+        return;
+    }
+
+    select.innerHTML = '<option value="">Choose a category</option>';
+
+    categories.forEach(category => {
+        const option = document.createElement("option");
+        option.value = category.id;
+        option.textContent = category.name;
+        select.appendChild(option);
+    });
+}
+
+function setupMobileSidebar() {
+    const sidebar = $("sidebar");
+    const overlay = $("sidebarOverlay");
+
+    $("menuButton").addEventListener("click",() => {
+        sidebar.classList.add("open");
+        overlay.classList.add("show");
+    });
+
+    overlay.addEventListener("click",() => {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+    });
+}
+
+function setImage(type,file) {
+    const isAvatar = type === "avatar";
+    const box = $(isAvatar ? "avatarBox" : "coverBox");
+    const preview = $(isAvatar ? "avatarPreview" : "coverPreview");
+
+    if (!file) {
+        if (isAvatar) {
+            avatarFile = null;
+            if (avatarObjectUrl) URL.revokeObjectURL(avatarObjectUrl);
+            avatarObjectUrl = null;
+        } else {
+            coverFile = null;
+            if (coverObjectUrl) URL.revokeObjectURL(coverObjectUrl);
+            coverObjectUrl = null;
+        }
+
+        preview.removeAttribute("src");
+        box.classList.remove("has-image");
+        return;
+    }
+
+    const allowedTypes = [
+        "image/jpeg","image/png","image/webp","image/gif"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        showMessage("Please choose a JPG, PNG, WebP or GIF image.",true);
+        return;
+    }
+
+    if (file.size > MAX_IMAGE_SIZE) {
+        showMessage("Each image must be 10 MB or smaller.",true);
+        return;
+    }
+
+    if (isAvatar) {
+        if (avatarObjectUrl) URL.revokeObjectURL(avatarObjectUrl);
+        avatarFile = file;
+        avatarObjectUrl = URL.createObjectURL(file);
+        preview.src = avatarObjectUrl;
+    } else {
+        if (coverObjectUrl) URL.revokeObjectURL(coverObjectUrl);
+        coverFile = file;
+        coverObjectUrl = URL.createObjectURL(file);
+        preview.src = coverObjectUrl;
+    }
+
+    box.classList.add("has-image");
+}
+
+function setupImageInputs() {
+    $("avatarFile").addEventListener("change",event => {
+        const file = event.target.files?.[0] || null;
+        setImage("avatar",file);
+    });
+
+    $("coverFile").addEventListener("change",event => {
+        const file = event.target.files?.[0] || null;
+        setImage("cover",file);
+    });
+
+    $("removeAvatar").addEventListener("click",() => {
+        setImage("avatar",null);
+        $("avatarFile").value = "";
+    });
+
+    $("removeCover").addEventListener("click",() => {
+        setImage("cover",null);
+        $("coverFile").value = "";
+    });
+}
+
+function setupForm() {
+    $("communityName").addEventListener("input",() => {
+        if (!slugManuallyEdited) {
+            $("communitySlug").value = slugify($("communityName").value);
+        }
+    });
+
+    $("communitySlug").addEventListener("input",() => {
+        slugManuallyEdited = true;
+        const input = $("communitySlug");
+        const position = input.selectionStart;
+        input.value = slugify(input.value);
+        input.setSelectionRange(input.value.length,input.value.length);
+    });
+
+    $("communityDescription").addEventListener("input",() => {
+        $("descriptionCount").textContent =
+            $("communityDescription").value.length;
+    });
+
+    document.querySelectorAll('input[name="joinMode"]').forEach(input => {
+        input.addEventListener("change",() => {
+            document.querySelectorAll(".choice").forEach(choice => {
+                choice.classList.remove("selected");
+            });
+            input.closest(".choice").classList.add("selected");
+        });
+    });
+
+    setupImageInputs();
+
+    $("communityForm").addEventListener("submit",handleCreate);
+}
+
+function getJoinSettings() {
+    const mode = document.querySelector('input[name="joinMode"]:checked')?.value || "public";
+
+    if (mode === "private") {
+        return {visibility:"private",join_policy:"request"};
+    }
+
+    if (mode === "invite") {
+        return {visibility:"private",join_policy:"invite_only"};
+    }
+
+    return {visibility:"public",join_policy:"open"};
+}
+
+function validateForm() {
+    clearFormMessages();
+
+    const name = $("communityName").value.trim();
+    const slug = $("communitySlug").value.trim();
+    const description = $("communityDescription").value.trim();
+    const categoryId = $("communityCategory").value;
+
+    if (name.length < 3) {
+        throw new Error("Community name must contain at least 3 characters.");
+    }
+
+    if (name.length > 80) {
+        throw new Error("Community name cannot exceed 80 characters.");
+    }
+
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length < 3) {
+        throw new Error("Please enter a valid community link using lowercase letters, numbers and hyphens.");
+    }
+
+    if (description.length < 20) {
+        throw new Error("Please write a description containing at least 20 characters.");
+    }
+
+    if (!categoryId || !categories.some(category => category.id === categoryId)) {
+        throw new Error("Please choose a valid community category.");
+    }
+
+    return {name,slug,description,categoryId};
+}
+
+async function findAvailableSlug(baseSlug) {
+    let candidate = baseSlug;
+
+    for (let attempt = 0; attempt < 5; attempt++) {
+        const {data,error} = await supabaseClient
+            .from("communities")
+            .select("id")
+            .eq("slug",candidate)
+            .limit(1);
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) return candidate;
+
+        candidate = `${baseSlug}-${Math.random().toString(36).slice(2,6)}`;
+    }
+
+    throw new Error("We could not find an available community link. Please change the link and try again.");
+}
+
+async function createCommunity(formData) {
+    const joinSettings = getJoinSettings();
+    const slug = await findAvailableSlug(formData.slug);
+
+    const payload = {
+        owner_id:currentUser.id,
+        category_id:formData.categoryId,
+        name:formData.name,
+        slug,
+        description:formData.description,
+        visibility:joinSettings.visibility,
+        join_policy:joinSettings.join_policy,
+        membership_type:"free",
+        status:"active",
+        country_code:$("communityCountry").value,
+        location_label:$("communityLocation").value.trim() || null,
+        language_code:$("communityLanguage").value,
+        settings:{}
+    };
+
+    const {data,error} = await supabaseClient
+        .from("communities")
+        .insert(payload)
+        .select("id,name,slug,owner_id")
+        .single();
+
+    if (error) {
+        console.error("Community insert:",error);
+
+        if (error.code === "23505") {
+            throw new Error("That community link is already in use. Please choose another one.");
+        }
+
+        if (error.code === "42501") {
+            throw new Error("Your account does not currently have permission to create a community. Please check the communities INSERT policy.");
+        }
+
+        throw new Error(error.message || "Community creation failed.");
+    }
+
+    return data;
+}
+
+function extensionFromFile(file) {
+    const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";
+    return /^[a-z0-9]{2,5}$/.test(extension) ? extension : "jpg";
+}
+
+async function uploadImage(file,communityId,kind) {
+    if (!file) return null;
+
+    const path = `${communityId}/${kind}-${crypto.randomUUID()}.${extensionFromFile(file)}`;
+
+    const {error} = await supabaseClient.storage
+        .from(MEDIA_BUCKET)
+        .upload(path,file,{
+            cacheControl:"3600",
+            upsert:false,
+            contentType:file.type
+        });
+
+    if (error) {
+        console.error("Community image upload:",error);
+        throw error;
+    }
+
+    return path;
+}
+
+async function saveCommunityImages(community) {
+    const avatarPath = await uploadImage(avatarFile,community.id,"avatar");
+    const coverPath = await uploadImage(coverFile,community.id,"cover");
+
+    const updates = {};
+
+    if (avatarPath) updates.avatar_image_path = avatarPath;
+    if (coverPath) updates.cover_image_path = coverPath;
+
+    if (!Object.keys(updates).length) return;
+
+    const {error} = await supabaseClient
+        .from("communities")
+        .update(updates)
+        .eq("id",community.id)
+        .eq("owner_id",currentUser.id);
+
+    if (error) throw error;
+}
+
+async function handleCreate(event) {
+    event.preventDefault();
+
+    if (submitting) return;
+
+    let formData;
+
+    try {
+        formData = validateForm();
+    } catch (error) {
+        showFormError(error.message);
+        return;
+    }
+
+    submitting = true;
+
+    const button = $("createButton");
+    button.disabled = true;
+    $("createButtonText").textContent = "Creating community...";
+
+    let created = null;
+
+    try {
+        created = await createCommunity(formData);
+
+        let imageWarning = "";
+
+        try {
+            await saveCommunityImages(created);
+        } catch (imageError) {
+            console.error("Image saving:",imageError);
+            imageWarning =
+                " Your community was created, but its images could not be uploaded. You can add them later.";
+        }
+
+        $("successBanner").textContent =
+            "Your community has been created successfully." + imageWarning;
+        $("successBanner").style.display = "block";
+        $("errorBanner").style.display = "none";
+
+        showMessage("Community created. Opening your community...");
+
+        setTimeout(() => {
+            window.location.href =
+                "community-details.html?id=" + encodeURIComponent(created.id);
+        },1400);
+
+    } catch (error) {
+        console.error("Create community:",error);
+
+        if (created) {
+            showFormError(
+                "Your community was created, but a later step failed. " +
+                "You can open it here: community-details.html?id=" +
+                created.id + ". " + error.message
+            );
+        } else {
+            showFormError(error.message || "We could not create your community.");
+        }
+
+        button.disabled = false;
+        $("createButtonText").textContent = "Create community";
+        submitting = false;
+    }
+}
+
+async function signOut() {
+    const {error} = await supabaseClient.auth.signOut();
+
+    if (error) {
+        showMessage("We could not sign you out. Please try again.",true);
+        return;
+    }
+
+    window.location.replace("login.html");
+}
+
+async function startPage() {
+    $("year").textContent = new Date().getFullYear();
+
+    setupMobileSidebar();
+    setupForm();
+
+    $("logoutButton").addEventListener("click",signOut);
+
+    try {
+        const authenticated = await loadAccount();
+        if (!authenticated) return;
+
+        await loadCategories();
+        hideLoading();
+
+    } catch (error) {
+        console.error("Community creator startup:",error);
+        hideLoading();
+        showFormError(error.message || "The page could not be loaded.");
+        $("communityCategory").innerHTML =
+            '<option value="">Categories unavailable</option>';
+    }
+}
+
+startPage();
+</script>
+
+</body>
+</html>
