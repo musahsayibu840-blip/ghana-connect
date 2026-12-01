@@ -1,0 +1,1030 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="assets/js/platform-theme.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="Your GHANA CONNECT notifications and platform updates.">
+  <title>GHANA CONNECT | Notifications</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root {
+      --bg:#08090b;
+      --panel:#111419;
+      --panel-light:#191d23;
+      --border:rgba(255,255,255,.09);
+      --text:#f5f5f2;
+      --muted:#9a9da5;
+      --gold:#f5c76b;
+      --gold-light:#ffe6a3;
+      --green:#48b879;
+      --red:#d94b4b;
+      --sidebar-width:258px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{min-height:100vh;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
+    button,a{font:inherit;-webkit-tap-highlight-color:transparent}
+    a{color:inherit;text-decoration:none}
+    button{color:inherit;cursor:pointer}
+    button:disabled{opacity:.55;cursor:not-allowed}
+
+    .ghana-stripe{position:fixed;z-index:1001;top:0;left:0;width:100%;height:4px;display:grid;grid-template-columns:repeat(3,1fr)}
+    .ghana-stripe span:nth-child(1){background:#ce3434}
+    .ghana-stripe span:nth-child(2){background:#e8b83f}
+    .ghana-stripe span:nth-child(3){background:#299b5a}
+
+    .sidebar{position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar-width);display:flex;flex-direction:column;padding:24px 17px 18px;overflow-y:auto;background:#0b0d10;border-right:1px solid var(--border);transition:transform .25s ease}
+    .brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px;border-bottom:1px solid var(--border)}
+    .brand-logo{width:45px;height:45px;flex:0 0 45px;object-fit:cover;border-radius:13px}
+    .brand-name{color:var(--gold);font-family:"Playfair Display",serif;font-size:18px;font-weight:800}
+    .brand-tagline{margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+
+    .nav-label{padding:23px 11px 9px;color:#737782;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+    .sidebar-nav{display:grid;gap:5px;list-style:none}
+    .sidebar-link,.sidebar-toggle{width:100%;min-height:45px;display:flex;align-items:center;gap:13px;padding:0 12px;border:1px solid transparent;border-radius:11px;background:transparent;color:#b8bbc2;font-size:13px;font-weight:600;text-align:left;transition:.2s}
+    .sidebar-link i,.sidebar-toggle i:first-child{width:19px;color:#9296a0;text-align:center}
+    .sidebar-link:hover,.sidebar-toggle:hover{background:var(--panel-light);color:var(--text)}
+    .sidebar-link.active{background:rgba(245,199,107,.10);border-color:rgba(245,199,107,.17);color:var(--gold-light)}
+    .sidebar-link.active i{color:var(--gold)}
+    .sidebar-toggle .chevron{margin-left:auto;color:#777d87;font-size:10px;transition:transform .2s}
+    .sidebar-toggle[aria-expanded="true"] .chevron{transform:rotate(180deg)}
+    .sidebar-subnav{display:none;margin:2px 0 5px 28px;padding-left:10px;border-left:1px solid var(--border)}
+    .sidebar-subnav.open{display:block}
+    .sidebar-subnav .sidebar-link{min-height:38px;font-size:11px;padding-left:10px}
+    .sidebar-spacer{flex:1;min-height:25px}
+
+    .sidebar-user{display:flex;align-items:center;gap:10px;margin-top:5px;padding:13px 8px 2px;border-top:1px solid var(--border)}
+    .avatar{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-size:13px;font-weight:800}
+    .sidebar-user-name{max-width:140px;overflow:hidden;color:#eee;font-size:12px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+    .sidebar-user-plan{margin-top:3px;color:var(--muted);font-size:10px}
+    .logout-button{width:34px;height:34px;margin-left:auto;border:0;border-radius:9px;background:transparent;color:#999da6}
+    .logout-button:hover{background:rgba(217,75,75,.12);color:#ff7777}
+
+    .main-area{min-height:100vh;margin-left:var(--sidebar-width)}
+    .topbar{position:sticky;z-index:80;top:4px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 30px;border-bottom:1px solid var(--border);background:rgba(8,9,11,.93);backdrop-filter:blur(18px)}
+    .topbar-left{display:flex;align-items:center;gap:14px}
+    .menu-button{width:39px;height:39px;display:none;place-items:center;border:1px solid var(--border);border-radius:10px;background:var(--panel)}
+    .page-kicker{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.7px}
+    .page-title{margin-top:3px;font-family:"Playfair Display",serif;font-size:22px}
+    .topbar-right{display:flex;align-items:center;gap:10px}
+    .topbar-link{position:relative;width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--border);border-radius:11px;background:var(--panel);color:#c7c9ce}
+    .topbar-link:hover{color:var(--gold);border-color:rgba(245,199,107,.35)}
+    .topbar-badge{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;padding:0 4px;display:grid;place-items:center;border:2px solid var(--bg);border-radius:99px;background:#d94b4b;color:#fff;font-size:9px;font-weight:800}
+    .topbar-avatar{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-size:11px;font-weight:800}
+
+    .content{width:min(1200px,100%);margin:0 auto;padding:30px}
+    .page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:24px}
+    .eyebrow{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+    .page-heading h1{margin-top:8px;font-family:"Playfair Display",serif;font-size:clamp(28px,3vw,37px);line-height:1.2}
+    .page-heading p{max-width:700px;margin-top:9px;color:var(--muted);font-size:12px;line-height:1.8}
+    .heading-actions{display:flex;gap:9px;flex-wrap:wrap}
+    .btn{min-height:39px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 13px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:#e8ebef;font-size:11px;font-weight:800;transition:.2s}
+    .btn:hover{border-color:rgba(245,199,107,.4);color:var(--gold-light)}
+    .btn.primary{border:0;background:var(--gold);color:#17120a}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+
+    .notice-banner{display:none;margin:0 0 18px;padding:13px 15px;border:1px solid var(--border);border-radius:12px;font-size:12px;line-height:1.6}
+    .notice-banner.show{display:block}
+    .notice-banner.error{border-color:#7e2632;background:#2a1116;color:#ffd8dd}
+    .notice-banner.success{border-color:#1c6848;background:#0d2119;color:#c8ffe4}
+    .notice-banner.info{background:var(--panel);color:#e6e8eb}
+
+    .summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:22px}
+    .stat{min-height:94px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 18px;border:1px solid var(--border);border-radius:15px;background:linear-gradient(145deg,#14171d,#0f1115)}
+    .stat-label{color:var(--muted);font-size:11px}
+    .stat-value{margin-top:7px;font-size:25px;font-weight:800;letter-spacing:-.7px}
+    .stat-value.gold{color:var(--gold)}
+    .stat-icon{width:39px;height:39px;display:grid;place-items:center;border:1px solid rgba(245,199,107,.16);border-radius:12px;background:rgba(245,199,107,.08);color:var(--gold)}
+
+    .inbox{overflow:hidden;border:1px solid var(--border);border-radius:17px;background:var(--panel)}
+    .inbox-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 19px;border-bottom:1px solid var(--border)}
+    .tabs{display:flex;gap:6px;flex-wrap:wrap}
+    .tab{min-height:35px;padding:0 13px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--muted);font-size:11px;font-weight:700}
+    .tab.active{border-color:rgba(245,199,107,.2);background:rgba(245,199,107,.1);color:var(--gold-light)}
+    .inbox-tools{display:flex;align-items:center;gap:8px}
+    .search{width:220px;height:37px;padding:0 11px;border:1px solid var(--border);border-radius:9px;outline:none;background:#0b0d11;color:#fff;font-size:11px}
+    .search:focus{border-color:rgba(245,199,107,.55)}
+    .notification-list{min-height:240px}
+    .notification-item{display:flex;align-items:flex-start;gap:14px;padding:17px 19px;border-bottom:1px solid rgba(255,255,255,.055);transition:background .18s}
+    .notification-item:last-child{border-bottom:0}
+    .notification-item:hover{background:#14171d}
+    .notification-item.unread{background:linear-gradient(90deg,rgba(245,199,107,.065),transparent 62%)}
+    .notification-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid rgba(245,199,107,.13);border-radius:13px;background:rgba(245,199,107,.08);color:var(--gold);font-size:16px}
+    .notification-body{min-width:0;flex:1}
+    .notification-title{margin:1px 0 5px;color:#f2f2ef;font-size:12px;font-weight:800}
+    .notification-message{color:#aeb3bd;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+    .notification-meta{display:flex;align-items:center;gap:8px;margin-top:9px;color:#777f8b;font-size:10px}
+    .unread-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--gold)}
+    .notification-actions{display:flex;align-items:center;gap:6px}
+    .mini-btn{min-height:30px;padding:0 9px;border:1px solid transparent;border-radius:8px;background:transparent;color:#9299a5;font-size:10px;font-weight:700}
+    .mini-btn:hover{border-color:var(--border);color:#fff}
+    .mini-btn.danger:hover{border-color:rgba(217,75,75,.3);color:#ff9292}
+
+    .empty-state,.loading-state,.error-state{padding:58px 20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+    .empty-state .empty-icon{width:52px;height:52px;margin:0 auto 14px;display:grid;place-items:center;border:1px solid rgba(245,199,107,.16);border-radius:16px;background:rgba(245,199,107,.07);color:var(--gold);font-size:21px}
+    .empty-state strong{display:block;margin-bottom:5px;color:#ecece9;font-size:14px}
+    .footer-note{padding:14px 18px;border-top:1px solid var(--border);color:#737985;font-size:10px;line-height:1.7}
+    .toast{position:fixed;z-index:200;right:22px;bottom:22px;max-width:min(390px,calc(100vw - 30px));padding:13px 16px;border:1px solid #343c48;border-radius:11px;background:#171c23;color:#fff;box-shadow:0 12px 35px #0008;font-size:11px;line-height:1.5;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s}
+    .toast.show{opacity:1;transform:translateY(0)}
+    .sidebar-overlay{display:none}
+
+    @media(max-width:950px){
+      .content{padding:25px 22px}
+      .topbar{padding:11px 22px}
+    }
+
+    @media(max-width:760px){
+      .sidebar{transform:translateX(-105%);box-shadow:20px 0 50px #0008}
+      .sidebar.open{transform:translateX(0)}
+      .sidebar-overlay.show{display:block;position:fixed;z-index:90;inset:4px 0 0;background:rgba(0,0,0,.62)}
+      .main-area{margin-left:0}
+      .menu-button{display:grid}
+      .topbar{padding:11px 16px}
+      .content{padding:22px 16px}
+      .page-heading{display:block}
+      .heading-actions{margin-top:15px}
+      .summary{gap:9px}
+      .stat{padding:13px}
+      .stat-value{font-size:21px}
+      .inbox-head{align-items:flex-start;flex-direction:column}
+      .inbox-tools{width:100%}
+      .search{flex:1;width:auto}
+      .notification-item{padding:14px 12px;gap:10px}
+      .notification-icon{width:36px;height:36px;flex-basis:36px}
+      .notification-actions{flex-direction:column}
+      .notification-actions .mini-btn{min-height:26px}
+      .page-title{font-size:19px}
+    }
+
+    @media(max-width:480px){
+      .summary{grid-template-columns:1fr}
+      .stat{min-height:70px}
+      .stat-value{margin-top:3px}
+      .topbar-right{gap:6px}
+      .topbar-link,.topbar-avatar{width:35px;height:35px;min-width:35px}
+      .topbar-right .topbar-link:first-child{display:none}
+      .notification-item{align-items:flex-start}
+      .notification-actions{gap:2px}
+      .notification-actions .mini-btn{padding:0 5px}
+      .content{padding:20px 12px}
+      .page-heading h1{font-size:29px}
+    }
+  </style>
+
+  <link rel="stylesheet" href="assets/css/platform-theme.css">
+</head>
+
+<body>
+  <div class="ghana-stripe"><span></span><span></span><span></span></div>
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <a class="brand" href="dashboard.html">
+      <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo">
+      <div>
+        <div class="brand-name">GHANA CONNECT</div>
+        <div class="brand-tagline">Connect · Date · Belong</div>
+      </div>
+    </a>
+
+    <div class="nav-label">Your space</div>
+    <nav>
+      <ul class="sidebar-nav">
+        <li><a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
+        <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
+        <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i><span>Create a post</span></a></li>
+        <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i><span>Dating &amp; matches</span></a></li>
+        <li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-label">Explore Ghana</div>
+    <nav>
+      <ul class="sidebar-nav">
+        <li><a class="sidebar-link" href="events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
+        <li><a class="sidebar-link" href="my-tickets.html"><i class="fa-solid fa-ticket"></i><span>My Tickets</span></a></li>
+        <li><a class="sidebar-link" href="communities.html"><i class="fa-solid fa-people-group"></i><span>Communities</span></a></li>
+      </ul>
+    </nav>
+
+    <button class="sidebar-toggle" id="liveToggle" type="button" aria-expanded="false" aria-controls="liveSub">
+      <i class="fa-solid fa-tower-broadcast"></i>
+      <span>Live Rooms</span>
+      <i class="fa-solid fa-chevron-down chevron"></i>
+    </button>
+
+    <div class="sidebar-subnav" id="liveSub">
+      <a class="sidebar-link" href="live.html"><i class="fa-solid fa-compass"></i><span>Discover rooms</span></a>
+      <a class="sidebar-link" href="create-live.html"><i class="fa-solid fa-plus"></i><span>Create a room</span></a>
+      <a class="sidebar-link" href="my-live-sessions.html"><i class="fa-solid fa-calendar-check"></i><span>My sessions</span></a>
+    </div>
+
+    <nav>
+      <ul class="sidebar-nav">
+        <li><a class="sidebar-link" href="business.html"><i class="fa-solid fa-store"></i><span>Businesses</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-label">Your account</div>
+    <nav>
+      <ul class="sidebar-nav">
+        <li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i><span>My profile</span></a></li>
+        <li><a class="sidebar-link active" href="notifications.html" aria-current="page"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
+        <li><a class="sidebar-link" href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI assistant</span></a></li>
+        <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i><span>Premium plans</span></a></li>
+        <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+        <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i><span>Help &amp; support</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="sidebar-user">
+      <div class="avatar" id="sidebarAvatar">G</div>
+      <div>
+        <div class="sidebar-user-name" id="sidebarUserName">Loading account...</div>
+        <div class="sidebar-user-plan" id="sidebarUserPlan">Checking membership...</div>
+      </div>
+      <button class="logout-button" id="logoutButton" type="button" aria-label="Log out" title="Log out">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div>
+          <div class="page-kicker">GHANA CONNECT</div>
+          <h1 class="page-title">Notifications</h1>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a class="topbar-link" href="messages.html" title="Messages" aria-label="Messages">
+          <i class="fa-regular fa-message"></i>
+        </a>
+        <a class="topbar-link" href="notifications.html" title="Notifications" aria-label="Notifications">
+          <i class="fa-regular fa-bell"></i>
+          <span class="topbar-badge" id="topUnreadBadge" hidden>0</span>
+        </a>
+        <a class="topbar-avatar" id="topAvatar" href="profile.html" title="My profile" aria-label="My profile">G</a>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow">YOUR GHANA CONNECT ACTIVITY</div>
+          <h1>Stay in the loop.</h1>
+          <p>See important updates from your connections, communities, messages and other parts of GHANA CONNECT. Your notifications are private to your account.</p>
+        </div>
+        <div class="heading-actions">
+          <button class="btn" id="refreshBtn" type="button"><i class="fa-solid fa-rotate"></i>Refresh</button>
+          <button class="btn primary" id="markAllBtn" type="button"><i class="fa-solid fa-check-double"></i>Mark all as read</button>
+        </div>
+      </section>
+
+      <div class="notice-banner" id="pageNotice" role="status" aria-live="polite"></div>
+
+      <section class="summary" aria-label="Notification summary">
+        <article class="stat">
+          <div>
+            <div class="stat-label">Total notifications</div>
+            <div class="stat-value" id="totalCount">—</div>
+          </div>
+          <div class="stat-icon"><i class="fa-regular fa-bell"></i></div>
+        </article>
+        <article class="stat">
+          <div>
+            <div class="stat-label">Unread updates</div>
+            <div class="stat-value gold" id="unreadCount">—</div>
+          </div>
+          <div class="stat-icon"><i class="fa-solid fa-circle-dot"></i></div>
+        </article>
+        <article class="stat">
+          <div>
+            <div class="stat-label">Latest activity</div>
+            <div class="stat-value" id="latestCount" style="font-size:14px;letter-spacing:0">—</div>
+          </div>
+          <div class="stat-icon"><i class="fa-regular fa-clock"></i></div>
+        </article>
+      </section>
+
+      <section class="inbox">
+        <div class="inbox-head">
+          <div class="tabs" role="tablist" aria-label="Filter notifications">
+            <button class="tab active" type="button" role="tab" aria-selected="true" data-filter="all">All updates</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-filter="unread">Unread</button>
+          </div>
+          <div class="inbox-tools">
+            <input class="search" id="searchInput" type="search" placeholder="Search notifications..." aria-label="Search notifications">
+            <button class="btn" id="clearSearchBtn" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div class="notification-list" id="notificationList">
+          <div class="loading-state"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading your notifications...</div>
+        </div>
+
+        <div class="footer-note">
+          Notifications are tied to your signed-in GHANA CONNECT account. You can mark them as read or delete them. New alerts appear here when the relevant platform feature creates them.
+        </div>
+      </section>
+
+      <footer style="margin:28px 0 10px;text-align:center;color:#737782;font-size:9px;line-height:1.8">
+        GHANA CONNECT · CONNECT · DATE · BELONG
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+    const SUBSCRIPTION_FUNCTION = "subscription-api";
+
+    const $ = id => document.getElementById(id);
+
+    /*
+      Reuse the platform-wide Supabase client.
+      Do not create a second Auth client when a shared one exists.
+    */
+    let db = window.ghanaConnectSupabase || window.supabaseClient || null;
+
+    if (!db) {
+      if (!window.supabase?.createClient) {
+        $("notificationList").innerHTML =
+          '<div class="error-state">Supabase could not load. Check your internet connection and refresh this page.</div>';
+        return;
+      }
+
+      db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: {
+          autoRefreshToken: true,
+          persistSession: true,
+          detectSessionInUrl: true,
+          flowType: "pkce"
+        }
+      });
+    }
+
+    window.ghanaConnectSupabase = db;
+    window.supabaseClient = db;
+
+    let currentUser = null;
+    let rows = [];
+    let filter = "all";
+    let channel = null;
+    let actorNames = Object.create(null);
+    let toastTimer = null;
+
+    const iconMap = {
+      like:"fa-heart",
+      post_like:"fa-heart",
+      comment:"fa-comment",
+      reply:"fa-reply",
+      mention:"fa-at",
+      message:"fa-envelope",
+      match:"fa-heart-circle-check",
+      community:"fa-people-group",
+      community_invitation:"fa-user-plus",
+      event:"fa-calendar-days",
+      ticket:"fa-ticket",
+      subscription:"fa-crown",
+      security:"fa-shield-halved",
+      announcement:"fa-bullhorn",
+      follow:"fa-user-plus"
+    };
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+      })[character]);
+    }
+
+    function initials(value) {
+      const words = String(value || "Member").trim().split(/\s+/).filter(Boolean);
+      return (
+        words.length > 1
+          ? words[0][0] + words[words.length - 1][0]
+          : words[0].slice(0, 2)
+      ).toUpperCase();
+    }
+
+    function toast(message) {
+      const element = $("toast");
+      element.textContent = message;
+      element.classList.add("show");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => element.classList.remove("show"), 3000);
+    }
+
+    function timeAgo(value) {
+      const date = new Date(value);
+
+      if (Number.isNaN(date.getTime())) return "Time unavailable";
+
+      const seconds = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000));
+
+      if (seconds < 60) return "Just now";
+      if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
+      if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
+      if (seconds < 7 * 86400) return `${Math.floor(seconds / 86400)}d ago`;
+
+      return date.toLocaleDateString("en-GH", {
+        day:"numeric",
+        month:"short",
+        year:date.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined
+      });
+    }
+
+    function safeActionUrl(value) {
+      if (!value) return "";
+
+      try {
+        const parsed = new URL(value, window.location.origin);
+
+        if (parsed.origin !== window.location.origin) return "";
+        if (!["http:", "https:"].includes(parsed.protocol)) return "";
+
+        return parsed.pathname + parsed.search + parsed.hash;
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function iconFor(type) {
+      const key = String(type || "").toLowerCase();
+
+      const icon = iconMap[key] ||
+        (key.includes("message") ? "fa-envelope" :
+        key.includes("event") ? "fa-calendar-days" :
+        key.includes("community") ? "fa-people-group" :
+        key.includes("match") ? "fa-heart" :
+        key.includes("like") ? "fa-heart" : "fa-bell");
+
+      return `<i class="fa-solid ${icon}" aria-hidden="true"></i>`;
+    }
+
+    function showPageNotice(message, type = "info") {
+      const element = $("pageNotice");
+      element.textContent = message;
+      element.className = `notice-banner show ${type}`;
+    }
+
+    function updateStats() {
+      const unread = rows.filter(row => !row.is_read).length;
+
+      $("totalCount").textContent = rows.length;
+      $("unreadCount").textContent = unread;
+      $("latestCount").textContent = rows.length
+        ? timeAgo(rows[0].created_at)
+        : "No activity";
+
+      const badge = $("topUnreadBadge");
+      badge.hidden = unread === 0;
+      badge.textContent = unread > 99 ? "99+" : String(unread);
+    }
+
+    /*
+      Keep the subscription status check for the account label.
+      The Premium promotional card and its related links have been removed.
+      Subscription status is still retrieved from the trusted Edge Function.
+    */
+    async function loadSidebarSubscription() {
+      const label = $("sidebarUserPlan");
+      label.textContent = "Checking membership...";
+
+      try {
+        const { data, error } = await db.functions.invoke(
+          SUBSCRIPTION_FUNCTION,
+          {
+            body: {
+              action: "get-status"
+            }
+          }
+        );
+
+        if (error) {
+          let message = error.message || "Subscription service unavailable.";
+
+          try {
+            const payload = await error.context?.json?.();
+            if (payload?.error) message = payload.error;
+          } catch (_) {}
+
+          throw new Error(message);
+        }
+
+        if (!data || data.success === false) {
+          throw new Error(data?.error || "Could not retrieve membership status.");
+        }
+
+        const subscription = data.subscription || null;
+        const status = String(subscription?.status || "free").toLowerCase();
+
+        const premiumActive = status === "active" || status === "past_due";
+
+        if (premiumActive) {
+          const endDate = subscription?.current_period_end
+            ? new Date(subscription.current_period_end)
+            : null;
+
+          label.textContent = "Premium member";
+          label.title = endDate && !Number.isNaN(endDate.getTime())
+            ? `Membership period ends ${endDate.toLocaleDateString("en-GH")}`
+            : "Your GHANA CONNECT Premium membership";
+        } else {
+          label.textContent = "Free member";
+          label.title = "Free GHANA CONNECT membership";
+        }
+
+        return subscription;
+
+      } catch (error) {
+        console.error("Subscription status could not be loaded:", error);
+
+        label.textContent = "Membership unavailable";
+        label.title = "The platform could not verify your subscription status.";
+
+        return null;
+      }
+    }
+
+    async function loadActorNames() {
+      const ids = [...new Set(rows.map(row => row.actor_id).filter(Boolean))];
+
+      if (!ids.length) {
+        actorNames = Object.create(null);
+        return;
+      }
+
+      const { data, error } = await db
+        .from("profiles")
+        .select("id,full_name")
+        .in("id", ids);
+
+      if (error) {
+        console.warn("Notification actor names could not be loaded:", error.message);
+        return;
+      }
+
+      actorNames = Object.create(null);
+
+      (data || []).forEach(profile => {
+        actorNames[profile.id] = profile.full_name || "A GHANA CONNECT member";
+      });
+    }
+
+    function render() {
+      updateStats();
+
+      const query = $("searchInput").value.trim().toLowerCase();
+
+      const visible = rows.filter(row => {
+        const matchesFilter = filter === "all" || !row.is_read;
+
+        const searchable = [
+          row.title || "",
+          row.message || "",
+          actorNames[row.actor_id] || "",
+          row.notification_type || ""
+        ].join(" ").toLowerCase();
+
+        return matchesFilter && (!query || searchable.includes(query));
+      });
+
+      const root = $("notificationList");
+
+      if (!visible.length) {
+        root.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon"><i class="fa-regular fa-bell"></i></div>
+            <strong>${query ? "No matching notifications" : filter === "unread" ? "You have no unread notifications" : "You are all caught up"}</strong>
+            ${query ? "Try a different search term." : "When a connected GHANA CONNECT feature creates an update for you, it will appear here."}
+          </div>
+        `;
+        return;
+      }
+
+      root.innerHTML = visible.map(row => {
+        const actor = row.actor_id
+          ? (actorNames[row.actor_id] || "A GHANA CONNECT member")
+          : "GHANA CONNECT";
+
+        const url = safeActionUrl(row.action_url);
+
+        return `
+          <article class="notification-item ${row.is_read ? "" : "unread"}" data-id="${escapeHtml(row.id)}">
+            <div class="notification-icon">${iconFor(row.notification_type)}</div>
+
+            <div class="notification-body">
+              <div class="notification-title">${escapeHtml(row.title || "New notification")}</div>
+              <div class="notification-message">${escapeHtml(row.message || "")}</div>
+
+              <div class="notification-meta">
+                ${row.is_read ? "" : '<span class="unread-dot" aria-label="Unread"></span>'}
+                <span>${escapeHtml(actor)}</span>
+                <span>·</span>
+                <span>${escapeHtml(timeAgo(row.created_at))}</span>
+              </div>
+            </div>
+
+            <div class="notification-actions">
+              ${url ? '<button class="mini-btn" type="button" data-action="open">Open</button>' : ""}
+              ${row.is_read ? "" : '<button class="mini-btn" type="button" data-action="read">Mark read</button>'}
+              <button class="mini-btn danger" type="button" data-action="delete" aria-label="Delete notification" title="Delete notification">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function fetchNotifications(showError = true) {
+      $("notificationList").innerHTML =
+        '<div class="loading-state"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading your notifications...</div>';
+
+      const { data, error } = await db
+        .from("notifications")
+        .select("id,recipient_id,actor_id,notification_type,title,message,entity_type,entity_id,action_url,metadata,is_read,read_at,created_at")
+        .eq("recipient_id", currentUser.id)
+        .order("created_at", { ascending:false })
+        .limit(150);
+
+      if (error) {
+        $("notificationList").innerHTML = `
+          <div class="error-state">
+            Could not load your notifications.<br>
+            ${escapeHtml(error.message)}
+          </div>
+        `;
+
+        if (showError) {
+          showPageNotice(
+            "The notification inbox could not be loaded. Check the notifications table, RLS policies and your Supabase connection.",
+            "error"
+          );
+        }
+
+        console.error("Notification fetch failed:", error);
+        return false;
+      }
+
+      rows = data || [];
+
+      await loadActorNames();
+      render();
+
+      return true;
+    }
+
+    async function markRead(id) {
+      const timestamp = new Date().toISOString();
+
+      const { error } = await db
+        .from("notifications")
+        .update({ is_read:true, read_at:timestamp })
+        .eq("id", id)
+        .eq("recipient_id", currentUser.id);
+
+      if (error) {
+        toast(`Could not mark as read: ${error.message}`);
+        return false;
+      }
+
+      const row = rows.find(item => item.id === id);
+
+      if (row) {
+        row.is_read = true;
+        row.read_at = timestamp;
+      }
+
+      render();
+      return true;
+    }
+
+    async function markAllRead() {
+      if (!rows.some(row => !row.is_read)) {
+        toast("You have no unread notifications.");
+        return;
+      }
+
+      const timestamp = new Date().toISOString();
+
+      const { error } = await db
+        .from("notifications")
+        .update({ is_read:true, read_at:timestamp })
+        .eq("recipient_id", currentUser.id)
+        .eq("is_read", false);
+
+      if (error) {
+        toast(`Could not update notifications: ${error.message}`);
+        return;
+      }
+
+      rows.forEach(row => {
+        row.is_read = true;
+        row.read_at = timestamp;
+      });
+
+      render();
+      toast("All notifications marked as read.");
+    }
+
+    async function deleteNotification(id) {
+      const { error } = await db
+        .from("notifications")
+        .delete()
+        .eq("id", id)
+        .eq("recipient_id", currentUser.id);
+
+      if (error) {
+        toast(`Could not delete notification: ${error.message}`);
+        return;
+      }
+
+      rows = rows.filter(row => row.id !== id);
+
+      render();
+      toast("Notification deleted.");
+    }
+
+    function subscribeRealtime() {
+      if (channel) {
+        db.removeChannel(channel);
+        channel = null;
+      }
+
+      channel = db
+        .channel(`notifications-${currentUser.id}`)
+        .on(
+          "postgres_changes",
+          {
+            event:"*",
+            schema:"public",
+            table:"notifications",
+            filter:`recipient_id=eq.${currentUser.id}`
+          },
+          payload => {
+            if (payload.eventType === "INSERT") {
+              fetchNotifications(false).then(success => {
+                if (success) toast("You have a new notification.");
+              });
+
+            } else if (payload.eventType === "UPDATE") {
+              const index = rows.findIndex(row => row.id === payload.new.id);
+
+              if (index >= 0) {
+                rows[index] = { ...rows[index], ...payload.new };
+              } else {
+                fetchNotifications(false);
+                return;
+              }
+
+              render();
+
+            } else if (payload.eventType === "DELETE") {
+              rows = rows.filter(row => row.id !== payload.old.id);
+              render();
+            }
+          }
+        )
+        .subscribe(status => {
+          if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+            console.warn("Notification Realtime status:", status);
+          }
+        });
+    }
+
+    function setupSidebar() {
+      const sidebar = $("sidebar");
+      const overlay = $("sidebarOverlay");
+
+      const close = () => {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+      };
+
+      $("menuButton").addEventListener("click", () => {
+        sidebar.classList.add("open");
+        overlay.classList.add("show");
+      });
+
+      overlay.addEventListener("click", close);
+
+      document.querySelectorAll(".sidebar-link").forEach(link => {
+        link.addEventListener("click", close);
+      });
+
+      $("liveToggle").addEventListener("click", () => {
+        const open = $("liveSub").classList.toggle("open");
+        $("liveToggle").setAttribute("aria-expanded", String(open));
+      });
+    }
+
+    async function setupAccount() {
+      const { data, error } = await db.auth.getUser();
+
+      if (error) throw error;
+
+      currentUser = data?.user || null;
+
+      if (!currentUser) {
+        window.location.replace(
+          `index.html?next=${encodeURIComponent("notifications.html")}`
+        );
+        return false;
+      }
+
+      const { data:profile, error:profileError } = await db
+        .from("profiles")
+        .select("full_name")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+      if (profileError) {
+        console.warn("Profile name lookup failed:", profileError.message);
+      }
+
+      const name =
+        profile?.full_name ||
+        currentUser.user_metadata?.full_name ||
+        currentUser.user_metadata?.name ||
+        currentUser.email ||
+        "Member";
+
+      const letters = initials(name);
+
+      $("sidebarUserName").textContent = name;
+      $("sidebarAvatar").textContent = letters;
+      $("topAvatar").textContent = letters;
+
+      $("logoutButton").addEventListener("click", async () => {
+        $("logoutButton").disabled = true;
+
+        const { error:logoutError } = await db.auth.signOut();
+
+        if (logoutError) {
+          $("logoutButton").disabled = false;
+          toast(`Could not log out: ${logoutError.message}`);
+          return;
+        }
+
+        window.location.replace("index.html");
+      });
+
+      return true;
+    }
+
+    function bindControls() {
+      $("notificationList").addEventListener("click", async event => {
+        const button = event.target.closest("button[data-action]");
+
+        if (!button) return;
+
+        const article = button.closest("[data-id]");
+        const id = article?.dataset.id;
+
+        if (!id) return;
+
+        const row = rows.find(item => item.id === id);
+        if (!row) return;
+
+        if (button.dataset.action === "read") {
+          await markRead(id);
+          return;
+        }
+
+        if (button.dataset.action === "delete") {
+          await deleteNotification(id);
+          return;
+        }
+
+        if (button.dataset.action === "open") {
+          const url = safeActionUrl(row.action_url);
+          if (!url) return;
+
+          if (!row.is_read) {
+            await markRead(id);
+          }
+
+          window.location.href = url;
+        }
+      });
+
+      $("markAllBtn").addEventListener("click", markAllRead);
+
+      $("refreshBtn").addEventListener("click", async () => {
+        await Promise.all([
+          fetchNotifications(),
+          loadSidebarSubscription()
+        ]);
+        toast("Your account updates have been refreshed.");
+      });
+
+      $("searchInput").addEventListener("input", render);
+
+      $("clearSearchBtn").addEventListener("click", () => {
+        $("searchInput").value = "";
+        render();
+        $("searchInput").focus();
+      });
+
+      document.querySelectorAll(".tab").forEach(button => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".tab").forEach(tab => {
+            tab.classList.remove("active");
+            tab.setAttribute("aria-selected", "false");
+          });
+
+          button.classList.add("active");
+          button.setAttribute("aria-selected", "true");
+
+          filter = button.dataset.filter;
+          render();
+        });
+      });
+    }
+
+    async function init() {
+      setupSidebar();
+      bindControls();
+
+      try {
+        const signedIn = await setupAccount();
+
+        if (!signedIn) return;
+
+        /*
+          Load notifications and subscription independently.
+          A subscription API outage must not break the inbox.
+        */
+        await Promise.all([
+          fetchNotifications(),
+          loadSidebarSubscription()
+        ]);
+
+        subscribeRealtime();
+
+      } catch (error) {
+        console.error("Notifications initialization failed:", error);
+
+        $("notificationList").innerHTML = `
+          <div class="error-state">
+            We could not initialize your notification inbox.<br>
+            ${escapeHtml(error.message || "Please refresh and try again.")}
+          </div>
+        `;
+
+        showPageNotice(
+          error.message || "Unable to initialize notifications.",
+          "error"
+        );
+      }
+    }
+
+    db.auth.onAuthStateChange(event => {
+      if (event === "SIGNED_OUT") {
+        window.location.replace("index.html");
+      }
+    });
+
+    window.addEventListener("beforeunload", () => {
+      if (channel) {
+        db.removeChannel(channel);
+        channel = null;
+      }
+    });
+
+    init();
+  })();
+  </script>
+
+  <script src="messages-badge.js"></script>
+</body>
+</html>
