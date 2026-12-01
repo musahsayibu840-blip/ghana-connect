@@ -11,6 +11,8 @@
 
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://icmoskjyhldsqcyxhxui.supabase.co">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -1114,12 +1116,14 @@ async function loadDashboardMembership() {
 }
 
 async function loadAccount() {
+    // Read the already-restored Supabase session locally. getUser() makes an
+    // extra network request on every page visit and unnecessarily delays paint.
     const { data: authData, error: authError } =
-        await supabaseClient.auth.getUser();
+        await supabaseClient.auth.getSession();
 
     if (authError) throw authError;
 
-    currentUser = authData?.user;
+    currentUser = authData?.session?.user || null;
 
     if (!currentUser) {
         window.location.replace("login.html");
@@ -1273,17 +1277,29 @@ async function loadPostMedia(postIds) {
     }
 
     const grouped = {};
+    const items = data || [];
+    const paths = [...new Set(items.map(item => item.storage_path).filter(Boolean))];
+    const signedByPath = new Map();
 
-    for (const item of data || []) {
-        if (!grouped[item.post_id]) {
-            grouped[item.post_id] = [];
+    // One Storage request for all post images, rather than one request per image.
+    if (paths.length) {
+        try {
+            const { data: signedItems, error: signedError } = await supabaseClient
+                .storage.from("post-media").createSignedUrls(paths, 3600);
+            if (signedError) throw signedError;
+            (signedItems || []).forEach((entry, index) => {
+                if (entry?.signedUrl) signedByPath.set(paths[index], entry.signedUrl);
+            });
+        } catch (signError) {
+            console.warn("Post media signing was partially unavailable:", signError.message || signError);
         }
+    }
 
-        const signedUrl = await getSignedMediaUrl(item.storage_path);
-
+    for (const item of items) {
+        if (!grouped[item.post_id]) grouped[item.post_id] = [];
         grouped[item.post_id].push({
             ...item,
-            signedUrl
+            signedUrl: signedByPath.get(item.storage_path) || null
         });
     }
 
@@ -1342,16 +1358,19 @@ async function loadAuthors(userIds) {
             firstPhotoByUser.set(photo.user_id, photo.storage_path);
         });
 
-        await Promise.all([...firstPhotoByUser.entries()].map(async ([userId, storagePath]) => {
-            const { data: signed, error: signedError } = await supabaseClient.storage
-                .from("profile-photos")
-                .createSignedUrl(storagePath, 3600);
-            if (!signedError && signed?.signedUrl && result[userId]) {
-                result[userId].avatarUrl = signed.signedUrl;
-            } else if (signedError) {
-                console.warn("Author profile photo unavailable:", signedError.message);
-            }
-        }));
+        const photoEntries = [...firstPhotoByUser.entries()];
+        const photoPaths = photoEntries.map(([, storagePath]) => storagePath);
+        if (photoPaths.length) {
+            const { data: signedItems, error: signedError } = await supabaseClient
+                .storage.from("profile-photos").createSignedUrls(photoPaths, 3600);
+            if (signedError) throw signedError;
+            (signedItems || []).forEach((signed, index) => {
+                const userId = photoEntries[index]?.[0];
+                if (userId && signed?.signedUrl && result[userId]) {
+                    result[userId].avatarUrl = signed.signedUrl;
+                }
+            });
+        }
     } catch (photoError) {
         console.warn("Author profile photos could not be loaded; initials will be shown:", photoError.message || photoError);
     }
@@ -2654,6 +2673,7 @@ async function searchPeople(query) {
             image.alt = displayName + " profile photo";
             image.loading = "lazy";
             image.referrerPolicy = "no-referrer";
+        image.decoding = "async";
             image.addEventListener("error", () => {
                 image.remove();
                 avatar.textContent = initials(displayName);
@@ -2964,16 +2984,27 @@ async function startDashboard() {
 
         if (!accountReady) return;
 
-        const initialLoads = await Promise.allSettled([loadFeed(), loadDashboardOverview(), loadDashboardMembership()]);
-        if (initialLoads[0].status === "rejected") {
-            console.error("Feed initialization:", initialLoads[0].reason);
-            showMessage(initialLoads[0].reason?.message || "Your feed could not be loaded.", true);
-        }
+        // Reveal the usable dashboard shell as soon as the session and account
+        // are ready. Feed, overview and membership are independent and must not
+        // block the whole page behind a full-screen loader.
         setupFeedFilters();
         setupDashboardRealtime();
         setupActiveDashboardNavigation();
-
         hideLoading();
+
+        const backgroundLoads = [
+            loadFeed(),
+            loadDashboardOverview(),
+            loadDashboardMembership()
+        ];
+        Promise.allSettled(backgroundLoads).then(results => {
+            if (results[0].status === "rejected") {
+                console.error("Feed initialization:", results[0].reason);
+                showMessage(results[0].reason?.message || "Your feed could not be loaded.", true);
+            }
+            if (results[1].status === "rejected") console.warn("Dashboard overview:", results[1].reason);
+            if (results[2].status === "rejected") console.warn("Membership initialization:", results[2].reason);
+        });
 
     } catch (error) {
         console.error("Dashboard error:", error);
