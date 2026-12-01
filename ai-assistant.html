@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <script src="assets/js/platform-theme.js"></script>
+<script src="assets/js/platform-theme.js"></script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08090b">
+  <meta name="theme-color" content="#f4f6f8">
   <meta name="description" content="Your GHANA CONNECT AI assistant. Ask questions, get ideas and have useful conversations.">
   <title>GHANA CONNECT | AI Assistant</title>
   <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
@@ -13,7 +14,6 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link rel="stylesheet" href="assets/css/platform-theme.css">
   <style>
     :root{--bg:#08090b;--panel:#111419;--panel2:#191d23;--border:rgba(255,255,255,.09);--text:#f5f5f2;--muted:#9a9da5;--gold:#f5c76b;--gold-light:#ffe6a3;--green:#48b879;--red:#d94b4b;--sidebar-width:258px}
     *{box-sizing:border-box;margin:0;padding:0}
@@ -39,6 +39,7 @@
     @media(max-width:760px){.sidebar{transform:translateX(-105%);box-shadow:20px 0 50px #0008}.sidebar.open{transform:translateX(0)}.sidebar-overlay.show{display:block;position:fixed;z-index:90;inset:4px 0 0;background:rgba(0,0,0,.62)}.main-area{margin-left:0}.menu-button{display:grid}.topbar{padding:11px 16px}.content{padding:19px 12px}.page-heading{display:block}.heading-actions{margin-top:13px}.workspace{height:calc(100vh - 230px);min-height:500px;grid-template-columns:1fr;position:relative}.chat-rail{display:none}.chat-head{padding:10px 13px}.messages{padding:18px 12px}.message-content{max-width:86%}.composer-wrap{padding:11px 10px 13px}.page-title{font-size:19px}}
     @media(max-width:480px){.topbar-right{gap:6px}.topbar-link,.topbar-avatar{width:35px;height:35px;min-width:35px}.topbar-right .topbar-link:first-child{display:none}.suggestions{grid-template-columns:1fr}.welcome{margin-top:4vh}.welcome p{font-size:11px}.workspace{height:calc(100vh - 235px);min-height:470px}.message-bubble{font-size:11px;padding:10px 12px}.composer-note{font-size:8px}}
   </style>
+<link rel="stylesheet" href="assets/css/platform-theme.css">
 </head>
 <body>
   <div class="ghana-stripe"><span></span><span></span><span></span></div>

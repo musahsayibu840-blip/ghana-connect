@@ -1,11 +1,12 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <script src="assets/js/platform-theme.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#f4f6f8">
 <meta name="description" content="Discover approved businesses across Ghana on GHANA CONNECT.">
 <title>GHANA CONNECT | Businesses</title>
 <link rel="icon" href="assets/logo.jpeg" type="image/jpeg">
@@ -23,6 +24,78 @@
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:20px;align-items:start}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:5px 0 15px}.section-head h2{font:700 21px 'Playfair Display',serif}.section-head p{margin-top:5px;color:var(--muted);font-size:10px}.controls{display:flex;gap:8px;margin-bottom:13px}.search{position:relative;flex:1}.search i{position:absolute;top:50%;left:14px;color:#858994;transform:translateY(-50%)}.search input,.select{width:100%;height:43px;padding:0 14px 0 41px;outline:none;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font-size:11px}.select{width:auto;min-width:145px;padding:0 12px}.chips{display:flex;gap:7px;overflow:auto;padding:2px 0 13px}.chip{flex:0 0 auto;min-height:33px;padding:0 12px;border:1px solid var(--line);border-radius:30px;background:var(--panel);color:#b9bdc5;font-size:10px;font-weight:700}.chip.active{border-color:rgba(245,199,107,.35);background:rgba(245,199,107,.1);color:var(--gold2)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--panel);transition:transform .18s,border-color .18s}.card:hover{transform:translateY(-3px);border-color:rgba(245,199,107,.28)}.cover{height:112px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#252117,#171b21 65%,#111419)}.cover>img{width:100%;height:100%;object-fit:cover}.logo{position:absolute;left:15px;bottom:-20px;width:56px;height:56px;display:grid;place-items:center;overflow:hidden;border:3px solid var(--panel);border-radius:14px;background:linear-gradient(135deg,#61491f,#d3a84e);color:#17120a;font-weight:900}.logo img{width:100%;height:100%;object-fit:cover}.card-body{padding:29px 15px 14px}.tag{display:inline-flex;padding:5px 8px;border-radius:6px;background:rgba(245,199,107,.1);color:var(--gold2);font-size:9px;font-weight:800}.card h3{margin-top:8px;font-size:13px;overflow-wrap:anywhere}.location{margin-top:7px;color:var(--muted);font-size:10px}.desc{min-height:48px;margin-top:10px;color:#b7bac2;font-size:10px;line-height:1.65}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}.card-foot small{color:var(--muted);font-size:9px}.text-btn{border:0;background:none;color:var(--gold);font-size:10px;font-weight:800}.empty{grid-column:1/-1;padding:38px 20px;border:1px dashed rgba(255,255,255,.15);border-radius:16px;text-align:center}.empty i{color:var(--gold);font-size:24px}.empty h3{margin-top:12px;font:700 18px 'Playfair Display',serif}.empty p{margin:8px auto 14px;color:var(--muted);font-size:10px;line-height:1.7}.side{display:grid;gap:14px}.panel{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.panel h3{font:700 16px 'Playfair Display',serif}.panel p,.panel li{margin-top:9px;color:var(--muted);font-size:10px;line-height:1.7}.panel ul{padding-left:16px}.panel .btn{width:100%;margin-top:15px}
 .notice{position:fixed;z-index:2000;right:20px;bottom:20px;max-width:min(440px,calc(100vw - 40px));padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#20252d;box-shadow:0 18px 50px #0008;font-size:11px;line-height:1.6}.notice.error{border-color:rgba(217,75,75,.4)}.notice[hidden]{display:none}.loading{position:fixed;z-index:3000;inset:4px 0 0;display:grid;place-items:center;background:var(--bg)}.loading p{color:var(--muted);font-size:11px}.spinner{width:38px;height:38px;margin:0 auto 14px;border:3px solid rgba(245,199,107,.18);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.overlay{position:fixed;z-index:90;inset:4px 0 0;display:none;background:#000a}
 @media(max-width:1150px){.layout{grid-template-columns:minmax(0,1fr) 250px}.grid{grid-template-columns:1fr}}@media(max-width:950px){.sidebar{transform:translateX(-105%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.menu{display:grid}.overlay.show{display:block}.layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.topbar{min-height:65px;padding:10px 14px}.page-title{font-size:18px}.account-info{display:none}.content{padding:18px 14px 35px}.hero{align-items:flex-start;flex-direction:column;padding:22px 19px}.hero h2{font-size:28px}.actions{width:100%}.actions .btn{flex:1}.side{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.controls{flex-wrap:wrap}.select{flex:0 0 135px}}
+
+/* GHANA CONNECT responsive refinement — business discovery */
+@media (max-width: 950px) {
+  .main { margin-left: 0; width: 100%; }
+  .content { width: 100%; max-width: 100%; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .layout > * { min-width: 0; }
+  .side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+  .main { min-width: 0; width: 100%; }
+  .topbar {
+    min-height: 60px;
+    padding: 9px 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .top-left { min-width: 0; flex: 1 1 auto; gap: 9px; }
+  .top-right { min-width: 0; flex: 0 1 auto; gap: 7px; }
+  .page-title { font-size: clamp(16px, 4.5vw, 19px); }
+  .kicker { font-size: 8px; letter-spacing: 1.2px; }
+  .account-info { display: none !important; }
+  .icon-link, .menu { width: 36px; height: 36px; flex: 0 0 36px; }
+  .content { padding: 15px 12px 30px; }
+  .hero {
+    min-height: 0;
+    width: 100%;
+    padding: 20px 16px;
+    border-radius: 16px;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .hero-copy { width: 100%; max-width: none; min-width: 0; }
+  .hero h2 { font-size: clamp(25px, 7vw, 31px); overflow-wrap: anywhere; }
+  .hero p { font-size: 12px; line-height: 1.65; }
+  .actions { display: grid; grid-template-columns: 1fr; width: 100%; }
+  .actions .btn { width: 100%; min-height: 44px; }
+  .layout { width: 100%; gap: 17px; }
+  .section-head { align-items: flex-start; flex-direction: column; }
+  .section-head h2 { font-size: 19px; }
+  .controls { width: 100%; display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .search, .search input, .select { width: 100%; min-width: 0; }
+  .search input, .select { height: 44px; }
+  .chips { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+  .grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .card { width: 100%; min-width: 0; }
+  .cover { height: clamp(112px, 34vw, 150px); }
+  .card-body { padding: 29px 14px 14px; }
+  .desc { min-height: 0; font-size: 11px; }
+  .side { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .panel { padding: 16px; min-width: 0; }
+  .notice { right: 10px; bottom: 10px; max-width: calc(100vw - 20px); }
+}
+@media (max-width: 390px) {
+  .topbar { padding-inline: 9px; }
+  .top-right { gap: 5px; }
+  .content { padding-inline: 10px; }
+  .hero { padding: 18px 14px; }
+  .hero h2 { font-size: 25px; }
+  .section-head h2 { font-size: 18px; }
+  .card-foot { align-items: flex-start; flex-direction: column; }
+  .text-btn { min-height: 36px; padding: 0 4px; }
+}
+@media (max-width: 340px) {
+  .page-title { font-size: 15px; }
+  .menu { width: 34px; height: 34px; flex-basis: 34px; }
+  .top-right .account { display: none; }
+  .content { padding-inline: 8px; }
+}
+
 </style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
 </head>

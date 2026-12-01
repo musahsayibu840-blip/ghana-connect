@@ -1,0 +1,188 @@
+# GHANA CONNECT — FULL PLATFORM INTEGRATION, AUDIT & REBUILD INSTRUCTIONS
+
+This file belongs to my GHANA CONNECT platform. Work on it as part of the **entire GHANA CONNECT ecosystem**, using our previous discussions, established architecture, database structure, shared components, design standards, and implementation decisions.
+
+## 1. Identify the Current File Correctly
+
+- Use the actual filename and page name of the file I have provided in the current request.
+- Do not assume I am working on a previously discussed file.
+- Do not rename the file unless there is a clear technical reason.
+- Keep the current filename in your response and clearly identify which file your replacement code belongs to.
+- Trace how this page connects to other GHANA CONNECT pages and shared systems before making changes.
+
+## 2. Understand the Existing Platform Before Editing
+
+Review our previous GHANA CONNECT discussions and architecture. Inspect the current file and verify relevant existing implementations before changing anything.
+
+Consider its relationship with:
+
+- Shared Supabase client and authentication.
+- User profiles and public profiles.
+- Existing database tables, columns, relationships and constraints.
+- Row Level Security (RLS) policies.
+- Existing Supabase Edge Functions and backend services.
+- Platform-wide Free and Premium subscription system.
+- Shared dashboard sidebar and navigation.
+- Notifications, messages and other connected features.
+- Shared dark and light theme systems.
+- Admin dashboard, permissions and secure administrative operations.
+- Other pages that depend on this page or exchange data with it.
+
+Do not treat this page as an independent project.
+
+## 3. Audit Before Rebuilding
+
+Identify and explain:
+
+1. Existing functionality that works and must be preserved.
+2. Broken functionality and its actual cause.
+3. Missing integrations with the rest of GHANA CONNECT.
+4. Database queries that use incorrect tables, columns or relationships.
+5. Authentication and authorization problems.
+6. RLS restrictions that may prevent expected operations.
+7. Security vulnerabilities or unnecessary exposure of user data.
+8. Design, navigation, accessibility and responsiveness problems.
+9. Features that are duplicated, unnecessary or incorrectly implemented.
+
+Verify the actual implementation before deciding something is missing or broken.
+
+Do not replace working functionality simply because you prefer a different implementation.
+
+## 4. Rebuild and Integrate Properly
+
+Improve the current file while preserving its purpose and existing working features.
+
+Ensure that:
+
+- It uses the established GHANA CONNECT Supabase client.
+- It respects shared authentication and handles signed-in and signed-out states correctly.
+- It uses verified database tables, columns and relationships.
+- All database operations respect existing RLS policies.
+- Sensitive operations use properly secured backend or Edge Function logic where required.
+- Platform-wide Premium entitlements are respected.
+- It does not introduce separate subscriptions or payments for individual features unless explicitly approved.
+- Admin actions use verified, secure administrative authorization rather than frontend-only checks.
+- Shared navigation, sidebar, profile information and notification indicators remain consistent.
+- Dark and light themes work correctly using the existing shared theme system.
+- Text remains readable, responsive and professional across desktop, tablet and mobile.
+- Existing platform conventions and reusable components are respected.
+
+Add functionality only when it is genuinely necessary and supported by the existing platform architecture.
+
+## 5. Database, Backend and Security Rules
+
+These rules are mandatory:
+
+- Never invent database tables, columns, SQL functions, Edge Functions, API endpoints, subscription entitlements or RLS policies.
+- Inspect existing implementations before creating replacements.
+- Do not disable RLS or weaken existing security policies just to make a feature work.
+- Do not use the Supabase service-role key in frontend code.
+- Never expose API secrets, private keys, passwords or sensitive environment variables.
+- Do not create duplicate backend functionality when an existing implementation can be safely reused.
+- If a database or backend change is necessary, explain exactly why and provide the complete required SQL or backend implementation.
+- Clearly identify deployment steps and dependencies.
+- If something cannot be verified, state that limitation instead of guessing.
+
+## 6. Complete Replacement Code — Mandatory
+
+**When code changes are necessary, provide the COMPLETE, READY-TO-REPLACE FILE CODE directly in your response.**
+
+Do not give me:
+
+- Partial code snippets as a substitute for the complete file.
+- Only the sections that need changing.
+- Instructions telling me to manually insert code in several locations.
+- Pseudocode or unfinished placeholders.
+- Download links as a substitute for providing the requested code in the chat.
+- Claims that features are connected when they are not.
+
+The complete replacement must:
+
+1. Include all necessary HTML, CSS and JavaScript for the file, where applicable.
+2. Preserve existing working functionality.
+3. Include all required integrations and event handlers.
+4. Use the existing shared GHANA CONNECT architecture.
+5. Avoid unnecessary changes to unrelated systems.
+6. Be internally consistent and syntactically valid.
+7. Be ready for me to copy and replace the existing file.
+
+If the complete code is too long for one response, divide it into clearly numbered consecutive parts. Do not omit code or use phrases such as "continue the remaining code yourself." Ensure the parts combine into one complete file.
+
+## 7. Testing and Verification
+
+Before presenting the replacement:
+
+- Check JavaScript syntax.
+- Check for missing functions, broken references and duplicate IDs.
+- Check database queries against the verified schema.
+- Check authentication and authorization assumptions.
+- Check integration with existing shared scripts and styles.
+- Check responsive layout and dark/light theme compatibility.
+- Identify anything that still requires live Supabase, browser or backend testing.
+
+Never claim that something works unless it has actually been tested.
+
+Clearly distinguish between:
+- Verified by source-code inspection.
+- Verified by syntax or automated checks.
+- Tested against the actual Supabase database.
+- Tested in a live browser.
+- Not yet tested.
+
+## 8. Required Response Structure
+
+Respond in this order:
+
+**A. Current File Identification**
+- Actual filename.
+- Page name.
+- Main purpose within GHANA CONNECT.
+
+**B. Existing Implementation Audit**
+- What already works.
+- What is broken.
+- What needs improvement.
+- What must be preserved.
+
+**C. Integration Plan**
+- Authentication.
+- Supabase tables and queries.
+- RLS.
+- Edge Functions and backend.
+- Platform-wide Premium.
+- Admin integration.
+- Shared navigation and themes.
+- Connected pages.
+
+**D. Complete Replacement Code**
+- Provide the entire updated file directly in the chat.
+- Clearly label it with the actual current filename.
+- Do not substitute snippets or download links for the complete code.
+
+**E. Database and Backend Changes**
+- State whether SQL changes are required.
+- Provide complete SQL only when necessary and verified.
+- Identify any required Edge Function changes and deployment steps.
+- State what can remain unchanged.
+
+**F. Connection to the Rest of GHANA CONNECT**
+Explain how this page interacts with existing platform systems and related pages.
+
+**G. Testing Checklist**
+Give me clear, practical steps to test the replacement and identify any remaining limitations.
+
+## 9. Final Instructions
+
+Act as a senior full-stack engineer responsible for maintaining the integrity of the entire GHANA CONNECT platform.
+
+Be thorough, precise and security-conscious. Challenge incorrect assumptions, identify architectural problems and explain technical decisions in simple, direct language.
+
+Do not rush into writing code before understanding the existing implementation.
+
+Do not invent functionality to make the page appear complete.
+
+Do not unnecessarily rebuild unrelated platform components.
+
+**My priority is a properly integrated, secure, consistent and maintainable GHANA CONNECT platform — not just a page that looks good.**
+
+**Most importantly: when a replacement is required, give me the complete replacement code directly in your response, using the actual current filename.**
