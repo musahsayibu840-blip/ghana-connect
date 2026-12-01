@@ -309,26 +309,40 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}a{color:inherit;te
   }
 
   async function loadCatalogue() {
-    const {data:plans,error:planError} = await supabaseClient
-      .from("subscription_plans")
-      .select("id,plan_code,plan_name,billing_interval,is_active")
-      .eq("is_active",true)
-      .in("plan_code",["free","premium_monthly","premium_yearly"]);
-    if (planError) throw planError;
+    try {
+      const {data:plans,error:planError} = await supabaseClient
+        .from("subscription_plans")
+        .select("id,plan_code,plan_name,billing_interval,is_active")
+        .eq("is_active",true)
+        .in("plan_code",["free","premium_monthly","premium_yearly"]);
+      if (planError) throw planError;
 
-    (plans || []).forEach(plan => { plansByCode[plan.plan_code] = plan; });
-    const paidIds = ["premium_monthly","premium_yearly"].map(code => plansByCode[code]?.id).filter(Boolean);
-    if (!paidIds.length) throw new Error("The Premium plans are not configured in the subscription catalogue.");
+      (plans || []).forEach(plan => { plansByCode[plan.plan_code] = plan; });
+      const paidIds = ["premium_monthly","premium_yearly"]
+        .map(code => plansByCode[code]?.id).filter(Boolean);
+      if (!paidIds.length) throw new Error("No active Premium plans were returned by the subscription catalogue.");
 
-    const {data:prices,error:priceError} = await supabaseClient
-      .from("subscription_prices")
-      .select("plan_id,currency,amount_minor,is_active")
-      .in("plan_id",paidIds)
-      .eq("is_active",true);
-    if (priceError) throw priceError;
+      const {data:prices,error:priceError} = await supabaseClient
+        .from("subscription_prices")
+        .select("plan_id,currency,amount_minor,is_active")
+        .in("plan_id",paidIds)
+        .eq("is_active",true);
+      if (priceError) throw priceError;
 
-    (prices || []).forEach(price => { pricesByPlan[price.plan_id] = price; });
-    renderPrice();
+      (prices || []).forEach(price => {
+        // Prefer GHS where multiple currencies are configured.
+        if (!pricesByPlan[price.plan_id] || price.currency === "GHS") {
+          pricesByPlan[price.plan_id] = price;
+        }
+      });
+      renderPrice();
+      return true;
+    } catch (error) {
+      console.error("Premium catalogue could not be loaded:", error);
+      renderPrice();
+      showNotice("Your plan information is displayed, but the active database price could not be verified. Secure checkout is disabled until the catalogue is available.", "error");
+      return false;
+    }
   }
 
   function renderPrice() {
@@ -336,9 +350,11 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}a{color:inherit;te
     const plan = plansByCode[code];
     const price = plan ? pricesByPlan[plan.id] : null;
     const button = $("subscribeButton");
-    if (!price) {
-      $("premiumPrice").textContent = selectedInterval === "yearly" ? "GHS 249.99" : "GHS 24.99";
-      $("premiumFine").textContent = "The active database price is not available. Checkout is disabled.";
+    if (!price || !Number.isFinite(Number(price.amount_minor)) || Number(price.amount_minor) <= 0) {
+      $("premiumPrice").innerHTML = selectedInterval === "yearly"
+        ? 'GHS 249.99 <span>/ year</span>'
+        : 'GHS 24.99 <span>/ month</span>';
+      $("premiumFine").textContent = "Displayed reference price. The active database price is not verified, so checkout is disabled.";
       button.disabled = true;
       return;
     }
@@ -418,7 +434,7 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}a{color:inherit;te
       const planCode = selectedInterval === "yearly" ? "premium_yearly" : "premium_monthly";
       const result = await invokeApi("initialize-checkout",{
         plan_code:planCode,
-        callback_url:`${window.location.origin}/premium.html`
+        callback_url:new URL("premium.html", window.location.href).toString()
       });
       if (!result.authorization_url) throw new Error("The payment service did not return a checkout link.");
       window.location.assign(result.authorization_url);
@@ -472,8 +488,28 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}a{color:inherit;te
     try {
       const signedIn = await initializeSupabase();
       if (!signedIn) return;
+      // Keep the plan cards visible and independent from backend status calls.
+      // A temporary catalogue/API failure must not prevent the rest of the page
+      // from rendering or hide the Free and Premium choices.
       await loadCatalogue();
-      await Promise.all([loadMembership(),loadPaymentHistory()]);
+
+      const results = await Promise.allSettled([
+        loadMembership(),
+        loadPaymentHistory()
+      ]);
+      if (results[0].status === "rejected") {
+        console.error("Membership status could not be loaded:", results[0].reason);
+        $("accountTitle").textContent = "Membership status unavailable";
+        $("accountDescription").textContent = "Your plan choices remain visible. We could not verify your current membership; open this page again later.";
+        $("sidebarUserPlan").textContent = "Status unavailable";
+        if (!$("notice").classList.contains("show")) {
+          showNotice(results[0].reason?.message || "Current membership status could not be retrieved.", "error");
+        }
+      }
+      if (results[1].status === "rejected") {
+        console.error("Payment history could not be loaded:", results[1].reason);
+        $("paymentHistory").innerHTML = '<div class="empty">Payment history is temporarily unavailable. Your membership plans are still available above.</div>';
+      }
       await handlePaymentReturn();
     } catch (error) {
       console.error("GHANA CONNECT Premium initialization:",error);

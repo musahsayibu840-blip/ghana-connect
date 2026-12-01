@@ -1063,28 +1063,22 @@ async function loadAccount() {
     try {
         const { data: photos, error: photoError } = await supabaseClient
             .from("profile_photos")
-            .select("*")
+            .select("id,user_id,storage_path,position,created_at")
             .eq("user_id", currentUser.id)
+            .order("position", { ascending: true })
+            .order("created_at", { ascending: true })
             .limit(10);
 
-        if (!photoError && Array.isArray(photos) && photos.length) {
-            const preferred = photos.find(photo =>
-                photo.is_primary === true || photo.is_profile === true || photo.is_avatar === true
-            ) || photos[0];
+        if (photoError) throw photoError;
 
-            const path = [
-                preferred.photo_url, preferred.image_url, preferred.storage_path,
-                preferred.file_path, preferred.path, preferred.url, preferred.photo_path
-            ].find(value => typeof value === "string" && value.trim());
-
-            if (path) {
-                if (/^https?:\/\//i.test(path)) {
-                    avatarUrl = path;
-                } else {
-                    const { data: signed, error: signedError } = await supabaseClient
-                        .storage.from("profile-photos").createSignedUrl(path, 3600);
-                    if (!signedError && signed?.signedUrl) avatarUrl = signed.signedUrl;
-                }
+        if (Array.isArray(photos) && photos.length) {
+            const preferred = photos.find(photo => Number(photo.position) === 1) || photos[0];
+            if (preferred.storage_path) {
+                const { data: signed, error: signedError } = await supabaseClient
+                    .storage.from("profile-photos")
+                    .createSignedUrl(preferred.storage_path, 3600);
+                if (signedError) throw signedError;
+                if (signed?.signedUrl) avatarUrl = signed.signedUrl;
             }
         }
     } catch (photoLoadError) {
@@ -1203,8 +1197,42 @@ async function loadAuthors(userIds) {
     const result = {};
 
     (data || []).forEach(profile => {
-        result[profile.user_id] = profile;
+        result[profile.user_id] = { ...profile, avatarUrl: null };
     });
+
+    // Profile photos are stored in the private profile-photos bucket.
+    // Resolve the first-position photo for each post author using short-lived
+    // signed URLs. If photo-table RLS blocks another member's photo, the feed
+    // still loads and safely falls back to initials.
+    try {
+        const { data: photos, error: photoError } = await supabaseClient
+            .from("profile_photos")
+            .select("user_id,storage_path,position,created_at")
+            .in("user_id", uniqueIds)
+            .order("position", { ascending: true })
+            .order("created_at", { ascending: true });
+
+        if (photoError) throw photoError;
+
+        const firstPhotoByUser = new Map();
+        (photos || []).forEach(photo => {
+            if (!photo.user_id || !photo.storage_path || firstPhotoByUser.has(photo.user_id)) return;
+            firstPhotoByUser.set(photo.user_id, photo.storage_path);
+        });
+
+        await Promise.all([...firstPhotoByUser.entries()].map(async ([userId, storagePath]) => {
+            const { data: signed, error: signedError } = await supabaseClient.storage
+                .from("profile-photos")
+                .createSignedUrl(storagePath, 3600);
+            if (!signedError && signed?.signedUrl && result[userId]) {
+                result[userId].avatarUrl = signed.signedUrl;
+            } else if (signedError) {
+                console.warn("Author profile photo unavailable:", signedError.message);
+            }
+        }));
+    } catch (photoError) {
+        console.warn("Author profile photos could not be loaded; initials will be shown:", photoError.message || photoError);
+    }
 
     return result;
 }
@@ -1860,6 +1888,19 @@ function createPostCard(post, author, mediaItems = [], interaction = {}) {
     avatar.className = "post-author-avatar";
     avatar.textContent = initials(author?.display_name || "Member");
 
+    if (author?.avatarUrl) {
+        const image = document.createElement("img");
+        image.src = author.avatarUrl;
+        image.alt = (author.display_name || "Member") + " profile photo";
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.addEventListener("error", () => {
+            image.remove();
+            avatar.textContent = initials(author?.display_name || "Member");
+        }, { once: true });
+        avatar.replaceChildren(image);
+    }
+
     head.appendChild(avatar);
 
     const authorInfo = document.createElement("div");
@@ -2476,6 +2517,17 @@ async function searchPeople(query) {
         const avatar = document.createElement("div");
         avatar.className = "avatar";
         avatar.textContent = initials(person.display_name || "Member");
+        if (person.avatarUrl) {
+            const image = document.createElement("img");
+            image.src = person.avatarUrl;
+            image.alt = (person.display_name || "Member") + " profile photo";
+            image.loading = "lazy";
+            image.addEventListener("error", () => {
+                image.remove();
+                avatar.textContent = initials(person.display_name || "Member");
+            }, { once: true });
+            avatar.replaceChildren(image);
+        }
         link.appendChild(avatar);
         const details = document.createElement("div");
         addText(details, "strong", person.display_name || "GHANA CONNECT member");
