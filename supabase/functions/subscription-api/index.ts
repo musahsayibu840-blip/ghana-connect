@@ -93,6 +93,29 @@ async function handleAction(req: Request, db: SupabaseClient, user: { id: string
     return { success: true, subscription };
   }
 
+  if (action === "get-public-statuses") {
+    const rawIds = Array.isArray(body.user_ids) ? body.user_ids : [];
+    if (rawIds.length > 200) throw new Error("Request no more than 200 member statuses at a time.");
+    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    const requestedIds = [...new Set(rawIds.map((value) => String(value)).filter((value) => uuidPattern.test(value)))];
+    if (!requestedIds.length) return { success: true, statuses: [] };
+
+    // Only expose a plan label for members whose public directory profile is discoverable.
+    const { data: visibleProfiles, error: profileError } = await db.from("public_profiles")
+      .select("user_id").in("user_id", requestedIds).eq("discoverable", true);
+    if (profileError) throw profileError;
+    const visibleIds = (visibleProfiles || []).map((row) => row.user_id);
+    if (!visibleIds.length) return { success: true, statuses: [] };
+
+    const now = new Date().toISOString();
+    const { data: activeRows, error: subscriptionError } = await db.from("user_subscriptions")
+      .select("user_id,current_period_end").in("user_id", visibleIds)
+      .eq("status", "active").gt("current_period_end", now);
+    if (subscriptionError) throw subscriptionError;
+    const premiumIds = new Set((activeRows || []).map((row) => row.user_id));
+    return { success: true, statuses: visibleIds.map((userId) => ({ user_id: userId, plan: premiumIds.has(userId) ? "PREMIUM" : "FREE" })) };
+  }
+
   if (action === "payment-history") {
     const { data: payments, error } = await db.from("subscription_payments")
       .select("id,subscription_id,provider,provider_reference,amount_minor,currency,status,paid_at,created_at")

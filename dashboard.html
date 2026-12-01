@@ -138,7 +138,7 @@ img{max-width:100%}
 .post-head{display:flex;align-items:center;gap:11px;padding:16px 17px}
 .post-author-avatar{width:41px;height:41px;flex:0 0 41px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-weight:800}
 .post-author-avatar img{width:100%;height:100%;object-fit:cover}
-.post-author-name{font-size:12px;font-weight:800}
+.post-author-name{font-size:12px;font-weight:800}.post-author-profile-link{display:flex;align-items:center;gap:11px;min-width:0;color:inherit;text-decoration:none;border-radius:10px}.post-author-profile-link[href]{cursor:pointer}.post-author-profile-link[href]:hover .post-author-name{color:var(--gold-light)}
 .post-meta{margin-top:4px;color:var(--muted);font-size:10px}
 .post-visibility{margin-left:auto;color:var(--muted);font-size:11px}
 .post-content{padding:0 17px 16px;color:#e5e5e1;font-size:13px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -1089,7 +1089,7 @@ async function loadDashboardMembership() {
         const status = String(subscription?.status || "free").toLowerCase();
         // Fail closed: a past-due payment is not treated as paid access here.
         // The subscription API remains the source of truth for entitlement.
-        const hasPremiumAccess = status === "active";
+        const hasPremiumAccess = status === "active" && subscription?.premiumActive === true;
 
         if (hasPremiumAccess) {
             const planName = subscription.plan_name || "Premium";
@@ -2042,7 +2042,10 @@ function createPostCard(post, author, mediaItems = [], interaction = {}) {
         avatar.replaceChildren(image);
     }
 
-    head.appendChild(avatar);
+    // Avatar and author name open the same public profile used by Discover.
+    const authorProfileLink = document.createElement("a");
+    authorProfileLink.className = "post-author-profile-link";
+    authorProfileLink.appendChild(avatar);
 
     const authorInfo = document.createElement("div");
 
@@ -2067,7 +2070,15 @@ function createPostCard(post, author, mediaItems = [], interaction = {}) {
         "post-meta"
     );
 
-    head.appendChild(authorInfo);
+    if (author?.discoverable === true) {
+        authorProfileLink.href = "discover-profile.html?id=" + encodeURIComponent(post.user_id);
+        authorProfileLink.setAttribute("aria-label", "View " + getDisplayName(author) + "'s profile");
+        authorProfileLink.appendChild(authorInfo);
+        head.appendChild(authorProfileLink);
+    } else {
+        authorProfileLink.removeAttribute("href");
+        head.append(authorProfileLink, authorInfo);
+    }
 
     const menuButton = document.createElement("button");
 
