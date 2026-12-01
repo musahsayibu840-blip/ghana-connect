@@ -1,76 +1,387 @@
-/* GHANA CONNECT shared appearance layer.
-   Page-specific styles remain authoritative; these rules provide consistent
-   theme tokens and sensible defaults for shared controls and surfaces. */
+/*
+ * GHANA CONNECT — global appearance system
+ * Light is the first-visit default. Page-specific components should consume
+ * these tokens; this final layer also normalizes shared UI across legacy pages.
+ */
 :root {
-  color-scheme: dark;
-  --gc-bg: #08090b;
-  --gc-panel: #111419;
-  --gc-panel-soft: #171b21;
-  --gc-border: rgba(255,255,255,.09);
-  --gc-text: #f5f5f2;
-  --gc-muted: #9a9da5;
-  --gc-gold: #f5c76b;
-  --gc-red: #ce1126;
-  --gc-green: #006b3f;
-}
-html[data-theme="light"] {
   color-scheme: light;
   --gc-bg: #f4f6f8;
   --gc-panel: #ffffff;
-  --gc-panel-soft: #edf0f3;
-  --gc-border: rgba(20,28,38,.13);
+  --gc-panel-soft: #f7f8fa;
+  --gc-panel-raised: #eef1f4;
+  --gc-border: #dce1e7;
   --gc-text: #202630;
-  --gc-muted: #68717d;
+  --gc-text-soft: #394451;
+  --gc-muted: #65717e;
+  --gc-placeholder: #7a8794;
+  --gc-red: #ce1126;
   --gc-gold: #8b5e0b;
-  --bg: #f4f6f8;
-  --background: #f4f6f8;
-  --panel: #ffffff;
-  --panel-bg: #ffffff;
-  --sidebar-bg: #ffffff;
-  --topbar-bg: rgba(255,255,255,.94);
-  --panel-2: #f7f8fa;
-  --panel-3: #f1f3f6;
-  --panel-light: #edf0f3;
-  --panel2: #f7f8fa;
-  --panel3: #f1f3f6;
-  --card: #ffffff;
-  --line: rgba(20,28,38,.13);
-  --border: rgba(20,28,38,.13);
-  --text: #202630;
-  --text-primary: #202630;
-  --muted: #68717d;
-  --nav-text: #4d5662;
-  --gold: #8b5e0b;
+  --gc-gold-bright: #fcd116;
+  --gc-green: #006b3f;
+  --gc-shadow: 0 12px 34px rgba(23, 31, 42, .08);
+
+  /* Compatibility aliases used by existing page styles. */
+  --bg: var(--gc-bg);
+  --background: var(--gc-bg);
+  --panel: var(--gc-panel);
+  --panel-bg: var(--gc-panel);
+  --panel-2: var(--gc-panel-soft);
+  --panel2: var(--gc-panel-soft);
+  --panel-3: var(--gc-panel-raised);
+  --panel3: var(--gc-panel-raised);
+  --panel-light: var(--gc-panel-raised);
+  --card: var(--gc-panel);
+  --sidebar-bg: var(--gc-panel);
+  --topbar-bg: rgba(255,255,255,.96);
+  --line: var(--gc-border);
+  --border: var(--gc-border);
+  --text: var(--gc-text);
+  --text-primary: var(--gc-text);
+  --muted: var(--gc-muted);
+  --nav-text: #46515e;
+  --gold: var(--gc-gold);
   --gold-light: #80560c;
+  --gold2: #80560c;
+  --green: var(--gc-green);
+  --red: var(--gc-red);
 }
-html, body { min-height: 100%; }
-html[data-theme="light"] body {
-  background-color: var(--gc-bg);
-  color: var(--gc-text);
-}
-html[data-theme="light"] :where(input, textarea, select) {
+
+html[data-theme="light"] {
   color-scheme: light;
 }
-html[data-theme="light"] :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea, select) {
-  background-color: #fff;
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --gc-bg: #090b0e;
+  --gc-panel: #11161c;
+  --gc-panel-soft: #171e26;
+  --gc-panel-raised: #202832;
+  --gc-border: #303a46;
+  --gc-text: #f3f5f7;
+  --gc-text-soft: #d5dbe2;
+  --gc-muted: #aab4bf;
+  --gc-placeholder: #8995a2;
+  --gc-gold: #f5c76b;
+  --gc-green: #56c58b;
+  --gc-shadow: 0 14px 38px rgba(0,0,0,.28);
+
+  --bg: var(--gc-bg);
+  --background: var(--gc-bg);
+  --panel: var(--gc-panel);
+  --panel-bg: var(--gc-panel);
+  --panel-2: var(--gc-panel-soft);
+  --panel2: var(--gc-panel-soft);
+  --panel-3: var(--gc-panel-raised);
+  --panel3: var(--gc-panel-raised);
+  --panel-light: var(--gc-panel-raised);
+  --card: var(--gc-panel);
+  --sidebar-bg: #0d1217;
+  --topbar-bg: rgba(9,11,14,.96);
+  --line: var(--gc-border);
+  --border: var(--gc-border);
+  --text: var(--gc-text);
+  --text-primary: var(--gc-text);
+  --muted: var(--gc-muted);
+  --nav-text: #c3ccd5;
+  --gold: var(--gc-gold);
+  --gold-light: #ffe6a3;
+  --gold2: #ffe6a3;
+  --green: var(--gc-green);
+  --red: #ff6878;
+}
+
+html, body {
+  min-height: 100%;
+}
+html {
+  background: var(--gc-bg);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  color: var(--gc-text);
+  accent-color: var(--gc-red);
+}
+body, button, input, textarea, select {
+  font-synthesis: none;
+}
+img, video, canvas, iframe, svg {
+  max-width: 100%;
+}
+button, input, textarea, select {
+  color: inherit;
+}
+input, textarea, select {
+  color-scheme: inherit;
+}
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea, select) {
+  min-width: 0;
+}
+:where(input, textarea, select)::placeholder {
+  color: var(--gc-placeholder);
+  opacity: 1;
+}
+:where(button, a, input, textarea, select):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--gc-red) 42%, transparent);
+  outline-offset: 2px;
+}
+::selection {
+  color: #fff;
+  background: #9f1021;
+}
+
+/* Shared surfaces and typography */
+html[data-theme="light"] body {
   color: #202630;
-  border-color: #d9dee4;
+}
+html[data-theme="dark"] body {
+  color: #f3f5f7;
+}
+html[data-theme="light"] :where(
+  .sidebar, .topbar, .panel, .card, .settings-card, .account-chip,
+  .modal, .modal-content, .chat-panel, .inbox, .composer, .side-card,
+  .community-card, .business-card, .event-card, .setting-card, .stat-card,
+  .profile-card, .post-card, .notification-card, .message-panel,
+  .conversation-panel, .form-card, .content-card, .ticket-card,
+  .support-card, .faq-item, .business-panel, .business-item
+) {
+  color: #202630;
+  border-color: #dce1e7;
+  background-color: #fff;
+  box-shadow: var(--gc-shadow);
+}
+html[data-theme="dark"] :where(
+  .sidebar, .topbar, .panel, .card, .settings-card, .account-chip,
+  .modal, .modal-content, .chat-panel, .inbox, .composer, .side-card,
+  .community-card, .business-card, .event-card, .setting-card, .stat-card,
+  .profile-card, .post-card, .notification-card, .message-panel,
+  .conversation-panel, .form-card, .content-card, .ticket-card,
+  .support-card, .faq-item, .business-panel, .business-item
+) {
+  color: #f3f5f7;
+  border-color: #303a46;
+  background-color: #11161c;
+}
+
+/* Light mode: legacy hard-coded dark surfaces used by the original pages. */
+html[data-theme="light"] :where(
+  .sidebar, .side-nav, .sidebar-menu, .sidebar-inner, .nav-sidebar
+) {
+  color: #202630;
+  background: #fff;
+  border-color: #dce1e7;
+}
+html[data-theme="light"] :where(.topbar, .top-bar, .header-bar, .page-header) {
+  color: #202630;
+  background: rgba(255,255,255,.96);
+  border-color: #dce1e7;
+}
+html[data-theme="light"] :where(
+  .sidebar-link, .nav a, .nav-link, .menu-link, .sidebar a
+) {
+  color: #46515e;
+}
+html[data-theme="light"] :where(
+  .sidebar-link:hover, .nav a:hover, .nav-link:hover, .menu-link:hover
+) {
+  color: #202630;
+  background: #f1f4f7;
+}
+html[data-theme="light"] :where(
+  .sidebar-link.active, .nav a.active, .nav-link.active, .menu-link.active
+) {
+  color: #8f1020;
+  background: #fff0f1;
+  border-color: #f0c8ce;
+}
+html[data-theme="light"] :where(
+  .brand-tagline, .brand small, .nav-label, .muted, .muted-note,
+  .field-hint, .field-description, .empty-description, .location,
+  .description, .desc, .helper-text, .form-hint, .account small,
+  .section-head p, .panel p, .panel li, .card-foot small
+) {
+  color: #65717e;
+}
+html[data-theme="light"] :where(
+  .page-title, .section-title, .section-head h2, .card h3,
+  .panel h3, .modal h2, .modal h3, .form-title, .stat-value
+) {
+  color: #202630;
+}
+html[data-theme="light"] :where(
+  .panel, .card, .settings-card, .setting-card, .stat-card, .profile-card,
+  .post-card, .notification-card, .message-panel, .conversation-panel,
+  .form-card, .content-card, .ticket-card, .support-card, .faq-item,
+  .business-panel, .business-item, .community-card, .event-card,
+  .chat-panel, .inbox, .side-card
+) {
+  background-color: #fff;
+  border-color: #dce1e7;
+}
+html[data-theme="light"] :where(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  textarea, select
+) {
+  color: #202630;
+  background-color: #fff;
+  border-color: #cbd3dc;
 }
 html[data-theme="light"] :where(input, textarea, select)::placeholder {
-  color: #89929d;
+  color: #7a8794;
 }
-html[data-theme="light"] :where(.sidebar, .topbar, .panel, .card, .settings-card, .account-chip, .modal, .modal-content, .chat-panel, .inbox, .composer, .side-card, .community-card, .business-card, .event-card) {
-  border-color: var(--gc-border);
+html[data-theme="dark"] :where(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  textarea, select
+) {
+  color: #f3f5f7;
+  background-color: #11161c;
+  border-color: #394552;
 }
-html[data-theme="light"] :where(.sidebar, .topbar, .panel, .card, .settings-card, .account-chip, .modal, .modal-content, .chat-panel, .inbox, .side-card, .community-card, .business-card, .event-card) {
-  background-color: var(--gc-panel);
+html[data-theme="dark"] :where(input, textarea, select)::placeholder {
+  color: #9aa6b2;
+}
+html[data-theme="dark"] :where(
+  .muted, .muted-note, .field-hint, .field-description,
+  .empty-description, .location, .description, .desc,
+  .helper-text, .form-hint, .section-head p, .panel p, .panel li
+) {
+  color: #aab4bf;
+}
+
+/* Shared action controls */
+.gc-theme-toggle {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--gc-border);
+  border-radius: 999px;
+  background: var(--gc-panel);
   color: var(--gc-text);
+  box-shadow: 0 4px 16px rgba(0,0,0,.08);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
 }
-html[data-theme="light"] :where(.muted, .muted-note, .sidebar-user-plan, .brand-tagline, .nav-label, .field-hint, .field-description, .empty-description) {
-  color: var(--gc-muted);
+.gc-theme-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--gc-red);
 }
-html[data-theme="light"] :where(button, a) { -webkit-tap-highlight-color: transparent; }
-@media (max-width: 600px) {
-  html, body { max-width: 100%; overflow-x: hidden; }
-  img, video, canvas, iframe { max-width: 100%; }
+.gc-theme-toggle:focus-visible {
+  outline: 3px solid rgba(206,17,38,.3);
+  outline-offset: 3px;
 }
+.gc-theme-toggle .gc-theme-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+.gc-theme-toggle .gc-theme-label {
+  font-size: 10px;
+}
+.gc-theme-toggle.gc-theme-floating {
+  position: fixed;
+  z-index: 9500;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+}
+.gc-theme-toggle.gc-theme-in-header {
+  flex: 0 0 auto;
+}
+@media (max-width: 640px) {
+  .gc-theme-toggle {
+    min-height: 36px;
+    padding: 0 10px;
+  }
+  .gc-theme-toggle .gc-theme-label {
+    display: none;
+  }
+}
+
+/* Small-screen safety net shared by all pages. */
+@media (max-width: 760px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  body {
+    overflow-wrap: anywhere;
+  }
+  :where(main, section, article, aside, header, footer, nav, form, .content, .main) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(.content, .page-content, .main-content, .container, .page-container) {
+    width: 100%;
+    max-width: 100%;
+  }
+  :where(button, .btn, .button, a.button) {
+    max-width: 100%;
+  }
+  :where(input, textarea, select) {
+    max-width: 100%;
+  }
+  :where(table) {
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Business discovery page: explicit contrast pairs for its editorial hero and cards. */
+html[data-theme="light"] .hero {
+  color: #202630;
+  border-color: #e4d4a8;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(252,209,22,.18), transparent 34%),
+    linear-gradient(120deg, #fffaf0, #ffffff 72%, #f2f5f7);
+}
+html[data-theme="light"] .hero h2 { color: #202630; }
+html[data-theme="light"] .hero h2 span,
+html[data-theme="light"] .eyebrow { color: #80560c; }
+html[data-theme="light"] .hero p { color: #4b5563; }
+html[data-theme="light"] .nav a { color: #46515e; }
+html[data-theme="light"] .nav a i,
+html[data-theme="light"] .icon-link { color: #5d6875; }
+html[data-theme="light"] .nav a.active {
+  color: #8f1020;
+  background: #fff0f1;
+  border-color: #f0c8ce;
+}
+html[data-theme="light"] .nav a.active i { color: #a20f22; }
+html[data-theme="light"] .chip { color: #46515e; }
+html[data-theme="light"] .chip.active { color: #80560c; }
+html[data-theme="light"] .tag {
+  color: #80560c;
+  background: #fff4d6;
+}
+html[data-theme="light"] .desc { color: #53606d; }
+html[data-theme="light"] .empty {
+  color: #202630;
+  border-color: #cbd3dc;
+  background: #fff;
+}
+html[data-theme="light"] .empty p { color: #65717e; }
+html[data-theme="light"] .notice {
+  color: #202630;
+  background: #fff;
+  border-color: #dce1e7;
+  box-shadow: 0 12px 32px rgba(23,31,42,.12);
+}
+
+/* The photo-led entry splash intentionally remains a dark photographic canvas. */
+html[data-theme="light"] .intro,
+html[data-theme="light"] .intro .content,
+html[data-theme="light"] .intro h1 { color: #fff; }
