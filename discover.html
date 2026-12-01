@@ -97,15 +97,6 @@
   </div>
   <nav class="mobile-nav" aria-label="Mobile navigation"><a href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home</span></a><a class="active" href="discover.html" aria-current="page"><i class="fa-solid fa-compass"></i><span>Discover</span></a><a href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a><a href="profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a></nav>
 
-  <div class="profile-modal-backdrop" id="profileModal" aria-hidden="true">
-    <section class="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileModalName">
-      <button class="profile-modal-close" id="profileModalClose" type="button" aria-label="Close profile"><i class="fa-solid fa-xmark"></i></button>
-      <div class="profile-modal-cover"></div>
-      <div class="profile-modal-main" id="profileModalContent">
-        <div class="profile-modal-loading"><i class="fa-solid fa-spinner fa-spin"></i> Loading profile…</div>
-      </div>
-    </section>
-  </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="messages-badge.js"></script>
   <script>
@@ -174,7 +165,7 @@
       label.innerHTML = 'View profile <i class="fa-solid fa-arrow-right"></i>';
       footer.append(member, label);
       card.append(top, details, footer);
-      const open = () => openMemberProfile(profile);
+      const open = () => { window.location.href = "discover-profile.html?id=" + encodeURIComponent(profile.user_id); };
       card.addEventListener("click", open);
       card.addEventListener("keydown", event => {
         if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
@@ -282,7 +273,7 @@
       try {
         let fullProfile = profile;
         const { data, error } = await supabaseClient.from("public_profiles")
-          .select("*").eq("user_id", profile.user_id)
+          .select("user_id,display_name,bio,city,region,country_name,country,relationship_goal,gender,occupation,education,identity_type,interests,discoverable").eq("user_id", profile.user_id)
           .eq("discoverable", true).maybeSingle();
         if (error) throw error;
         if (!data) {
@@ -327,7 +318,7 @@
       const pageSize = 200;
       for (let from = 0; ; from += pageSize) {
         const { data, error } = await supabaseClient.from("public_profiles")
-          .select("*").eq("discoverable", true)
+          .select("user_id,display_name,bio,city,region,country_name,country,relationship_goal,gender,occupation,education,identity_type,interests,discoverable").eq("discoverable", true)
           .neq("user_id", currentUser.id)
           .order("display_name", { ascending: true })
           .range(from, from + pageSize - 1);
@@ -380,7 +371,7 @@
       // Preserve a name search passed from the dashboard, e.g. discover.html?q=Ama.
       const incomingSearch = new URLSearchParams(window.location.search).get("q");
       if (incomingSearch) searchInput.value = incomingSearch.slice(0, 100);
-      await refreshPageData(); visibilityToggle.addEventListener("change", changeVisibility); searchInput.addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(renderProfiles, 160); }); countryFilter.addEventListener("change", renderProfiles); goalFilter.addEventListener("change", renderProfiles); $("resetFilters").addEventListener("click", resetFilters); $("logoutButton").addEventListener("click", logout); $("profileModalClose").addEventListener("click", closeMemberProfile); $("profileModal").addEventListener("click", event => { if (event.target === $("profileModal")) closeMemberProfile(); }); document.addEventListener("keydown", event => { if (event.key === "Escape" && $("profileModal").classList.contains("show")) closeMemberProfile(); }); const { data: authData } = supabaseClient.auth.onAuthStateChange((event, session) => { if (event === "SIGNED_OUT" || !session) window.location.replace("login.html"); }); authSubscription = authData?.subscription || null; }
+      await refreshPageData(); visibilityToggle.addEventListener("change", changeVisibility); searchInput.addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(renderProfiles, 160); }); countryFilter.addEventListener("change", renderProfiles); goalFilter.addEventListener("change", renderProfiles); $("resetFilters").addEventListener("click", resetFilters); $("logoutButton").addEventListener("click", logout); const { data: authData } = supabaseClient.auth.onAuthStateChange((event, session) => { if (event === "SIGNED_OUT" || !session) window.location.replace("login.html"); }); authSubscription = authData?.subscription || null; }
     window.addEventListener("pagehide", () => { if (authSubscription) authSubscription.unsubscribe(); clearTimeout(searchTimer); clearTimeout(noticeTimer); });
     initializePage().catch(error => { console.error("Discover page initialization failed:", error); showState("fa-solid fa-triangle-exclamation", "Something went wrong", "The Discover page could not start. Refresh the page. If the problem continues, check the browser console."); });
   </script>
