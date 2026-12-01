@@ -857,6 +857,8 @@ let supabaseClient = null;
 let currentUser = null;
 let currentProfile = null;
 let searchInProgress = false;
+let searchRequestId = 0;
+let searchDebounceTimer = null;
 let activeFeed = "public";
 let dashboardRealtimeChannel = null;
 
@@ -2605,8 +2607,8 @@ async function searchPeople(query) {
     const container = $("peopleResults");
     container.replaceChildren();
 
-    // Query each known public_profiles column independently. This avoids
-    // fragile PostgREST .or() filter-string parsing for user-entered text.
+    // public_profiles is the safe, searchable directory. Only members who
+    // opted into discovery are returned.
     const pattern = "%" + query.replace(/[\\%_]/g, "\\$&") + "%";
     const fields = ["display_name", "country", "country_name"];
     const responses = await Promise.all(fields.map(field =>
@@ -2614,8 +2616,9 @@ async function searchPeople(query) {
             .select("user_id,display_name,country,country_name,discoverable")
             .eq("discoverable", true)
             .ilike(field, pattern)
-            .limit(15)
+            .limit(20)
     ));
+
     const failed = responses.find(response => response.error);
     if (failed) throw failed.error;
 
@@ -2623,35 +2626,48 @@ async function searchPeople(query) {
     responses.forEach(response => (response.data || []).forEach(person => {
         if (person.user_id && !unique.has(person.user_id)) unique.set(person.user_id, person);
     }));
-    const data = [...unique.values()].slice(0, 15);
 
-    if (!data.length) {
+    const people = [...unique.values()].slice(0, 20);
+    if (!people.length) {
         showSearchEmpty(container, "No discoverable members matched your search.");
         return;
     }
 
-    data.forEach(person => {
+    // Reuse the feed's profile-photo resolver so search results receive the
+    // same signed profile-photo URLs as post authors.
+    const authors = await loadAuthors(people.map(person => person.user_id));
+
+    people.forEach(person => {
+        const profile = authors[person.user_id] || person;
+        const displayName = person.display_name || profile.display_name || "GHANA CONNECT member";
         const link = document.createElement("a");
         link.className = "search-person";
         link.href = "discover.html?q=" + encodeURIComponent(query);
+
         const avatar = document.createElement("div");
         avatar.className = "avatar";
-        avatar.textContent = initials(person.display_name || "Member");
-        if (person.avatarUrl) {
+        avatar.textContent = initials(displayName);
+
+        if (profile.avatarUrl) {
             const image = document.createElement("img");
-            image.src = person.avatarUrl;
-            image.alt = (person.display_name || "Member") + " profile photo";
+            image.src = profile.avatarUrl;
+            image.alt = displayName + " profile photo";
             image.loading = "lazy";
+            image.referrerPolicy = "no-referrer";
             image.addEventListener("error", () => {
                 image.remove();
-                avatar.textContent = initials(person.display_name || "Member");
+                avatar.textContent = initials(displayName);
             }, { once: true });
             avatar.replaceChildren(image);
         }
+
         link.appendChild(avatar);
         const details = document.createElement("div");
-        addText(details, "strong", person.display_name || "GHANA CONNECT member");
-        addText(details, "small", [person.country_name || person.country || "Location not provided", "Discoverable member"].join(" · "));
+        addText(details, "strong", displayName);
+        addText(details, "small", [
+            person.country_name || person.country || "Location not provided",
+            "Discoverable member"
+        ].join(" · "));
         link.appendChild(details);
         container.appendChild(link);
     });
@@ -2725,6 +2741,8 @@ async function searchPosts(query) {
 
 async function runSearch(rawQuery) {
     const query = safeSearchTerm(rawQuery);
+    const requestId = ++searchRequestId;
+
     if (!query) {
         $("searchPanel").classList.add("show");
         $("searchSubtitle").textContent = "Enter a name, location or keyword to search.";
@@ -2732,39 +2750,47 @@ async function runSearch(rawQuery) {
         $("postResults").replaceChildren();
         return;
     }
-    if (searchInProgress) return;
 
-    searchInProgress = true;
     $("searchPanel").classList.add("show");
     $("searchSubtitle").textContent = 'Searching for "' + query + '"...';
     $("peopleResults").replaceChildren();
     $("postResults").replaceChildren();
     showSearchEmpty($("peopleResults"), "Searching...");
     showSearchEmpty($("postResults"), "Searching...");
-    $("searchPanel").scrollIntoView({ behavior: "smooth", block: "start" });
 
     try {
         const results = await Promise.allSettled([searchPeople(query), searchPosts(query)]);
+        // Ignore results from an older query if the user has already typed
+        // something newer.
+        if (requestId !== searchRequestId) return;
+
         const labels = ["People", "Posts"];
         results.forEach((result, index) => {
             if (result.status === "rejected") {
                 console.error(labels[index] + " search failed:", result.reason);
                 const target = index === 0 ? $("peopleResults") : $("postResults");
                 target.replaceChildren();
-                showSearchEmpty(target, labels[index] + " search is unavailable: " + (result.reason?.message || "Database query failed."));
+                showSearchEmpty(target, labels[index] + " search is unavailable: " +
+                    (result.reason?.message || "Database query failed."));
             }
         });
+
         const failedCount = results.filter(result => result.status === "rejected").length;
         $("searchSubtitle").textContent = failedCount === 0
             ? 'Results for "' + query + '"'
-            : failedCount === 2 ? "Search could not be completed. Check the database error in the browser console."
-            : 'Some results for "' + query + '" are unavailable.';
-    } finally {
-        searchInProgress = false;
+            : failedCount === 2
+                ? "Search could not be completed. Check the database error in the browser console."
+                : 'Some results for "' + query + '" are unavailable.';
+    } catch (error) {
+        if (requestId !== searchRequestId) return;
+        console.error("Dashboard search failed:", error);
+        $("searchSubtitle").textContent = "Search could not be completed.";
     }
 }
 
 function closeSearch() {
+    searchRequestId++;
+    clearTimeout(searchDebounceTimer);
     $("searchPanel").classList.remove("show");
 
     $("desktopSearch").value = "";
@@ -2776,15 +2802,39 @@ function closeSearch() {
    SEARCH EVENTS
 ========================================= */
 
+function handleSearchInput(sourceId, otherId) {
+    const value = $(sourceId).value;
+    $(otherId).value = value;
+
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = setTimeout(() => {
+        if (value.trim().length >= 2) {
+            runSearch(value);
+        } else if (!value.trim()) {
+            searchRequestId++;
+            $("searchPanel").classList.remove("show");
+            $("peopleResults").replaceChildren();
+            $("postResults").replaceChildren();
+        }
+    }, 350);
+}
+
 $("desktopSearchForm").addEventListener("submit", event => {
     event.preventDefault();
+    clearTimeout(searchDebounceTimer);
     runSearch($("desktopSearch").value);
 });
 
 $("mobileSearchForm").addEventListener("submit", event => {
     event.preventDefault();
+    clearTimeout(searchDebounceTimer);
     runSearch($("mobileSearch").value);
 });
+
+$("desktopSearch").addEventListener("input", () =>
+    handleSearchInput("desktopSearch", "mobileSearch"));
+$("mobileSearch").addEventListener("input", () =>
+    handleSearchInput("mobileSearch", "desktopSearch"));
 
 $("closeSearch").addEventListener("click", closeSearch);
 
