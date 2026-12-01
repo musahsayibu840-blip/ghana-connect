@@ -1089,7 +1089,7 @@ async function loadDashboardMembership() {
         const status = String(subscription?.status || "free").toLowerCase();
         // Fail closed: a past-due payment is not treated as paid access here.
         // The subscription API remains the source of truth for entitlement.
-        const hasPremiumAccess = status === "active";
+        const hasPremiumAccess = status === "active" && subscription?.premiumActive === true;
 
         if (hasPremiumAccess) {
             const planName = subscription.plan_name || "Premium";
