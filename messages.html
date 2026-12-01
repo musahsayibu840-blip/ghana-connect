@@ -787,7 +787,20 @@ function setupEvents(){
   window.addEventListener("beforeunload",()=>{if(callStream)callStream.getTracks().forEach(t=>t.stop());if(peerConnection)peerConnection.close()});
 }
 async function boot(){
-  try{const ok=await initializeSupabase();if(!ok)return;setupTheme();await loadProfile();initializeUnreadBadge();setupEvents();await loadConversations()}
+  try{
+  const ok=await initializeSupabase();if(!ok)return;
+  setupTheme();await loadProfile();initializeUnreadBadge();setupEvents();await loadConversations();
+  const params=new URLSearchParams(location.search);
+  const requestedConversation=params.get("conversation");
+  const requestedTab=params.get("tab");
+  if(requestedConversation){
+    const allowed=conversations.some(c=>c.id===requestedConversation);
+    if(allowed)await openConversation(requestedConversation);
+    else toast("That conversation is not available in your inbox.",true);
+  }else if(requestedTab==="sent"||requestedTab==="requests"){
+    setTab(requestedTab);
+  }
+}
   catch(e){console.error("GHANA CONNECT Messages:",e);$("conversationList").innerHTML=`<div class="notice">Messages could not load. ${escapeHTML(e.message)}</div>`;toast(e.message,true)}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
