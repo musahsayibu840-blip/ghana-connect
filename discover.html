@@ -25,6 +25,33 @@
     @media(max-width:950px){.sidebar{transform:translateX(-105%);transition:transform .22s}.sidebar.open{transform:translateX(0)}.overlay.show{display:block}.main-area{margin-left:0}.menu-button{display:grid}.content{padding:25px 20px 40px}}
     @media(max-width:650px){.topbar{min-height:66px;padding:10px 14px}.page-title{font-size:18px}.topbar-profile-info{display:none}.content{padding:22px 14px 90px}.page-heading{align-items:flex-start;flex-direction:column}.member-count{display:none}.visibility-panel{align-items:flex-start;flex-direction:column;padding:16px}.visibility-control{width:100%;justify-content:space-between;padding-left:56px}.filter-grid{grid-template-columns:1fr}.search-field{grid-column:auto}.people-grid{grid-template-columns:1fr}.mobile-nav{position:fixed;z-index:200;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:rgba(13,15,18,.96);backdrop-filter:blur(18px)}.mobile-nav a{display:flex;flex-direction:column;align-items:center;gap:5px;padding:5px;color:var(--muted);font-size:9px;font-weight:700}.mobile-nav a i{font-size:17px}.mobile-nav a.active{color:var(--gold)}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+    .person-card{cursor:pointer;outline:none}.person-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    .person-avatar{position:relative;overflow:hidden;border-radius:50%;width:62px;height:62px;flex-basis:62px;background:var(--panel-2);color:var(--muted)}
+    .person-avatar img,.profile-modal-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .person-open-hint{color:var(--gold)!important;font-weight:800}
+    .profile-modal-backdrop{position:fixed;z-index:500;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,7,11,.72);backdrop-filter:blur(8px)}
+    .profile-modal-backdrop.show{display:flex}
+    .profile-modal{position:relative;width:min(680px,100%);max-height:min(88vh,850px);overflow:auto;border:1px solid var(--border);border-radius:22px;background:var(--panel);box-shadow:0 25px 90px rgba(0,0,0,.35)}
+    .profile-modal-close{position:absolute;z-index:2;top:14px;right:14px;width:38px;height:38px;border:1px solid var(--border);border-radius:50%;background:var(--panel);color:var(--text)}
+    .profile-modal-cover{height:130px;background:linear-gradient(120deg,rgba(206,17,38,.22),rgba(252,209,22,.2),rgba(0,107,63,.2))}
+    .profile-modal-main{padding:0 25px 25px}
+    .profile-modal-head{display:flex;align-items:flex-end;gap:17px;margin-top:-48px;position:relative}
+    .profile-modal-avatar{width:112px;height:112px;flex:0 0 112px;display:grid;place-items:center;overflow:hidden;border:5px solid var(--panel);border-radius:50%;background:var(--panel-2);color:var(--muted);font-size:26px;font-weight:800}
+    .profile-modal-name{margin:0 0 7px;font-size:23px;overflow-wrap:anywhere}
+    .profile-modal-location{margin:0;color:var(--muted);font-size:12px}
+    .profile-modal-section{margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
+    .profile-modal-section h3{margin:0 0 11px;font-size:12px;letter-spacing:.5px}
+    .profile-modal-bio{margin:0;color:var(--muted);font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+    .profile-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .profile-info-item{padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--panel-2)}
+    .profile-info-item small{display:block;margin-bottom:5px;color:var(--muted);font-size:10px}
+    .profile-info-item strong{font-size:12px;font-weight:700;overflow-wrap:anywhere}
+    .profile-interests{display:flex;flex-wrap:wrap;gap:7px}
+    .profile-interests span{padding:7px 10px;border-radius:20px;background:var(--panel-2);color:var(--text);font-size:11px}
+    .profile-modal-loading{padding:35px;text-align:center;color:var(--muted);font-size:13px}
+    @media(max-width:600px){.profile-modal-backdrop{padding:9px}.profile-modal{max-height:92vh;border-radius:17px}.profile-modal-main{padding:0 17px 20px}.profile-modal-head{gap:12px}.profile-modal-avatar{width:88px;height:88px;flex-basis:88px}.profile-modal-name{font-size:19px}.profile-info-grid{grid-template-columns:1fr}}
+
   </style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
 </head>
@@ -69,6 +96,16 @@
     </main>
   </div>
   <nav class="mobile-nav" aria-label="Mobile navigation"><a href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home</span></a><a class="active" href="discover.html" aria-current="page"><i class="fa-solid fa-compass"></i><span>Discover</span></a><a href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a><a href="profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a></nav>
+
+  <div class="profile-modal-backdrop" id="profileModal" aria-hidden="true">
+    <section class="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileModalName">
+      <button class="profile-modal-close" id="profileModalClose" type="button" aria-label="Close profile"><i class="fa-solid fa-xmark"></i></button>
+      <div class="profile-modal-cover"></div>
+      <div class="profile-modal-main" id="profileModalContent">
+        <div class="profile-modal-loading"><i class="fa-solid fa-spinner fa-spin"></i> Loading profile…</div>
+      </div>
+    </section>
+  </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="messages-badge.js"></script>
   <script>
@@ -77,7 +114,7 @@
     const SUPABASE_ANON_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
     const $ = id => document.getElementById(id);
     const grid = $("peopleGrid"), notice = $("notice"), searchInput = $("searchInput"), countryFilter = $("countryFilter"), goalFilter = $("goalFilter"), visibilityToggle = $("visibilityToggle"), visibilityStatus = $("visibilityStatus"), memberCount = $("memberCount"), resultsLabel = $("resultsLabel");
-    let supabaseClient = null, currentUser = null, allProfiles = [], ownPublicProfile = null, searchTimer = null, authSubscription = null, noticeTimer = null;
+    let supabaseClient = null, currentUser = null, allProfiles = [], ownPublicProfile = null, searchTimer = null, authSubscription = null, noticeTimer = null, profilePhotoMap = new Map(), activeProfileId = null;
     $("currentYear").textContent = String(new Date().getFullYear());
     function showNotice(message, type = "error") { notice.textContent = message; notice.className = "notice show " + type; clearTimeout(noticeTimer); noticeTimer = setTimeout(() => { notice.className = "notice"; }, 6500); }
     function showState(icon, title, message, buttonText = "", callback = null) { grid.replaceChildren(); const panel = document.createElement("div"); panel.className = "state-panel"; const iconBox = document.createElement("div"); iconBox.className = "state-icon"; const iconNode = document.createElement("i"); iconNode.className = icon; iconBox.append(iconNode); const heading = document.createElement("h3"); heading.textContent = title; const paragraph = document.createElement("p"); paragraph.textContent = message; panel.append(iconBox, heading, paragraph); if (buttonText && callback) { const button = document.createElement("button"); button.type = "button"; button.textContent = buttonText; button.addEventListener("click", callback); panel.append(button); } grid.append(panel); }
@@ -86,11 +123,224 @@
     function formatGoal(goal) { const labels = { friendship: "Friendship", dating: "Dating", serious: "Serious relationship", marriage: "Marriage" }; return labels[String(goal || "").toLowerCase()] || (goal ? String(goal) : "Not specified"); }
     function formatGender(gender) { return gender ? String(gender).replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()) : ""; }
     function createTag(icon, label) { const tag = document.createElement("span"); tag.className = "person-tag"; const iconNode = document.createElement("i"); iconNode.className = icon; const text = document.createElement("span"); text.textContent = label; tag.append(iconNode, text); return tag; }
-    function createPersonCard(profile) { const card = document.createElement("article"); card.className = "person-card"; const top = document.createElement("div"); top.className = "person-top"; const avatar = document.createElement("div"); avatar.className = "person-avatar"; avatar.textContent = getInitials(profile.display_name); const identity = document.createElement("div"); const name = document.createElement("h3"); name.className = "person-name"; name.textContent = profile.display_name || "GHANA CONNECT member"; const country = document.createElement("p"); country.className = "person-country"; country.textContent = getCountry(profile); identity.append(name, country); top.append(avatar, identity); const details = document.createElement("div"); details.className = "person-details"; if (profile.gender) details.append(createTag("fa-solid fa-user", formatGender(profile.gender))); if (profile.relationship_goal) details.append(createTag("fa-solid fa-heart", formatGoal(profile.relationship_goal))); const footer = document.createElement("div"); footer.className = "person-footer"; const member = document.createElement("small"); member.className = "member-label"; member.textContent = "✓ Discoverable member"; const label = document.createElement("small"); label.textContent = "GHANA CONNECT"; footer.append(member, label); card.append(top, details, footer); return card; }
+    function setAvatar(container, url, fallbackName) {
+      container.replaceChildren();
+      if (url) {
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = `${fallbackName || "Member"} profile picture`;
+        img.loading = "lazy";
+        img.referrerPolicy = "no-referrer";
+        img.addEventListener("error", () => {
+          container.textContent = getInitials(fallbackName);
+        }, { once: true });
+        container.append(img);
+      } else {
+        container.textContent = getInitials(fallbackName);
+      }
+    }
+    function createPersonCard(profile) {
+      const card = document.createElement("article");
+      card.className = "person-card";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", `Open ${profile.display_name || "member"}'s profile`);
+      const top = document.createElement("div");
+      top.className = "person-top";
+      const avatar = document.createElement("div");
+      avatar.className = "person-avatar";
+      setAvatar(avatar, profilePhotoMap.get(profile.user_id), profile.display_name);
+      const identity = document.createElement("div");
+      const name = document.createElement("h3");
+      name.className = "person-name";
+      name.textContent = profile.display_name || "GHANA CONNECT member";
+      const country = document.createElement("p");
+      country.className = "person-country";
+      country.textContent = getCountry(profile);
+      identity.append(name, country);
+      top.append(avatar, identity);
+      const details = document.createElement("div");
+      details.className = "person-details";
+      if (profile.gender) details.append(createTag("fa-solid fa-user", formatGender(profile.gender)));
+      if (profile.relationship_goal) details.append(createTag("fa-solid fa-heart", formatGoal(profile.relationship_goal)));
+      if (profile.occupation) details.append(createTag("fa-solid fa-briefcase", String(profile.occupation)));
+      const footer = document.createElement("div");
+      footer.className = "person-footer";
+      const member = document.createElement("small");
+      member.className = "member-label";
+      member.textContent = "✓ Discoverable member";
+      const label = document.createElement("small");
+      label.className = "person-open-hint";
+      label.innerHTML = 'View profile <i class="fa-solid fa-arrow-right"></i>';
+      footer.append(member, label);
+      card.append(top, details, footer);
+      const open = () => openMemberProfile(profile);
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
+      });
+      return card;
+    }
     function updateCountryOptions(profiles) { const selected = countryFilter.value; const countries = [...new Set(profiles.map(getCountry).filter(c => c !== "Country not provided"))].sort((a,b) => a.localeCompare(b)); countryFilter.replaceChildren(); const all = document.createElement("option"); all.value = ""; all.textContent = "All countries"; countryFilter.append(all); for (const country of countries) { const option = document.createElement("option"); option.value = country; option.textContent = country; countryFilter.append(option); } if (countries.includes(selected)) countryFilter.value = selected; }
     function renderProfiles() { const term = searchInput.value.trim().toLocaleLowerCase(); const country = countryFilter.value.toLocaleLowerCase(); const goal = goalFilter.value.toLocaleLowerCase(); const filtered = allProfiles.filter(p => { const name = String(p.display_name || "").toLocaleLowerCase(), place = getCountry(p).toLocaleLowerCase(), relationship = String(p.relationship_goal || "").toLocaleLowerCase(); return (!term || name.includes(term) || place.includes(term)) && (!country || place === country) && (!goal || relationship === goal); }); memberCount.textContent = String(filtered.length); resultsLabel.textContent = `${filtered.length} ${filtered.length === 1 ? "member" : "members"} found`; grid.replaceChildren(); if (!filtered.length) { showState("fa-solid fa-user-group", "No members found", "Try another name, country or relationship goal. More people will appear as members choose to become discoverable."); return; } const fragment = document.createDocumentFragment(); filtered.forEach(p => fragment.append(createPersonCard(p))); grid.append(fragment); }
+    function addProfileInfo(container, label, value) {
+      if (value === null || value === undefined || value === "") return;
+      const item = document.createElement("div");
+      item.className = "profile-info-item";
+      const small = document.createElement("small");
+      small.textContent = label;
+      const strong = document.createElement("strong");
+      strong.textContent = Array.isArray(value) ? value.join(", ") : String(value);
+      item.append(small, strong);
+      container.append(item);
+    }
+    function addProfileSection(parent, title, content) {
+      if (!content) return;
+      const section = document.createElement("section");
+      section.className = "profile-modal-section";
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+      section.append(heading, content);
+      parent.append(section);
+    }
+    function closeMemberProfile() {
+      const modal = $("profileModal");
+      modal.classList.remove("show");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      activeProfileId = null;
+    }
+    function renderMemberProfile(profile) {
+      const content = $("profileModalContent");
+      content.replaceChildren();
+      const head = document.createElement("div");
+      head.className = "profile-modal-head";
+      const avatar = document.createElement("div");
+      avatar.className = "profile-modal-avatar";
+      setAvatar(avatar, profilePhotoMap.get(profile.user_id), profile.display_name);
+      const identity = document.createElement("div");
+      const name = document.createElement("h2");
+      name.className = "profile-modal-name";
+      name.id = "profileModalName";
+      name.textContent = profile.display_name || "GHANA CONNECT member";
+      const location = document.createElement("p");
+      location.className = "profile-modal-location";
+      const place = [profile.city, profile.region, getCountry(profile) !== "Country not provided" ? getCountry(profile) : ""].filter(Boolean);
+      location.textContent = place.join(", ") || "Location not provided";
+      identity.append(name, location);
+      head.append(avatar, identity);
+      content.append(head);
+
+      const bioText = String(profile.bio || "").trim();
+      if (bioText) {
+        const bio = document.createElement("p");
+        bio.className = "profile-modal-bio";
+        bio.textContent = bioText;
+        addProfileSection(content, "ABOUT", bio);
+      }
+      const info = document.createElement("div");
+      info.className = "profile-info-grid";
+      addProfileInfo(info, "Relationship goal", formatGoal(profile.relationship_goal));
+      addProfileInfo(info, "Gender", formatGender(profile.gender));
+      addProfileInfo(info, "Occupation", profile.occupation);
+      addProfileInfo(info, "Education", profile.education);
+      addProfileInfo(info, "City", profile.city);
+      addProfileInfo(info, "Region", profile.region);
+      addProfileInfo(info, "Country", getCountry(profile) !== "Country not provided" ? getCountry(profile) : "");
+      addProfileInfo(info, "Identity", profile.identity_type);
+      addProfileSection(content, "PROFILE DETAILS", info.childElementCount ? info : null);
+
+      const interests = Array.isArray(profile.interests)
+        ? profile.interests
+        : String(profile.interests || "").split(",").map(v => v.trim()).filter(Boolean);
+      if (interests.length) {
+        const list = document.createElement("div");
+        list.className = "profile-interests";
+        interests.forEach(value => {
+          const chip = document.createElement("span");
+          chip.textContent = value;
+          list.append(chip);
+        });
+        addProfileSection(content, "INTERESTS", list);
+      }
+      if (!bioText && !info.childElementCount && !interests.length) {
+        const empty = document.createElement("p");
+        empty.className = "profile-modal-bio";
+        empty.textContent = "This member has not added more profile information yet.";
+        addProfileSection(content, "ABOUT", empty);
+      }
+    }
+    async function openMemberProfile(profile) {
+      if (!profile?.user_id) return;
+      activeProfileId = profile.user_id;
+      const modal = $("profileModal");
+      const content = $("profileModalContent");
+      content.innerHTML = '<div class="profile-modal-loading"><i class="fa-solid fa-spinner fa-spin"></i> Loading profile…</div>';
+      modal.classList.add("show");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      try {
+        let fullProfile = profile;
+        const { data, error } = await supabaseClient.from("public_profiles")
+          .select("*").eq("user_id", profile.user_id)
+          .eq("discoverable", true).maybeSingle();
+        if (error) throw error;
+        if (!data) {
+          content.textContent = "This profile is no longer available for discovery.";
+          return;
+        }
+        fullProfile = data;
+        if (activeProfileId === profile.user_id) renderMemberProfile(fullProfile);
+      } catch (error) {
+        console.error("Could not open member profile:", error);
+        content.textContent = "We could not load this profile. Please close it and try again.";
+      }
+    }
     async function loadOwnProfile() { const { data, error } = await supabaseClient.from("public_profiles").select("user_id, discoverable").eq("user_id", currentUser.id).maybeSingle(); if (error) throw error; ownPublicProfile = data || null; if (!ownPublicProfile) { visibilityToggle.checked = false; visibilityToggle.disabled = true; visibilityStatus.textContent = "Profile not ready"; return; } visibilityToggle.checked = ownPublicProfile.discoverable === true; visibilityToggle.disabled = false; visibilityStatus.textContent = visibilityToggle.checked ? "Your profile is visible" : "Your profile is hidden"; }
-    async function loadProfiles() { resultsLabel.textContent = "Loading members…"; const rows = []; const pageSize = 200; for (let from = 0; ; from += pageSize) { const { data, error } = await supabaseClient.from("public_profiles").select("user_id, display_name, country, country_name, gender, relationship_goal").eq("discoverable", true).neq("user_id", currentUser.id).order("display_name", { ascending: true }).range(from, from + pageSize - 1); if (error) throw error; const batch = data || []; rows.push(...batch); if (batch.length < pageSize) break; } allProfiles = rows.filter(p => p && p.user_id && p.user_id !== currentUser.id); updateCountryOptions(allProfiles); renderProfiles(); }
+    async function loadProfilePhotos(userIds) {
+      const ids = [...new Set((userIds || []).filter(Boolean))];
+      if (!ids.length) return;
+      const { data, error } = await supabaseClient.from("profile_photos")
+        .select("user_id, storage_path, position, created_at")
+        .in("user_id", ids)
+        .order("position", { ascending: true })
+        .order("created_at", { ascending: true });
+      if (error) {
+        console.warn("Profile photos could not be loaded:", error);
+        return;
+      }
+      const firstPhoto = new Map();
+      for (const photo of (data || [])) {
+        if (photo?.user_id && photo?.storage_path && !firstPhoto.has(photo.user_id)) {
+          firstPhoto.set(photo.user_id, photo.storage_path);
+        }
+      }
+      await Promise.all([...firstPhoto.entries()].map(async ([userId, path]) => {
+        const { data: signed, error: signedError } = await supabaseClient.storage
+          .from("profile-photos").createSignedUrl(path, 3600);
+        if (!signedError && signed?.signedUrl) profilePhotoMap.set(userId, signed.signedUrl);
+      }));
+    }
+    async function loadProfiles() {
+      resultsLabel.textContent = "Loading members…";
+      const rows = [];
+      const pageSize = 200;
+      for (let from = 0; ; from += pageSize) {
+        const { data, error } = await supabaseClient.from("public_profiles")
+          .select("*").eq("discoverable", true)
+          .neq("user_id", currentUser.id)
+          .order("display_name", { ascending: true })
+          .range(from, from + pageSize - 1);
+        if (error) throw error;
+        const batch = data || [];
+        rows.push(...batch);
+        if (batch.length < pageSize) break;
+      }
+      allProfiles = rows.filter(p => p && p.user_id && p.user_id !== currentUser.id);
+      await loadProfilePhotos(allProfiles.map(p => p.user_id));
+      updateCountryOptions(allProfiles);
+      renderProfiles();
+    }
     async function refreshPageData() { try { await Promise.all([loadOwnProfile(), loadProfiles()]); } catch (error) { console.error("Discover data load failed:", error); resultsLabel.textContent = "Unable to load"; showState("fa-solid fa-shield-halved", "Unable to load members", "The member directory could not be loaded. Check the public_profiles table and its Row Level Security policies, then refresh.", "Try again", refreshPageData); } }
     async function changeVisibility() { if (!currentUser || !ownPublicProfile) { visibilityToggle.checked = false; showNotice("Your public profile has not been created yet. Complete your profile first."); return; } const desired = visibilityToggle.checked; visibilityToggle.disabled = true; visibilityStatus.textContent = "Saving…"; const { data, error } = await supabaseClient.from("public_profiles").update({ discoverable: desired }).eq("user_id", currentUser.id).select("user_id, discoverable").maybeSingle(); visibilityToggle.disabled = false; if (error || !data) { console.error("Profile visibility update failed:", error); visibilityToggle.checked = !desired; visibilityStatus.textContent = visibilityToggle.checked ? "Your profile is visible" : "Your profile is hidden"; showNotice("We could not update your visibility. Confirm that your own public_profiles row is editable under RLS."); return; } ownPublicProfile.discoverable = data.discoverable === true; visibilityToggle.checked = ownPublicProfile.discoverable; visibilityStatus.textContent = ownPublicProfile.discoverable ? "Your profile is visible" : "Your profile is hidden"; showNotice(ownPublicProfile.discoverable ? "Your profile is now discoverable by signed-in members." : "Your profile is now hidden from member discovery.", "success"); }
     function resetFilters() { searchInput.value = ""; countryFilter.value = ""; goalFilter.value = ""; renderProfiles(); }
@@ -117,10 +367,20 @@
 
       $("sidebarUserName").textContent = displayName;
       $("headerUserName").textContent = displayName;
-      $("sidebarAvatar").textContent = getInitials(displayName);
-      $("headerAvatar").textContent = getInitials(displayName);
+      setAvatar($("sidebarAvatar"), null, displayName);
+      setAvatar($("headerAvatar"), null, displayName);
+      try {
+        await loadProfilePhotos([currentUser.id]);
+        setAvatar($("sidebarAvatar"), profilePhotoMap.get(currentUser.id), displayName);
+        setAvatar($("headerAvatar"), profilePhotoMap.get(currentUser.id), displayName);
+      } catch (photoError) {
+        console.warn("Your profile photo could not be loaded:", photoError);
+      }
       setupNavigation();
-      await refreshPageData(); visibilityToggle.addEventListener("change", changeVisibility); searchInput.addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(renderProfiles, 160); }); countryFilter.addEventListener("change", renderProfiles); goalFilter.addEventListener("change", renderProfiles); $("resetFilters").addEventListener("click", resetFilters); $("logoutButton").addEventListener("click", logout); const { data: authData } = supabaseClient.auth.onAuthStateChange((event, session) => { if (event === "SIGNED_OUT" || !session) window.location.replace("login.html"); }); authSubscription = authData?.subscription || null; }
+      // Preserve a name search passed from the dashboard, e.g. discover.html?q=Ama.
+      const incomingSearch = new URLSearchParams(window.location.search).get("q");
+      if (incomingSearch) searchInput.value = incomingSearch.slice(0, 100);
+      await refreshPageData(); visibilityToggle.addEventListener("change", changeVisibility); searchInput.addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(renderProfiles, 160); }); countryFilter.addEventListener("change", renderProfiles); goalFilter.addEventListener("change", renderProfiles); $("resetFilters").addEventListener("click", resetFilters); $("logoutButton").addEventListener("click", logout); $("profileModalClose").addEventListener("click", closeMemberProfile); $("profileModal").addEventListener("click", event => { if (event.target === $("profileModal")) closeMemberProfile(); }); document.addEventListener("keydown", event => { if (event.key === "Escape" && $("profileModal").classList.contains("show")) closeMemberProfile(); }); const { data: authData } = supabaseClient.auth.onAuthStateChange((event, session) => { if (event === "SIGNED_OUT" || !session) window.location.replace("login.html"); }); authSubscription = authData?.subscription || null; }
     window.addEventListener("pagehide", () => { if (authSubscription) authSubscription.unsubscribe(); clearTimeout(searchTimer); clearTimeout(noticeTimer); });
     initializePage().catch(error => { console.error("Discover page initialization failed:", error); showState("fa-solid fa-triangle-exclamation", "Something went wrong", "The Discover page could not start. Refresh the page. If the problem continues, check the browser console."); });
   </script>
