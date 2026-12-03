@@ -7,8 +7,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f6f8">
-<meta name="description" content="Complete your GHANA CONNECT profile. Connect, date and belong.">
-<title>Basic Profile | GHANA CONNECT</title>
+<meta name="description" content="Complete your LOVERS GH profile. Connect, date and belong.">
+<title>Basic Profile | LOVERS GH</title>
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -384,7 +384,7 @@ option {
 
 <header class="brand-header">
   <div class="brand-mark">
-    <img src="assets/logo.jpeg" alt="GHANA CONNECT logo"
+    <img src="assets/logo.jpeg" alt="LOVERS GH logo"
       onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
     <span class="brand-fallback" aria-hidden="true">★</span>
   </div>
@@ -413,7 +413,7 @@ option {
 
 <p class="intro">
 Start with the basics. Share a little about yourself so you can meet people,
-build connections and feel at home in the GHANA CONNECT community.
+build connections and feel at home in the LOVERS GH community.
 </p>
 
 <div class="progress-area" aria-label="Profile setup progress">
@@ -553,7 +553,7 @@ build connections and feel at home in the GHANA CONNECT community.
   <span aria-hidden="true">✦</span>
   <div>
     <strong>From Ghana to the world.</strong>
-    GHANA CONNECT celebrates Ghanaian identity and welcomes people from every background.
+    LOVERS GH celebrates Ghanaian identity and welcomes people from every background.
     Choose the country where you currently live.
   </div>
 </div>
@@ -637,7 +637,7 @@ build connections and feel at home in the GHANA CONNECT community.
 </section>
 
 <footer class="footer">
-  <strong>GHANA CONNECT</strong>
+  <strong>LOVERS GH</strong>
   <span class="star">★</span>
   ROOTED IN GHANA. CONNECTED TO THE WORLD.
 </footer>
@@ -744,7 +744,7 @@ async function loadProfile() {
       typeof window.supabase.createClient !== "function"
     ) {
       throw new Error(
-        "Supabase could not load. Check your internet connection and refresh."
+        "The account service could not load. Check your internet connection and refresh."
       );
     }
 
@@ -930,7 +930,7 @@ form.addEventListener("submit", async function(event) {
   // Never report success if the main profile record is missing.
   if (!existingProfile) {
     showStatus(
-      "We could not find your profile record in the database. Your details have not been saved. Please refresh the page or contact support.",
+      "We could not load your profile details. Your changes have not been saved. Please refresh the page or contact support.",
       "error"
     );
     return;
@@ -977,14 +977,14 @@ form.addEventListener("submit", async function(event) {
 
     if (updateError) {
       throw new Error(
-        "Could not save your profile to the database: " +
+        "Could not save your profile: " +
         updateError.message
       );
     }
 
     if (!savedProfile) {
       throw new Error(
-        "Your profile record was not updated. Check your database permissions and try again."
+        "Your profile could not be saved. Please try again or contact support."
       );
     }
 

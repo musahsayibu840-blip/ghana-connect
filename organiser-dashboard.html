@@ -7,8 +7,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4f6f8">
-<meta name="description" content="GHANA CONNECT organiser dashboard.">
-<title>GHANA CONNECT | Organiser Dashboard</title>
+<meta name="description" content="LOVERS GH organiser dashboard.">
+<title>LOVERS GH | Organiser Dashboard</title>
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -169,8 +169,8 @@ td{color:#e6e6e6}
 
 <aside class="sidebar" id="sidebar">
  <a href="dashboard.html" class="brand">
-  <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo">
-  <div><div class="brand-name">GHANA CONNECT</div><div class="brand-tagline">Connect · Date · Belong</div></div>
+  <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo">
+  <div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div>
  </a>
  <div class="nav-label">Your space</div>
  <nav><ul class="sidebar-nav">
@@ -208,7 +208,7 @@ td{color:#e6e6e6}
 <header class="topbar">
  <div class="topbar-left">
   <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
-  <div><div class="page-kicker">GHANA CONNECT · EVENTS</div><h1 class="page-title">Organiser dashboard</h1></div>
+  <div><div class="page-kicker">LOVERS GH · EVENTS</div><h1 class="page-title">Organiser dashboard</h1></div>
  </div>
  <div class="topbar-right">
   <a class="topbar-link" href="events.html" title="Explore events"><i class="fa-solid fa-calendar-days"></i></a>
@@ -237,7 +237,7 @@ td{color:#e6e6e6}
   <div class="stat-card"><div class="stat-top"><span>Events I organise</span><span class="stat-icon"><i class="fa-solid fa-calendar"></i></span></div><div class="stat-value" id="totalEvents">—</div><div class="stat-note">All event statuses</div></div>
   <div class="stat-card"><div class="stat-top"><span>Successful ticket sales</span><span class="stat-icon"><i class="fa-solid fa-ticket"></i></span></div><div class="stat-value" id="ticketRevenue">—</div><div class="stat-note" id="ticketCountNote">Confirmed ticket payment amount</div></div>
   <div class="stat-card"><div class="stat-top"><span>Successful donations</span><span class="stat-icon"><i class="fa-solid fa-hand-holding-heart"></i></span></div><div class="stat-value" id="donationRevenue">—</div><div class="stat-note" id="donationCountNote">Confirmed donation amount</div></div>
-  <div class="stat-card"><div class="stat-top"><span>Tickets issued</span><span class="stat-icon"><i class="fa-solid fa-qrcode"></i></span></div><div class="stat-value" id="ticketsIssued">—</div><div class="stat-note">Ticket records in the database</div></div>
+  <div class="stat-card"><div class="stat-top"><span>Tickets issued</span><span class="stat-icon"><i class="fa-solid fa-qrcode"></i></span></div><div class="stat-value" id="ticketsIssued">—</div><div class="stat-note">Ticket records</div></div>
  </section>
 
  <section class="section-grid">
@@ -366,7 +366,7 @@ td{color:#e6e6e6}
 "use strict";
 
 /*
- GHANA CONNECT — ORGANISER DASHBOARD
+ LOVERS GH — ORGANISER DASHBOARD
 
  Test verification:
  - Calls verify_my_event_payout_method_test().
@@ -428,7 +428,7 @@ async function loadSidebarSubscription() {
 
         if (isPremium) {
             label.textContent = "Premium member";
-            label.title = "Your GHANA CONNECT Premium subscription is active until " +
+            label.title = "Your LOVERS GH Premium subscription is active until " +
                 new Date(periodEnd).toLocaleDateString();
         } else {
             label.textContent = "Free member";
@@ -478,7 +478,7 @@ function statusBadge(status) {
 }
 
 function initials(name) {
- return String(name || "GHANA CONNECT").trim().split(/\s+/).slice(0,2)
+ return String(name || "LOVERS GH").trim().split(/\s+/).slice(0,2)
   .map(part => part[0] || "").join("").toUpperCase();
 }
 
@@ -987,7 +987,7 @@ $("testVerifyPayoutButton").addEventListener("click",async () => {
   } else if (isManuallyVerifiedPayout()) {
    showToast("The payout account is manually verified.");
   } else {
-   throw new Error("The test RPC returned, but the payout account did not show the expected test verification status. Refresh and check the database.");
+   throw new Error("The test RPC returned, but the payout account did not show the expected test verification status. Refresh and check the payout status in your organiser dashboard.");
   }
  } catch (error) {
   console.error("Test payout verification:",error);
@@ -1041,7 +1041,7 @@ $("withdrawalForm").addEventListener("submit",async event => {
   return;
  }
 
- const password = window.prompt("For security, enter your GHANA CONNECT account password to confirm this withdrawal request.");
+ const password = window.prompt("For security, enter your LOVERS GH account password to confirm this withdrawal request.");
  if (password === null) return;
  if (!password.trim()) {
   showToast("Password confirmation is required.","error"); return;

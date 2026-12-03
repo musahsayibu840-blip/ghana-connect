@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f6f8">
-<title>Verify Your Email | GHANA CONNECT</title>
+<title>Verify Your Email | LOVERS GH</title>
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,8 +97,8 @@ h1 span{color:var(--gold)}
 
 <div class="content">
   <a href="welcome.html" class="brand">
-    <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" id="brandLogo">
-    <span>GHANA CONNECT<small>CONNECT &bull; DATE &bull; BELONG</small></span>
+    <img src="assets/logo.jpeg" alt="LOVERS GH logo" id="brandLogo">
+    <span>LOVERS GH<small>CONNECT &bull; DATE &bull; BELONG</small></span>
   </a>
 
   <div class="icon"><i class="fa-solid fa-envelope-circle-check"></i></div>
@@ -129,7 +129,7 @@ h1 span{color:var(--gold)}
     <button type="button" id="resendBtn" disabled>Send a new code</button>
   </div>
 
-  <div class="tips"><strong>Tip:</strong> check your spam or junk folder. Never share this code with anyone. Ghana Connect staff will never ask for it.</div>
+  <div class="tips"><strong>Tip:</strong> check your spam or junk folder. Never share this code with anyone. LOVERS GH staff will never ask for it.</div>
 
   <div class="links"><a href="register.html">&larr; Back to sign up</a> &nbsp;&bull;&nbsp; <a href="login.html">Log in</a></div>
 </div>
@@ -173,7 +173,7 @@ brandLogo.addEventListener("error", function () { brandLogo.style.display = "non
 if (!window.supabase || typeof window.supabase.createClient !== "function") {
   showMessage("We could not load the verification service. Check your internet connection and refresh the page.");
   verifyBtn.disabled = true;
-  throw new Error("Supabase library did not load.");
+  throw new Error("The account service did not load.");
 }
 
 var supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {

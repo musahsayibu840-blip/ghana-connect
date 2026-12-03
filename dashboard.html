@@ -6,8 +6,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08090b">
-<meta name="description" content="GHANA CONNECT — Connect. Date. Belong. Discover people and posts across Ghana.">
-<title>GHANA CONNECT | Home</title>
+<meta name="description" content="LOVERS GH — Connect. Date. Belong. Discover people and posts across Ghana.">
+<title>LOVERS GH | Home</title>
 
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -604,7 +604,7 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
 <div class="loading-screen" id="loadingScreen">
     <div class="loading-content">
         <div class="loading-spinner"></div>
-        <p>Preparing your GHANA CONNECT space...</p>
+        <p>Preparing your LOVERS GH space...</p>
     </div>
 </div>
 
@@ -612,8 +612,8 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
 
 <aside class="sidebar" id="sidebar">
     <a href="dashboard.html" class="brand">
-        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo" onerror="this.style.display='none'">
-        <div><div class="brand-name">GHANA CONNECT</div><div class="brand-tagline">Connect · Date · Belong</div></div>
+        <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" onerror="this.style.display='none'">
+        <div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div>
     </a>
 
     <div class="nav-label">Your space</div>
@@ -656,7 +656,7 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
 <header class="topbar">
     <div class="topbar-left">
         <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
-        <div><div class="page-kicker">GHANA CONNECT</div><h1 class="page-title">Home</h1></div>
+        <div><div class="page-kicker">LOVERS GH</div><h1 class="page-title">Home</h1></div>
     </div>
 
     <form class="topbar-search" id="desktopSearchForm">
@@ -678,7 +678,7 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
     <section class="welcome-banner">
         <div class="welcome-copy">
             <div class="welcome-eyebrow">Your community. Your connections.</div>
-            <h2><span class="welcome-heading-prefix">Welcome back,</span> <span id="welcomeName">friend</span></h2>
+            <h2><span id="welcomeName">friend</span></h2>
             <p>Meet people, build friendships, find meaningful connections, discover local events and grow with communities across Ghana.</p>
             <div class="account-status-row">
                 <span class="status-chip" id="emailStatus"><i class="fa-solid fa-circle-check"></i>Email status loading</span>
@@ -691,7 +691,7 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
         </div>
     </section>
 
-    <section class="overview-grid" aria-label="Your GHANA CONNECT overview">
+    <section class="overview-grid" aria-label="Your LOVERS GH overview">
         <article class="overview-stat"><span class="overview-stat-icon"><i class="fa-solid fa-newspaper"></i></span><span><strong id="statPosts">—</strong><small>Your published posts</small></span></article>
         <article class="overview-stat"><span class="overview-stat-icon"><i class="fa-solid fa-people-group"></i></span><span><strong id="statCommunities">—</strong><small>Communities you joined</small></span></article>
         <article class="overview-stat"><span class="overview-stat-icon"><i class="fa-regular fa-bell"></i></span><span><strong id="statNotifications">—</strong><small>Unread notifications</small></span></article>
@@ -714,7 +714,7 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
 
     <section class="search-panel" id="searchPanel">
         <button class="search-close" id="closeSearch" type="button" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
-        <h2>Search GHANA CONNECT</h2>
+        <h2>Search LOVERS GH</h2>
         <p class="search-panel-subtitle" id="searchSubtitle">Search results</p>
         <div class="search-columns">
             <section class="search-section">
@@ -829,7 +829,7 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
     </div>
 
     <footer class="footer">
-        <span>© <span id="currentYear"></span> GHANA CONNECT. Built for connection.</span>
+        <span>© <span id="currentYear"></span> LOVERS GH. Built for connection.</span>
         <div class="footer-links">
             <a href="about.html">About</a><a href="safety.html">Safety</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a>
         </div>
@@ -848,7 +848,7 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
 "use strict";
 
 /* =========================================
-   GHANA CONNECT — DASHBOARD
+   LOVERS GH — DASHBOARD
    Supabase configuration
 ========================================= */
 
@@ -883,7 +883,7 @@ function applyAppearance(theme, persistCache = true) {
     const selected = theme === "light" ? "light" : "dark";
 
     // Use the platform-wide theme controller when it is available. This keeps
-    // dashboard, settings and other GHANA CONNECT pages in sync.
+    // dashboard, settings and other LOVERS GH pages in sync.
     if (persistCache && window.GHANA_CONNECT_THEME?.set) {
         window.GHANA_CONNECT_THEME.set(selected);
         return selected;
@@ -972,7 +972,7 @@ function formatDate(value) {
     }).format(date);
 }
 
-function getDisplayName(profile, fallback = "GHANA CONNECT member") {
+function getDisplayName(profile, fallback = "LOVERS GH member") {
     return profile?.display_name || fallback;
 }
 
@@ -1679,8 +1679,8 @@ async function sharePost(postId) {
         postUrl.hash = `post-${postId}`;
 
         const shareData = {
-            title: "GHANA CONNECT",
-            text: "Check out this post on GHANA CONNECT — Connect. Date. Belong.",
+            title: "LOVERS GH",
+            text: "Check out this post on LOVERS GH — Connect. Date. Belong.",
             url: postUrl.href
         };
 
@@ -1874,7 +1874,7 @@ function renderComment(comment, authors, container, isReply = false) {
 
     const authorName =
         authors[comment.user_id]?.display_name ||
-        "GHANA CONNECT member";
+        "LOVERS GH member";
 
     const avatar = document.createElement("div");
     avatar.className = "comment-avatar";
@@ -2372,7 +2372,7 @@ function renderModuleRows(containerId, rows, emptyMessage, icon, hrefFor) {
         const copy = document.createElement("div");
         copy.className = "module-row-copy";
         const title = document.createElement("strong");
-        title.textContent = row.title || "GHANA CONNECT";
+        title.textContent = row.title || "LOVERS GH";
         const detail = document.createElement("small");
         detail.textContent = row.detail || "";
         copy.append(title, detail);
@@ -2669,7 +2669,7 @@ async function searchPeople(query) {
 
     people.forEach(person => {
         const profile = authors[person.user_id] || person;
-        const displayName = person.display_name || profile.display_name || "GHANA CONNECT member";
+        const displayName = person.display_name || profile.display_name || "LOVERS GH member";
         const link = document.createElement("a");
         link.className = "search-person";
         link.href = "discover.html?q=" + encodeURIComponent(query);
@@ -2802,7 +2802,7 @@ async function runSearch(rawQuery) {
                 const target = index === 0 ? $("peopleResults") : $("postResults");
                 target.replaceChildren();
                 showSearchEmpty(target, labels[index] + " search is unavailable: " +
-                    (result.reason?.message || "Database query failed."));
+                    (result.reason?.message || "The request could not be completed."));
             }
         });
 
@@ -2810,7 +2810,7 @@ async function runSearch(rawQuery) {
         $("searchSubtitle").textContent = failedCount === 0
             ? 'Results for "' + query + '"'
             : failedCount === 2
-                ? "Search could not be completed. Check the database error in the browser console."
+                ? "Search could not be completed. Please try again."
                 : 'Some results for "' + query + '" are unavailable.';
     } catch (error) {
         if (requestId !== searchRequestId) return;
@@ -2980,7 +2980,7 @@ async function startDashboard() {
     try {
         if (!window.supabase?.createClient) {
             throw new Error(
-                "Supabase did not load. Check your internet connection and refresh."
+                "The account service did not load. Check your internet connection and refresh."
             );
         }
 

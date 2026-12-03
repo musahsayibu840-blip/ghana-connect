@@ -7,8 +7,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f6f8">
-<meta name="description" content="Discover communities and connect with people on GHANA CONNECT.">
-<title>Communities | GHANA CONNECT</title>
+<meta name="description" content="Discover communities and connect with people on LOVERS GH.">
+<title>Communities | LOVERS GH</title>
 
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1045,9 +1045,9 @@ button:disabled {
 <aside class="sidebar" id="sidebar">
 
     <a href="dashboard.html" class="brand">
-        <img src="assets/logo.jpeg" alt="GHANA CONNECT" class="brand-logo">
+        <img src="assets/logo.jpeg" alt="LOVERS GH" class="brand-logo">
         <div>
-            <div class="brand-name">GHANA CONNECT</div>
+            <div class="brand-name">LOVERS GH</div>
             <div class="brand-tagline">Connect · Date · Belong</div>
         </div>
     </a>
@@ -1156,7 +1156,7 @@ button:disabled {
 
                 <p>
                     Discover people who share your interests, learn from one another,
-                    exchange ideas and build meaningful connections across GHANA CONNECT.
+                    exchange ideas and build meaningful connections across LOVERS GH.
                 </p>
             </div>
 
@@ -1231,7 +1231,7 @@ button:disabled {
                 <section class="panel premium-panel">
                     <div class="premium-label">
                         <i class="fa-solid fa-crown"></i>
-                        GHANA CONNECT MEMBERSHIP
+                        LOVERS GH MEMBERSHIP
                     </div>
 
                     <h3 id="premiumHeading">Your platform membership</h3>
@@ -1283,7 +1283,7 @@ button:disabled {
         </div>
 
         <footer class="footer">
-            <span>© <span id="currentYear"></span> GHANA CONNECT. Connect · Date · Belong.</span>
+            <span>© <span id="currentYear"></span> LOVERS GH. Connect · Date · Belong.</span>
 
             <div class="footer-links">
                 <a href="about.html">About</a>
@@ -1304,7 +1304,7 @@ button:disabled {
 
 <script>
 /*
-    GHANA CONNECT SHARED SUPABASE CLIENT
+    LOVERS GH SHARED SUPABASE CLIENT
 
     Use the existing shared client when another dashboard script
     has already created it. Otherwise create the client for this page.
@@ -1498,7 +1498,7 @@ async function loadAccount() {
 /* =========================================
    PLATFORM SUBSCRIPTION
 
-   This checks the existing GHANA CONNECT
+   This checks the existing LOVERS GH
    subscription. It does not create a separate
    community subscription.
 ========================================= */
@@ -1802,7 +1802,7 @@ async function createCommunityCard(community) {
     if (community.owner_id === currentUser.id) {
         ownerName.textContent = "You";
     } else {
-        ownerName.textContent = "GHANA CONNECT member";
+        ownerName.textContent = "LOVERS GH member";
     }
 
     owner.appendChild(ownerName);
@@ -2147,7 +2147,7 @@ async function startPage() {
     try {
         if (!db) {
             throw new Error(
-                "The GHANA CONNECT Supabase client is not available."
+                "The LOVERS GH Supabase client is not available."
             );
         }
 

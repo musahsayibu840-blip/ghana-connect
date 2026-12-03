@@ -6,8 +6,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f4f6f8">
-  <meta name="description" content="Discover members across Ghana and the Ghanaian diaspora on GHANA CONNECT.">
-  <title>Discover People | GHANA CONNECT</title>
+  <meta name="description" content="Discover members across Ghana and the Ghanaian diaspora on LOVERS GH.">
+  <title>Discover People | LOVERS GH</title>
   <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,15 +52,14 @@
     .profile-modal-loading{padding:35px;text-align:center;color:var(--muted);font-size:13px}
     @media(max-width:600px){.profile-modal-backdrop{padding:9px}.profile-modal{max-height:92vh;border-radius:17px}.profile-modal-main{padding:0 17px 20px}.profile-modal-head{gap:12px}.profile-modal-avatar{width:88px;height:88px;flex-basis:88px}.profile-modal-name{font-size:19px}.profile-info-grid{grid-template-columns:1fr}}
 
-  .member-plan-badge{display:inline-flex;margin-top:6px;padding:4px 8px;border-radius:20px;font-size:9px;font-weight:800;letter-spacing:.5px}.member-plan-badge.premium{background:rgba(245,199,107,.14);color:#f5c76b;border:1px solid rgba(245,199,107,.3)}.member-plan-badge.free{background:rgba(148,163,184,.12);color:var(--muted);border:1px solid var(--border)}.member-plan-badge.unknown{background:rgba(217,75,75,.1);color:#e49a9a;border:1px solid rgba(217,75,75,.2)}
-</style>
+  </style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
 </head>
 <body>
   <div class="ghana-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="overlay" id="sidebarOverlay"></div>
   <aside class="sidebar" id="sidebar">
-    <a href="dashboard.html" class="brand"><img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo"><span><span class="brand-name">GHANA CONNECT</span><span class="brand-tagline">Connect · Date · Belong</span></span></a>
+    <a href="dashboard.html" class="brand"><img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo"><span><span class="brand-name">LOVERS GH</span><span class="brand-tagline">Connect · Date · Belong</span></span></a>
     <div class="nav-label">Your space</div><nav><ul class="sidebar-nav">
       <li><a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
       <li><a class="sidebar-link active" href="discover.html" aria-current="page"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
@@ -83,21 +82,30 @@
       <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
       <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i><span>Help & support</span></a></li>
     </ul></nav>
-    <div class="sidebar-spacer"></div><div class="sidebar-user"><div class="avatar" id="sidebarAvatar">G</div><div><div class="sidebar-user-name" id="sidebarUserName">Loading account...</div><div class="sidebar-user-plan">GHANA CONNECT member</div></div><button class="logout-button" id="logoutButton" type="button" aria-label="Sign out"><i class="fa-solid fa-right-from-bracket"></i></button></div>
+    <div class="sidebar-spacer"></div><div class="sidebar-user"><div class="avatar" id="sidebarAvatar">G</div><div><div class="sidebar-user-name" id="sidebarUserName">Loading account...</div><div class="sidebar-user-plan">LOVERS GH member</div></div><button class="logout-button" id="logoutButton" type="button" aria-label="Sign out"><i class="fa-solid fa-right-from-bracket"></i></button></div>
   </aside>
   <div class="main-area">
-    <header class="topbar"><div class="topbar-left"><button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button><div><div class="page-kicker">GHANA CONNECT</div><h1 class="page-title">Discover people</h1></div></div><div class="topbar-right"><a class="icon-link" href="notifications.html" aria-label="Notifications"><i class="fa-regular fa-bell"></i></a><a class="icon-link" href="messages.html" aria-label="Messages"><i class="fa-regular fa-comment-dots"></i></a><a class="topbar-profile" href="profile.html"><div class="avatar" id="headerAvatar">G</div><div class="topbar-profile-info"><div class="topbar-profile-name" id="headerUserName">Member</div><div class="topbar-profile-caption">My account</div></div></a></div></header>
+    <header class="topbar"><div class="topbar-left"><button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button><div><div class="page-kicker">LOVERS GH</div><h1 class="page-title">Discover people</h1></div></div><div class="topbar-right"><a class="icon-link" href="notifications.html" aria-label="Notifications"><i class="fa-regular fa-bell"></i></a><a class="icon-link" href="messages.html" aria-label="Messages"><i class="fa-regular fa-comment-dots"></i></a><a class="topbar-profile" href="profile.html"><div class="avatar" id="headerAvatar">G</div><div class="topbar-profile-info"><div class="topbar-profile-name" id="headerUserName">Member</div><div class="topbar-profile-caption">My account</div></div></a></div></header>
     <main class="content">
       <section class="page-heading"><div><div class="eyebrow">Your world. Your people.</div><h1>Discover people.</h1><p class="heading-description">Meet people from Ghana and the Ghanaian community around the world. Find connections that share your interests and relationship goals.</p></div><div class="member-count"><strong id="memberCount">—</strong>members to discover</div></section>
       <div class="notice" id="notice" role="status" aria-live="polite"></div>
       <section class="visibility-panel"><div class="visibility-copy"><div class="visibility-icon"><i class="fa-solid fa-eye"></i></div><div><h2>Make your profile discoverable</h2><p>Choose whether other signed-in members can find your public profile. Your email, phone number and date of birth are not displayed on this page.</p></div></div><div class="visibility-control"><span class="visibility-status" id="visibilityStatus">Checking setting…</span><label class="switch" aria-label="Toggle profile discoverability"><input type="checkbox" id="visibilityToggle" disabled><span class="switch-track"></span></label></div></section>
       <section class="filter-panel"><div class="filter-title">Find your people</div><div class="filter-grid"><div class="field search-field"><i class="fa-solid fa-magnifying-glass search-icon"></i><input type="search" id="searchInput" placeholder="Search by name or country…" autocomplete="off" aria-label="Search by name or country"></div><div class="field"><select id="countryFilter" aria-label="Filter by country"><option value="">All countries</option></select></div><div class="field"><select id="goalFilter" aria-label="Filter by relationship goal"><option value="">All relationship goals</option><option value="friendship">Friendship</option><option value="dating">Dating</option><option value="serious">Serious relationship</option><option value="marriage">Marriage</option></select></div><button class="reset-btn" id="resetFilters" type="button"><i class="fa-solid fa-rotate-left"></i> Reset</button></div></section>
       <section><div class="results-heading"><h2>People you can discover</h2><span id="resultsLabel" aria-live="polite">Loading members…</span></div><div class="people-grid" id="peopleGrid"><div class="state-panel"><div class="state-icon"><i class="fa-solid fa-spinner fa-spin"></i></div><h3>Loading your community</h3><p>Please wait while we securely load discoverable member profiles.</p></div></div></section>
-      <footer class="footer">© <span id="currentYear"></span> GHANA CONNECT · CONNECT • DATE • BELONG · Made for Ghana. Open to the World.</footer>
+      <footer class="footer">© <span id="currentYear"></span> LOVERS GH · CONNECT • DATE • BELONG · Made for Ghana. Open to the World.</footer>
     </main>
   </div>
   <nav class="mobile-nav" aria-label="Mobile navigation"><a href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home</span></a><a class="active" href="discover.html" aria-current="page"><i class="fa-solid fa-compass"></i><span>Discover</span></a><a href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a><a href="profile.html"><i class="fa-solid fa-user"></i><span>Profile</span></a></nav>
 
+  <div class="profile-modal-backdrop" id="profileModal" aria-hidden="true">
+    <section class="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileModalName">
+      <button class="profile-modal-close" id="profileModalClose" type="button" aria-label="Close profile"><i class="fa-solid fa-xmark"></i></button>
+      <div class="profile-modal-cover"></div>
+      <div class="profile-modal-main" id="profileModalContent">
+        <div class="profile-modal-loading"><i class="fa-solid fa-spinner fa-spin"></i> Loading profile…</div>
+      </div>
+    </section>
+  </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="messages-badge.js"></script>
   <script>
@@ -106,7 +114,7 @@
     const SUPABASE_ANON_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
     const $ = id => document.getElementById(id);
     const grid = $("peopleGrid"), notice = $("notice"), searchInput = $("searchInput"), countryFilter = $("countryFilter"), goalFilter = $("goalFilter"), visibilityToggle = $("visibilityToggle"), visibilityStatus = $("visibilityStatus"), memberCount = $("memberCount"), resultsLabel = $("resultsLabel");
-    let supabaseClient = null, currentUser = null, allProfiles = [], ownPublicProfile = null, searchTimer = null, authSubscription = null, noticeTimer = null, profilePhotoMap = new Map(), activeProfileId = null, subscriptionStatusMap = new Map();
+    let supabaseClient = null, currentUser = null, allProfiles = [], ownPublicProfile = null, searchTimer = null, authSubscription = null, noticeTimer = null, profilePhotoMap = new Map(), activeProfileId = null;
     $("currentYear").textContent = String(new Date().getFullYear());
     function showNotice(message, type = "error") { notice.textContent = message; notice.className = "notice show " + type; clearTimeout(noticeTimer); noticeTimer = setTimeout(() => { notice.className = "notice"; }, 6500); }
     function showState(icon, title, message, buttonText = "", callback = null) { grid.replaceChildren(); const panel = document.createElement("div"); panel.className = "state-panel"; const iconBox = document.createElement("div"); iconBox.className = "state-icon"; const iconNode = document.createElement("i"); iconNode.className = icon; iconBox.append(iconNode); const heading = document.createElement("h3"); heading.textContent = title; const paragraph = document.createElement("p"); paragraph.textContent = message; panel.append(iconBox, heading, paragraph); if (buttonText && callback) { const button = document.createElement("button"); button.type = "button"; button.textContent = buttonText; button.addEventListener("click", callback); panel.append(button); } grid.append(panel); }
@@ -131,21 +139,6 @@
         container.textContent = getInitials(fallbackName);
       }
     }
-    async function loadPublicSubscriptionStatuses(userIds) {
-      const ids = [...new Set((userIds || []).filter(Boolean))];
-      for (let offset = 0; offset < ids.length; offset += 200) {
-        const batch = ids.slice(offset, offset + 200);
-        const { data, error } = await supabaseClient.functions.invoke("subscription-api", { body: { action: "get-public-statuses", user_ids: batch } });
-        if (error || !data || data.success !== true || !Array.isArray(data.statuses)) {
-          console.warn("Public subscription badges could not be verified:", error || data?.error);
-          batch.forEach(id => subscriptionStatusMap.set(id, "STATUS UNAVAILABLE"));
-          continue;
-        }
-        data.statuses.forEach(item => { if (item?.user_id) subscriptionStatusMap.set(item.user_id, item.plan); });
-        const returned = new Set(data.statuses.map(item => item.user_id));
-        batch.forEach(id => { if (!returned.has(id)) subscriptionStatusMap.set(id, "STATUS UNAVAILABLE"); });
-      }
-    }
     function createPersonCard(profile) {
       const card = document.createElement("article");
       card.className = "person-card";
@@ -160,7 +153,7 @@
       const identity = document.createElement("div");
       const name = document.createElement("h3");
       name.className = "person-name";
-      name.textContent = profile.display_name || "GHANA CONNECT member";
+      name.textContent = profile.display_name || "LOVERS GH member";
       const country = document.createElement("p");
       country.className = "person-country";
       country.textContent = getCountry(profile);
@@ -170,11 +163,7 @@
       details.className = "person-details";
       if (profile.gender) details.append(createTag("fa-solid fa-user", formatGender(profile.gender)));
       if (profile.relationship_goal) details.append(createTag("fa-solid fa-heart", formatGoal(profile.relationship_goal)));
-
-      const membership = document.createElement("small");
-      membership.className = "member-plan-badge " + (subscriptionStatusMap.get(profile.user_id) === "PREMIUM" ? "premium" : subscriptionStatusMap.get(profile.user_id) === "FREE" ? "free" : "unknown");
-      membership.textContent = subscriptionStatusMap.get(profile.user_id) || "STATUS UNAVAILABLE";
-      identity.append(name, country, membership);
+      if (profile.occupation) details.append(createTag("fa-solid fa-briefcase", String(profile.occupation)));
       const footer = document.createElement("div");
       footer.className = "person-footer";
       const member = document.createElement("small");
@@ -185,7 +174,7 @@
       label.innerHTML = 'View profile <i class="fa-solid fa-arrow-right"></i>';
       footer.append(member, label);
       card.append(top, details, footer);
-      const open = () => { window.location.href = "discover-profile.html?id=" + encodeURIComponent(profile.user_id); };
+      const open = () => openMemberProfile(profile);
       card.addEventListener("click", open);
       card.addEventListener("keydown", event => {
         if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
@@ -233,7 +222,7 @@
       const name = document.createElement("h2");
       name.className = "profile-modal-name";
       name.id = "profileModalName";
-      name.textContent = profile.display_name || "GHANA CONNECT member";
+      name.textContent = profile.display_name || "LOVERS GH member";
       const location = document.createElement("p");
       location.className = "profile-modal-location";
       const place = [profile.city, profile.region, getCountry(profile) !== "Country not provided" ? getCountry(profile) : ""].filter(Boolean);
@@ -293,7 +282,7 @@
       try {
         let fullProfile = profile;
         const { data, error } = await supabaseClient.from("public_profiles")
-          .select("user_id,display_name,country,country_name,gender,relationship_goal,discoverable").eq("user_id", profile.user_id)
+          .select("*").eq("user_id", profile.user_id)
           .eq("discoverable", true).maybeSingle();
         if (error) throw error;
         if (!data) {
@@ -338,7 +327,7 @@
       const pageSize = 200;
       for (let from = 0; ; from += pageSize) {
         const { data, error } = await supabaseClient.from("public_profiles")
-          .select("user_id,display_name,country,country_name,gender,relationship_goal,discoverable").eq("discoverable", true)
+          .select("*").eq("discoverable", true)
           .neq("user_id", currentUser.id)
           .order("display_name", { ascending: true })
           .range(from, from + pageSize - 1);
@@ -349,16 +338,15 @@
       }
       allProfiles = rows.filter(p => p && p.user_id && p.user_id !== currentUser.id);
       await loadProfilePhotos(allProfiles.map(p => p.user_id));
-      await loadPublicSubscriptionStatuses(allProfiles.map(p => p.user_id));
       updateCountryOptions(allProfiles);
       renderProfiles();
     }
     async function refreshPageData() { try { await Promise.all([loadOwnProfile(), loadProfiles()]); } catch (error) { console.error("Discover data load failed:", error); resultsLabel.textContent = "Unable to load"; showState("fa-solid fa-shield-halved", "Unable to load members", "The member directory could not be loaded. Check the public_profiles table and its Row Level Security policies, then refresh.", "Try again", refreshPageData); } }
-    async function changeVisibility() { if (!currentUser || !ownPublicProfile) { visibilityToggle.checked = false; showNotice("Your public profile has not been created yet. Complete your profile first."); return; } const desired = visibilityToggle.checked; visibilityToggle.disabled = true; visibilityStatus.textContent = "Saving…"; const { data, error } = await supabaseClient.from("public_profiles").update({ discoverable: desired }).eq("user_id", currentUser.id).select("user_id, discoverable").maybeSingle(); visibilityToggle.disabled = false; if (error || !data) { console.error("Profile visibility update failed:", error); visibilityToggle.checked = !desired; visibilityStatus.textContent = visibilityToggle.checked ? "Your profile is visible" : "Your profile is hidden"; showNotice("We could not update your visibility. Confirm that your own public_profiles row is editable under RLS."); return; } ownPublicProfile.discoverable = data.discoverable === true; visibilityToggle.checked = ownPublicProfile.discoverable; visibilityStatus.textContent = ownPublicProfile.discoverable ? "Your profile is visible" : "Your profile is hidden"; showNotice(ownPublicProfile.discoverable ? "Your profile is now discoverable by signed-in members." : "Your profile is now hidden from member discovery.", "success"); }
+    async function changeVisibility() { if (!currentUser || !ownPublicProfile) { visibilityToggle.checked = false; showNotice("Your public profile has not been created yet. Complete your profile first."); return; } const desired = visibilityToggle.checked; visibilityToggle.disabled = true; visibilityStatus.textContent = "Saving…"; const { data, error } = await supabaseClient.from("public_profiles").update({ discoverable: desired }).eq("user_id", currentUser.id).select("user_id, discoverable").maybeSingle(); visibilityToggle.disabled = false; if (error || !data) { console.error("Profile visibility update failed:", error); visibilityToggle.checked = !desired; visibilityStatus.textContent = visibilityToggle.checked ? "Your profile is visible" : "Your profile is hidden"; showNotice("We could not update your visibility. Please try again or contact support."); return; } ownPublicProfile.discoverable = data.discoverable === true; visibilityToggle.checked = ownPublicProfile.discoverable; visibilityStatus.textContent = ownPublicProfile.discoverable ? "Your profile is visible" : "Your profile is hidden"; showNotice(ownPublicProfile.discoverable ? "Your profile is now discoverable by signed-in members." : "Your profile is now hidden from member discovery.", "success"); }
     function resetFilters() { searchInput.value = ""; countryFilter.value = ""; goalFilter.value = ""; renderProfiles(); }
     async function logout() { const button = $("logoutButton"); button.disabled = true; const { error } = await supabaseClient.auth.signOut(); if (error) { console.error("Sign out failed:", error); showNotice("We could not sign you out. Please try again."); button.disabled = false; return; } window.location.replace("login.html"); }
     function setupNavigation() { const sidebar = $("sidebar"), overlay = $("sidebarOverlay"), menu = $("menuButton"); const close = () => { sidebar.classList.remove("open"); overlay.classList.remove("show"); menu.setAttribute("aria-expanded", "false"); }; menu.addEventListener("click", () => { const open = !sidebar.classList.contains("open"); sidebar.classList.toggle("open", open); overlay.classList.toggle("show", open); menu.setAttribute("aria-expanded", String(open)); }); overlay.addEventListener("click", close); document.addEventListener("keydown", e => { if (e.key === "Escape") close(); }); }
-    async function initializePage() { if (!window.supabase?.createClient) { showState("fa-solid fa-triangle-exclamation", "Connection library unavailable", "The Supabase library did not load. Check your internet connection and refresh."); return; } supabaseClient = window.ghanaConnectSupabase || window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); window.ghanaConnectSupabase = supabaseClient; const { data, error } = await supabaseClient.auth.getUser(); if (error || !data?.user) { window.location.replace("login.html"); return; } currentUser = data.user;
+    async function initializePage() { if (!window.supabase?.createClient) { showState("fa-solid fa-triangle-exclamation", "Connection library unavailable", "The The account service did not load. Check your internet connection and refresh."); return; } supabaseClient = window.ghanaConnectSupabase || window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); window.ghanaConnectSupabase = supabaseClient; const { data, error } = await supabaseClient.auth.getUser(); if (error || !data?.user) { window.location.replace("login.html"); return; } currentUser = data.user;
       // The profiles table is the canonical source for the signed-in member's name.
       // Auth metadata is used only if the database name is unavailable.
       let displayName = "";
@@ -392,7 +380,7 @@
       // Preserve a name search passed from the dashboard, e.g. discover.html?q=Ama.
       const incomingSearch = new URLSearchParams(window.location.search).get("q");
       if (incomingSearch) searchInput.value = incomingSearch.slice(0, 100);
-      await refreshPageData(); visibilityToggle.addEventListener("change", changeVisibility); searchInput.addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(renderProfiles, 160); }); countryFilter.addEventListener("change", renderProfiles); goalFilter.addEventListener("change", renderProfiles); $("resetFilters").addEventListener("click", resetFilters); $("logoutButton").addEventListener("click", logout); const { data: authData } = supabaseClient.auth.onAuthStateChange((event, session) => { if (event === "SIGNED_OUT" || !session) window.location.replace("login.html"); }); authSubscription = authData?.subscription || null; }
+      await refreshPageData(); visibilityToggle.addEventListener("change", changeVisibility); searchInput.addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(renderProfiles, 160); }); countryFilter.addEventListener("change", renderProfiles); goalFilter.addEventListener("change", renderProfiles); $("resetFilters").addEventListener("click", resetFilters); $("logoutButton").addEventListener("click", logout); $("profileModalClose").addEventListener("click", closeMemberProfile); $("profileModal").addEventListener("click", event => { if (event.target === $("profileModal")) closeMemberProfile(); }); document.addEventListener("keydown", event => { if (event.key === "Escape" && $("profileModal").classList.contains("show")) closeMemberProfile(); }); const { data: authData } = supabaseClient.auth.onAuthStateChange((event, session) => { if (event === "SIGNED_OUT" || !session) window.location.replace("login.html"); }); authSubscription = authData?.subscription || null; }
     window.addEventListener("pagehide", () => { if (authSubscription) authSubscription.unsubscribe(); clearTimeout(searchTimer); clearTimeout(noticeTimer); });
     initializePage().catch(error => { console.error("Discover page initialization failed:", error); showState("fa-solid fa-triangle-exclamation", "Something went wrong", "The Discover page could not start. Refresh the page. If the problem continues, check the browser console."); });
   </script>

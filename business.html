@@ -7,8 +7,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4f6f8">
-<meta name="description" content="Discover approved businesses across Ghana on GHANA CONNECT.">
-<title>GHANA CONNECT | Businesses</title>
+<meta name="description" content="Discover approved businesses across Ghana on LOVERS GH.">
+<title>LOVERS GH | Businesses</title>
 <link rel="icon" href="assets/logo.jpeg" type="image/jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,7 @@
 .notice{position:fixed;z-index:2000;right:20px;bottom:20px;max-width:min(440px,calc(100vw - 40px));padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#20252d;box-shadow:0 18px 50px #0008;font-size:11px;line-height:1.6}.notice.error{border-color:rgba(217,75,75,.4)}.notice[hidden]{display:none}.loading{position:fixed;z-index:3000;inset:4px 0 0;display:grid;place-items:center;background:var(--bg)}.loading p{color:var(--muted);font-size:11px}.spinner{width:38px;height:38px;margin:0 auto 14px;border:3px solid rgba(245,199,107,.18);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.overlay{position:fixed;z-index:90;inset:4px 0 0;display:none;background:#000a}
 @media(max-width:1150px){.layout{grid-template-columns:minmax(0,1fr) 250px}.grid{grid-template-columns:1fr}}@media(max-width:950px){.sidebar{transform:translateX(-105%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.menu{display:grid}.overlay.show{display:block}.layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.topbar{min-height:65px;padding:10px 14px}.page-title{font-size:18px}.account-info{display:none}.content{padding:18px 14px 35px}.hero{align-items:flex-start;flex-direction:column;padding:22px 19px}.hero h2{font-size:28px}.actions{width:100%}.actions .btn{flex:1}.side{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.controls{flex-wrap:wrap}.select{flex:0 0 135px}}
 
-/* GHANA CONNECT responsive refinement — business discovery */
+/* LOVERS GH responsive refinement — business discovery */
 @media (max-width: 950px) {
   .main { margin-left: 0; width: 100%; }
   .content { width: 100%; max-width: 100%; }
@@ -101,11 +101,11 @@
 </head>
 <body>
 <div class="stripe"><span></span><span></span><span></span></div>
-<div class="loading" id="loading"><div><div class="spinner"></div><p>Connecting to GHANA CONNECT…</p></div></div>
+<div class="loading" id="loading"><div><div class="spinner"></div><p>Connecting to LOVERS GH…</p></div></div>
 <div class="overlay" id="overlay"></div>
 
 <aside class="sidebar" id="sidebar">
-<a class="brand" href="dashboard.html"><img src="assets/logo.jpeg" alt="GHANA CONNECT" onerror="this.style.display='none'"><div><b>GHANA CONNECT</b><small>Connect · Date · Belong</small></div></a>
+<a class="brand" href="dashboard.html"><img src="assets/logo.jpeg" alt="LOVERS GH" onerror="this.style.display='none'"><div><b>LOVERS GH</b><small>Connect · Date · Belong</small></div></a>
 <div class="nav-label">Your space</div>
 <ul class="nav">
 <li><a href="dashboard.html"><i class="fa-solid fa-house"></i>Home feed</a></li>
@@ -147,7 +147,7 @@
 
 <div class="main">
 <header class="topbar">
-<div class="top-left"><button class="menu" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button><div><div class="kicker">GHANA CONNECT</div><h1 class="page-title">Businesses</h1></div></div>
+<div class="top-left"><button class="menu" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button><div><div class="kicker">LOVERS GH</div><h1 class="page-title">Businesses</h1></div></div>
 <div class="top-right">
 <a class="icon-link" href="notifications.html" aria-label="Notifications"><i class="fa-regular fa-bell"></i></a>
 <a class="icon-link" href="messages.html" aria-label="Messages"><i class="fa-regular fa-comment-dots"></i></a>
@@ -205,7 +205,7 @@
 </div>
 
 <footer style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:17px;border-top:1px solid var(--line);color:#777c85;font-size:9px">
-<span>© <span id="year"></span> GHANA CONNECT. Built for connection.</span>
+<span>© <span id="year"></span> LOVERS GH. Built for connection.</span>
 <span><a href="about.html">About</a> · <a href="safety.html">Safety</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></span>
 </footer>
 </main>
@@ -677,7 +677,7 @@ $('year').textContent=new Date().getFullYear();
 (async()=>{
  try{
   if(!window.supabase?.createClient){
-   throw new Error('Supabase library did not load. Refresh and try again.');
+   throw new Error('The account service did not load. Refresh and try again.');
   }
 
   db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{

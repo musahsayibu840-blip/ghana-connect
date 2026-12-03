@@ -1,9 +1,17 @@
-# Database migrations
+# LOVERS GH database migrations
 
-The additive manual-subscription helper migration is located at:
+## Annual Premium price alignment
 
-`supabase/migrations/20261201000100_manual_subscription_functions.sql`
+`20261203000100_update_premium_annual_price_to_27489.sql`
 
-Review it against the live Supabase schema before applying. It creates/replaces helper functions only; it does not reset or delete application data. The `subscription-api` Edge Function expects the existing subscription tables and columns documented in the project's earlier database audit, including `subscription_payments.price_id` and `subscription_webhook_events`.
+This guarded migration updates the active GHS `premium_yearly` price to 27489 pesewas (GH₵274.89), provided exactly one active GHS price row exists for that plan.
 
-The migration must be applied to the existing GHANA CONNECT Supabase project, not a new project. Do not run `supabase db reset` against production.
+- Review the live plan and price rows first.
+- Back up production data according to your normal release process.
+- Run only against the intended Supabase project.
+- If the expected row count is not exactly one, the migration raises an exception and makes no price update.
+- Do not deploy the updated `subscription-api` before this migration is successfully applied and the resulting price is verified.
+
+The migration does not modify monthly pricing, user subscriptions, payment history or user data.
+
+The existing additive subscription helper migration remains under `supabase/migrations/`.

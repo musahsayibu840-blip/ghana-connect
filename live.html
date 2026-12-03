@@ -6,8 +6,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f6f8">
-<meta name="description" content="Discover live conversations and rooms on GHANA CONNECT.">
-<title>Live Rooms | GHANA CONNECT</title>
+<meta name="description" content="Discover live conversations and rooms on LOVERS GH.">
+<title>Live Rooms | LOVERS GH</title>
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,13 +43,13 @@
 </head>
 <body>
 <div class="ghana-stripe"><span></span><span></span><span></span></div>
-<div class="loading-screen" id="loadingScreen"><div class="loading-content"><div class="loading-spinner"></div><p>Loading GHANA CONNECT Live Rooms...</p></div></div>
+<div class="loading-screen" id="loadingScreen"><div class="loading-content"><div class="loading-spinner"></div><p>Loading LOVERS GH Live Rooms...</p></div></div>
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 <aside class="sidebar" id="sidebar">
   <a href="dashboard.html" class="brand">
-    <img src="assets/logo.jpeg" alt="GHANA CONNECT" class="brand-logo">
-    <div><div class="brand-name">GHANA CONNECT</div><div class="brand-tagline">Connect · Date · Belong</div></div>
+    <img src="assets/logo.jpeg" alt="LOVERS GH" class="brand-logo">
+    <div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div>
   </a>
   <div class="nav-label">Your space</div>
   <nav><ul class="sidebar-nav">
@@ -110,9 +110,9 @@
 <main class="content">
   <section class="hero">
     <div class="hero-content">
-      <div class="hero-label">GHANA CONNECT LIVE</div>
+      <div class="hero-label">LOVERS GH LIVE</div>
       <h2>Real conversations.<br><span>People, ideas and experiences.</span></h2>
-      <p>Discover live conversations, join public discussions and connect with people across GHANA CONNECT. Joining public rooms is free. Private rooms may require an invitation or host approval.</p>
+      <p>Discover live conversations, join public discussions and connect with people across LOVERS GH. Joining public rooms is free. Private rooms may require an invitation or host approval.</p>
     </div>
     <div class="hero-actions">
       <a class="button-primary" id="hostRoomButton" href="create-live.html"><i class="fa-solid fa-microphone"></i> Host a room</a>
@@ -149,12 +149,12 @@
 
       <div class="section-heading upcoming-heading"><div><h2>Upcoming sessions</h2><p>Scheduled rooms that have not started yet.</p></div></div>
       <div class="room-grid" id="upcomingGrid"><div class="loading-state">Checking scheduled sessions...</div></div>
-      <div class="notice"><strong>Live Rooms journey:</strong> Discover sessions here, create and schedule them on <code>create-live.html</code>, enter a session through <code>live-room.html?id=ROOM_ID</code>, and manage your sessions on <code>my-live-sessions.html</code>. Actual broadcasting and joining will only be enabled after the database, permissions and audio/video provider are connected.</div>
+      <div class="notice"><strong>Live Rooms journey:</strong> Discover sessions here, create and schedule them on <code>create-live.html</code>, enter a session through <code>live-room.html?id=ROOM_ID</code>, and manage your sessions on <code>my-live-sessions.html</code>. Live broadcasting and joining are not available yet while the streaming service is being configured.</div>
     </section>
 
     <aside class="side-stack">
       <section class="panel premium-panel">
-        <div class="premium-label"><i class="fa-solid fa-crown"></i> GHANA CONNECT MEMBERSHIP</div>
+        <div class="premium-label"><i class="fa-solid fa-crown"></i> LOVERS GH MEMBERSHIP</div>
         <h3>Live access for everyone</h3>
         <p>Free members can join public live rooms. Premium is intended for extended hosting allowances and advanced creator tools, not ordinary participation.</p>
         <a href="premium.html" class="button-primary"><i class="fa-solid fa-crown"></i> Explore Premium</a>
@@ -178,7 +178,7 @@
   </div>
 
   <footer class="footer">
-    <span>© <span id="currentYear"></span> GHANA CONNECT · Connect · Date · Belong.</span>
+    <span>© <span id="currentYear"></span> LOVERS GH · Connect · Date · Belong.</span>
     <div class="footer-links"><a href="about.html">About</a><a href="safety.html">Safety</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></div>
   </footer>
 </main>
@@ -187,7 +187,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* Uses the existing GHANA CONNECT Supabase project and publishable key.
+/* Uses the existing LOVERS GH Supabase project and publishable key.
    Never put a Supabase service-role key in browser code. */
 window.ghanaConnectSupabase = window.ghanaConnectSupabase || window.supabase.createClient(
   "https://icmoskjyhldsqcyxhxui.supabase.co",
@@ -302,7 +302,7 @@ function roomTitle(row) {
 
 function roomHost(row) {
   const hostId = pick(row, ["host_user_id", "user_id", "creator_id"], "");
-  return hostNames.get(hostId) || "GHANA CONNECT host";
+  return hostNames.get(hostId) || "LOVERS GH host";
 }
 
 function roomDescription(row) {
@@ -328,7 +328,7 @@ function showEmpty(title, description, icon = "fa-tower-broadcast") {
   const label = $("sidebarPlanStatus");
   if (!label || !db || !currentUser) return;
   label.textContent = "Checking subscription…";
-  label.title = "Verifying your subscription with GHANA CONNECT.";
+  label.title = "Verifying your subscription with LOVERS GH.";
   try {
    const { data, error } = await db.functions.invoke("subscription-api", { body: { action: "get-status" } });
    if (error) {
@@ -352,7 +352,7 @@ function showEmpty(title, description, icon = "fa-tower-broadcast") {
     label.title = status === "active" ? "The subscription is marked active but its paid period has expired or is invalid." : "No active paid subscription was returned for this account.";
    }
   } catch (error) {
-   console.error("GHANA CONNECT subscription lookup failed:", error);
+   console.error("LOVERS GH subscription lookup failed:", error);
    label.textContent = "Membership unavailable";
    label.title = "Could not verify your subscription: " + (error.message || "Unknown error");
   }
@@ -414,7 +414,7 @@ async function loadAccount() {
   $("headerUserName").textContent = name;
   setAvatar("sidebarAvatar", name, photo);
   setAvatar("headerAvatar", name, photo);
-  $("sidebarPlanStatus").textContent = "GHANA CONNECT member";
+  $("sidebarPlanStatus").textContent = "LOVERS GH member";
   return true;
 }
 
@@ -707,20 +707,20 @@ async function loadRooms() {
 
     if (/does not exist|could not find the table|schema cache/i.test(message)) {
       $("roomGrid").innerHTML = `
-        <div class="error-state"><strong>Live Rooms database table not found.</strong><br>
-        Supabase could not find the expected <code>live_rooms</code> table or its schema. Confirm the table and its columns before using discovery.</div>`;
+        <div class="error-state"><strong>Live rooms are temporarily unavailable.</strong><br>
+        Please try again later or contact support if the problem continues.</div>`;
       $("upcomingGrid").innerHTML = `
-        <div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-database"></i></div>
-        <h3>Upcoming sessions unavailable</h3><p>The room database is not available to this page.</p></div>`;
+        <div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-calendar-xmark"></i></div>
+        <h3>Upcoming sessions unavailable</h3><p>Upcoming sessions are temporarily unavailable. Please try again later.</p></div>`;
     } else if (/permission denied|row-level security|not allowed|unauthorized/i.test(message)) {
       $("roomGrid").innerHTML = `
-        <div class="error-state"><strong>Supabase access is blocked.</strong><br>
-        ${escapeHTML(message)}<br>Review the SELECT policy on <code>live_rooms</code> and the storage policy for public room covers.</div>`;
+        <div class="error-state"><strong>You cannot access these live rooms right now.</strong><br>
+        Please try again later or contact support if you believe this is an error.</div>`;
       $("upcomingGrid").innerHTML = "";
     } else {
       $("roomGrid").innerHTML = `
-        <div class="error-state"><strong>Could not load public live rooms.</strong><br>
-        ${escapeHTML(message)}<br>Check the browser console and Supabase response.</div>`;
+        <div class="error-state"><strong>Live rooms could not be loaded.</strong><br>
+        Please try again later. If the problem continues, contact support.</div>`;
       $("upcomingGrid").innerHTML = "";
     }
   }

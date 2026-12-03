@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f6f8">
-<title>Complete Your Profile | GHANA CONNECT</title>
+<title>Complete Your Profile | LOVERS GH</title>
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -228,8 +228,8 @@ h1 span {color:var(--gold)}
 
 <header class="brand-header">
     <a href="welcome.html" class="brand">
-        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" id="brandLogo">
-        <span>GHANA CONNECT<small>CONNECT &bull; DATE &bull; BELONG</small></span>
+        <img src="assets/logo.jpeg" alt="LOVERS GH logo" id="brandLogo">
+        <span>LOVERS GH<small>CONNECT &bull; DATE &bull; BELONG</small></span>
     </a>
     <div class="step-badge">
         <span>STEP</span><strong>03</strong><span>OF 03</span>
@@ -289,7 +289,7 @@ h1 span {color:var(--gold)}
         <div><h2>Safety &amp; Community</h2><p>A few final confirmations.</p></div>
     </div>
     <label class="check"><input type="checkbox" id="agreeRules">
-        <span>I agree to follow the Ghana Connect <a href="safety.html" target="_blank" rel="noopener">safety and community guidelines</a>.</span></label>
+        <span>I agree to follow the LOVERS GH <a href="safety.html" target="_blank" rel="noopener">safety and community guidelines</a>.</span></label>
     <label class="check"><input type="checkbox" id="agreeTruth">
         <span>I confirm that the information on my profile is true and that I am 18 or older.</span></label>
 </section>
@@ -317,7 +317,7 @@ h1 span {color:var(--gold)}
 <footer class="footer">
     <i class="fa-solid fa-lock"></i>
     Your photos are private and stored securely.
-    <span class="footer-brand">GHANA CONNECT &#9733; ROOTED IN GHANA. CONNECTED TO THE WORLD.</span>
+    <span class="footer-brand">LOVERS GH &#9733; ROOTED IN GHANA. CONNECTED TO THE WORLD.</span>
 </footer>
 
 </div>
@@ -379,7 +379,7 @@ brandLogo.addEventListener("error", function () { brandLogo.style.display = "non
 if (!window.supabase || typeof window.supabase.createClient !== "function") {
   showPageStatus("We could not load the service. Check your internet connection and refresh the page.");
   finishBtn.disabled = true;
-  throw new Error("Supabase library did not load.");
+  throw new Error("The account service did not load.");
 }
 
 var supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
@@ -661,7 +661,7 @@ finishBtn.addEventListener("click", async function () {
       throw new Error("We could not save the final setup step. Please try again.");
     }
 
-    showMessage("Your profile is complete. Welcome to GHANA CONNECT!", "success");
+    showMessage("Your profile is complete. Welcome to LOVERS GH!", "success");
     window.location.replace(PAGE_DASHBOARD);
   } catch (error) {
     console.error("Complete profile failed:", error);

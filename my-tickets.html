@@ -7,9 +7,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f6f8">
-<meta name="description" content="View your confirmed GHANA CONNECT event tickets, refresh secure QR codes and check entry status.">
+<meta name="description" content="View your confirmed LOVERS GH event tickets, refresh secure QR codes and check entry status.">
 
-<title>GHANA CONNECT | My Tickets</title>
+<title>LOVERS GH | My Tickets</title>
 
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 
@@ -914,9 +914,9 @@ button:disabled {
 <aside class="sidebar" id="sidebar">
 
     <a href="dashboard.html" class="brand">
-        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo">
+        <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo">
         <div>
-            <div class="brand-name">GHANA CONNECT</div>
+            <div class="brand-name">LOVERS GH</div>
             <div class="brand-tagline">Connect · Date · Belong</div>
         </div>
     </a>
@@ -984,7 +984,7 @@ button:disabled {
             </button>
 
             <div>
-                <div class="page-kicker">GHANA CONNECT</div>
+                <div class="page-kicker">LOVERS GH</div>
                 <h1 class="page-title">My Tickets</h1>
             </div>
         </div>
@@ -1036,7 +1036,7 @@ button:disabled {
         <div class="section-heading">
             <div>
                 <h3>Your tickets</h3>
-                <p>Tickets issued to your GHANA CONNECT account.</p>
+                <p>Tickets issued to your LOVERS GH account.</p>
             </div>
         </div>
 
@@ -1250,7 +1250,7 @@ document.querySelectorAll(".sidebar-link").forEach(link => {
 
 /* =====================================================
    LIVE PLATFORM SUBSCRIPTION
-   Uses the existing GHANA CONNECT subscription API.
+   Uses the existing LOVERS GH subscription API.
    No hard-coded Premium/Free status and no community plan.
 ===================================================== */
 async function loadSidebarSubscription() {
@@ -1283,7 +1283,7 @@ async function loadSidebarSubscription() {
             ? `Premium active until ${new Date(periodEnd).toLocaleDateString("en-GH")}`
             : "Free membership";
     } catch (error) {
-        console.error("Could not load GHANA CONNECT subscription:", error);
+        console.error("Could not load LOVERS GH subscription:", error);
         // A failed lookup must not be misreported as a confirmed Free plan.
         label.textContent = "Membership unavailable";
         label.title = "Could not verify your subscription. Refresh and try again.";
@@ -1297,7 +1297,7 @@ async function initializePage() {
         }
 
         /*
-          Reuse the existing GHANA CONNECT client if another
+          Reuse the existing LOVERS GH client if another
           page script has already created it.
         */
 
@@ -1591,7 +1591,7 @@ function renderTickets() {
                             ${escapeHTML(
                                 [event.category, event.event_format]
                                     .filter(Boolean)
-                                    .join(" · ") || "GHANA CONNECT EVENT"
+                                    .join(" · ") || "LOVERS GH EVENT"
                             )}
                         </div>
                     </div>
