@@ -135,6 +135,11 @@ img{max-width:100%}
 .feed-empty h3{font-family:"Playfair Display",serif;font-size:18px}
 .feed-empty p{max-width:410px;margin:8px auto 16px;color:var(--muted);font-size:11px;line-height:1.7}
 .post-card{overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel)}
+.post-card--profile-clickable{cursor:pointer}
+.post-card--profile-clickable .post-content,.post-card--profile-clickable .post-media{cursor:pointer}
+.post-author-profile-link[href],.comment-author-link{cursor:pointer}
+.comment-author-link{display:inline-block;color:var(--text);text-decoration:none}
+.comment-author-link:hover{color:var(--gold-light)}
 .post-head{display:flex;align-items:center;gap:11px;padding:16px 17px}
 .post-author-avatar{width:41px;height:41px;flex:0 0 41px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-weight:800}
 .post-author-avatar img{width:100%;height:100%;object-fit:cover}
@@ -260,6 +265,9 @@ img{max-width:100%}
     background:var(--panel-light);
     color:var(--gold-light);
 }
+.post-card--profile-clickable .post-action-row,
+.post-card--profile-clickable .post-menu-button,
+.post-card--profile-clickable .post-comments{cursor:default}
 .post-action.active {
     color:var(--gold);
 }
@@ -408,7 +416,13 @@ img{max-width:100%}
 .module-row-copy small{display:block;margin-top:4px;color:var(--muted);font-size:9px;line-height:1.5}
 .module-row>a{color:var(--gold);font-size:10px;font-weight:800;white-space:nowrap}
 .module-empty{padding:14px;border:1px dashed var(--border);border-radius:11px;color:var(--muted);font-size:10px;line-height:1.6}
-.module-error{color:#e9a0a0}
+ .module-error{color:#e9a0a0}
+.dashboard-discovery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.dashboard-discovery-grid .panel{min-width:0}
+.dashboard-discovery-grid .section-heading{margin-bottom:12px}
+.dashboard-discovery-grid .module-row{min-width:0}
+.dashboard-discovery-grid .module-row-copy{overflow:hidden}
+@media(max-width:650px){.dashboard-discovery-grid{grid-template-columns:1fr;gap:12px;margin-top:14px}}
 @media(max-width:1050px){.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.overview-grid{gap:8px}.overview-stat{padding:11px;gap:8px}.overview-stat-icon{width:32px;height:32px;flex-basis:32px}.overview-stat strong{font-size:17px}.overview-stat small{font-size:8px}}
 
@@ -594,6 +608,14 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
   .quick-link small{display:none}
 }
 
+
+.dashboard-status-preview{padding:17px 19px}
+.dashboard-status-items{display:flex;gap:12px;align-items:center;min-height:62px;overflow-x:auto}
+.dashboard-status-item{flex:0 0 76px;display:grid;justify-items:center;gap:7px;color:var(--muted);font-size:9px;text-align:center}
+.dashboard-status-ring{width:49px;height:49px;padding:3px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--gold);background:var(--panel-light)}
+.dashboard-status-ring span{width:100%;height:100%;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#28231a;color:var(--gold-light);font-size:12px;font-weight:800}
+.dashboard-status-item small{max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dashboard-status-empty{padding:10px 0;color:var(--muted);font-size:10px}
 </style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
 </head>
@@ -621,6 +643,7 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
         <li><a class="sidebar-link active" href="dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
         <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
         <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i><span>Create a post</span></a></li>
+        <li><a class="sidebar-link" href="status.html"><i class="fa-solid fa-circle-play"></i><span>Status & stories</span></a></li>
         <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i><span>Dating & matches</span></a></li>
         <li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a></li>
     </ul></nav>
@@ -700,6 +723,7 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
 
     <section class="quick-links" aria-label="Quick links">
         <a href="create.html" class="quick-link"><span class="quick-link-icon"><i class="fa-solid fa-pen"></i></span><span><strong>Create post</strong><small>Share an update</small></span></a>
+        <a href="status.html" class="quick-link"><span class="quick-link-icon"><i class="fa-solid fa-circle-play"></i></span><span><strong>Status</strong><small>Share a moment</small></span></a>
         <a href="discover.html" class="quick-link"><span class="quick-link-icon"><i class="fa-solid fa-users"></i></span><span><strong>Find people</strong><small>Make connections</small></span></a>
         <a href="matches.html" class="quick-link"><span class="quick-link-icon"><i class="fa-solid fa-heart"></i></span><span><strong>Dating</strong><small>Meet someone</small></span></a>
         <a href="events.html" class="quick-link"><span class="quick-link-icon"><i class="fa-solid fa-calendar-check"></i></span><span><strong>Find events</strong><small>What's happening</small></span></a>
@@ -730,6 +754,15 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
 
     <div class="dashboard-grid">
         <div class="main-column">
+            <section class="panel dashboard-status-preview" aria-labelledby="dashboardStatusTitle">
+                <div class="section-heading">
+                    <div><h2 id="dashboardStatusTitle">Status & stories</h2><p>Recent moments from your community.</p></div>
+                    <a href="status.html">Open status <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="dashboard-status-items" id="dashboardStatusPreview">
+                    <span class="module-empty">Your recent statuses will appear here.</span>
+                </div>
+            </section>
             <section class="composer">
                 <div class="composer-top">
                     <div class="avatar" id="composerAvatar">G</div>
@@ -767,6 +800,25 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
                     <p>Promoted weddings, naming ceremonies, concerts, conferences, business launches and other local events can appear here when event advertising is enabled.</p>
                     <span class="sponsored-note">Sponsored posts will be clearly labelled.</span>
                 </div>
+            </section>
+
+            <section class="dashboard-discovery-grid" aria-label="Discover more on LOVERS GH">
+                <section class="panel">
+                    <div class="section-heading"><div><h2>People to discover</h2><p>Members who chose to be discoverable.</p></div><a href="discover.html">See all</a></div>
+                    <div class="module-list" id="peoplePreview"><div class="module-empty">Loading discoverable members...</div></div>
+                </section>
+                <section class="panel">
+                    <div class="section-heading"><div><h2>Your dating matches</h2><p>People you have mutually matched with.</p></div><a href="matches.html">See all</a></div>
+                    <div class="module-list" id="matchesPreview"><div class="module-empty">Loading your matches...</div></div>
+                </section>
+                <section class="panel">
+                    <div class="section-heading"><div><h2>Live rooms</h2><p>Public sessions currently broadcasting.</p></div><a href="live.html">Explore</a></div>
+                    <div class="module-list" id="livePreview"><div class="module-empty">Checking public live rooms...</div></div>
+                </section>
+                <section class="panel">
+                    <div class="section-heading"><div><h2>Business directory</h2><p>Approved businesses on the platform.</p></div><a href="business.html">Explore</a></div>
+                    <div class="module-list" id="businessPreview"><div class="module-empty">Loading approved businesses...</div></div>
+                </section>
             </section>
         </div>
 
@@ -974,6 +1026,12 @@ function formatDate(value) {
 
 function getDisplayName(profile, fallback = "LOVERS GH member") {
     return profile?.display_name || fallback;
+}
+
+// Public profile routes are only exposed when the member opted into Discover.
+function getDiscoverProfileUrl(userId, profile) {
+    if (!userId || profile?.discoverable !== true) return null;
+    return "discover-profile.html?id=" + encodeURIComponent(userId);
 }
 
 function safeSearchTerm(value) {
@@ -1883,7 +1941,16 @@ function renderComment(comment, authors, container, isReply = false) {
     const body = document.createElement("div");
     body.className = "comment-body";
 
-    addText(body, "div", authorName, "comment-author");
+    const authorProfileUrl = getDiscoverProfileUrl(comment.user_id, authors[comment.user_id]);
+    if (authorProfileUrl) {
+        const authorLink = document.createElement("a");
+        authorLink.className = "comment-author comment-author-link";
+        authorLink.href = authorProfileUrl;
+        authorLink.textContent = authorName;
+        body.appendChild(authorLink);
+    } else {
+        addText(body, "div", authorName, "comment-author");
+    }
     addText(body, "div", comment.content, "comment-text");
 
     const meta = document.createElement("div");
@@ -2070,14 +2137,29 @@ function createPostCard(post, author, mediaItems = [], interaction = {}) {
         "post-meta"
     );
 
-    if (author?.discoverable === true) {
-        authorProfileLink.href = "discover-profile.html?id=" + encodeURIComponent(post.user_id);
+    const authorProfileUrl = getDiscoverProfileUrl(post.user_id, author);
+    if (authorProfileUrl) {
+        authorProfileLink.href = authorProfileUrl;
         authorProfileLink.setAttribute("aria-label", "View " + getDisplayName(author) + "'s profile");
         authorProfileLink.appendChild(authorInfo);
         head.appendChild(authorProfileLink);
     } else {
         authorProfileLink.removeAttribute("href");
+        authorProfileLink.setAttribute("aria-label", "Profile is not available in Discover");
         head.append(authorProfileLink, authorInfo);
+    }
+
+    // Clicking the post body or its image opens the author's Discover profile.
+    // Interactive controls and video playback keep their own behaviour.
+    if (authorProfileUrl) {
+        card.classList.add("post-card--profile-clickable");
+        card.setAttribute("data-author-profile", authorProfileUrl);
+        card.addEventListener("click", event => {
+            if (event.target.closest(
+                "a, button, input, textarea, video, audio, .post-action-row, .post-comments"
+            )) return;
+            window.location.href = authorProfileUrl;
+        });
     }
 
     const menuButton = document.createElement("button");
@@ -2485,6 +2567,104 @@ async function loadDashboardOverview() {
         }
     }));
 }
+async function loadDashboardHighlights() {
+    const jobs = [
+        async () => {
+            // Match the actual public_profiles schema. This view contains
+            // country/country_name but does not contain city or region.
+            const { data, error } = await supabaseClient.from("public_profiles")
+                .select("user_id,display_name,country_name,country,relationship_goal,discoverable")
+                .eq("discoverable", true)
+                .neq("user_id", currentUser.id)
+                .order("display_name", { ascending: true })
+                .limit(3);
+            if (error) throw error;
+            const rows = (data || []).filter(row => row.user_id && row.discoverable === true).map(row => ({
+                id: row.user_id,
+                title: row.display_name || "LOVERS GH member",
+                detail: [row.country_name || row.country, row.relationship_goal]
+                    .filter(Boolean).join(" · ") || "Discoverable member"
+            }));
+            renderModuleRows("peoplePreview", rows,
+                "No other members have made their profiles discoverable yet. Discovery respects each member's visibility choice.",
+                "fa-user-group", row => "discover-profile.html?id=" + encodeURIComponent(row.id));
+        },
+        async () => {
+            const { data, error } = await supabaseClient.rpc("get_my_matches");
+            if (error) throw error;
+            const rows = (Array.isArray(data) ? data : []).slice(0, 3).map(match => ({
+                id: match.matched_user_id,
+                title: match.display_name || "Your mutual match",
+                detail: [match.country_name || match.country, match.relationship_goal,
+                    (match.matched_at || match.created_at) ? new Date(match.matched_at || match.created_at).toLocaleDateString() : ""]
+                    .filter(Boolean).join(" · ") || "Mutual match"
+            }));
+            renderModuleRows("matchesPreview", rows,
+                "No mutual matches yet. Explore discoverable profiles to find people you genuinely connect with.",
+                "fa-heart", () => "matches.html");
+        },
+        async () => {
+            const { data, error } = await supabaseClient.from("live_rooms")
+                .select("id,host_user_id,title,description,category,language,format,visibility,status,scheduled_at,cover_path,created_at")
+                .eq("visibility", "public")
+                .limit(100);
+            if (error) throw error;
+            const rows = (data || []).filter(room =>
+                ["live", "active", "started", "broadcasting"].includes(String(room.status || "").toLowerCase())
+            ).slice(0, 3);
+            const hostIds = [...new Set(rows.map(room => room.host_user_id).filter(Boolean))];
+            let hostNames = {};
+            if (hostIds.length) {
+                const { data: hosts, error: hostError } = await supabaseClient.from("profiles")
+                    .select("id,full_name").in("id", hostIds);
+                if (hostError) console.warn("Live room host names unavailable:", hostError);
+                else hostNames = Object.fromEntries((hosts || []).map(host => [host.id, host.full_name]));
+            }
+            const previewRows = rows.map(room => ({
+                id: room.id,
+                title: room.title || "Live conversation",
+                detail: [hostNames[room.host_user_id] || "LOVERS GH host", room.category, "LIVE"]
+                    .filter(Boolean).join(" · ")
+            }));
+            renderModuleRows("livePreview", previewRows,
+                "No public live rooms are broadcasting right now. Check Live Rooms for upcoming sessions.",
+                "fa-tower-broadcast", row => "live-room.html?id=" + encodeURIComponent(row.id));
+        },
+        async () => {
+            const { data, error } = await supabaseClient.from("businesses")
+                .select("id,name,category,city,region,country,status,created_at")
+                .eq("status", "approved")
+                .order("created_at", { ascending: false })
+                .limit(3);
+            if (error) throw error;
+            const rows = (data || []).map(business => ({
+                id: business.id,
+                title: business.name || "Approved business",
+                detail: [business.category, business.city, business.region, business.country]
+                    .filter(Boolean).join(" · ") || "Approved business listing"
+            }));
+            renderModuleRows("businessPreview", rows,
+                "No approved business listings are available yet. Published listings will appear here.",
+                "fa-store", row => "business-profile.html?id=" + encodeURIComponent(row.id));
+        }
+    ];
+
+    const targets = [
+        ["peoplePreview", "Discoverable members could not be loaded. Check public_profiles access and RLS."],
+        ["matchesPreview", "Dating matches could not be loaded. Check the get_my_matches RPC and its permissions."],
+        ["livePreview", "Public live rooms could not be loaded. Check live_rooms access and RLS."],
+        ["businessPreview", "Approved businesses could not be loaded. Check businesses access and RLS."]
+    ];
+
+    await Promise.all(jobs.map(async (job, index) => {
+        try { await job(); }
+        catch (error) {
+            console.warn("Dashboard discovery module unavailable:", error);
+            renderModuleEmpty(targets[index][0], targets[index][1], true);
+        }
+    }));
+}
+
 function setupDashboardRealtime() {
     if (!supabaseClient || !currentUser) return;
     if (dashboardRealtimeChannel) supabaseClient.removeChannel(dashboardRealtimeChannel);
@@ -2672,7 +2852,7 @@ async function searchPeople(query) {
         const displayName = person.display_name || profile.display_name || "LOVERS GH member";
         const link = document.createElement("a");
         link.className = "search-person";
-        link.href = "discover.html?q=" + encodeURIComponent(query);
+        link.href = getDiscoverProfileUrl(person.user_id, person) || ("discover.html?q=" + encodeURIComponent(query));
 
         const avatar = document.createElement("div");
         avatar.className = "avatar";
@@ -2744,7 +2924,8 @@ async function searchPosts(query) {
         const link = document.createElement("a");
 
         link.className = "search-post-link";
-        link.href = "dashboard.html#post-" + post.id;
+        const authorProfileUrl = getDiscoverProfileUrl(post.user_id, authors[post.user_id]);
+        link.href = authorProfileUrl || ("dashboard.html#post-" + encodeURIComponent(post.id));
 
         addText(
             link,
@@ -2973,6 +3154,74 @@ $("currentYear").textContent = new Date().getFullYear();
 
 
 /* =========================================
+   LIGHTWEIGHT STATUS PREVIEW
+   No viewer, composer, media signing, or realtime channel on dashboard.
+========================================= */
+async function loadDashboardStatusPreview() {
+    const root = $("dashboardStatusPreview");
+    if (!root || !supabaseClient || !currentUser) return;
+
+    try {
+        const { data, error } = await supabaseClient
+            .from("user_stories")
+            .select("id,user_id,story_type,created_at,expires_at")
+            .gt("expires_at", new Date().toISOString())
+            .order("created_at", { ascending: false })
+            .limit(12);
+        if (error) throw error;
+
+        const rows = data || [];
+        if (!rows.length) {
+            root.replaceChildren();
+            const empty = document.createElement("span");
+            empty.className = "dashboard-status-empty";
+            empty.textContent = "No active statuses yet. Be the first to share a moment.";
+            root.appendChild(empty);
+            return;
+        }
+
+        const ids = [...new Set(rows.map(row => row.user_id).filter(Boolean))];
+        const { data: people, error: peopleError } = await supabaseClient
+            .from("public_profiles")
+            .select("user_id,display_name")
+            .in("user_id", ids);
+        if (peopleError) console.warn("Dashboard status names unavailable:", peopleError.message);
+        const names = new Map((people || []).map(person => [person.user_id, person.display_name || "Member"]));
+
+        const grouped = new Map();
+        for (const row of rows) {
+            if (!grouped.has(row.user_id)) grouped.set(row.user_id, row);
+        }
+
+        root.replaceChildren();
+        for (const [userId, row] of [...grouped.entries()].slice(0, 10)) {
+            const link = document.createElement("a");
+            link.className = "dashboard-status-item";
+            link.href = "status.html";
+            const ring = document.createElement("span");
+            ring.className = "dashboard-status-ring";
+            const avatar = document.createElement("span");
+            const label = names.get(userId) || (userId === currentUser.id ? "You" : "Member");
+            avatar.textContent = label.trim().split(/\s+/).slice(0, 2).map(part => part[0] || "").join("").toUpperCase() || "M";
+            ring.appendChild(avatar);
+            const small = document.createElement("small");
+            small.textContent = userId === currentUser.id ? "Your status" : label.split(/\s+/)[0];
+            link.append(ring, small);
+            link.title = `${label} · ${row.story_type || "status"}`;
+            root.appendChild(link);
+        }
+    } catch (error) {
+        console.warn("Dashboard status preview:", error);
+        root.replaceChildren();
+        const fallback = document.createElement("a");
+        fallback.className = "dashboard-status-empty";
+        fallback.href = "status.html";
+        fallback.textContent = "Open Status to view recent updates.";
+        root.appendChild(fallback);
+    }
+}
+
+/* =========================================
    START DASHBOARD
 ========================================= */
 
@@ -3006,7 +3255,9 @@ async function startDashboard() {
         const backgroundLoads = [
             loadFeed(),
             loadDashboardOverview(),
-            loadDashboardMembership()
+            loadDashboardHighlights(),
+            loadDashboardMembership(),
+            loadDashboardStatusPreview()
         ];
         Promise.allSettled(backgroundLoads).then(results => {
             if (results[0].status === "rejected") {
@@ -3014,7 +3265,9 @@ async function startDashboard() {
                 showMessage(results[0].reason?.message || "Your feed could not be loaded.", true);
             }
             if (results[1].status === "rejected") console.warn("Dashboard overview:", results[1].reason);
-            if (results[2].status === "rejected") console.warn("Membership initialization:", results[2].reason);
+            if (results[2].status === "rejected") console.warn("Dashboard highlights:", results[2].reason);
+            if (results[3].status === "rejected") console.warn("Membership initialization:", results[3].reason);
+            if (results[4].status === "rejected") console.warn("Status preview:", results[4].reason);
         });
 
     } catch (error) {

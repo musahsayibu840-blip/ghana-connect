@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f6f8">
 <meta name="description" content="Discover, create and share events across Ghana and the world.">
-<title>LOVERS GH | Events</title>
+<title>GHANA CONNECT | Events</title>
 
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -365,9 +365,9 @@ button:disabled {opacity:.55;cursor:not-allowed}
 
 <aside class="sidebar" id="sidebar">
     <a href="dashboard.html" class="brand">
-        <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo">
+        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo">
         <div>
-            <div class="brand-name">LOVERS GH</div>
+            <div class="brand-name">GHANA CONNECT</div>
             <div class="brand-tagline">Connect · Date · Belong</div>
         </div>
     </a>
@@ -427,7 +427,7 @@ button:disabled {opacity:.55;cursor:not-allowed}
         <div class="topbar-left">
             <button class="menu-button" id="menuButton" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
             <div>
-                <div class="page-kicker">LOVERS GH</div>
+                <div class="page-kicker">GHANA CONNECT</div>
                 <h1 class="page-title">Events</h1>
             </div>
         </div>
@@ -519,7 +519,7 @@ button:disabled {opacity:.55;cursor:not-allowed}
             <div class="empty-state">
                 <i class="fa-solid fa-spinner fa-spin"></i>
                 <h3>Loading events</h3>
-                <p>Getting the latest events from LOVERS GH.</p>
+                <p>Getting the latest events from GHANA CONNECT.</p>
             </div>
         </section>
 
@@ -675,7 +675,7 @@ button:disabled {opacity:.55;cursor:not-allowed}
                 </div>
 
                 <p class="form-help" style="margin-top:15px">
-                    Paid-ticket and donation events require an active LOVERS GH Premium membership. Free events can be created by Free and Premium members.
+                    Paid-ticket and donation events require an active GHANA CONNECT Premium membership. Free events can be created by Free and Premium members.
                 </p>
 
                 <div class="form-footer">
@@ -1005,7 +1005,7 @@ async function loadAccount() {
         currentProfile.display_name ||
         currentUser.user_metadata?.full_name ||
         currentUser.email ||
-        "LOVERS GH member";
+        "GHANA CONNECT member";
 
     document.getElementById("sidebarUserName").textContent = displayName;
 
@@ -1182,7 +1182,7 @@ async function uploadEventMedia(eventId, file) {
 
     if (updateError) {
         await supabaseClient.storage.from("event-media").remove([uploaded.path]);
-        throw new Error("The media uploaded, but LOVERS GH could not attach it to the event: " + updateError.message);
+        throw new Error("The media uploaded, but GHANA CONNECT could not attach it to the event: " + updateError.message);
     }
 
     return uploaded.path;
@@ -1511,7 +1511,7 @@ function openEventDetails(eventId) {
 
         ${
             isPaid
-                ? `<p class="form-help" style="margin-top:14px">Continue to Paystack to pay securely. After Paystack confirms your payment, LOVERS GH verifies it, issues your ticket(s), and opens My Tickets so you can view your ticket details and QR code.</p>`
+                ? `<p class="form-help" style="margin-top:14px">Continue to Paystack to pay securely. After Paystack confirms your payment, GHANA CONNECT verifies it, issues your ticket(s), and opens My Tickets so you can view your ticket details and QR code.</p>`
                 : ""
         }
 
@@ -1889,7 +1889,7 @@ async function beginEventPayment(paymentType, eventId, donationAmount, triggerBu
     // Prevent organisers from generating artificial ticket sales or donations
     // for their own events. Test checkout with a separate attendee account.
     if (String(event.organizer_id || "") === String(currentUser.id || "")) {
-        showMessage("You are the organiser of this event. Use a different LOVERS GH account to buy tickets or donate.", "error");
+        showMessage("You are the organiser of this event. Use a different GHANA CONNECT account to buy tickets or donate.", "error");
         return;
     }
 
@@ -2085,7 +2085,7 @@ async function shareEvent(eventId) {
 
     const shareData = {
         title:event.title,
-        text:"Check out this event on LOVERS GH.",
+        text:"Check out this event on GHANA CONNECT.",
         url:shareURL.toString()
     };
 

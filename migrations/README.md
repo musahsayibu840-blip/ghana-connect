@@ -1,17 +1,17 @@
-# LOVERS GH database migrations
+# Database migrations
 
-## Annual Premium price alignment
+The additive manual-subscription helper migration is located at:
 
-`20261203000100_update_premium_annual_price_to_27489.sql`
+`supabase/migrations/20261201000100_manual_subscription_functions.sql`
 
-This guarded migration updates the active GHS `premium_yearly` price to 27489 pesewas (GH₵274.89), provided exactly one active GHS price row exists for that plan.
+Review it against the live Supabase schema before applying. It creates/replaces helper functions only; it does not reset or delete application data. The `subscription-api` Edge Function expects the existing subscription tables and columns documented in the project's earlier database audit, including `subscription_payments.price_id` and `subscription_webhook_events`.
 
-- Review the live plan and price rows first.
-- Back up production data according to your normal release process.
-- Run only against the intended Supabase project.
-- If the expected row count is not exactly one, the migration raises an exception and makes no price update.
-- Do not deploy the updated `subscription-api` before this migration is successfully applied and the resulting price is verified.
+The migration must be applied to the existing GHANA CONNECT Supabase project, not a new project. Do not run `supabase db reset` against production.
 
-The migration does not modify monthly pricing, user subscriptions, payment history or user data.
+## Stories / Status
 
-The existing additive subscription helper migration remains under `supabase/migrations/`.
+The Stories tables and `story-media` bucket were created separately in the existing Supabase project. This source package adds one follow-up migration:
+
+`supabase/migrations/20261204000100_stories_viewer_read_policy.sql`
+
+Apply it in the existing project's SQL Editor to let a signed-in viewer read only their own story-view records. The existing story-owner SELECT policy continues to protect the full viewer list. See `STORIES-SETUP.md` for private media, Edge Function deployment and scheduler setup.

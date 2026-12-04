@@ -49,7 +49,7 @@ async function getPlanAndPrice(db: SupabaseClient, planCode: string): Promise<{ 
   if (planError || !plan) throw new Error("The selected Premium plan is not available.");
   const { data: price, error: priceError } = await db.from("subscription_prices").select("id,plan_id,currency,amount_minor,is_active").eq("plan_id", plan.id).eq("currency", "GHS").eq("is_active", true).single();
   if (priceError || !price) throw new Error("The selected Premium price is not configured.");
-  if (Number(price.amount_minor) !== (planCode === "premium_monthly" ? 2499 : 27489)) throw new Error("The configured Premium price does not match the published price. Checkout has been stopped.");
+  if (Number(price.amount_minor) !== (planCode === "premium_monthly" ? 2499 : 24999)) throw new Error("The configured Premium price does not match the published price. Checkout has been stopped.");
   return { plan: plan as Plan, price: price as Price };
 }
 
@@ -124,7 +124,7 @@ async function handleAction(req: Request, db: SupabaseClient, user: { id: string
     const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") || "https://ghana-connect.netlify.app,http://localhost:8000,http://127.0.0.1:8000")
       .split(",").map((value) => value.trim()).filter(Boolean);
     const callback = new URL(callbackUrl || `${siteUrl}/premium.html`);
-    if (!allowedOrigins.includes(callback.origin) || (origin && !allowedOrigins.includes(origin))) throw new Error("The checkout return URL is not an approved LOVERS GH website origin.");
+    if (!allowedOrigins.includes(callback.origin) || (origin && !allowedOrigins.includes(origin))) throw new Error("The checkout return URL is not an approved GHANA CONNECT website origin.");
     if (callback.protocol !== "https:" && callback.hostname !== "localhost" && callback.hostname !== "127.0.0.1") throw new Error("Checkout must return to a secure HTTPS website.");
     if (!user.email) throw new Error("Your account does not have an email address for Paystack checkout.");
 

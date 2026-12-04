@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="LOVERS GH Status — share moments and stay connected.">
+<title>LOVERS GH | Status & Stories</title>
+<link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+<script src="assets/js/platform-theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+<style>
+
+:root{--bg:#08090b;--sidebar-bg:#0b0d10;--panel:#111419;--panel-light:#171b21;--border:rgba(255,255,255,.08);--text:#f5f5f2;--muted:#9a9da5;--gold:#f5c76b;--gold-light:#ffe6a3;--green:#48b879;--sidebar-width:258px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
+.ghana-stripe{position:fixed;z-index:1001;inset:0 0 auto;height:4px;display:grid;grid-template-columns:1fr 1fr 1fr}.ghana-stripe span:nth-child(1){background:#ce3434}.ghana-stripe span:nth-child(2){background:#e8b83f}.ghana-stripe span:nth-child(3){background:#299b5a}
+.sidebar{position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar-width);display:flex;flex-direction:column;padding:24px 17px 18px;background:var(--sidebar-bg);border-right:1px solid var(--border);overflow-y:auto;transition:transform .25s}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px;border-bottom:1px solid var(--border)}
+.brand-logo{width:45px;height:45px;object-fit:cover;border-radius:13px}.brand-name{font-family:"Playfair Display",serif;color:var(--gold);font-size:19px;font-weight:800}.brand-tagline{margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1.15px;text-transform:uppercase}
+.nav-label{padding:23px 11px 9px;color:#737782;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.sidebar-nav{list-style:none;display:grid;gap:5px}.sidebar-link{min-height:45px;display:flex;align-items:center;gap:13px;padding:0 12px;border:1px solid transparent;border-radius:11px;color:#b8bbc2;font-size:13px;font-weight:600}.sidebar-link i{width:19px;color:#9296a0;text-align:center}.sidebar-link:hover{background:var(--panel-light)}.sidebar-link.active{background:rgba(245,199,107,.1);border-color:rgba(245,199,107,.17);color:var(--gold-light)}.sidebar-link.active i{color:var(--gold)}
+.sidebar-spacer{flex:1;min-height:25px}.sidebar-user{display:flex;align-items:center;gap:10px;margin-top:20px;padding:13px 8px 2px;border-top:1px solid var(--border)}.sidebar-logout{margin-top:10px;color:#e59b9b!important}.sidebar-logout i{color:#e59b9b!important}.sidebar-logout:hover{background:rgba(220,75,75,.10)!important;border-color:rgba(220,75,75,.18)!important}.avatar{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-weight:800;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.sidebar-user-name{max-width:135px;overflow:hidden;font-size:12px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}.sidebar-user-plan{margin-top:3px;color:var(--muted);font-size:10px}
+.main-area{min-height:100vh;margin-left:var(--sidebar-width)}.topbar{position:sticky;z-index:80;top:4px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 30px;background:rgba(8,9,11,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(18px)}.topbar-left{display:flex;align-items:center;gap:14px}.menu-button{width:39px;height:39px;display:none;place-items:center;border:1px solid var(--border);border-radius:10px;background:var(--panel)}.page-kicker{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.7px}.page-title{margin-top:3px;font-family:"Playfair Display",serif;font-size:22px}.topbar-right{display:flex;align-items:center;gap:9px}.icon-link{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--border);border-radius:11px;background:var(--panel);color:#c7c9ce}.topbar-profile{display:flex;align-items:center;gap:9px;margin-left:5px}.topbar-profile .avatar{width:36px;height:36px;flex-basis:36px}.topbar-profile-name{font-size:11px;font-weight:700}.topbar-profile-caption{margin-top:2px;color:var(--muted);font-size:10px}
+.content{width:min(1180px,100%);margin:auto;padding:30px clamp(16px,3vw,36px) 55px}.hero{position:relative;overflow:hidden;padding:clamp(23px,3vw,35px);border:1px solid rgba(245,199,107,.2);border-radius:20px;background:radial-gradient(ellipse at 90% 10%,rgba(245,199,107,.16),transparent 32%),linear-gradient(120deg,#19170f,#15181d 65%,#111419)}.eyebrow{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}.hero h2{margin-top:10px;font-family:"Playfair Display",serif;font-size:clamp(27px,4vw,39px)}.hero p{max-width:650px;margin-top:9px;color:#b4b6bd;font-size:12px;line-height:1.8}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.btn-primary,.btn-secondary{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:10px;font-size:11px;font-weight:800}.btn-primary{border:1px solid var(--gold);background:var(--gold);color:#17120a}.btn-secondary{border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text)}
+.quota-card{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0;padding:16px 19px;border:1px solid var(--border);border-radius:15px;background:var(--panel)}.quota-copy strong{display:block;font-size:12px}.quota-copy p{margin-top:5px;color:var(--muted);font-size:10px;line-height:1.6}.quota-pill{flex:0 0 auto;padding:8px 11px;border:1px solid rgba(245,199,107,.2);border-radius:30px;background:rgba(245,199,107,.08);color:var(--gold-light);font-size:10px;font-weight:800}.quota-card a{color:var(--gold);font-size:10px;font-weight:800;white-space:nowrap}
+.main-column{display:grid;gap:18px}.composer{display:none}
+.stories-panel{padding:20px;border:1px solid var(--border);border-radius:18px;background:var(--panel)}.stories-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:17px}.stories-heading h2{font-family:"Playfair Display",serif;font-size:19px}.stories-heading p{margin-top:4px;color:var(--muted);font-size:11px}.stories-heading button{min-height:40px;padding:0 14px;border:1px solid var(--gold);border-radius:10px;background:var(--gold);color:#17120a;font-size:11px;font-weight:800}.stories-strip{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:4px 1px 9px}.story-person{flex:0 0 70px;display:grid;justify-items:center;gap:7px;border:0;background:transparent;color:var(--muted);font-size:10px}.story-ring{position:relative;width:58px;height:58px;padding:3px;border:2px solid var(--gold);border-radius:50%;background:transparent}.story-ring.viewed{border-color:#555b65}.story-avatar{width:100%;height:100%;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#28231a;color:var(--gold-light);font-size:13px;font-weight:800}.story-avatar img{width:100%;height:100%;object-fit:cover}.story-plus{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;display:grid;place-items:center;border:2px solid var(--panel);border-radius:50%;background:var(--gold);color:#17120a;font-size:9px}.story-person-name{max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.story-muted{align-self:center;color:var(--muted);font-size:10px}.story-own-view{align-self:center;flex:0 0 auto;padding:9px 11px;border:1px solid var(--border);border-radius:9px;background:var(--panel-light);color:var(--gold-light);font-size:10px}
+.story-overlay{position:fixed;z-index:1500;inset:0;display:none;place-items:center;padding:18px;background:rgba(0,0,0,.78);backdrop-filter:blur(8px)}.story-overlay.open{display:grid}.story-composer{width:min(560px,100%);max-height:min(90vh,900px);overflow:auto;padding:22px;border:1px solid rgba(245,199,107,.22);border-radius:18px;background:#111419;box-shadow:0 20px 70px rgba(0,0,0,.5)}.story-modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.story-modal-head h2{font-family:"Playfair Display",serif;font-size:21px}.story-close,.story-view-head button{width:34px;height:34px;border:1px solid var(--border);border-radius:9px;background:rgba(255,255,255,.05);color:var(--text)}.story-tabs{display:flex;gap:7px;margin-bottom:18px;padding:4px;border:1px solid var(--border);border-radius:10px;background:#0b0d10}.story-tab{flex:1;min-height:35px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:11px;font-weight:700}.story-tab.active{background:rgba(245,199,107,.13);color:var(--gold-light)}.story-field{display:grid;gap:8px;margin:14px 0}.story-field label{color:#d9dbe0;font-size:11px;font-weight:700}.story-field textarea,.story-field input,.story-field select{width:100%;min-height:42px;padding:11px 13px;border:1px solid var(--border);border-radius:10px;outline:none;background:#191d23;color:#f5f5f2;font-size:12px}.story-field textarea{min-height:105px;resize:vertical}.story-counter{color:var(--muted);font-size:9px;text-align:right}.story-colors{display:flex;flex-wrap:wrap;gap:9px}.story-color{width:27px;height:27px;border:2px solid rgba(255,255,255,.3);border-radius:50%}.story-preview{min-height:145px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--border);border-radius:12px;background:#202a44;color:#fff}.story-preview[hidden]{display:none}.story-upload-trigger{width:100%;min-height:118px;display:grid;place-items:center;border:1px dashed rgba(245,199,107,.45);border-radius:13px;background:rgba(245,199,107,.045);color:var(--gold);transition:background .2s,border-color .2s}.story-upload-trigger:hover{background:rgba(245,199,107,.1);border-color:var(--gold)}.story-upload-trigger i{font-size:34px}.story-upload-trigger:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.story-file-input{display:none}.story-media-stack{display:grid;gap:10px}.story-media-preview-empty{display:none}.story-preview img,.story-preview video{display:block;max-width:100%;max-height:330px;object-fit:contain}.story-preview-text{max-width:90%;padding:22px;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;font-family:"Playfair Display",serif;font-size:22px;font-weight:700}.story-audience{display:grid;gap:7px;max-height:180px;overflow:auto}.story-audience label{display:flex;align-items:center;gap:9px;padding:8px;border:1px solid var(--border);border-radius:9px;color:var(--text)}.story-audience label span{width:27px;height:27px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#28231a;color:var(--gold-light);font-size:9px}.story-audience img{width:100%;height:100%;object-fit:cover}.story-error{min-height:18px;color:#ff9b9b;font-size:10px;line-height:1.5}.story-submit{width:100%;min-height:44px;border:0;border-radius:10px;background:var(--gold);color:#17120a;font-size:12px;font-weight:900}.story-submit:disabled{opacity:.55;cursor:wait}
+.story-viewer{position:relative;width:min(440px,100%);height:min(820px,92vh);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(245,199,107,.2);border-radius:18px;background:#101216;box-shadow:0 25px 80px rgba(0,0,0,.6)}.story-progress{position:absolute;z-index:4;top:10px;left:10px;right:10px;display:flex;gap:4px}.story-progress span{height:3px;flex:1;overflow:hidden;border-radius:5px;background:rgba(255,255,255,.28)}.story-progress i{display:block;width:0;height:100%;background:#fff}.story-view-head{position:relative;z-index:3;display:flex;align-items:center;gap:9px;padding:22px 13px 12px;background:linear-gradient(#090a0dcc,transparent)}.story-head-avatar{width:33px;height:33px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#5b4520;color:var(--gold-light);font-size:10px}.story-head-avatar img{width:100%;height:100%;object-fit:cover}.story-view-name{font-size:11px;font-weight:800}.story-view-time{margin-top:3px;color:#b7bac2;font-size:9px}.story-view-spacer{flex:1}.story-stage{position:relative;flex:1;min-height:0;overflow:hidden}.story-content{z-index:1}.story-content img,.story-content video{max-width:100%;max-height:100%;object-fit:contain}.story-stage-text{padding:32px;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;font-family:"Playfair Display",serif;font-size:clamp(21px,5vw,29px);font-weight:700}.story-caption{position:absolute;right:12px;bottom:18px;left:12px;padding:10px 12px;border-radius:9px;background:rgba(0,0,0,.48);color:white;font-size:11px;text-align:center}.story-hit{position:absolute;z-index:2;top:0;bottom:0;width:32%;border:0;background:transparent}.story-hit.prev{left:0}.story-hit.next{right:0}.story-view-actions,.story-owner-tools{display:flex;align-items:center;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,.1);background:#101216}.story-view-actions[hidden],.story-owner-tools[hidden]{display:none!important}.story-reaction-list{display:flex;gap:3px}.story-reaction-list button{position:relative;min-width:28px;padding:4px;border:0;border-radius:7px;background:transparent;font-size:17px}.story-reaction-list small{position:absolute;right:-1px;bottom:-2px;color:var(--gold-light);font-size:8px}.story-reply{min-width:0;flex:1;height:38px;padding:0 12px;border:1px solid rgba(255,255,255,.15);border-radius:20px;background:#1a1e25;color:white;font-size:10px}.story-send{width:36px;height:36px;border:0;border-radius:50%;background:var(--gold);color:#17120a}.story-owner-tools{justify-content:space-between;color:#d5d7dc;font-size:10px}.story-owner-tools button{padding:8px 10px;border:1px solid rgba(245,199,107,.25);border-radius:8px;background:rgba(245,199,107,.08);color:var(--gold-light);font-size:9px}.story-toast{position:fixed;z-index:2500;right:18px;bottom:18px;max-width:min(360px,calc(100vw - 36px));padding:12px 15px;border:1px solid rgba(245,199,107,.2);border-radius:11px;background:#20252d;color:#f5f5f2;font-size:11px;box-shadow:0 12px 35px #0008}.story-toast.error{border-color:#a34a4a}.page-message{position:fixed;z-index:2500;right:18px;bottom:18px;max-width:350px;padding:12px 15px;border:1px solid var(--border);border-radius:11px;background:#20252d;font-size:11px}.loading{color:var(--muted);font-size:11px}.footer{margin-top:32px;padding-top:18px;border-top:1px solid var(--border);color:#777c85;font-size:9px}
+@media(max-width:950px){.sidebar{transform:translateX(-105%)}.sidebar.open{transform:translateX(0)}.main-area{margin-left:0}.menu-button{display:grid}.sidebar-overlay{position:fixed;z-index:90;inset:4px 0 0;display:none;background:#000a}.sidebar-overlay.show{display:block}}
+@media(max-width:650px){.topbar{min-height:65px;padding:10px 14px}.content{padding:18px 13px 35px}.topbar-profile-info{display:none}.quota-card{align-items:flex-start;flex-wrap:wrap}.quota-pill{margin-left:auto}.stories-panel{padding:15px}.story-composer{padding:17px}.story-viewer{height:94vh;border-radius:12px}.story-reaction-list button{min-width:24px;font-size:15px}.footer{line-height:1.7}}
+html[data-theme="light"]{color-scheme:light;--bg:#f4f6f8;--sidebar-bg:#fff;--panel:#fff;--panel-light:#edf0f3;--border:rgba(20,28,38,.12);--text:#202630;--muted:#68717d;--gold:#9a6810;--gold-light:#80560c}
+html[data-theme="light"] body{background:var(--bg);color:var(--text)}html[data-theme="light"] .sidebar{background:#fff}html[data-theme="light"] .sidebar-link{color:#4d5662}html[data-theme="light"] .topbar{background:#ffffffed}html[data-theme="light"] .hero{background:linear-gradient(120deg,#fff8e9,#fff)}html[data-theme="light"] .hero p{color:#59636f}html[data-theme="light"] .story-composer{background:#fff}html[data-theme="light"] .story-field label{color:#374151}html[data-theme="light"] .story-field textarea,html[data-theme="light"] .story-field input,html[data-theme="light"] .story-field select{background:#f7f8fa;color:#202630;border-color:#dce1e7}html[data-theme="light"] .quota-card{background:#fff}html[data-theme="light"] .story-audience label{color:#202630}
+
+</style>
+</head>
+<body>
+<div class="ghana-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="sidebar" id="sidebar">
+  <a href="dashboard.html" class="brand"><img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" onerror="this.style.display='none'"><div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div></a>
+  <div class="nav-label">Your space</div>
+  <nav><ul class="sidebar-nav">
+    <li><a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
+    <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
+    <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i><span>Create a post</span></a></li>
+    <li><a class="sidebar-link active" href="status.html" aria-current="page"><i class="fa-solid fa-circle-play"></i><span>Status & stories</span></a></li>
+    <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i><span>Dating & matches</span></a></li>
+    <li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a></li>
+  </ul></nav>
+  <div class="nav-label">Explore Ghana</div>
+  <nav><ul class="sidebar-nav">
+    <li><a class="sidebar-link" href="events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
+    <li><a class="sidebar-link" href="my-tickets.html"><i class="fa-solid fa-ticket"></i><span>My Tickets</span></a></li>
+    <li><a class="sidebar-link" href="communities.html"><i class="fa-solid fa-people-group"></i><span>Communities</span></a></li>
+    <li><a class="sidebar-link" href="live.html"><i class="fa-solid fa-tower-broadcast"></i><span>Live rooms</span></a></li>
+    <li><a class="sidebar-link" href="business.html"><i class="fa-solid fa-store"></i><span>Businesses</span></a></li>
+  </ul></nav>
+  <div class="nav-label">Your account</div>
+  <nav><ul class="sidebar-nav">
+    <li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i><span>My profile</span></a></li>
+    <li><a class="sidebar-link" href="notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
+    <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i><span>Premium plans</span></a></li>
+    <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+    <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i><span>Help & support</span></a></li>
+  </ul></nav>
+  <div class="sidebar-spacer"></div>
+  <nav aria-label="Session"><ul class="sidebar-nav"><li><button class="sidebar-link sidebar-logout" id="logoutButton" type="button" style="width:100%;text-align:left"><i class="fa-solid fa-right-from-bracket"></i><span>Log out</span></button></li></ul></nav>
+  <div class="sidebar-user"><div class="avatar" id="sidebarAvatar">G</div><div><div class="sidebar-user-name" id="sidebarUserName">Loading account...</div><div class="sidebar-user-plan" id="sidebarUserPlan">Checking membership...</div></div></div>
+</aside>
+<div class="main-area">
+<header class="topbar">
+  <div class="topbar-left"><button class="menu-button" id="menuButton" type="button" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button><div><div class="page-kicker">LOVERS GH</div><h1 class="page-title">Status & stories</h1></div></div>
+  <div class="topbar-right"><a class="icon-link" href="notifications.html" title="Notifications"><i class="fa-regular fa-bell"></i></a><a class="icon-link" href="messages.html" title="Messages"><i class="fa-regular fa-comment-dots"></i></a><a class="topbar-profile" href="profile.html"><div class="avatar" id="headerAvatar">G</div><div class="topbar-profile-info"><div class="topbar-profile-name" id="headerUserName">Member</div><div class="topbar-profile-caption">My account</div></div></a></div>
+</header>
+<main class="content">
+  <section class="hero">
+    <div class="eyebrow">Your moments, your community</div>
+    <h2>Share what’s happening.</h2>
+    <p>Post a photo, video, or thought. View moments from members, reply to their updates, and see who has viewed your own statuses.</p>
+    <div class="hero-actions"><button class="btn-primary" type="button" id="heroCreateStatus"><i class="fa-solid fa-plus"></i> Create status</button><a class="btn-secondary" href="dashboard.html"><i class="fa-solid fa-arrow-left"></i> Back to home</a></div>
+  </section>
+  <div class="main-column">
+    <div class="composer" aria-hidden="true"></div>
+  </div>
+  <footer class="footer">© <span id="currentYear"></span> LOVERS GH · Connect · Date · Belong</footer>
+</main>
+</div>
+<div class="page-message" id="pageMessage" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="messages-badge.js"></script>
+<script>
+"use strict";
+const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+let supabaseClient = null;
+let currentUser = null;
+let currentProfile = null;
+const $ = id => document.getElementById(id);
+function pageMessage(message, isError=false) {
+  const node=$("pageMessage");
+  node.textContent=message;
+  node.hidden=false;
+  node.style.borderColor=isError?"rgba(217,75,75,.45)":"rgba(245,199,107,.25)";
+  window.setTimeout(()=>{node.hidden=true;},3500);
+}
+function setAvatar(node,name,url="") {
+  node.replaceChildren();
+  if(url){const img=document.createElement("img");img.src=url;img.alt="";node.appendChild(img);}
+  else node.textContent=String(name||"Member").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
+}
+async function loadStatusAccount() {
+  if(!window.supabase?.createClient)throw new Error("Supabase did not load. Refresh the page.");
+  // Reuse the platform's existing client when present; create one only on this page if the shared bootstrap did not.
+  supabaseClient=window.ghanaConnectSupabase||window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  window.ghanaConnectSupabase=supabaseClient;
+  const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+  if(sessionError)throw sessionError;
+  currentUser=sessionData?.session?.user||null;
+  if(!currentUser){window.location.replace("login.html");return false;}
+  const {data:profile,error}=await supabaseClient.from("profiles")
+    .select("id,full_name,profile_completed")
+    .eq("id",currentUser.id).maybeSingle();
+  if(error)throw error;
+  currentProfile=profile||{};
+  if(currentProfile.profile_completed!==true){window.location.replace("profile-setup.html");return false;}
+  const name=currentProfile.full_name||currentUser.user_metadata?.full_name||currentUser.email?.split("@")[0]||"Member";
+  $("sidebarUserName").textContent=name;
+  $("headerUserName").textContent=name;
+  setAvatar($("sidebarAvatar"),name);
+  setAvatar($("headerAvatar"),name);
+  try{
+    const {data:photos,error:photoError}=await supabaseClient.from("profile_photos")
+      .select("storage_path,position,created_at").eq("user_id",currentUser.id)
+      .order("position",{ascending:true}).order("created_at",{ascending:true}).limit(5);
+    if(photoError)throw photoError;
+    const selected=(photos||[]).find(p=>Number(p.position)===1)||(photos||[])[0];
+    if(selected?.storage_path){
+      const signed=await supabaseClient.storage.from("profile-photos").createSignedUrl(selected.storage_path,3600);
+      if(!signed.error&&signed.data?.signedUrl){setAvatar($("sidebarAvatar"),name,signed.data.signedUrl);setAvatar($("headerAvatar"),name,signed.data.signedUrl);}
+    }
+  }catch(e){console.warn("Status profile photo unavailable:",e.message);}
+  return true;
+}
+window.LoversGHStatusQuota = {
+  ready:false, premium:false, count:0, limit:3,
+  async refresh(){
+    this.ready=false;
+    let premium=false, planKnown=false;
+    try{
+      const {data,error}=await supabaseClient.functions.invoke("subscription-api",{body:{action:"get-status"}});
+      if(error)throw error;
+      if(!data||data.success===false)throw new Error(data?.error||"Membership status unavailable");
+      const sub=data.subscription||{};
+      const planCode=String(sub.plan_code||sub.planCode||sub.plan?.plan_code||sub.plan?.planCode||"").toLowerCase();
+      const recognizedPlan=["premium_monthly","premium_yearly"].includes(planCode);
+      premium=String(sub.status||"").toLowerCase()==="active"&&(sub.premiumActive===true||recognizedPlan);
+      planKnown=true;
+    }catch(e){console.warn("Status membership check:",e.message);}
+    const now=new Date();
+    const start=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate())).toISOString();
+    let count=0, countKnown=false;
+    try{
+      const {count:used,error}=await supabaseClient.from("user_stories")
+        .select("id",{count:"exact",head:true})
+        .eq("user_id",currentUser.id).gte("created_at",start);
+      if(error)throw error;
+      count=used||0;countKnown=true;
+    }catch(e){console.warn("Status quota usage check:",e.message);}
+    this.premium=premium;this.count=count;this.ready=planKnown&&countKnown;
+    $("sidebarUserPlan").textContent=premium?"Premium member":(planKnown?"Free member":"Membership check unavailable");
+    return this;
+  },
+  async canPublish(){
+    if(!this.ready)await this.refresh();
+    // Never block publishing solely because the client-side count is unavailable;
+    // the database trigger remains authoritative in that case.
+    return this.premium||!(this.ready&&this.count>=this.limit);
+  }
+};
+function showStatusLimitPrompt(){
+  const goPremium=window.confirm("You've used all 3 free status posts for today. Subscribe to LOVERS GH Premium to publish unlimited statuses. Would you like to view Premium plans now?");
+  if(goPremium)window.location.href="premium.html";
+}
+async function openStatusComposerFromPlus(){
+  const allowed=await window.LoversGHStatusQuota.canPublish();
+  if(!allowed){showStatusLimitPrompt();return;}
+  document.getElementById("storyCreateButton")?.click();
+}
+$("heroCreateStatus").addEventListener("click",openStatusComposerFromPlus);
+$("currentYear").textContent=new Date().getFullYear();
+$("menuButton").addEventListener("click",()=>{$("sidebar").classList.add("open");$("sidebarOverlay").classList.add("show");});
+$("logoutButton").addEventListener("click",async()=>{
+  if(!window.confirm("Are you sure you want to log out of LOVERS GH?"))return;
+  const button=$("logoutButton");button.disabled=true;
+  try{
+    const client=window.ghanaConnectSupabase||supabaseClient;
+    if(!client?.auth?.signOut)throw new Error("Your session service is unavailable. Please refresh and try again.");
+    const {error}=await client.auth.signOut();
+    if(error)throw error;
+    window.location.replace("login.html");
+  }catch(error){
+    console.error("Logout failed:",error);
+    pageMessage(error?.message||"We could not log you out. Please try again.",true);
+    button.disabled=false;
+  }
+});
+$("sidebarOverlay").addEventListener("click",()=>{$("sidebar").classList.remove("open");$("sidebarOverlay").classList.remove("show");});
+document.querySelectorAll(".sidebar-link").forEach(a=>a.addEventListener("click",()=>{$("sidebar").classList.remove("open");$("sidebarOverlay").classList.remove("show");}));
+supabaseClient=null;
+(async()=>{
+  try{
+    const ok=await loadStatusAccount();
+    if(!ok)return;
+    await Promise.allSettled([
+      window.LoversGHStatusQuota.refresh(),
+      window.LoversGHStories?.init(supabaseClient,currentUser,currentProfile)
+    ]);
+    supabaseClient.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT")window.location.replace("login.html");});
+  }catch(e){console.error("Status page initialization:",e);pageMessage(e.message||"Status could not load. Refresh the page.",true);}
+})();
+</script>
+<script>
+/* LOVERS GH Stories — uses the dashboard's existing Supabase client/session. */
+(function () {
+  "use strict";
+  const BUCKET = "story-media";
+  const MAX_BYTES = 50 * 1024 * 1024;
+  const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "video/mp4", "video/webm", "video/quicktime"]);
+  const EMOJIS = ["❤️", "😂", "😍", "🔥", "👏", "😮", "😢", "👍"];
+  const COLORS = ["#202a44", "#6b294e", "#285c56", "#7a4a24", "#3c356e", "#17191f", "#f2d6a0"];
+  let db, user, ownProfile, groups = [], currentGroup = [], groupIndex = 0, storyIndex = 0;
+  let selectedFile = null, previewUrl = "", activeTimer = null, startedAt = 0, duration = 6000, paused = false;
+  let profiles = new Map(), photos = new Map(), seen = new Set(), viewerStory = null;
+  const el = id => document.getElementById(id);
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const initials = name => (String(name || "M").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase());
+  function toast(message, error=false) { const n=document.createElement("div"); n.className="story-toast"+(error?" error":""); n.textContent=message; document.body.appendChild(n); setTimeout(()=>n.remove(),3200); }
+  function nameFor(id) {
+    const profile=profiles.get(id)||{};
+    if(profile.full_name && profile.full_name.trim()) return profile.full_name.trim();
+    if(profile.display_name && profile.display_name.trim()) return profile.display_name.trim();
+    if(id===user.id){
+      return ownProfile?.full_name || user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split("@")[0] || "Member";
+    }
+    return profile.name || profile.auth_name || profile.email_name || "Name unavailable";
+  }
+  function avatarFor(id) { return photos.get(id) || ""; }
+  function avatarMarkup(id, cls="") { const src=avatarFor(id), name=nameFor(id); return `<span class="${cls}">${src?`<img src="${esc(src)}" alt="">`:esc(initials(name))}</span>`; }
+  async function resolvePhotos(ids) {
+    const unique=[...new Set(ids)].filter(Boolean).filter(id=>!photos.has(id));
+    if(!unique.length)return;
+    const {data,error}=await db.from("profile_photos").select("user_id,storage_path,position,created_at").in("user_id",unique).order("position",{ascending:true}).order("created_at",{ascending:true});
+    if(error) { console.warn("Stories profile photos:",error.message); unique.forEach(id=>photos.set(id,"")); return; }
+    const preferred=new Map();
+    for(const row of data||[]) if(row.storage_path && (!preferred.has(row.user_id) || Number(row.position)===1)) preferred.set(row.user_id,row.storage_path);
+    await Promise.all(unique.map(async id=>{ const path=preferred.get(id); if(!path){photos.set(id,"");return;} const r=await db.storage.from("profile-photos").createSignedUrl(path,3600); photos.set(id,r.error?"":(r.data?.signedUrl||"")); }));
+  }
+  async function loadProfiles(ids) {
+    const missing=[...new Set(ids)].filter(id=>id&&!profiles.has(id));
+    if(!missing.length)return;
+
+    // profiles.full_name is the canonical account name. public_profiles.display_name
+    // is the public directory field and is also needed when profile RLS hides
+    // another member's private profiles row.
+    const [privateResult, publicResult] = await Promise.all([
+      db.from("profiles").select("id,full_name").in("id",missing),
+      db.from("public_profiles").select("user_id,display_name").in("user_id",missing)
+    ]);
+    if(privateResult.error) console.warn("Stories full names (profiles):",privateResult.error.message);
+    if(publicResult.error) console.warn("Stories public names (public_profiles):",publicResult.error.message);
+
+    const merged=new Map();
+    (publicResult.data||[]).forEach(p=>merged.set(p.user_id,{id:p.user_id,display_name:p.display_name||""}));
+    (privateResult.data||[]).forEach(p=>{
+      const existing=merged.get(p.id)||{id:p.id};
+      merged.set(p.id,{...existing,full_name:p.full_name||""});
+    });
+    missing.forEach(id=>{
+      const found=merged.get(id)||{id};
+      if(id===user.id){
+        found.full_name=found.full_name||ownProfile?.full_name||user.user_metadata?.full_name||user.user_metadata?.name||user.email?.split("@")[0]||"";
+      }
+      profiles.set(id,found);
+    });
+    await resolvePhotos(missing);
+  }
+  function activeRows(rows) { const now=Date.now(); return (rows||[]).filter(s=>s.expires_at && new Date(s.expires_at).getTime()>now); }
+  async function loadStories() {
+    const {data,error}=await db.from("user_stories").select("id,user_id,story_type,content,caption,media_path,background_color,text_color,created_at,expires_at,audience_type").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:true}).limit(250);
+    if(error) throw error;
+    const rows=activeRows(data);
+    const ids=[...new Set(rows.map(s=>s.user_id))];
+    await loadProfiles([user.id,...ids]);
+    const {data:views,error:viewError}=await db.from("user_story_views").select("story_id").eq("viewer_id",user.id).in("story_id",rows.map(s=>s.id).length?rows.map(s=>s.id):["00000000-0000-0000-0000-000000000000"]);
+    if(viewError) console.warn("Story read-state unavailable:",viewError.message);
+    seen=new Set((views||[]).map(v=>v.story_id));
+    const byUser=new Map(); rows.forEach(s=>{if(!byUser.has(s.user_id))byUser.set(s.user_id,[]);byUser.get(s.user_id).push(s);});
+    groups=[...byUser.entries()].map(([userId,stories])=>({userId,stories,unseen:stories.some(s=>!seen.has(s.id))}));
+    groups.sort((a,b)=>a.userId===user.id?-1:b.userId===user.id?1:(a.unseen===b.unseen?new Date(b.stories.at(-1).created_at)-new Date(a.stories.at(-1).created_at):(a.unseen?-1:1)));
+    renderStrip();
+  }
+  function renderStrip() {
+    const strip=el("storiesStrip"); if(!strip)return;
+    const mine=groups.find(g=>g.userId===user.id);
+    const others=groups.filter(g=>g.userId!==user.id);
+    let html=`<button class="story-person" type="button" data-story-me><span class="story-ring me"><span class="story-avatar">${avatarFor(user.id)?`<img src="${esc(avatarFor(user.id))}" alt="">`:esc(initials(nameFor(user.id)))}</span><span class="story-plus"><i class="fa-solid fa-plus"></i></span></span><span class="story-person-name">My status</span></button>`;
+    html+=others.map(g=>`<button class="story-person" type="button" data-story-user="${esc(g.userId)}"><span class="story-ring ${g.unseen?"":"viewed"}"><span class="story-avatar">${avatarFor(g.userId)?`<img src="${esc(avatarFor(g.userId))}" alt="">`:esc(initials(nameFor(g.userId)))}</span></span><span class="story-person-name">${esc(nameFor(g.userId).split(/\s+/)[0])}</span></button>`).join("");
+    if(mine)html+=`<button class="story-own-view" type="button" data-story-own-view><i class="fa-regular fa-eye"></i> View my active statuses (${mine.stories.length})</button>`;
+    if(!others.length)html+=`<span class="story-muted">No other active statuses yet. Share the first update.</span>`;
+    strip.innerHTML=html;
+    strip.querySelector("[data-story-me]").addEventListener("click",openComposer);
+    const ownView=strip.querySelector("[data-story-own-view]");
+    if(ownView)ownView.addEventListener("click",()=>openGroup(user.id));
+    strip.querySelectorAll("[data-story-user]").forEach(b=>b.addEventListener("click",()=>openGroup(b.dataset.storyUser)));
+  }
+  function installMarkup() {
+    const section=document.createElement("section"); section.className="stories-panel"; section.innerHTML=`<div class="stories-heading"><div><h2>Stories & status</h2><p>Share a moment. Stay connected.</p></div><button type="button" id="storyCreateButton"><i class="fa-solid fa-plus"></i> Add status</button></div><div class="stories-strip" id="storiesStrip"><span class="story-muted">Loading statuses…</span></div>`;
+    const composer=document.querySelector(".main-column .composer"); if(composer)composer.before(section);
+    const overlay=document.createElement("div"); overlay.className="story-overlay"; overlay.id="storyComposerOverlay"; overlay.setAttribute("aria-hidden","true"); overlay.innerHTML=`<section class="story-composer" role="dialog" aria-modal="true" aria-labelledby="storyComposerTitle"><div class="story-modal-head"><h2 id="storyComposerTitle">Create a status</h2><button class="story-close" type="button" data-close-composer aria-label="Close">✕</button></div><div class="story-tabs"><button class="story-tab active" data-mode="text" type="button">Text</button><button class="story-tab" data-mode="image" type="button">Photo</button><button class="story-tab" data-mode="video" type="button">Video</button></div><div id="storyTextMode"><div class="story-field"><label for="storyText">Your update</label><textarea id="storyText" maxlength="2000" placeholder="What's happening? Add a thought or moment…"></textarea><div class="story-counter"><span id="storyTextCount">0</span>/2000</div></div><div class="story-field"><label>Background</label><div class="story-colors" id="storyColors"></div></div><div class="story-field"><label>Text colour</label><div class="story-colors" id="storyTextColors"></div></div><div class="story-preview" id="storyTextPreview"><div class="story-preview-text">Your status preview</div></div></div><div id="storyMediaMode" hidden><div class="story-field"><div class="story-media-stack"><input class="story-file-input" id="storyFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"><button class="story-upload-trigger" id="storyUploadTrigger" type="button" aria-label="Choose a photo or video"><i class="fa-solid fa-plus" aria-hidden="true"></i></button><div class="story-preview" id="storyMediaPreview" hidden></div></div></div><div class="story-field"><label for="storyCaption">Caption (optional)</label><input id="storyCaption" type="text" maxlength="1000" placeholder="Add a caption…"></div></div><div class="story-field"><label for="storyAudienceType">Who can view this status?</label><select id="storyAudienceType"><option value="public">Public — signed-in members</option><option value="selected">Selected people</option><option value="private">Only me</option></select></div><div class="story-field" id="storyAudienceWrap" hidden><label>Select people</label><div class="story-audience" id="storyAudienceList"><span class="story-muted">Loading discoverable members…</span></div></div><div class="story-error" id="storyComposerError" role="alert"></div><button class="story-submit" id="publishStory" type="button">Publish status</button></section>`;
+    document.body.appendChild(overlay);
+    const viewer=document.createElement("div"); viewer.className="story-overlay"; viewer.id="storyViewerOverlay"; viewer.setAttribute("aria-hidden","true"); viewer.innerHTML=`<section class="story-viewer" role="dialog" aria-modal="true" aria-label="Story viewer"><div class="story-progress" id="storyProgress"></div><div class="story-view-head"><span id="storyHeadAvatar" class="story-head-avatar"></span><div><div class="story-view-name" id="storyHeadName"></div><div class="story-view-time" id="storyHeadTime"></div></div><span class="story-view-spacer"></span><button id="storyPauseButton" type="button" title="Pause story" aria-label="Pause story"><i class="fa-solid fa-pause"></i></button><button id="storyViewersButton" type="button" title="Viewers" hidden>◉</button><button id="storyDeleteButton" type="button" title="Delete status" hidden>⋯</button><button type="button" data-close-viewer aria-label="Close">✕</button></div><div class="story-stage" id="storyStage"><button class="story-hit prev" id="storyPrev" aria-label="Previous status"></button><button class="story-hit next" id="storyNext" aria-label="Next status"></button></div><div class="story-view-actions" id="storyActions"><div class="story-reaction-list" id="storyReactionList"></div><input class="story-reply" id="storyReplyInput" maxlength="1000" placeholder="Reply to this status…"><button class="story-send" id="storyReplySend" aria-label="Send reply">➤</button></div><div class="story-owner-tools" id="storyOwnerTools" hidden><span id="storyViewerCount">0 views</span><span id="storyOwnerLikes">0 likes</span><button id="storyViewerListButton" type="button">See viewers</button><button id="storyRepliesButton" type="button">See comments</button></div></section>`;
+    document.body.appendChild(viewer);
+    el("storyCreateButton").addEventListener("click",openComposer);
+    overlay.querySelector("[data-close-composer]").addEventListener("click",closeComposer);
+    overlay.addEventListener("click",e=>{if(e.target===overlay)closeComposer();});
+    viewer.querySelector("[data-close-viewer]").addEventListener("click",closeViewer);
+    viewer.addEventListener("click",e=>{if(e.target===viewer)closeViewer();});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeComposer();closeViewer();} if(el("storyViewerOverlay")?.classList.contains("open")&&e.key==="ArrowRight")nextStory(); if(el("storyViewerOverlay")?.classList.contains("open")&&e.key==="ArrowLeft")prevStory();});
+    el("storyColors").innerHTML=COLORS.map((c,i)=>`<button type="button" class="story-color" data-color="${c}" style="background:${c}" aria-label="Background ${i+1}"></button>`).join("");
+    el("storyColors").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{el("storyTextPreview").style.background=b.dataset.color;el("storyTextPreview").dataset.color=b.dataset.color;}));
+    const textColors=["#ffffff","#fff0c2","#f8b4d9","#b7e4ff","#b9fbc0","#111827"];el("storyTextColors").innerHTML=textColors.map((c,i)=>`<button type="button" class="story-color" data-text-color="${c}" style="background:${c}" aria-label="Text colour ${i+1}"></button>`).join("");el("storyTextColors").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{el("storyTextPreview").style.color=b.dataset.textColor;el("storyTextPreview").dataset.textColor=b.dataset.textColor;}));
+    overlay.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
+    el("storyText").addEventListener("input",()=>{el("storyTextCount").textContent=el("storyText").value.length;el("storyTextPreview").querySelector(".story-preview-text").textContent=el("storyText").value||"Your status preview";});
+    el("storyUploadTrigger").addEventListener("click",()=>el("storyFile").click());el("storyFile").addEventListener("change",previewFile);
+    el("storyAudienceType").addEventListener("change",()=>{el("storyAudienceWrap").hidden=el("storyAudienceType").value!=="selected";});
+    el("publishStory").addEventListener("click",publishStory);
+    el("storyPrev").addEventListener("click",prevStory);el("storyNext").addEventListener("click",nextStory);
+    el("storyReplySend").addEventListener("click",sendReply);el("storyReplyInput").addEventListener("focus",pauseTimer);el("storyReplyInput").addEventListener("blur",resumeTimer);el("storyReplyInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();sendReply();}});
+    el("storyPauseButton").addEventListener("click",toggleStoryPlayback);
+    el("storyDeleteButton").addEventListener("click",deleteCurrentStory);el("storyViewersButton").addEventListener("click",showViewers);el("storyViewerListButton").addEventListener("click",showViewers);el("storyRepliesButton").addEventListener("click",showReplies);
+    el("storyReactionList").innerHTML=EMOJIS.map(e=>`<button type="button" data-reaction="${e}" aria-label="React ${e}">${e}</button>`).join("");el("storyReactionList").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>react(b.dataset.reaction)));
+    el("storyStage").addEventListener("click",e=>{if(swiped){swiped=false;return;}if(e.target.closest("button,video,.story-caption"))return;const r=el("storyStage").getBoundingClientRect();if(e.clientX<r.left+r.width*.32)prevStory();else if(e.clientX>r.left+r.width*.68)nextStory();});
+    let swipeStartX=0,swipeStartY=0,swiped=false;el("storyStage").addEventListener("pointerdown",e=>{swipeStartX=e.clientX;swipeStartY=e.clientY;swiped=false;pauseTimer();});el("storyStage").addEventListener("pointerup",e=>{const dx=e.clientX-swipeStartX,dy=e.clientY-swipeStartY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)){swiped=true;dx<0?nextStory():prevStory();}else resumeTimer();});document.addEventListener("visibilitychange",()=>document.hidden?pauseTimer():resumeTimer());
+  }
+  function setMode(mode){document.querySelectorAll(".story-tab").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));el("storyTextMode").hidden=mode!=="text";el("storyMediaMode").hidden=mode==="text";el("storyFile").accept=mode==="image"?"image/jpeg,image/png,image/webp,image/gif":"video/mp4,video/webm,video/quicktime";el("storyFile").value="";selectedFile=null;clearPreview();el("storyComposerError").textContent="";el("publishStory").dataset.mode=mode;}
+  function clearPreview(){if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl="";el("storyMediaPreview").innerHTML="";el("storyMediaPreview").hidden=true;}
+  function previewFile(){clearPreview();const file=el("storyFile").files?.[0];if(!file)return;const mode=document.querySelector(".story-tab.active")?.dataset.mode;if(!ALLOWED.has(file.type)||!file.type.startsWith(mode==="image"?"image/":"video/")){el("storyComposerError").textContent="That file type is not supported for this status.";el("storyFile").value="";return;}if(file.size>MAX_BYTES){el("storyComposerError").textContent="This file is larger than the allowed upload size.";el("storyFile").value="";return;}selectedFile=file;previewUrl=URL.createObjectURL(file);el("storyMediaPreview").hidden=false;el("storyMediaPreview").innerHTML=mode==="image"?`<img src="${previewUrl}" alt="Status preview">`:`<video src="${previewUrl}" controls playsinline></video>`;el("storyComposerError").textContent="";}
+  async function loadAudience(){const box=el("storyAudienceList");box.innerHTML='<span class="story-muted">Loading people…</span>';const {data,error}=await db.from("public_profiles").select("user_id,display_name").eq("discoverable",true).neq("user_id",user.id).order("display_name",{ascending:true}).limit(100);if(error){box.innerHTML='<span class="story-muted">Could not load people. Try again later.</span>';console.warn("Story audience list:",error.message);return;}const rows=data||[];await loadProfiles(rows.map(x=>x.user_id));box.innerHTML=rows.length?rows.map(p=>`<label><input type="checkbox" value="${esc(p.user_id)}">${avatarMarkup(p.user_id)}<span>${esc(p.display_name||nameFor(p.user_id))}</span></label>`).join(""):'<span class="story-muted">No discoverable members are available to select.</span>';}
+  async function openComposer(){const allowed=await window.LoversGHStatusQuota.canPublish();if(!allowed){showStatusLimitPrompt();return;}setMode("text");el("storyText").value="";el("storyTextCount").textContent="0";el("storyTextPreview").querySelector(".story-preview-text").textContent="Your status preview";el("storyCaption").value="";el("storyAudienceType").value="public";el("storyAudienceWrap").hidden=true;el("storyComposerError").textContent="";el("publishStory").disabled=false;el("publishStory").textContent="Publish status";el("storyComposerOverlay").classList.add("open");el("storyComposerOverlay").setAttribute("aria-hidden","false");loadAudience();}
+  function closeComposer(){el("storyComposerOverlay")?.classList.remove("open");el("storyComposerOverlay")?.setAttribute("aria-hidden","true");clearPreview();}
+  async function publishStory(){
+    const button=el("publishStory");
+    const mode=button.dataset.mode||"text";
+    const audience=el("storyAudienceType").value;
+    const text=el("storyText").value.trim();
+    const caption=el("storyCaption").value.trim();
+    const selected=[...el("storyAudienceList").querySelectorAll("input:checked")].map(x=>x.value);
+    const file=selectedFile;
+    const error=el("storyComposerError");
+    error.textContent="";
+
+    if(mode==="text"&&!text){error.textContent="Write something before publishing.";return;}
+    if(mode!=="text"&&(!file||!ALLOWED.has(file.type)||file.size>MAX_BYTES)){error.textContent="Choose a supported photo or video within the allowed upload size.";return;}
+    if(audience==="selected"&&!selected.length){error.textContent="Select at least one person, or choose another audience.";return;}
+
+    button.disabled=true;
+    button.textContent="Publishing…";
+    let id=null;
+    let path=null;
+    let authenticatedId=null;
+    let storyInserted=false;
+
+    try{
+      // Always use the identity Supabase confirms now, not a cached dashboard value.
+      const {data:authData,error:authError}=await db.auth.getUser();
+      if(authError)throw authError;
+      authenticatedId=authData?.user?.id||null;
+      if(!authenticatedId)throw new Error("Your login session has expired. Please sign in again.");
+
+      if(user?.id&&user.id!==authenticatedId){
+        console.warn("Stories identity changed; using the active Supabase user.",{cachedUserId:user.id,authenticatedUserId:authenticatedId});
+      }
+      user=authData.user;
+      if(window.LoversGHStatusQuota){
+        const canPublish=await window.LoversGHStatusQuota.canPublish();
+        if(canPublish===false){showStatusLimitPrompt();return;}
+      }
+      id=crypto.randomUUID();
+      const ext=mode==="text"?null:(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");
+      path=file?`${authenticatedId}/${id}/${id}.${ext}`:null;
+      const row={
+        id,
+        user_id:authenticatedId,
+        story_type:mode,
+        content:mode==="text"?text:null,
+        caption:mode==="text"?null:caption||null,
+        media_path:path,
+        background_color:mode==="text"?(el("storyTextPreview").dataset.color||"#202a44"):null,
+        text_color:mode==="text"?(el("storyTextPreview").dataset.textColor||"#ffffff"):null,
+        audience_type:audience
+      };
+
+      console.info("Publishing LOVERS GH status",{
+        authenticatedUserId:authenticatedId,
+        insertedUserId:row.user_id,
+        identityMatches:authenticatedId===row.user_id,
+        storyType:mode,
+        audienceType:audience
+      });
+
+      const created=await db.from("user_stories").insert(row);
+      if(created.error)throw created.error;
+      storyInserted=true;
+
+      if(audience==="selected"){
+        const a=await db.from("user_story_audience").insert(selected.map(user_id=>({story_id:id,user_id})));
+        if(a.error)throw a.error;
+      }
+      if(file){
+        const uploaded=await db.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false,cacheControl:"3600"});
+        if(uploaded.error)throw uploaded.error;
+      }
+      toast("Your status has been published.");
+      window.LoversGHStatusQuota?.refresh?.();
+      closeComposer();
+      await loadStories();
+    }catch(e){
+      console.error("Publish story failed",{
+        message:e?.message,
+        code:e?.code,
+        details:e?.details,
+        hint:e?.hint,
+        authenticatedUserId:authenticatedId,
+        attemptedUserId:authenticatedId,
+        storyInserted
+      },e);
+      if(path){try{await db.storage.from(BUCKET).remove([path]);}catch(_){}}
+      if(storyInserted&&id&&authenticatedId){
+        try{await db.from("user_stories").delete().eq("id",id).eq("user_id",authenticatedId);}catch(_){}
+      }
+      error.textContent=e?.message||"We could not publish this status. Please try again.";
+      toast("Status was not published.",true);
+    }finally{
+      button.disabled=false;
+      button.textContent="Publish status";
+    }
+  }
+  async function signedMedia(story){if(!story.media_path)return "";const remaining=Math.floor((new Date(story.expires_at).getTime()-Date.now())/1000);if(remaining<=0)throw new Error("This status has expired.");const {data,error}=await db.storage.from(BUCKET).createSignedUrl(story.media_path,Math.max(30,Math.min(3600,remaining)));if(error)throw error;return data.signedUrl;}
+  async function openGroup(userId){const g=groups.find(x=>x.userId===userId);if(!g)return;currentGroup=g.stories;groupIndex=groups.indexOf(g);storyIndex=0;el("storyViewerOverlay").classList.add("open");el("storyViewerOverlay").setAttribute("aria-hidden","false");await showStory();}
+  function clearTimer(){if(activeTimer){clearTimeout(activeTimer);activeTimer=null;}}
+  function toggleStoryPlayback(){if(paused){resumeTimer();el("storyPauseButton").innerHTML='<i class="fa-solid fa-pause"></i>';el("storyPauseButton").title="Pause story";}else{pauseTimer();el("storyPauseButton").innerHTML='<i class="fa-solid fa-play"></i>';el("storyPauseButton").title="Resume story";}}
+  function pauseTimer(){if(!activeTimer||paused)return;paused=true;clearTimer();}
+  function resumeTimer(){if(!paused||!viewerStory)return;paused=false;startTimer(Math.max(1200,duration-(Date.now()-startedAt)));}
+  function startTimer(ms){clearTimer();duration=ms;startedAt=Date.now();activeTimer=setTimeout(nextStory,ms);const bar=el("storyProgress").children[storyIndex];if(bar){bar.firstElementChild.style.transition=`width ${ms}ms linear`;requestAnimationFrame(()=>bar.firstElementChild.style.width="100%");}}
+  async function showStory(){clearTimer();paused=false;const story=currentGroup[storyIndex];if(!story){closeViewer();return;}if(new Date(story.expires_at).getTime()<=Date.now()){nextStory();return;}viewerStory=story;el("storyPauseButton").innerHTML='<i class="fa-solid fa-pause"></i>';el("storyPauseButton").title="Pause story";const isOwner=story.user_id===user.id;el("storyHeadName").textContent=nameFor(story.user_id);el("storyHeadTime").textContent=new Date(story.created_at).toLocaleString();el("storyHeadAvatar").innerHTML=avatarFor(story.user_id)?`<img src="${esc(avatarFor(story.user_id))}" alt="">`:esc(initials(nameFor(story.user_id)));el("storyDeleteButton").hidden=!isOwner;el("storyViewersButton").hidden=!isOwner;el("storyOwnerTools").hidden=!isOwner;el("storyActions").hidden=isOwner;el("storyActions").setAttribute("aria-hidden",String(isOwner));el("storyOwnerTools").setAttribute("aria-hidden",String(!isOwner));el("storyViewerCount").textContent="Loading views…";
+    el("storyProgress").innerHTML=currentGroup.map((s,i)=>`<span><i style="width:${i<storyIndex?"100%":"0"}"></i></span>`).join("");const stage=el("storyStage");stage.querySelectorAll(".story-content").forEach(n=>n.remove());const content=document.createElement("div");content.className="story-content";content.style.cssText="position:absolute;inset:0;display:grid;place-items:center;background:"+(story.background_color||"#10141b")+";color:"+(story.text_color||"#fff");
+    if(story.story_type==="text"){content.innerHTML=`<div class="story-stage-text">${esc(story.content)}</div>`;duration=Math.max(5000,Math.min(12000,(story.content||"").length*65));}
+    else{try{const url=await signedMedia(story);if(story.story_type==="video"){const v=document.createElement("video");v.src=url;v.controls=true;v.playsInline=true;v.preload="metadata";content.appendChild(v);v.addEventListener("loadedmetadata",()=>{duration=Math.max(1000,(v.duration||10)*1000);if(!v.paused&&!activeTimer)startTimer(duration);});v.addEventListener("play",()=>{if(paused)resumeTimer();else if(!activeTimer)startTimer(duration);});v.addEventListener("pause",pauseTimer);v.addEventListener("ended",nextStory);duration=15000;v.play().catch(()=>{});}else{const img=document.createElement("img");img.src=url;img.alt="Status media";content.appendChild(img);duration=7000;}}catch(e){content.textContent="This status media is unavailable.";duration=4000;}}
+    if(story.caption){const cap=document.createElement("div");cap.className="story-caption";cap.textContent=story.caption;content.appendChild(cap);}stage.appendChild(content);
+    if(!isOwner){const view=await db.from("user_story_views").insert({story_id:story.id,viewer_id:user.id});if(view.error&&view.error.code!=="23505")console.warn("Story view could not be recorded:",view.error.message);seen.add(story.id);}else{const q=await db.from("user_story_views").select("id",{count:"exact",head:true}).eq("story_id",story.id);if(!q.error)el("storyViewerCount").textContent=`${q.count||0} views`;await loadOwnerLikes();}
+    if(story.story_type!=="video")startTimer(duration);if(!isOwner)loadReactions();
+  }
+  async function loadOwnerLikes(){
+    if(!viewerStory||viewerStory.user_id!==user.id)return;
+    const {count,error}=await db.from("user_story_reactions").select("id",{count:"exact",head:true}).eq("story_id",viewerStory.id).eq("reaction","👍");
+    if(error){console.warn("Story likes:",error.message);el("storyOwnerLikes").textContent="Likes unavailable";return;}
+    el("storyOwnerLikes").textContent=`${count||0} likes`;
+  }
+  async function loadReactions(){if(!viewerStory||viewerStory.user_id===user.id)return;const {data,error}=await db.from("user_story_reactions").select("user_id,reaction").eq("story_id",viewerStory.id);if(error){console.warn("Story reactions:",error.message);return;}const counts=new Map();let mine="";(data||[]).forEach(r=>{counts.set(r.reaction,(counts.get(r.reaction)||0)+1);if(r.user_id===user.id)mine=r.reaction;});el("storyReactionList").querySelectorAll("button").forEach(b=>{const n=counts.get(b.dataset.reaction)||0;b.classList.toggle("active",mine===b.dataset.reaction);b.title=n?`${b.dataset.reaction} ${n}`:b.dataset.reaction;b.innerHTML=`${b.dataset.reaction}${n?`<small>${n}</small>`:""}`;});}
+  function nextStory(){clearTimer();if(storyIndex<currentGroup.length-1){storyIndex++;showStory();return;}const next=groups[groupIndex+1];if(next){currentGroup=next.stories;groupIndex++;storyIndex=0;showStory();}else closeViewer();}
+  function prevStory(){clearTimer();if(storyIndex>0){storyIndex--;showStory();return;}const prev=groups[groupIndex-1];if(prev){currentGroup=prev.stories;groupIndex--;storyIndex=currentGroup.length-1;showStory();}}
+  function closeViewer(){clearTimer();paused=false;viewerStory=null;el("storyViewerOverlay")?.classList.remove("open");el("storyViewerOverlay")?.setAttribute("aria-hidden","true");if(db&&user)loadStories().catch(e=>console.warn("Refresh stories:",e));}
+  async function react(emoji){if(!viewerStory||viewerStory.user_id===user.id)return;const existing=await db.from("user_story_reactions").select("id,reaction").eq("story_id",viewerStory.id).eq("user_id",user.id).maybeSingle();if(existing.error){toast("Could not load your reaction.",true);return;}const result=existing.data?.reaction===emoji?await db.from("user_story_reactions").delete().eq("story_id",viewerStory.id).eq("user_id",user.id):await db.from("user_story_reactions").upsert({story_id:viewerStory.id,user_id:user.id,reaction:emoji},{onConflict:"story_id,user_id"});if(result.error){toast(result.error.message,true);return;}toast(existing.data?.reaction===emoji?"Reaction removed.":"Reaction sent.");await loadReactions();}
+  async function sendReply(){if(!viewerStory||viewerStory.user_id===user.id)return;const message=el("storyReplyInput").value.trim();if(!message)return;el("storyReplySend").disabled=true;const {error}=await db.from("user_story_replies").insert({story_id:viewerStory.id,user_id:user.id,message});el("storyReplySend").disabled=false;if(error){toast(error.message||"Reply could not be sent.",true);return;}el("storyReplyInput").value="";toast(`Reply sent: ${message}`);}
+
+  async function showReplies(){if(!viewerStory||viewerStory.user_id!==user.id)return;const {data,error}=await db.from("user_story_replies").select("user_id,message,created_at").eq("story_id",viewerStory.id).order("created_at",{ascending:false}).limit(100);if(error){toast("Replies are unavailable.",true);return;}await loadProfiles((data||[]).map(r=>r.user_id));const lines=(data||[]).map(r=>`${nameFor(r.user_id)}: ${r.message} — ${new Date(r.created_at).toLocaleString()}`);alert(lines.length?`Replies to this status:\n\n${lines.join("\n\n")}`:"No replies yet.");}
+  async function deleteCurrentStory(){if(!viewerStory||viewerStory.user_id!==user.id)return;if(!confirm("Delete this status? This cannot be undone."))return;const story=viewerStory;clearTimer();const {error}=await db.from("user_stories").delete().eq("id",story.id).eq("user_id",user.id);if(error){toast(error.message,true);return;}if(story.media_path){const r=await db.storage.from(BUCKET).remove([story.media_path]);if(r.error)console.warn("Story media cleanup pending:",r.error.message);}toast("Status deleted.");currentGroup.splice(storyIndex,1);if(currentGroup.length){if(storyIndex>=currentGroup.length)storyIndex=currentGroup.length-1;await showStory();}else closeViewer();await loadStories();}
+  async function showViewers(){if(!viewerStory||viewerStory.user_id!==user.id)return;const {data,error}=await db.from("user_story_views").select("viewer_id,viewed_at").eq("story_id",viewerStory.id).order("viewed_at",{ascending:false});if(error){toast("Viewer list is unavailable.",true);return;}await loadProfiles((data||[]).map(v=>v.viewer_id));const lines=(data||[]).map(v=>`${nameFor(v.viewer_id)} — ${new Date(v.viewed_at).toLocaleString()}`);alert(lines.length?`People who viewed this status:\n\n${lines.join("\n")}`:"No views yet.");}
+  async function init(client,authUser,profile){
+    db=client;
+    ownProfile=profile||{};
+    try{
+      const {data,error}=await db.auth.getUser();
+      if(error)throw error;
+      if(!data?.user?.id)throw new Error("No authenticated user is available for Stories.");
+      user=data.user;
+      if(authUser?.id&&authUser.id!==user.id)console.warn("Dashboard and Stories auth IDs differ; Stories will use Supabase's authenticated user.",{dashboardUserId:authUser.id,authenticatedUserId:user.id});
+      installMarkup();
+      await loadProfiles([user.id]);
+      await loadStories();
+    }catch(e){
+      console.error("Stories initialization:",e);
+      const strip=el("storiesStrip");
+      if(strip)strip.innerHTML='<span class="story-muted">Stories could not load. Refresh the page to try again.</span>';
+    }
+  }
+  window.LoversGHStories={init};
+})();
+
+</script>
+</body>
+</html>

@@ -11,15 +11,18 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="messages-badge.js"></script>
 <style>
+/* Keep every link visually clean: no underline in any state. */
+a, a:link, a:visited, a:hover, a:focus, a:active { text-decoration: none !important; }
+
 :root{--sidebar-width:258px;--line:var(--border);--gold:#f5c76b}
 *{box-sizing:border-box}body{margin:0;font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text)}
 .ghana-stripe{position:fixed;z-index:1001;inset:0 0 auto;height:4px;display:grid;grid-template-columns:1fr 1fr 1fr}.ghana-stripe span:nth-child(1){background:#ce3434}.ghana-stripe span:nth-child(2){background:#e8b83f}.ghana-stripe span:nth-child(3){background:#299b5a}
 .sidebar{position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar-width);display:flex;flex-direction:column;padding:24px 17px 18px;background:var(--sidebar-bg);border-right:1px solid var(--border);overflow-y:auto;transition:transform .25s}
 .brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px;border-bottom:1px solid var(--border)}.brand-logo{width:45px;height:45px;object-fit:cover;border-radius:13px}.brand-name{font-family:"Playfair Display",serif;color:var(--gold);font-size:19px;font-weight:800}.brand-tagline{display:block;margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1.15px;text-transform:uppercase}
 .nav-label{padding:23px 11px 9px;color:#737782;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.sidebar-nav{list-style:none;padding:0;margin:0;display:grid;gap:5px}.sidebar-link{min-height:45px;display:flex;align-items:center;gap:13px;padding:0 12px;border-radius:11px;color:var(--nav-text);font-size:13px;font-weight:600}.sidebar-link i{width:19px;text-align:center}.sidebar-link:hover,.sidebar-link.active{background:rgba(245,199,107,.1);color:var(--gold)}
-.sidebar-spacer{flex:1;min-height:25px}.sidebar-user{display:flex;align-items:center;gap:10px;margin-top:20px;padding:13px 8px 2px;border-top:1px solid var(--border)}.avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#8b682b;color:#fff;font-weight:800}.avatar img{width:100%;height:100%;object-fit:cover}.logout-button{margin-left:auto;border:0;background:none;color:var(--muted)}
+.sidebar-spacer{flex:1;min-height:25px}.sidebar-user{display:flex;align-items:center;gap:10px;margin-top:20px;padding:13px 8px 2px;border-top:1px solid var(--border)}.avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#8b682b;color:#fff;font-weight:800}.avatar img{width:100%;height:100%;object-fit:cover}.logout-button{margin-left:auto;border:0;background:none;color:var(--muted)}.membership-badge{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:6px 9px;border:1px solid var(--border);border-radius:20px;background:var(--panel-2);color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.2px}.membership-badge[data-plan="premium"]{border-color:rgba(245,199,107,.45);background:rgba(245,199,107,.12);color:var(--gold)}.membership-badge[data-plan="free"]{color:var(--muted)}.membership-badge[data-plan="error"]{border-color:rgba(217,75,75,.35);color:#e9a0a0}
 .main-area{margin-left:var(--sidebar-width);min-height:100vh}.topbar{position:sticky;z-index:80;top:4px;min-height:76px;display:flex;align-items:center;justify-content:space-between;padding:12px 30px;background:var(--topbar-bg);border-bottom:1px solid var(--border);backdrop-filter:blur(18px)}.topbar-left,.topbar-right{display:flex;align-items:center;gap:12px}.menu-button{display:none}.page-kicker{font-size:9px;color:var(--gold);letter-spacing:1.7px;font-weight:800}.page-title{font:700 22px "Playfair Display",serif;margin:3px 0 0}.icon-link,.menu-button{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--border);border-radius:11px;background:var(--panel);color:var(--text)}.topbar-profile{display:flex;align-items:center;gap:9px}.topbar-profile-name{font-size:11px;font-weight:700}.topbar-profile-caption{font-size:10px;color:var(--muted)}
-.content{max-width:1100px;margin:0 auto;padding:28px 30px 45px}.back-link{display:inline-flex;gap:8px;align-items:center;color:var(--muted);font-size:12px;margin-bottom:18px}.profile-card,.panel{background:var(--panel);border:1px solid var(--border);border-radius:20px;overflow:hidden}.cover{height:190px;background:linear-gradient(120deg,rgba(206,17,38,.28),rgba(252,209,22,.22),rgba(0,107,63,.28))}.profile-main{padding:0 28px 28px}.identity{display:flex;align-items:flex-end;gap:18px;margin-top:-55px;position:relative}.hero-avatar{width:124px;height:124px;border:5px solid var(--panel);border-radius:50%;background:var(--panel-2);display:grid;place-items:center;overflow:hidden;font-size:30px;font-weight:800;flex:none}.hero-avatar img{width:100%;height:100%;object-fit:cover}.identity-copy{padding-bottom:8px;min-width:0}.identity-copy h2{font:700 28px "Playfair Display",serif;margin:0 0 6px;overflow-wrap:anywhere}.location{color:var(--muted);font-size:12px}.verified{display:inline-flex;align-items:center;gap:5px;color:#42b883;font-size:11px;margin-left:8px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.btn{border:1px solid var(--border);border-radius:11px;padding:11px 15px;background:var(--panel-2);color:var(--text);font-weight:700;font-size:12px}.btn.primary{background:var(--gold);border-color:var(--gold);color:#201707}.btn.danger{color:#e77777}.section{border-top:1px solid var(--border);margin-top:23px;padding-top:20px}.section h3{font-size:12px;letter-spacing:.8px;text-transform:uppercase;margin:0 0 12px}.bio{font-size:13px;color:var(--muted);line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.info{padding:13px;border:1px solid var(--border);border-radius:12px;background:var(--panel-2);min-width:0}.info small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.info strong{font-size:12px;overflow-wrap:anywhere}.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{padding:8px 11px;border-radius:20px;background:var(--panel-2);font-size:11px}.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.gallery button{padding:0;border:0;border-radius:13px;overflow:hidden;background:var(--panel-2);aspect-ratio:1/1}.gallery img{width:100%;height:100%;object-fit:cover}.state{padding:50px 20px;text-align:center;color:var(--muted)}.state h2{color:var(--text);font:700 23px "Playfair Display",serif}.toast{position:fixed;right:20px;bottom:20px;z-index:300;background:#20242b;border:1px solid var(--border);padding:12px 16px;border-radius:11px;max-width:360px;font-size:12px}.toast.error{border-color:#d94b4b}
+.content{max-width:1100px;margin:0 auto;padding:28px 30px 45px}.back-link{display:inline-flex;gap:8px;align-items:center;color:var(--muted);font-size:12px;margin-bottom:18px}.profile-card,.panel{background:var(--panel);border:1px solid var(--border);border-radius:20px;overflow:hidden}.cover{height:190px;background:linear-gradient(120deg,rgba(206,17,38,.28),rgba(252,209,22,.22),rgba(0,107,63,.28))}.profile-main{padding:0 28px 28px}.identity{display:flex;align-items:flex-end;gap:18px;margin-top:-55px;position:relative}.hero-avatar{width:124px;height:124px;border:5px solid var(--panel);border-radius:50%;background:var(--panel-2);display:grid;place-items:center;overflow:hidden;font-size:30px;font-weight:800;flex:none}.hero-avatar img{width:100%;height:100%;object-fit:cover}.identity-copy{padding-bottom:8px;min-width:0}.identity-copy h2{font:700 28px "Playfair Display",serif;margin:0 0 6px;overflow-wrap:anywhere}.location{color:var(--muted);font-size:12px}.verified{display:inline-flex;align-items:center;gap:5px;color:#42b883;font-size:11px;margin-left:8px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.btn{border:1px solid var(--border);border-radius:11px;padding:11px 15px;background:var(--panel-2);color:var(--text);font-weight:700;font-size:12px}.btn.primary{background:var(--gold);border-color:var(--gold);color:#201707}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.danger{color:#e77777}.section{border-top:1px solid var(--border);margin-top:23px;padding-top:20px}.section h3{font-size:12px;letter-spacing:.8px;text-transform:uppercase;margin:0 0 12px}.bio{font-size:13px;color:var(--muted);line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.info{padding:13px;border:1px solid var(--border);border-radius:12px;background:var(--panel-2);min-width:0}.info small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.info strong{font-size:12px;overflow-wrap:anywhere}.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{padding:8px 11px;border-radius:20px;background:var(--panel-2);font-size:11px}.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.gallery button{padding:0;border:0;border-radius:13px;overflow:hidden;background:var(--panel-2);aspect-ratio:1/1}.gallery img{width:100%;height:100%;object-fit:cover}.state{padding:50px 20px;text-align:center;color:var(--muted)}.state h2{color:var(--text);font:700 23px "Playfair Display",serif}.toast{position:fixed;right:20px;bottom:20px;z-index:300;background:#20242b;border:1px solid var(--border);padding:12px 16px;border-radius:11px;max-width:360px;font-size:12px}.toast.error{border-color:#d94b4b}
 .mobile-nav{display:none}
 @media(max-width:950px){.sidebar{transform:translateX(-105%)}.sidebar.open{transform:translateX(0)}.main-area{margin-left:0}.menu-button{display:grid}.content{padding:22px 18px 40px}}
 @media(max-width:650px){.topbar{padding:10px 14px;min-height:66px}.topbar-profile-info{display:none}.content{padding:18px 12px 95px}.cover{height:135px}.profile-main{padding:0 16px 20px}.identity{gap:11px;margin-top:-42px}.hero-avatar{width:88px;height:88px;font-size:22px}.identity-copy h2{font-size:20px}.info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-nav{position:fixed;z-index:90;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));background:var(--topbar-bg);border-top:1px solid var(--border)}.mobile-nav a{display:grid;gap:4px;justify-items:center;color:var(--muted);font-size:10px}.mobile-nav a.active{color:var(--gold)}}
@@ -31,7 +34,7 @@
 <li><a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house"></i>Home feed</a></li><li><a class="sidebar-link active" href="discover.html"><i class="fa-solid fa-compass"></i>Discover people</a></li><li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i>Create a post</a></li><li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i>Dating & matches</a></li><li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i>Messages</a></li></ul></nav>
 <div class="nav-label">Explore Ghana</div><nav><ul class="sidebar-nav"><li><a class="sidebar-link" href="events.html"><i class="fa-solid fa-calendar-days"></i>Events</a></li><li><a class="sidebar-link" href="my-tickets.html"><i class="fa-solid fa-ticket"></i>My Tickets</a></li><li><a class="sidebar-link" href="communities.html"><i class="fa-solid fa-people-group"></i>Communities</a></li><li><a class="sidebar-link" href="live.html"><i class="fa-solid fa-tower-broadcast"></i>Live rooms</a></li><li><a class="sidebar-link" href="business.html"><i class="fa-solid fa-store"></i>Businesses</a></li></ul></nav>
 <div class="nav-label">Your account</div><nav><ul class="sidebar-nav"><li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i>My profile</a></li><li><a class="sidebar-link" href="notifications.html"><i class="fa-solid fa-bell"></i>Notifications</a></li><li><a class="sidebar-link" href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i>AI assistant</a></li><li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i>Premium plans</a></li><li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li><li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i>Help & support</a></li></ul></nav>
-<div class="sidebar-spacer"></div><div class="sidebar-user"><div class="avatar" id="sidebarAvatar">G</div><div><div id="sidebarUserName">Loading account…</div><small>LOVERS GH member</small></div><button class="logout-button" id="logoutButton" aria-label="Sign out"><i class="fa-solid fa-right-from-bracket"></i></button></div></aside>
+<div class="sidebar-spacer"></div><div class="sidebar-user"><div class="avatar" id="sidebarAvatar">G</div><div><div id="sidebarUserName">Loading account…</div><small>LOVERS GH member</small></div><span class="membership-badge" id="membershipBadge" data-plan="loading" aria-live="polite">Checking plan…</span><button class="logout-button" id="logoutButton" aria-label="Sign out"><i class="fa-solid fa-right-from-bracket"></i></button></div></aside>
 <div class="main-area"><header class="topbar"><div class="topbar-left"><button class="menu-button" id="menuButton" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button><div><div class="page-kicker">LOVERS GH</div><h1 class="page-title">Member profile</h1></div></div><div class="topbar-right"><a class="icon-link" href="notifications.html"><i class="fa-regular fa-bell"></i></a><a class="icon-link" href="messages.html"><i class="fa-regular fa-comment-dots"></i></a><a class="topbar-profile" href="profile.html"><div class="avatar" id="headerAvatar">G</div><div class="topbar-profile-info"><div class="topbar-profile-name" id="headerUserName">Member</div><div class="topbar-profile-caption">My account</div></div></a></div></header>
 <main class="content"><a class="back-link" href="discover.html"><i class="fa-solid fa-arrow-left"></i> Back to Discover</a><div id="profileRoot" class="profile-card"><div class="state"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading public profile…</p></div></div></main></div>
 <nav class="mobile-nav"><a href="dashboard.html"><i class="fa-solid fa-house"></i>Home</a><a class="active" href="discover.html"><i class="fa-solid fa-compass"></i>Discover</a><a href="messages.html"><i class="fa-solid fa-comments"></i>Messages</a><a href="profile.html"><i class="fa-solid fa-user"></i>Profile</a></nav>
@@ -41,9 +44,9 @@
 const URL="https://icmoskjyhldsqcyxhxui.supabase.co",KEY="sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO",BUCKET="profile-photos";
 const $=id=>document.getElementById(id), esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const initials=n=>String(n||"Member").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()||"M";
-let db,user,target=null,photos=[];
+let db,user,target=null,photos=[],blockedByMe=false,blockedMe=false;
 function toast(t,error=false){const n=$("toast");n.hidden=false;n.textContent=t;n.classList.toggle("error",error);setTimeout(()=>n.hidden=true,4200)}
-function locationText(p){return [p.city,p.region,p.country_name||p.country].filter(Boolean).join(", ")||"Location not provided"}
+function locationText(p){return [p.country_name||p.country].filter(Boolean).join(", ")||"Country not provided"}
 function info(label,value){if(value===null||value===undefined||value===""||(Array.isArray(value)&&!value.length))return "";return `<div class="info"><small>${esc(label)}</small><strong>${esc(Array.isArray(value)?value.join(", "):value)}</strong></div>`}
 function tags(values){let list=Array.isArray(values)?values:String(values||"").split(",").map(x=>x.trim()).filter(Boolean);return list.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}
 function setAvatar(el,url,name){el.innerHTML=url?`<img src="${esc(url)}" alt="${esc(name)} profile photo">`:esc(initials(name))}
@@ -67,36 +70,76 @@ async function messageMember(){
   toast("Message request sent. They must accept it before a private conversation opens.");setTimeout(()=>location.href="messages.html?tab=sent",900);
  }catch(e){console.error(e);toast("Could not start messaging: "+e.message,true)}
 }
+async function loadBlockStatus(otherId){
+ const own=await db.from("user_blocks").select("blocker_id,blocked_id")
+  .eq("blocker_id",user.id).eq("blocked_id",otherId).maybeSingle();
+ if(own.error)throw own.error;
+ blockedByMe=!!own.data;
+ const reverse=await db.from("user_blocks").select("blocker_id,blocked_id")
+  .eq("blocker_id",otherId).eq("blocked_id",user.id).maybeSingle();
+ if(reverse.error)throw reverse.error;
+ blockedMe=!!reverse.data;
+}
 async function blockMember(){
- if(!confirm("Block this member? They should no longer be able to contact you where block rules are enforced."))return;
- try{const q=await db.from("user_blocks").select("blocker_id").eq("blocker_id",user.id).eq("blocked_id",target.user_id).maybeSingle();if(q.error)throw q.error;if(!q.data){const r=await db.from("user_blocks").insert({blocker_id:user.id,blocked_id:target.user_id});if(r.error)throw r.error}toast("Member blocked.");setTimeout(()=>location.href="discover.html",700)}
- catch(e){toast("Block could not be saved: "+e.message,true)}
+ if(blockedByMe){await unblockMember();return}
+ if(!confirm("Block this member? They will no longer be able to contact you where block rules are enforced."))return;
+ try{
+  const r=await db.from("user_blocks").insert({blocker_id:user.id,blocked_id:target.user_id});
+  if(r.error)throw r.error;
+  blockedByMe=true;
+  toast("Member blocked. You can unblock them from this profile.");
+  render();
+ }catch(e){console.error("Block member:",e);toast("Block could not be saved: "+e.message,true)}
+}
+async function unblockMember(){
+ if(!confirm("Unblock this member? They may be able to contact you again, subject to your messaging settings."))return;
+ try{
+  const r=await db.from("user_blocks").delete()
+   .eq("blocker_id",user.id).eq("blocked_id",target.user_id).select("blocker_id,blocked_id");
+  if(r.error)throw r.error;
+  if(!r.data?.length)throw new Error("No block record was removed. Check your user_blocks delete policy (RLS).");
+  blockedByMe=false;
+  toast("Member unblocked.");
+  render();
+ }catch(e){console.error("Unblock member:",e);toast("Could not unblock this member: "+e.message,true)}
 }
 async function load(){
  const id=new URLSearchParams(location.search).get("id");if(!id){$("profileRoot").innerHTML='<div class="state"><h2>Profile link is incomplete</h2><p>Return to Discover and select a member.</p></div>';return}
- const r=await db.from("public_profiles").select("user_id,display_name,bio,city,region,country_name,country,relationship_goal,gender,occupation,education,identity_type,interests,discoverable").eq("user_id",id).eq("discoverable",true).maybeSingle();
+ const r=await db.from("public_profiles").select("*").eq("user_id",id).eq("discoverable",true).maybeSingle();
  if(r.error)throw r.error;if(!r.data){$("profileRoot").innerHTML='<div class="state"><h2>Profile unavailable</h2><p>This member is no longer discoverable or the profile is private.</p></div>';return}
- target=r.data;photos=await getPhotoUrls(id);render();
+ target=r.data;await loadBlockStatus(id);photos=await getPhotoUrls(id);render();
 }
 function render(){
- const p=target,name=p.display_name||"LOVERS GH member",hero=photos[0]||null,interests=tags(p.interests);
+ const p=target,name=p.display_name||"LOVERS GH member",hero=photos[0]||null;
  $("profileRoot").innerHTML=`<div class="cover"></div><div class="profile-main"><div class="identity"><div class="hero-avatar" id="heroAvatar">${hero?`<img src="${esc(hero)}" alt="${esc(name)} profile photo">`:esc(initials(name))}</div><div class="identity-copy"><h2>${esc(name)}</h2><div class="location"><i class="fa-solid fa-location-dot"></i> ${esc(locationText(p))}</div></div></div>
- <div class="actions"><button class="btn primary" id="messageBtn"><i class="fa-regular fa-paper-plane"></i> Message</button><button class="btn" id="shareBtn"><i class="fa-solid fa-share-nodes"></i> Share profile</button><button class="btn danger" id="blockBtn"><i class="fa-solid fa-ban"></i> Block</button></div>
- ${p.bio?`<section class="section"><h3>About</h3><p class="bio">${esc(p.bio)}</p></section>`:""}
- <section class="section"><h3>Profile details</h3><div class="info-grid">${info("Relationship goal",p.relationship_goal)}${info("Gender",p.gender)}${info("Occupation",p.occupation)}${info("Education",p.education)}${info("Identity",p.identity_type)}${info("City",p.city)}${info("Region",p.region)}${info("Country",p.country_name||p.country)}</div></section>
- ${interests?`<section class="section"><h3>Interests</h3><div class="tags">${interests}</div></section>`:""}
+ <div class="actions"><button class="btn primary" id="messageBtn" ${blockedByMe||blockedMe?"disabled":""}><i class="fa-regular fa-paper-plane"></i> Message</button><button class="btn" id="shareBtn"><i class="fa-solid fa-share-nodes"></i> Share profile</button><button class="btn ${blockedByMe?"":"danger"}" id="blockBtn"><i class="fa-solid ${blockedByMe?"fa-user-check":"fa-ban"}"></i> ${blockedByMe?"Unblock":"Block"}</button></div>
+ ${blockedByMe?'<p class="bio" style="margin-top:10px;color:var(--gold)">You have blocked this member. Select Unblock to restore access.</p>':blockedMe?'<p class="bio" style="margin-top:10px">This member has blocked you. Messaging is unavailable.</p>':""}
+ ${(p.bio||p.about)?`<section class="section"><h3>About</h3><p class="bio">${esc(p.bio||p.about)}</p></section>`:""}
+ <section class="section"><h3>Public profile details</h3><div class="info-grid">${info("Relationship goal",p.relationship_goal)}${info("Gender",p.gender)}${info("Occupation",p.occupation)}${info("Education",p.education)}${info("Identity",p.identity_type)}${info("City",p.city)}${info("Region",p.region)}${info("Country",p.country_name||p.country)}</div></section>
+ ${p.interests?`<section class="section"><h3>Interests</h3><div class="tags">${tags(p.interests)}</div></section>`:""}
  ${photos.length?`<section class="section"><h3>Photos</h3><div class="gallery">${photos.map((url,i)=>`<button type="button" data-photo="${i}" aria-label="View profile photo ${i+1}"><img src="${esc(url)}" alt="${esc(name)} photo ${i+1}" loading="lazy"></button>`).join("")}</div></section>`:""}
  <p class="bio" style="margin-top:22px;font-size:10px">Only information this member has made available through their public profile is shown. Private account details are not displayed.</p></div>`;
- $("messageBtn").onclick=messageMember;$("blockBtn").onclick=blockMember;
+ $("messageBtn").onclick=()=>{if(blockedByMe||blockedMe){toast("Messaging is unavailable while a block exists.",true);return}messageMember()};$("blockBtn").onclick=blockMember;
  $("shareBtn").onclick=async()=>{const url=location.href;if(navigator.share){try{await navigator.share({title:name+" on LOVERS GH",url})}catch(e){}}else{await navigator.clipboard.writeText(url);toast("Profile link copied.")}};
  document.querySelectorAll("[data-photo]").forEach(b=>b.onclick=()=>window.open(photos[Number(b.dataset.photo)],"_blank","noopener"));
 }
+async function loadMembershipBadge(){
+ const badge=$("membershipBadge");if(!badge||!user)return;
+ try{
+  const {data,error}=await db.from("user_subscriptions").select("status,current_period_end").eq("user_id",user.id).eq("status","active").order("current_period_end",{ascending:false}).limit(1).maybeSingle();
+  if(error)throw error;
+  const end=data?.current_period_end?new Date(data.current_period_end):null;
+  const valid=!!data&&data.status==="active"&&(!end||(!Number.isNaN(end.getTime())&&end.getTime()>Date.now()));
+  badge.textContent=valid?"PREMIUM":"FREE";badge.dataset.plan=valid?"premium":"free";badge.title=valid&&end?"Premium active until "+end.toLocaleDateString():(valid?"Premium membership active":"Free membership");
+ }catch(e){console.warn("Membership status could not be loaded:",e);badge.textContent="PLAN UNAVAILABLE";badge.dataset.plan="error";badge.title="Could not verify membership status. Refresh to try again."}
+}
 async function boot(){
- if(!window.supabase?.createClient)throw new Error("The account service did not load.");
+ if(!window.supabase?.createClient)throw new Error("Supabase library did not load.");
  db=window.ghanaConnectSupabase||window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.ghanaConnectSupabase=db;
  const s=await db.auth.getSession();if(s.error)throw s.error;if(!s.data.session?.user){location.replace("login.html?next="+encodeURIComponent(location.pathname+location.search));return}user=s.data.session.user;
  const me=await db.from("profiles").select("full_name").eq("id",user.id).maybeSingle();const myName=me.data?.full_name||user.user_metadata?.full_name||"Member";$("sidebarUserName").textContent=myName;$("headerUserName").textContent=myName;setAvatar($("sidebarAvatar"),null,myName);setAvatar($("headerAvatar"),null,myName);
  const own=await getPhotoUrls(user.id);if(own[0]){setAvatar($("sidebarAvatar"),own[0],myName);setAvatar($("headerAvatar"),own[0],myName)}
+ await loadMembershipBadge();
  $("menuButton").onclick=()=>{$("sidebar").classList.toggle("open");$("sidebarOverlay").classList.toggle("show")};$("sidebarOverlay").onclick=()=>{$("sidebar").classList.remove("open");$("sidebarOverlay").classList.remove("show")};
  $("logoutButton").onclick=async()=>{if(confirm("Log out of LOVERS GH?")){const r=await db.auth.signOut();if(!r.error)location.href="login.html"}};
  await load();

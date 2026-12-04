@@ -6,9 +6,9 @@
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f4f6f8">
-    <meta name="description" content="Create and share updates with LOVERS GH.">
+    <meta name="description" content="Create and share updates with GHANA CONNECT.">
 
-    <title>LOVERS GH | Create a Post</title>
+    <title>GHANA CONNECT | Create a Post</title>
 
     <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 
@@ -909,7 +909,7 @@
         }
 
 
-        /* Shared LOVERS GH light-theme coverage for the post composer. */
+        /* Shared GHANA CONNECT light-theme coverage for the post composer. */
         html[data-theme="light"] {
             color-scheme: light;
         }
@@ -1009,12 +1009,12 @@
         <a href="dashboard.html" class="brand">
             <img
                 src="assets/logo.jpeg"
-                alt="LOVERS GH logo"
+                alt="GHANA CONNECT logo"
                 class="brand-logo"
             >
 
             <div>
-                <div class="brand-name">LOVERS GH</div>
+                <div class="brand-name">GHANA CONNECT</div>
                 <div class="brand-tagline">Connect · Date · Belong</div>
             </div>
         </a>
@@ -1177,7 +1177,7 @@
                 </button>
 
                 <div>
-                    <div class="page-kicker">LOVERS GH</div>
+                    <div class="page-kicker">GHANA CONNECT</div>
                     <h1 class="page-title">Create a post</h1>
                 </div>
 
@@ -1203,7 +1203,7 @@
                 <h2>Create something worth sharing.</h2>
 
                 <p>
-                    Share your thoughts, photos and videos with the LOVERS GH community.
+                    Share your thoughts, photos and videos with the GHANA CONNECT community.
                 </p>
             </section>
 
@@ -1323,7 +1323,7 @@
                                     class="visibility-description"
                                     id="visibilityDescription"
                                 >
-                                    Your published post can be viewed by authenticated LOVERS GH members.
+                                    Your published post can be viewed by authenticated GHANA CONNECT members.
                                 </p>
 
                             </div>
@@ -1481,7 +1481,7 @@
         "use strict";
 
         /* =====================================================
-           LOVERS GH — CREATE POST
+           GHANA CONNECT — CREATE POST
            Uses the shared Supabase Auth client, existing posts /
            post_media schema, and existing platform subscription API.
            ===================================================== */
@@ -1743,7 +1743,7 @@
         visibilitySelect.addEventListener("change", () => {
             $("visibilityDescription").textContent = visibilitySelect.value === "only_me"
                 ? "Only your account can view this post. It will not appear in the public feed."
-                : "Your published post can be viewed by authenticated LOVERS GH members.";
+                : "Your published post can be viewed by authenticated GHANA CONNECT members.";
         });
 
         function createStoragePath(userId, postId, file) {

@@ -6,8 +6,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f6f8">
-  <meta name="description" content="Open a LOVERS GH live room.">
-  <title>Live Room | LOVERS GH</title>
+  <meta name="description" content="Open a GHANA CONNECT live room.">
+  <title>Live Room | GHANA CONNECT</title>
   <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +32,7 @@
 <body>
 <div class="bar" aria-hidden="true"></div>
 <main class="wrap">
-  <div class="brand"><img src="assets/logo.jpeg" alt="LOVERS GH logo"><div><strong>LOVERS GH</strong><small>CONNECT · DATE · BELONG</small></div></div>
+  <div class="brand"><img src="assets/logo.jpeg" alt="GHANA CONNECT logo"><div><strong>GHANA CONNECT</strong><small>CONNECT · DATE · BELONG</small></div></div>
   <section class="panel" aria-live="polite">
     <div class="eyebrow">Live rooms</div>
     <h1 id="roomTitle">Opening live room…</h1>
@@ -66,8 +66,8 @@
     const {data:room,error}=await db.from("live_rooms").select(select).eq("id",id).maybeSingle();
     if(error)throw error;
     if(!room){$("roomTitle").textContent="Room unavailable";$("roomDescription").textContent="This room may have ended, the link may be incorrect, or you may not have permission to access it.";$("roomStatus").textContent="No accessible room was returned.";return;}
-    $("roomTitle").textContent=room.title||"LOVERS GH Live Room";
-    $("roomDescription").textContent=room.description||"Join the host for a live conversation on LOVERS GH.";
+    $("roomTitle").textContent=room.title||"GHANA CONNECT Live Room";
+    $("roomDescription").textContent=room.description||"Join the host for a live conversation on GHANA CONNECT.";
     $("roomMeta").innerHTML=[
       room.category&&`<span class="chip">${esc(room.category)}</span>`,
       room.language&&`<span class="chip">${esc(room.language)}</span>`,

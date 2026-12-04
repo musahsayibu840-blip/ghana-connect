@@ -7,7 +7,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f6f8">
-<title>Messages | LOVERS GH</title>
+<title>Messages | GHANA CONNECT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -121,7 +121,7 @@ html[data-theme="light"] .logout-button{color:#68717d}
 
 </style>
 <style>
-/* LOVERS GH chat viewport: keep the recipient header and composer fixed
+/* GHANA CONNECT chat viewport: keep the recipient header and composer fixed
    within the chat panel; only the message history scrolls. */
 .chat-panel{overflow:hidden}
 .chat-content{min-height:0;height:100%;overflow:hidden}
@@ -146,8 +146,8 @@ html[data-theme="light"] .logout-button{color:#68717d}
 
 <aside class="sidebar" id="sidebar">
     <a href="dashboard.html" class="brand">
-        <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" onerror="this.style.display='none'">
-        <div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div>
+        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo" onerror="this.style.display='none'">
+        <div><div class="brand-name">GHANA CONNECT</div><div class="brand-tagline">Connect · Date · Belong</div></div>
     </a>
 
     <div class="nav-label">Your space</div>
@@ -195,7 +195,7 @@ html[data-theme="light"] .logout-button{color:#68717d}
 <header class="topbar">
     <div class="topbar-left">
         <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
-        <div><div class="page-kicker">LOVERS GH</div><h1 class="page-title">Messages</h1></div>
+        <div><div class="page-kicker">GHANA CONNECT</div><h1 class="page-title">Messages</h1></div>
     </div>
     <div class="topbar-right">
         <a class="icon-link" href="notifications.html" title="Notifications"><i class="fa-regular fa-bell"></i></a>
@@ -212,7 +212,7 @@ html[data-theme="light"] .logout-button{color:#68717d}
 <main class="messages-main">
 <section class="layout">
 <div class="panel inbox"><div class="inbox-head"><div class="inbox-title"><h2>Your inbox</h2><button class="small-btn gold" id="newMessageButton"><i class="fa-solid fa-pen"></i> New message</button></div><div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input id="conversationSearch" type="search" placeholder="Search conversations…"></div><div class="tabs" id="inboxTabs"><button class="tab active" data-tab="all">All</button><button class="tab" data-tab="requests">Requests</button><button class="tab" data-tab="sent">Sent</button><button class="tab" data-tab="archived">Archived</button></div></div><div class="conversation-list" id="conversationList"><div class="notice">Loading your conversations…</div></div></div>
-<div class="panel chat-panel"><div class="chat-empty" id="chatEmpty"><div><div class="empty-icon"><i class="fa-regular fa-comments"></i></div><h3>Your conversations</h3><p>Select a conversation to continue chatting, or start a new conversation with a discoverable LOVERS GH member.</p><button class="small-btn gold" id="emptyNewMessage">Start a conversation</button></div></div>
+<div class="panel chat-panel"><div class="chat-empty" id="chatEmpty"><div><div class="empty-icon"><i class="fa-regular fa-comments"></i></div><h3>Your conversations</h3><p>Select a conversation to continue chatting, or start a new conversation with a discoverable GHANA CONNECT member.</p><button class="small-btn gold" id="emptyNewMessage">Start a conversation</button></div></div>
 <div class="chat-content" id="chatContent"><div class="chat-head"><button class="icon-btn" id="backToInbox" style="display:none"><i class="fa-solid fa-arrow-left"></i></button><div class="avatar" id="chatAvatar">GC</div><div class="chat-person"><strong id="chatName">Conversation</strong><span id="chatSubtitle">Private conversation</span></div><div class="chat-tools"><button id="voiceCallButton" title="Voice call"><i class="fa-solid fa-phone"></i></button><button id="videoCallButton" title="Video call"><i class="fa-solid fa-video"></i></button><button id="chatOptionsButton" title="Conversation options"><i class="fa-solid fa-ellipsis"></i></button></div></div>
 <div class="messages-area" id="messagesArea"><div class="notice">Loading messages…</div></div>
 <div class="composer"><div class="replying" id="replying"><span id="replyingText">Replying to message</span><button class="small-btn" id="cancelReply">Cancel</button></div><div class="composer-row"><div class="composer-tools"><button id="attachButton" title="Attach a file"><i class="fa-solid fa-paperclip"></i></button><button id="recordButton" title="Record voice message"><i class="fa-solid fa-microphone"></i></button><input class="file-input" id="attachmentInput" type="file" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip"></div><textarea id="messageInput" rows="1" maxlength="10000" placeholder="Write a message…"></textarea><button class="send-btn" id="sendButton"><i class="fa-solid fa-paper-plane"></i></button></div></div>
@@ -222,12 +222,12 @@ html[data-theme="light"] .logout-button{color:#68717d}
 </div>
 
 <div class="modal-backdrop" id="newMessageModal"><div class="modal"><h3>Start a conversation</h3><p style="color:var(--muted);font-size:11px">Search discoverable members by their public display name.</p><input id="memberSearch" type="search" placeholder="Search members…"><div class="result-list" id="memberResults"></div><div class="modal-actions"><button class="small-btn" data-close="newMessageModal">Close</button></div></div></div>
-<div class="modal-backdrop" id="groupModal"><div class="modal"><h3>Create a group</h3><input id="groupTitle" maxlength="80" placeholder="Group name"><input id="groupMembers" placeholder="Member user IDs, separated by commas"><p style="font-size:10px;color:var(--muted)">Only add people whose user IDs you already know. Privacy and block rules still apply.</p><div class="modal-actions"><button class="small-btn" data-close="groupModal">Cancel</button><button class="small-btn gold" id="createGroupButton">Create group</button></div></div></div>
+<div class="modal-backdrop" id="groupModal"><div class="modal"><h3>Create a group</h3><input id="groupTitle" maxlength="80" placeholder="Group name"><input id="groupMembers" placeholder="Member user IDs, separated by commas"><p style="font-size:10px;color:var(--muted)">Only add people whose user IDs you already know. Database permissions and block rules still apply.</p><div class="modal-actions"><button class="small-btn" data-close="groupModal">Cancel</button><button class="small-btn gold" id="createGroupButton">Create group</button></div></div></div>
 
 <!-- Call interface -->
 <div class="modal-backdrop" id="callModal">
 <div class="call-modal">
-<h3 id="callTitle">LOVERS GH Call</h3>
+<h3 id="callTitle">GHANA CONNECT Call</h3>
 <div class="call-peer-avatar" id="callAvatar"><i class="fa-solid fa-phone"></i></div>
 <div id="callStatus" class="call-status">Connecting…</div>
 <div class="call-videos" id="callVideos" style="display:none">
@@ -369,7 +369,7 @@ async function loadProfile() {
     }
 
     // Support the subscription response formats already used
-    // by the LOVERS GH frontend.
+    // by the GHANA CONNECT frontend.
     const subscription =
       subscriptionData.subscription || {};
 
@@ -385,7 +385,7 @@ async function loadProfile() {
       subscription.plan_name ||
       subscriptionData.plan_code ||
       subscription.plan_code ||
-      "LOVERS GH Member";
+      "GHANA CONNECT Member";
 
     const status = String(
       subscriptionData.status ||
@@ -409,7 +409,7 @@ async function loadProfile() {
     };
 
     console.log(
-      "LOVERS GH Premium status loaded:",
+      "GHANA CONNECT Premium status loaded:",
       window.ghanaConnectPremium
     );
 
@@ -444,7 +444,7 @@ async function loadConversations(){
   const otherMap={};(or.data||[]).forEach(m=>(otherMap[m.conversation_id]||=[]).push({...m,profile:names[m.user_id]||null}));
   conversations=(cr.data||[]).map(c=>{
     const own=memberRows.find(m=>m.conversation_id===c.id),others=otherMap[c.id]||[],isGroup=c.conversation_type==="group",other=others[0];
-    return {...c,own,others,isGroup,displayName:isGroup?(c.title||"Group conversation"):(other?.profile?.display_name||"LOVERS GH member"),otherUserId:other?.user_id||null,preview:"Open conversation to view messages."};
+    return {...c,own,others,isGroup,displayName:isGroup?(c.title||"Group conversation"):(other?.profile?.display_name||"GHANA CONNECT member"),otherUserId:other?.user_id||null,preview:"Open conversation to view messages."};
   });
   const mr=await db.from("messages").select("id,conversation_id,sender_id,message_type,content,created_at,deleted_at").in("conversation_id",ids).order("created_at",{ascending:false}).limit(500);
   if(mr.error)console.warn(mr.error.message);const latest={};(mr.data||[]).forEach(m=>{if(!latest[m.conversation_id])latest[m.conversation_id]=m});
@@ -464,9 +464,9 @@ async function loadRequests(kind){
   const col=kind==="incoming"?"recipient_id":"sender_id";
   const {data,error}=await db.from("message_requests").select("id,sender_id,recipient_id,initial_message,status,created_at").eq(col,user.id).eq("status","pending").order("created_at",{ascending:false});
   if(error)throw error;const rows=data||[],ids=[...new Set(rows.map(r=>kind==="incoming"?r.sender_id:r.recipient_id))];let names={};
-  if(ids.length){const p=await db.from("public_profiles").select("user_id,display_name").in("user_id",ids);(p.data||[]).forEach(x=>names[x.user_id]=x.display_name||"LOVERS GH member")}
+  if(ids.length){const p=await db.from("public_profiles").select("user_id,display_name").in("user_id",ids);(p.data||[]).forEach(x=>names[x.user_id]=x.display_name||"GHANA CONNECT member")}
   if(!rows.length){$("conversationList").innerHTML=`<div class="notice">No ${kind==="incoming"?"incoming":"outgoing"} pending message requests.</div>`;return}
-  $("conversationList").innerHTML=rows.map(r=>{const other=kind==="incoming"?r.sender_id:r.recipient_id;return `<div class="request-card"><strong>${escapeHTML(names[other]||"LOVERS GH member")}</strong><p>${escapeHTML(r.initial_message||"No message text")}<br>${escapeHTML(dateLabel(r.created_at))}</p><div class="request-actions">${kind==="incoming"?`<button class="small-btn gold" data-accept="${r.id}">Accept</button><button class="small-btn" data-decline="${r.id}">Decline</button>`:`<button class="small-btn" data-cancel="${r.id}">Cancel request</button>`}</div></div>`}).join("");
+  $("conversationList").innerHTML=rows.map(r=>{const other=kind==="incoming"?r.sender_id:r.recipient_id;return `<div class="request-card"><strong>${escapeHTML(names[other]||"GHANA CONNECT member")}</strong><p>${escapeHTML(r.initial_message||"No message text")}<br>${escapeHTML(dateLabel(r.created_at))}</p><div class="request-actions">${kind==="incoming"?`<button class="small-btn gold" data-accept="${r.id}">Accept</button><button class="small-btn" data-decline="${r.id}">Decline</button>`:`<button class="small-btn" data-cancel="${r.id}">Cancel request</button>`}</div></div>`}).join("");
   $("conversationList").querySelectorAll("[data-accept]").forEach(b=>b.onclick=()=>acceptRequest(b.dataset.accept));
   $("conversationList").querySelectorAll("[data-decline]").forEach(b=>b.onclick=()=>declineRequest(b.dataset.decline));
   $("conversationList").querySelectorAll("[data-cancel]").forEach(b=>b.onclick=()=>cancelRequest(b.dataset.cancel));
@@ -659,7 +659,7 @@ async function startCall(mode){
     await ensureCallChannel(activeConversation.id);
     await getCallMedia(mode);
     showCallModal(mode==="video"?"Video call":"Voice call","Calling "+activeConversation.displayName+"…");callControls(false,true);
-    await sendCallSignal("call_invite",{to:callPeer,mode,caller_name:profile?.full_name||"LOVERS GH member"});
+    await sendCallSignal("call_invite",{to:callPeer,mode,caller_name:profile?.full_name||"GHANA CONNECT member"});
   }catch(e){await cleanupCall(false);toast("Could not start call: "+e.message,true)}
 }
 async function handleCallSignal(p){
@@ -781,14 +781,14 @@ function setupEvents(){
   $("backToInbox").onclick=()=>document.body.classList.remove("chat-open");
   document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove("show"));
   document.querySelectorAll(".modal-backdrop").forEach(m=>m.addEventListener("click",e=>{if(e.target===m&&m.id!=="callModal")m.classList.remove("show")}));
-  $("logoutButton").onclick=async()=>{if(!confirm("Log out of LOVERS GH?"))return;await cleanupCall(true);const {error}=await db.auth.signOut();if(error){toast(error.message,true);return}location.href="login.html"};
+  $("logoutButton").onclick=async()=>{if(!confirm("Log out of GHANA CONNECT?"))return;await cleanupCall(true);const {error}=await db.auth.signOut();if(error){toast(error.message,true);return}location.href="login.html"};
   window.addEventListener("focus",()=>loadConversations().catch(console.warn));
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadConversations().catch(console.warn)});
   window.addEventListener("beforeunload",()=>{if(callStream)callStream.getTracks().forEach(t=>t.stop());if(peerConnection)peerConnection.close()});
 }
 async function boot(){
   try{const ok=await initializeSupabase();if(!ok)return;setupTheme();await loadProfile();initializeUnreadBadge();setupEvents();await loadConversations()}
-  catch(e){console.error("LOVERS GH Messages:",e);$("conversationList").innerHTML=`<div class="notice">Messages could not load. ${escapeHTML(e.message)}</div>`;toast(e.message,true)}
+  catch(e){console.error("GHANA CONNECT Messages:",e);$("conversationList").innerHTML=`<div class="notice">Messages could not load. ${escapeHTML(e.message)}</div>`;toast(e.message,true)}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();

@@ -7,8 +7,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f4f6f8">
-  <meta name="description" content="Your LOVERS GH notifications and platform updates.">
-  <title>LOVERS GH | Notifications</title>
+  <meta name="description" content="Your GHANA CONNECT notifications and platform updates.">
+  <title>GHANA CONNECT | Notifications</title>
   <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -191,9 +191,9 @@
 
   <aside class="sidebar" id="sidebar" aria-label="Main navigation">
     <a class="brand" href="dashboard.html">
-      <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo">
+      <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo">
       <div>
-        <div class="brand-name">LOVERS GH</div>
+        <div class="brand-name">GHANA CONNECT</div>
         <div class="brand-tagline">Connect · Date · Belong</div>
       </div>
     </a>
@@ -269,7 +269,7 @@
           <i class="fa-solid fa-bars"></i>
         </button>
         <div>
-          <div class="page-kicker">LOVERS GH</div>
+          <div class="page-kicker">GHANA CONNECT</div>
           <h1 class="page-title">Notifications</h1>
         </div>
       </div>
@@ -289,9 +289,9 @@
     <main class="content">
       <section class="page-heading">
         <div>
-          <div class="eyebrow">YOUR LOVERS GH ACTIVITY</div>
+          <div class="eyebrow">YOUR GHANA CONNECT ACTIVITY</div>
           <h1>Stay in the loop.</h1>
-          <p>See important updates from your connections, communities, messages and other parts of LOVERS GH. Your notifications are private to your account.</p>
+          <p>See important updates from your connections, communities, messages and other parts of GHANA CONNECT. Your notifications are private to your account.</p>
         </div>
         <div class="heading-actions">
           <button class="btn" id="refreshBtn" type="button"><i class="fa-solid fa-rotate"></i>Refresh</button>
@@ -342,12 +342,12 @@
         </div>
 
         <div class="footer-note">
-          Notifications are tied to your signed-in LOVERS GH account. You can mark them as read or delete them. New alerts appear here when the relevant platform feature creates them.
+          Notifications are tied to your signed-in GHANA CONNECT account. You can mark them as read or delete them. New alerts appear here when the relevant platform feature creates them.
         </div>
       </section>
 
       <footer style="margin:28px 0 10px;text-align:center;color:#737782;font-size:9px;line-height:1.8">
-        LOVERS GH · CONNECT · DATE · BELONG
+        GHANA CONNECT · CONNECT · DATE · BELONG
       </footer>
     </main>
   </div>
@@ -557,10 +557,10 @@
           label.textContent = "Premium member";
           label.title = endDate && !Number.isNaN(endDate.getTime())
             ? `Membership period ends ${endDate.toLocaleDateString("en-GH")}`
-            : "Your LOVERS GH Premium membership";
+            : "Your GHANA CONNECT Premium membership";
         } else {
           label.textContent = "Free member";
-          label.title = "Free LOVERS GH membership";
+          label.title = "Free GHANA CONNECT membership";
         }
 
         return subscription;
@@ -596,7 +596,7 @@
       actorNames = Object.create(null);
 
       (data || []).forEach(profile => {
-        actorNames[profile.id] = profile.full_name || "A LOVERS GH member";
+        actorNames[profile.id] = profile.full_name || "A GHANA CONNECT member";
       });
     }
 
@@ -625,7 +625,7 @@
           <div class="empty-state">
             <div class="empty-icon"><i class="fa-regular fa-bell"></i></div>
             <strong>${query ? "No matching notifications" : filter === "unread" ? "You have no unread notifications" : "You are all caught up"}</strong>
-            ${query ? "Try a different search term." : "When a connected LOVERS GH feature creates an update for you, it will appear here."}
+            ${query ? "Try a different search term." : "When a connected GHANA CONNECT feature creates an update for you, it will appear here."}
           </div>
         `;
         return;
@@ -633,8 +633,8 @@
 
       root.innerHTML = visible.map(row => {
         const actor = row.actor_id
-          ? (actorNames[row.actor_id] || "A LOVERS GH member")
-          : "LOVERS GH";
+          ? (actorNames[row.actor_id] || "A GHANA CONNECT member")
+          : "GHANA CONNECT";
 
         const url = safeActionUrl(row.action_url);
 

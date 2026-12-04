@@ -6,8 +6,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f6f8">
-<meta name="description" content="Manage your LOVERS GH account, membership, privacy and preferences.">
-<title>LOVERS GH | Settings</title>
+<meta name="description" content="Manage your GHANA CONNECT account, membership, privacy and preferences.">
+<title>GHANA CONNECT | Settings</title>
 
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1213,9 +1213,9 @@ html[data-theme="light"] .membership-status.free { color:#59636f; }
 
 <aside class="sidebar" id="sidebar">
     <a href="dashboard.html" class="brand">
-        <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" onerror="this.style.display='none'">
+        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo" onerror="this.style.display='none'">
         <div>
-            <div class="brand-name">LOVERS GH</div>
+            <div class="brand-name">GHANA CONNECT</div>
             <div class="brand-tagline">Connect · Date · Belong</div>
         </div>
     </a>
@@ -1300,7 +1300,7 @@ html[data-theme="light"] .membership-status.free { color:#59636f; }
             <div class="avatar" id="headerAvatar">G</div>
             <div class="topbar-profile-info">
                 <div class="topbar-profile-name" id="headerUserName">Your account</div>
-                <div class="topbar-profile-caption">LOVERS GH</div>
+                <div class="topbar-profile-caption">GHANA CONNECT</div>
             </div>
         </div>
     </div>
@@ -1310,7 +1310,7 @@ html[data-theme="light"] .membership-status.free { color:#59636f; }
     <section class="intro">
         <div>
             <h1>Account settings</h1>
-            <p>Manage your account details, membership, privacy and sign-in security. Your membership information is retrieved from the LOVERS GH subscription service.</p>
+            <p>Manage your account details, membership, privacy and sign-in security. Your membership information is retrieved from the GHANA CONNECT subscription service.</p>
         </div>
         <div class="account-chip">
             <i class="fa-solid fa-circle-check"></i>
@@ -1375,7 +1375,7 @@ html[data-theme="light"] .membership-status.free { color:#59636f; }
             <section class="settings-card" id="membership">
                 <div class="card-heading">
                     <div>
-                        <h2>LOVERS GH membership</h2>
+                        <h2>GHANA CONNECT membership</h2>
                         <p>Your platform-wide subscription status, billing period and payment records.</p>
                     </div>
                     <div class="heading-icon"><i class="fa-solid fa-crown"></i></div>
@@ -1454,7 +1454,7 @@ html[data-theme="light"] .membership-status.free { color:#59636f; }
                 <div class="field-row">
                     <div class="field-copy">
                         <strong>Appearance</strong>
-                        <p>Choose the interface style used across LOVERS GH pages that support this preference.</p>
+                        <p>Choose the interface style used across GHANA CONNECT pages that support this preference.</p>
                     </div>
                     <div class="field-control">
                         <select id="themeSelect" aria-label="Choose appearance">
@@ -1467,7 +1467,7 @@ html[data-theme="light"] .membership-status.free { color:#59636f; }
                 <div class="field-row">
                     <div class="field-copy">
                         <strong>Time zone</strong>
-                        <p>Saved to your authenticated LOVERS GH account metadata.</p>
+                        <p>Saved to your authenticated GHANA CONNECT account metadata.</p>
                     </div>
                     <div class="field-control">
                         <select id="timezoneSelect" aria-label="Choose time zone">
@@ -1495,7 +1495,7 @@ html[data-theme="light"] .membership-status.free { color:#59636f; }
 
                 <div class="muted-note" style="margin-top:15px">
                     <i class="fa-solid fa-circle-info"></i>
-                    Your appearance choice is saved to your LOVERS GH account. Other pages must support the shared preference to apply it.
+                    Your appearance choice is saved to your GHANA CONNECT account. Other pages must support the shared preference to apply it.
                 </div>
             </section>
 
@@ -1576,7 +1576,7 @@ html[data-theme="light"] .membership-status.free { color:#59636f; }
             <section class="settings-card" id="connected">
                 <div class="card-heading">
                     <div>
-                        <h2>Connected parts of LOVERS GH</h2>
+                        <h2>Connected parts of GHANA CONNECT</h2>
                         <p>Quick access to the pages that manage different parts of your account.</p>
                     </div>
                     <div class="heading-icon"><i class="fa-solid fa-link"></i></div>
@@ -1601,7 +1601,7 @@ html[data-theme="light"] .membership-status.free { color:#59636f; }
                 <div class="action-row">
                     <div>
                         <strong>Premium membership</strong>
-                        <p>View the platform-wide LOVERS GH membership plans and payment options.</p>
+                        <p>View the platform-wide GHANA CONNECT membership plans and payment options.</p>
                     </div>
                     <a class="button-secondary" href="premium.html">View membership <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                 </div>
@@ -1618,7 +1618,7 @@ html[data-theme="light"] .membership-status.free { color:#59636f; }
     </div>
 
     <footer class="footer">
-        <span>© <span id="currentYear"></span> LOVERS GH. Built for connection.</span>
+        <span>© <span id="currentYear"></span> GHANA CONNECT. Built for connection.</span>
         <div class="footer-links">
             <a href="about.html">About</a>
             <a href="safety.html">Safety</a>
@@ -1750,7 +1750,7 @@ function getDisplayName(user, profile) {
         user.user_metadata?.full_name ||
         user.user_metadata?.name ||
         user.email?.split("@")[0] ||
-        "LOVERS GH member";
+        "GHANA CONNECT member";
 }
 
 function applyAppearance(theme, persistCache = true) {
@@ -1989,7 +1989,7 @@ function renderMembership(subscription) {
     $("membershipPlanCaption").textContent =
         subscription.plan_code
             ? "Plan: " + subscription.plan_code
-            : "Your LOVERS GH membership";
+            : "Your GHANA CONNECT membership";
 
     $("membershipInterval").textContent =
         formatBillingInterval(subscription.billing_interval);
@@ -2022,7 +2022,7 @@ function renderMembership(subscription) {
         $("membershipNotice").innerHTML =
             '<i class="fa-solid fa-circle-check"></i> ' +
             "Your Premium membership is active. Your current access period is shown above. " +
-            "LOVERS GH currently uses manual Paystack renewal; automatic recurring charges are not enabled by this API.";
+            "GHANA CONNECT currently uses manual Paystack renewal; automatic recurring charges are not enabled by this API.";
 
 
     } else if (status === "past_due") {
@@ -2044,7 +2044,7 @@ function renderMembership(subscription) {
     } else if (status === "free") {
         $("membershipPlanName").textContent = "Free";
         $("membershipPlanCaption").textContent =
-            "You are currently using the free LOVERS GH membership.";
+            "You are currently using the free GHANA CONNECT membership.";
 
         $("membershipInterval").textContent = "Free";
         $("membershipStart").textContent = "Not applicable";
@@ -2112,7 +2112,7 @@ function renderPaymentHistory(payments) {
         main.className = "payment-main";
 
         const title = document.createElement("strong");
-        title.textContent = payment.plan_name || "LOVERS GH subscription";
+        title.textContent = payment.plan_name || "GHANA CONNECT subscription";
 
         const date = document.createElement("small");
         date.textContent =
@@ -2373,7 +2373,7 @@ async function savePreferences() {
             " · " + timezone;
 
         showMessage(
-            "Appearance and time zone preferences saved to your LOVERS GH account."
+            "Appearance and time zone preferences saved to your GHANA CONNECT account."
         );
 
     } catch (error) {
@@ -2442,7 +2442,7 @@ async function sendPasswordReset() {
 ------------------------------------------------------- */
 
 async function logout() {
-    if (!confirm("Are you sure you want to log out of LOVERS GH?")) {
+    if (!confirm("Are you sure you want to log out of GHANA CONNECT?")) {
         return;
     }
 

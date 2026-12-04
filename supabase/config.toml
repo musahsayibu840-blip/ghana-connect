@@ -7,3 +7,7 @@ verify_jwt = true
 # Paystack HMAC signature itself before processing the event.
 [functions.paystack-webhook]
 verify_jwt = false
+
+# Invoked by a trusted scheduler; the function validates STORY_CLEANUP_SECRET.
+[functions.cleanup-expired-stories]
+verify_jwt = false

@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f6f8">
-<title>Business Dashboard | LOVERS GH</title>
+<title>Business Dashboard | GHANA CONNECT</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,7 @@
 </head>
 <body>
 <aside class="sidebar" id="sidebar">
- <div class="brand"><img src="assets/logo.jpeg" alt="LOVERS GH" onerror="this.style.display='none'"><div><div class="brand-name">LOVERS GH</div><div class="brand-tag">Connect · Date · Belong</div></div></div>
+ <div class="brand"><img src="assets/logo.jpeg" alt="GHANA CONNECT" onerror="this.style.display='none'"><div><div class="brand-name">GHANA CONNECT</div><div class="brand-tag">Connect · Date · Belong</div></div></div>
  <div class="nav-label">MAIN MENU</div>
  <a class="nav-link" href="dashboard.html"><i class="fa-solid fa-house"></i>Home</a>
  <a class="nav-link" href="discover.html"><i class="fa-solid fa-compass"></i>Discover people</a>
@@ -56,7 +56,7 @@
   <div id="dashboardContent">
    <div class="loading"><div class="spinner"></div>Loading your business dashboard…</div>
   </div>
-  <p class="footer-note">Dashboard information comes from your LOVERS GH business listing. Sales, bookings, reviews and customer enquiries are not displayed because those connected records are not configured in this database yet.</p>
+  <p class="footer-note">Dashboard information comes from your GHANA CONNECT business listing. Sales, bookings, reviews and customer enquiries are not displayed because those connected records are not configured in this database yet.</p>
  </section>
 </main>
 <script>
@@ -134,7 +134,7 @@ function renderDashboard(){
     ${rejection}
    </section>
    <section class="panel">
-    <div class="panel-head"><div><h2>Edit business information</h2><p class="panel-sub">Update your public business details. Listing approval status is controlled by LOVERS GH review and cannot be changed here.</p></div></div>
+    <div class="panel-head"><div><h2>Edit business information</h2><p class="panel-sub">Update your public business details. Listing approval status is controlled by GHANA CONNECT review and cannot be changed here.</p></div></div>
     <form id="editForm">
      <div class="edit-grid">
       <div class="field"><label for="f_name">Business name *</label><input id="f_name" name="name" maxlength="120" required value="${esc(b.name)}"></div>
@@ -177,7 +177,7 @@ async function saveBusiness(event){
  try{
   const run=()=>db.from('businesses').update({...payload,updated_at:new Date().toISOString()}).eq('id',b.id).eq('owner_id',currentUser.id).select('*').maybeSingle();
   const {data,error}=await withAuthRetry(run);if(error)throw error;if(!data)throw new Error('No business row was updated. Check that you still own this listing and that the owner update policy allows it.');
-  businesses=businesses.map(x=>x.id===data.id?data:x);renderDashboard();showNotice('Your business information has been updated. Its review status remains controlled by LOVERS GH.','success');
+  businesses=businesses.map(x=>x.id===data.id?data:x);renderDashboard();showNotice('Your business information has been updated. Its review status remains controlled by GHANA CONNECT.','success');
  }catch(e){console.error('Business update failed:',e);showNotice(e.message||'Could not save your business details.');}
  finally{const button=$('saveBtn');if(button){button.disabled=false;button.innerHTML='<i class="fa-solid fa-floppy-disk"></i>Save business details';}}
 }

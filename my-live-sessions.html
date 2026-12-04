@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f6f8">
-<title>My Live Sessions | LOVERS GH</title>
+<title>My Live Sessions | GHANA CONNECT</title>
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,8 +144,8 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
 
 <aside class="sidebar" id="sidebar">
  <a href="dashboard.html" class="brand">
-  <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" onerror="this.style.display='none'">
-  <div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div>
+  <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo" onerror="this.style.display='none'">
+  <div><div class="brand-name">GHANA CONNECT</div><div class="brand-tagline">Connect · Date · Belong</div></div>
  </a>
  <div class="nav-label">Your space</div>
  <nav><ul class="sidebar-nav">
@@ -206,7 +206,7 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
 <div class="page-wrap">
  <section class="hero">
   <div class="hero-copy">
-   <div class="eyebrow">YOUR LOVERS GH LIVE SPACE</div>
+   <div class="eyebrow">YOUR GHANA CONNECT LIVE SPACE</div>
    <h2>Your rooms. <span>Your people.</span></h2>
    <p>Manage the live rooms you host and the sessions you have joined. Check schedules, revisit room details, copy room links and manage your participation from one place.</p>
   </div>
@@ -245,7 +245,7 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
   <div class="loading-state" style="grid-column:1/-1"><div class="spinner"></div>Loading your live sessions…</div>
  </section>
 
- <footer class="footer"><span>© <span id="currentYear"></span> LOVERS GH · Connect · Date · Belong</span><span>Room management · Your live activity</span></footer>
+ <footer class="footer"><span>© <span id="currentYear"></span> GHANA CONNECT · Connect · Date · Belong</span><span>Room management · Your live activity</span></footer>
 </div>
 </main>
 </div>
@@ -349,7 +349,7 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
   const label = $("sidebarPlanStatus");
   if (!label || !db || !currentUser) return;
   label.textContent = "Checking subscription…";
-  label.title = "Verifying your subscription with LOVERS GH.";
+  label.title = "Verifying your subscription with GHANA CONNECT.";
   try {
    const { data, error } = await db.functions.invoke("subscription-api", { body: { action: "get-status" } });
    if (error) {
@@ -373,14 +373,14 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
     label.title = status === "active" ? "The subscription is marked active but its paid period has expired or is invalid." : "No active paid subscription was returned for this account.";
    }
   } catch (error) {
-   console.error("LOVERS GH subscription lookup failed:", error);
+   console.error("GHANA CONNECT subscription lookup failed:", error);
    label.textContent = "Membership unavailable";
    label.title = "Could not verify your subscription: " + (error.message || "Unknown error");
   }
  }
 
  async function loadAccount() {
-  if (!window.supabase?.createClient) throw new Error("The account service did not load. Check your internet connection and refresh.");
+  if (!window.supabase?.createClient) throw new Error("Supabase did not load. Check your internet connection and refresh.");
   db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   const {data:authData,error:authError} = await db.auth.getUser();
   if (authError) throw authError;
@@ -453,7 +453,7 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
    const hostNames = await getProfileNames(rooms.map(room => room.host_user_id));
    rooms = rooms.map(room => ({
     ...room,
-    hostName: room.host_user_id === currentUser.id ? currentName : (hostNames[room.host_user_id] || "LOVERS GH host")
+    hostName: room.host_user_id === currentUser.id ? currentName : (hostNames[room.host_user_id] || "GHANA CONNECT host")
    }));
    const covers = await Promise.all(rooms.map(room => getCoverUrl(room.cover_path)));
    rooms = rooms.map((room,index) => ({...room,coverUrl:covers[index]}));

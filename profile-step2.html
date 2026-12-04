@@ -7,7 +7,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f6f8">
-<title>About You | LOVERS GH</title>
+<title>About You | GHANA CONNECT</title>
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -195,8 +195,8 @@ select option {background:#111316;color:white}
 <div class="content">
 <header class="brand-header">
     <a href="welcome.html" class="brand">
-        <img src="assets/logo.jpeg" alt="LOVERS GH logo">
-        <span>LOVERS GH<small>CONNECT • DATE • BELONG</small></span>
+        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo">
+        <span>GHANA CONNECT<small>CONNECT • DATE • BELONG</small></span>
     </a>
     <div class="step-badge">
         <span>STEP</span><strong>02</strong><span>OF 03</span>
@@ -370,7 +370,7 @@ select option {background:#111316;color:white}
 <footer class="footer">
     <i class="fa-solid fa-lock"></i>
     Your preferences are private and used to improve your experience.
-    <span class="footer-brand">LOVERS GH ★ ROOTED IN GHANA. CONNECTED TO THE WORLD.</span>
+    <span class="footer-brand">GHANA CONNECT ★ ROOTED IN GHANA. CONNECTED TO THE WORLD.</span>
 </footer>
 </div>
 </div>
@@ -381,7 +381,7 @@ select option {background:#111316;color:white}
 "use strict";
 
 /* =========================================
-   LOVERS GH - PROFILE STEP 2
+   GHANA CONNECT - PROFILE STEP 2
    Saves to the profiles table (not to browser storage).
    The publishable key is meant to be public.
    NEVER paste a secret key or service_role key here.
@@ -437,7 +437,7 @@ function hidePageStatus() {
 if (!window.supabase || typeof window.supabase.createClient !== "function") {
     showPageStatus("We could not load the service. Check your internet connection and refresh the page.");
     continueBtn.disabled = true;
-    throw new Error("The account service did not load.");
+    throw new Error("Supabase library did not load.");
 }
 
 var supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {

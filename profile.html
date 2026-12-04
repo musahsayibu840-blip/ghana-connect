@@ -6,8 +6,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f6f8">
-<meta name="description" content="Manage your LOVERS GH profile, photos, posts and personal information.">
-<title>My Profile | LOVERS GH</title>
+<meta name="description" content="Manage your GHANA CONNECT profile, photos, posts and personal information.">
+<title>My Profile | GHANA CONNECT</title>
 
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -501,7 +501,7 @@ input,textarea,select{color:var(--text)}
 <div class="loading-screen" id="loadingScreen">
     <div class="loading-content">
         <div class="loading-spinner"></div>
-        <p>Preparing your LOVERS GH profile...</p>
+        <p>Preparing your GHANA CONNECT profile...</p>
     </div>
 </div>
 
@@ -509,9 +509,9 @@ input,textarea,select{color:var(--text)}
 
 <aside class="sidebar" id="sidebar">
     <a href="dashboard.html" class="brand">
-        <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo">
+        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo">
         <div>
-            <div class="brand-name">LOVERS GH</div>
+            <div class="brand-name">GHANA CONNECT</div>
             <div class="brand-tagline">Connect · Date · Belong</div>
         </div>
     </a>
@@ -571,7 +571,7 @@ input,textarea,select{color:var(--text)}
             <i class="fa-solid fa-bars"></i>
         </button>
         <div>
-            <div class="page-kicker">LOVERS GH</div>
+            <div class="page-kicker">GHANA CONNECT</div>
             <h1 class="page-title">My profile</h1>
         </div>
     </div>
@@ -1124,7 +1124,7 @@ input,textarea,select{color:var(--text)}
     </div>
 
     <footer class="footer">
-        <span>© <span id="currentYear"></span> LOVERS GH. Built for connection.</span>
+        <span>© <span id="currentYear"></span> GHANA CONNECT. Built for connection.</span>
         <div class="footer-links">
             <a href="about.html">About</a>
             <a href="safety.html">Safety</a>
@@ -1148,7 +1148,7 @@ input,textarea,select{color:var(--text)}
 <script>
 "use strict";
 
-/* LOVERS GH SUPABASE CONFIGURATION */
+/* GHANA CONNECT SUPABASE CONFIGURATION */
 
 const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
@@ -1413,7 +1413,7 @@ function getProfileName() {
         currentUser?.user_metadata?.full_name ||
         currentUser?.user_metadata?.name ||
         currentUser?.email?.split("@")[0] ||
-        "LOVERS GH member";
+        "GHANA CONNECT member";
 }
 
 
@@ -1872,7 +1872,7 @@ $("profileForm").addEventListener("submit", async event => {
                 console.error("Public profile synchronization failed:", publicError);
                 publicSyncProblem =
                     " Your main profile was saved, but Discover could not be updated: " +
-                    (publicError.message || "an unexpected service error");
+                    (publicError.message || "unknown database error");
             } else if (!publicData) {
                 publicSyncProblem =
                     " Your main profile was saved, but no matching public profile row was updated. Your Discover name may remain unchanged.";
@@ -2244,7 +2244,7 @@ function renderPosts() {
         heading.textContent = "Your story starts here";
 
         const paragraph = document.createElement("p");
-        paragraph.textContent = "You have not published any posts yet. Share your first update with the LOVERS GH community.";
+        paragraph.textContent = "You have not published any posts yet. Share your first update with the GHANA CONNECT community.";
 
         const link = document.createElement("a");
         link.href = "create.html";
@@ -2355,7 +2355,7 @@ $("logoutButton").addEventListener("click", async () => {
 async function startProfilePage() {
     try {
         if (!window.supabase?.createClient) {
-            throw new Error("The account service did not load. Check your internet connection and refresh.");
+            throw new Error("Supabase did not load. Check your internet connection and refresh.");
         }
 
         supabaseClient = window.supabase.createClient(

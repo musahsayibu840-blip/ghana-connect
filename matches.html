@@ -6,8 +6,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f4f6f8">
-  <meta name="description" content="View your mutual connections on LOVERS GH.">
-  <title>Dating & Matches | LOVERS GH</title>
+  <meta name="description" content="View your mutual connections on GHANA CONNECT.">
+  <title>Dating & Matches | GHANA CONNECT</title>
   <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -888,9 +888,9 @@
   <!-- SHARED DASHBOARD SIDEBAR -->
   <aside class="sidebar" id="sidebar">
     <a href="dashboard.html" class="brand">
-      <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" onerror="this.style.display='none'">
+      <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo" onerror="this.style.display='none'">
       <div>
-        <div class="brand-name">LOVERS GH</div>
+        <div class="brand-name">GHANA CONNECT</div>
         <div class="brand-tagline">Connect · Date · Belong</div>
       </div>
     </a>
@@ -951,7 +951,7 @@
           <i class="fa-solid fa-bars"></i>
         </button>
         <div>
-          <div class="page-kicker">LOVERS GH</div>
+          <div class="page-kicker">GHANA CONNECT</div>
           <h1 class="page-title">Dating & Matches</h1>
         </div>
       </div>
@@ -997,7 +997,7 @@
         </div>
         <div class="summary-note">
           Mutual connections<br>
-          on LOVERS GH
+          on GHANA CONNECT
         </div>
       </section>
 
@@ -1021,7 +1021,7 @@
       </section>
 
       <footer class="footer">
-        LOVERS GH · CONNECT · DATE · BELONG
+        GHANA CONNECT · CONNECT · DATE · BELONG
       </footer>
     </main>
   </div>
@@ -1034,7 +1034,7 @@
   "use strict";
 
   /* ==========================================
-     SHARED LOVERS GH SUPABASE CLIENT
+     SHARED GHANA CONNECT SUPABASE CLIENT
   ========================================== */
 
   const SUPABASE_URL =
@@ -1095,7 +1095,7 @@
   }
 
   function setAccountName(name) {
-    const value = name || "LOVERS GH member";
+    const value = name || "GHANA CONNECT member";
 
     $("sidebarUserName").textContent = value;
     $("headerUserName").textContent = value;
@@ -1152,7 +1152,7 @@
 
   async function initializeSupabase() {
     if (!window.supabase?.createClient) {
-      throw new Error("The account service did not load.");
+      throw new Error("Supabase library did not load.");
     }
 
     db = window.ghanaConnectSupabase ||
@@ -1316,7 +1316,8 @@
           <p class="state-text">
             The matches service returned an error. The page has not
             substituted another query or changed your dating data.
-            Please try again. If the problem continues, contact support.
+            Please check the get_my_matches database function and
+            its permissions.
           </p>
 
           <button class="retry-button" id="retryMatches" type="button">
@@ -1414,7 +1415,7 @@
 
     $("matchesGrid").innerHTML = rows.map(match => {
       const name =
-        match.display_name || "LOVERS GH member";
+        match.display_name || "GHANA CONNECT member";
 
       const location = getLocation(match);
       const gender = match.gender || "";
@@ -1475,7 +1476,7 @@
           </div>
 
           <div class="details">
-            ${chips || '<span class="detail-chip">LOVERS GH member</span>'}
+            ${chips || '<span class="detail-chip">GHANA CONNECT member</span>'}
           </div>
 
           <div class="card-actions">
@@ -1561,7 +1562,7 @@
           </div>
 
           <div class="state-title">
-            LOVERS GH could not start
+            GHANA CONNECT could not start
           </div>
 
           <p class="state-text">

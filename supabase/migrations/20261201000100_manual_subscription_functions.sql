@@ -1,4 +1,4 @@
--- LOVERS GH: manual Paystack subscription helpers (legacy project identifiers retained)
+-- GHANA CONNECT: manual Paystack subscription helpers
 -- Additive migration. Does not drop tables or delete existing records.
 -- Apply only after confirming the existing subscription table columns match
 -- the schema documented in README/DEPLOYMENT-GUIDE.

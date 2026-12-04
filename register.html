@@ -6,8 +6,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f4f6f8">
-<meta name="description" content="Create your LOVERS GH account.">
-<title>Create Account | LOVERS GH</title>
+<meta name="description" content="Create your GHANA CONNECT account.">
+<title>Create Account | GHANA CONNECT</title>
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -126,8 +126,8 @@ input[type=date]{color-scheme:dark}
 
 <header class="brand-header">
   <a href="welcome.html" class="brand">
-    <img src="assets/logo.jpeg" alt="LOVERS GH logo" id="brandLogo">
-    <span>LOVERS GH<small>CONNECT &bull; DATE &bull; BELONG</small></span>
+    <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" id="brandLogo">
+    <span>GHANA CONNECT<small>CONNECT &bull; DATE &bull; BELONG</small></span>
   </a>
   <div class="login-link">Already a member? <a href="login.html">Log in</a></div>
 </header>
@@ -252,7 +252,7 @@ input[type=date]{color-scheme:dark}
 
 <footer class="footer">
   <i class="fa-solid fa-lock"></i> Your details are private and protected.
-  <span class="footer-brand">LOVERS GH &#9733; ROOTED IN GHANA. CONNECTED TO THE WORLD.</span>
+  <span class="footer-brand">GHANA CONNECT &#9733; ROOTED IN GHANA. CONNECTED TO THE WORLD.</span>
 </footer>
 
 </div>
@@ -263,7 +263,7 @@ input[type=date]{color-scheme:dark}
 "use strict";
 
 /* =========================================
-   LOVERS GH - REGISTER
+   GHANA CONNECT - REGISTER
    The publishable key is meant to be public.
    NEVER paste a secret key or service_role key here.
 ========================================= */
@@ -334,7 +334,7 @@ brandLogo.addEventListener("error", function () { brandLogo.style.display = "non
 if (!window.supabase || typeof window.supabase.createClient !== "function") {
   showPageStatus("We could not load the sign-up service. Check your internet connection and refresh the page.");
   submitBtn.disabled = true;
-  throw new Error("The account service did not load.");
+  throw new Error("Supabase library did not load.");
 }
 
 var supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
@@ -463,7 +463,7 @@ function validateForm() {
   }
   if (!dob.value) { return markInvalid(dob, "Please enter your date of birth."); }
   var age = ageFrom(dob.value);
-  if (age < 18) { return markInvalid(dob, "You must be 18 or older to join LOVERS GH."); }
+  if (age < 18) { return markInvalid(dob, "You must be 18 or older to join Ghana Connect."); }
   if (age > 100) { return markInvalid(dob, "Please check your date of birth."); }
   if (!gender.value) { return markInvalid(gender, "Please select your gender."); }
   if (!goal.value) { return markInvalid(goal, "Please tell us what you are looking for."); }
