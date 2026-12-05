@@ -915,6 +915,7 @@ let searchRequestId = 0;
 let searchDebounceTimer = null;
 let activeFeed = "public";
 let dashboardRealtimeChannel = null;
+let membershipRealtimeChannel = null;
 
 const $ = id => document.getElementById(id);
 
@@ -1127,49 +1128,104 @@ async function loadDashboardMembership() {
     const description = $("membershipDescription");
     const action = $("membershipAction");
 
-    try {
-        const { data, error } = await supabaseClient.functions.invoke("subscription-api", {
-            body: { action: "get-status" }
-        });
-        if (error) {
-            let message = error.message || "The membership service could not be reached.";
-            try {
-                const payload = await error.context?.json?.();
-                if (payload?.error) message = payload.error;
-            } catch (_) {}
-            throw new Error(message);
-        }
-        if (!data || data.success === false) {
-            throw new Error(data?.error || "The membership status could not be confirmed.");
-        }
+    if (!currentUser?.id || !supabaseClient) {
+        if (planLabel) planLabel.textContent = "Membership unavailable";
+        if (planTitle) planTitle.textContent = "Status unavailable";
+        if (description) description.textContent = "Sign in to check your membership.";
+        if (action) action.textContent = "Check membership";
+        return;
+    }
 
-        const subscription = data.subscription || null;
-        const status = String(subscription?.status || "free").toLowerCase();
-        // Fail closed: a past-due payment is not treated as paid access here.
-        // The subscription API remains the source of truth for entitlement.
-        const hasPremiumAccess = status === "active" && subscription?.premiumActive === true;
+    // Keep the previous state visible while the latest database status loads.
+    if (planLabel) planLabel.textContent = "Checking membership...";
+    if (planTitle) planTitle.textContent = "Checking membership...";
+    if (description) description.textContent = "Checking your platform-wide membership status...";
+
+    try {
+        const now = new Date();
+        const nowIso = now.toISOString();
+
+        // Query the authenticated member's own subscription records directly.
+        // An active record with no end date is treated as non-expiring;
+        // otherwise its end date must be later than the current UTC time.
+        const { data: subscription, error } = await supabaseClient
+            .from("user_subscriptions")
+            .select("status,current_period_end,plan_id,price_id")
+            .eq("user_id", currentUser.id)
+            .eq("status", "active")
+            .or(`current_period_end.is.null,current_period_end.gt.${nowIso}`)
+            .order("current_period_end", { ascending: false, nullsFirst: false })
+            .limit(1)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        const hasPremiumAccess = Boolean(subscription);
 
         if (hasPremiumAccess) {
-            const planName = subscription.plan_name || "Premium";
             const endDate = subscription.current_period_end
-                ? new Intl.DateTimeFormat("en-GH", { day: "numeric", month: "short", year: "numeric" }).format(new Date(subscription.current_period_end))
+                ? new Intl.DateTimeFormat("en-GH", {
+                    day: "numeric", month: "short", year: "numeric"
+                  }).format(new Date(subscription.current_period_end))
                 : "";
-            planLabel.textContent = "Premium member";
-            planTitle.textContent = planName;
-            description.textContent = `${planName} is ${status.replaceAll("_", " ")}.${endDate ? ` Current period ends ${endDate}.` : ""}`;
-            action.textContent = "Manage membership";
+
+            if (planLabel) planLabel.textContent = "Premium member";
+            if (planTitle) planTitle.textContent = "Premium";
+            if (description) {
+                description.textContent = `Your Premium membership is active.${endDate ? ` Current period ends ${endDate}.` : " Your membership has no recorded end date."}`;
+            }
+            if (action) action.textContent = "Manage membership";
         } else {
-            planLabel.textContent = "Free member";
-            planTitle.textContent = "Free";
-            description.textContent = "You are currently on the Free membership. Explore Premium for platform-wide benefits.";
-            action.textContent = "Explore Premium";
+            if (planLabel) planLabel.textContent = "Free member";
+            if (planTitle) planTitle.textContent = "Free";
+            if (description) {
+                description.textContent = "You are currently on the Free membership. Explore Premium for platform-wide benefits.";
+            }
+            if (action) action.textContent = "Explore Premium";
         }
     } catch (error) {
-        console.error("Dashboard membership status:", error);
-        planLabel.textContent = "Membership unavailable";
-        planTitle.textContent = "Status unavailable";
-        description.textContent = "We could not verify your membership right now. Open Premium to check again; this does not mean your account is Free.";
-        action.textContent = "Check membership";
+        console.error("Dashboard membership status (user_subscriptions):", error);
+        if (planLabel) planLabel.textContent = "Membership unavailable";
+        if (planTitle) planTitle.textContent = "Status unavailable";
+        if (description) {
+            description.textContent = "We could not verify your membership right now. Please try again; this does not mean your account is Free.";
+        }
+        if (action) action.textContent = "Check membership";
+    }
+}
+
+/* Refresh membership when a subscription row changes, or when the member
+   returns to the dashboard after completing a payment/renewal elsewhere. */
+function setupMembershipRefresh() {
+    if (!supabaseClient || !currentUser?.id) return;
+
+    if (membershipRealtimeChannel) {
+        supabaseClient.removeChannel(membershipRealtimeChannel);
+        membershipRealtimeChannel = null;
+    }
+
+    membershipRealtimeChannel = supabaseClient
+        .channel(`dashboard-membership-${currentUser.id}`)
+        .on("postgres_changes", {
+            event: "*",
+            schema: "public",
+            table: "user_subscriptions",
+            filter: `user_id=eq.${currentUser.id}`
+        }, () => {
+            loadDashboardMembership();
+        })
+        .subscribe(status => {
+            if (status === "CHANNEL_ERROR") {
+                console.warn("Dashboard membership realtime channel could not connect.");
+            }
+        });
+
+    if (!window.__loversGhMembershipRefreshBound) {
+        window.__loversGhMembershipRefreshBound = true;
+        window.addEventListener("focus", () => loadDashboardMembership());
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible") loadDashboardMembership();
+        });
     }
 }
 
@@ -3249,6 +3305,7 @@ async function startDashboard() {
         // block the whole page behind a full-screen loader.
         setupFeedFilters();
         setupDashboardRealtime();
+        setupMembershipRefresh();
         setupActiveDashboardNavigation();
         hideLoading();
 
@@ -3293,6 +3350,11 @@ async function setupAuthListener() {
     supabaseClient.auth.onAuthStateChange(event => {
         if (event === "SIGNED_OUT") {
             window.location.replace("login.html");
+            return;
+        }
+        if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "USER_UPDATED") {
+            // Defer the query until the auth callback has completed.
+            setTimeout(() => loadDashboardMembership(), 0);
         }
     });
 }
