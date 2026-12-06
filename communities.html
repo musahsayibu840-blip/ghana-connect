@@ -6,9 +6,10 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
 <meta name="theme-color" content="#f4f6f8">
-<meta name="description" content="Discover communities and connect with people on GHANA CONNECT.">
-<title>Communities | GHANA CONNECT</title>
+<meta name="description" content="Discover communities and connect with people on LOVERS GH.">
+<title>Communities | LOVERS GH</title>
 
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1045,9 +1046,9 @@ button:disabled {
 <aside class="sidebar" id="sidebar">
 
     <a href="dashboard.html" class="brand">
-        <img src="assets/logo.jpeg" alt="GHANA CONNECT" class="brand-logo">
+        <img src="assets/logo.jpeg" alt="LOVERS GH" class="brand-logo" decoding="async">
         <div>
-            <div class="brand-name">GHANA CONNECT</div>
+            <div class="brand-name">LOVERS GH</div>
             <div class="brand-tagline">Connect · Date · Belong</div>
         </div>
     </a>
@@ -1156,7 +1157,7 @@ button:disabled {
 
                 <p>
                     Discover people who share your interests, learn from one another,
-                    exchange ideas and build meaningful connections across GHANA CONNECT.
+                    exchange ideas and build meaningful connections across LOVERS GH.
                 </p>
             </div>
 
@@ -1231,14 +1232,14 @@ button:disabled {
                 <section class="panel premium-panel">
                     <div class="premium-label">
                         <i class="fa-solid fa-crown"></i>
-                        GHANA CONNECT MEMBERSHIP
+                        LOVERS GH MEMBERSHIP
                     </div>
 
                     <h3 id="premiumHeading">Your platform membership</h3>
 
                     <p id="premiumDescription">
-                        Community discovery and ordinary participation are available to Free members.
-                        Premium adds eligible advanced features and higher limits.
+                        Free members can discover, join and participate in communities.
+                        Creating and managing a community requires an active Premium membership.
                     </p>
 
                     <a href="premium.html" class="button-primary" id="premiumLink">
@@ -1249,8 +1250,8 @@ button:disabled {
                 <section class="panel">
                     <h3>Start something meaningful</h3>
                     <p>
-                        Bring people together around an interest, profession, hobby,
-                        culture, location or shared goal.
+                        Premium members can build and manage spaces around interests,
+                        professions, hobbies, culture, locations or shared goals.
                     </p>
 
                     <button class="button-secondary" id="sideCreateButton" type="button">
@@ -1283,7 +1284,7 @@ button:disabled {
         </div>
 
         <footer class="footer">
-            <span>© <span id="currentYear"></span> GHANA CONNECT. Connect · Date · Belong.</span>
+            <span>© <span id="currentYear"></span> LOVERS GH. Connect · Date · Belong.</span>
 
             <div class="footer-links">
                 <a href="about.html">About</a>
@@ -1304,7 +1305,7 @@ button:disabled {
 
 <script>
 /*
-    GHANA CONNECT SHARED SUPABASE CLIENT
+    LOVERS GH SHARED SUPABASE CLIENT
 
     Use the existing shared client when another dashboard script
     has already created it. Otherwise create the client for this page.
@@ -1338,6 +1339,8 @@ let memberships = [];
 let currentCategory = "all";
 let showingMyCommunities = false;
 let premiumActive = false;
+let subscriptionStatusLoaded = false;
+let subscriptionChannel = null;
 
 const $ = id => document.getElementById(id);
 
@@ -1498,65 +1501,126 @@ async function loadAccount() {
 /* =========================================
    PLATFORM SUBSCRIPTION
 
-   This checks the existing GHANA CONNECT
+   This checks the existing LOVERS GH
    subscription. It does not create a separate
    community subscription.
 ========================================= */
 
 async function loadPlatformSubscription() {
+    subscriptionStatusLoaded = false;
+    updateCommunityCreationAccess();
+
     try {
-        const { data, error } = await db.functions.invoke(
-            "subscription-api",
-            {
-                body: {
-                    action: "get-status"
-                }
-            }
-        );
+        const { data: subscription, error } = await db
+            .from("user_subscriptions")
+            .select("id,user_id,status,plan_id,price_id,current_period_start,current_period_end")
+            .eq("user_id", currentUser.id)
+            .order("current_period_start", { ascending: false, nullsFirst: false })
+            .limit(1)
+            .maybeSingle();
 
         if (error) throw error;
-
-        const subscription = data?.subscription || null;
 
         const expiry = subscription?.current_period_end
             ? new Date(subscription.current_period_end).getTime()
             : null;
 
-        premiumActive =
-            subscription?.status === "active" &&
-            expiry !== null &&
-            Number.isFinite(expiry) &&
-            expiry > Date.now();
+        premiumActive = Boolean(
+            subscription &&
+            subscription.status === "active" &&
+            (expiry === null || (Number.isFinite(expiry) && expiry > Date.now()))
+        );
 
-        $("sidebarPlan").textContent = premiumActive
-            ? "Premium member"
-            : "Free member";
-
-        $("premiumHeading").textContent = premiumActive
-            ? "Premium membership active"
-            : "Upgrade to Premium";
-
-        $("premiumDescription").textContent = premiumActive
-            ? "Your platform Premium membership is active. It adds eligible advanced tools and higher limits. Community access and ordinary participation remain available to Free members."
-            : "You can discover and join public communities, request access to private communities and participate in ordinary discussions with a Free account. Premium is optional.";
-
-        $("premiumLink").textContent = premiumActive
-            ? "Manage membership"
-            : "View Premium plans";
+        subscriptionStatusLoaded = true;
+        updateMembershipDisplay();
+        updateCommunityCreationAccess();
 
         return subscription;
-
     } catch (error) {
         console.error("Subscription status error:", error);
 
+        // Do not silently label an account Free when the database check failed.
         premiumActive = false;
-        $("sidebarPlan").textContent = "Free member";
+        subscriptionStatusLoaded = false;
 
+        $("sidebarPlan").textContent = "Membership unavailable";
+        $("premiumHeading").textContent = "Unable to verify membership";
         $("premiumDescription").textContent =
-            "Community discovery and ordinary participation are available to Free members. Premium adds eligible advanced tools and higher limits.";
+            "We couldn't verify your membership right now. Community browsing and joining remain available, but community creation is temporarily locked until your membership status can be confirmed.";
+        $("premiumLink").textContent = "Retry membership check";
+        $("premiumLink").href = "#";
+        $("premiumLink").onclick = async event => {
+            event.preventDefault();
+            await loadPlatformSubscription();
+        };
 
+        updateCommunityCreationAccess();
         return null;
     }
+}
+
+function updateMembershipDisplay() {
+    $("sidebarPlan").textContent = premiumActive
+        ? "Premium member"
+        : "Free member";
+
+    $("premiumHeading").textContent = premiumActive
+        ? "Premium membership active"
+        : "Community creation is a Premium feature";
+
+    $("premiumDescription").textContent = premiumActive
+        ? "Your Premium membership is active. You can create and manage communities, as well as discover, join and participate across LOVERS GH."
+        : "Free members can discover communities, join eligible public communities, request access to private communities and participate in discussions. Creating and managing a community requires an active Premium membership.";
+
+    $("premiumLink").textContent = premiumActive
+        ? "Manage membership"
+        : "Upgrade to Premium";
+    $("premiumLink").href = "premium.html";
+    $("premiumLink").onclick = null;
+}
+
+function updateCommunityCreationAccess() {
+    const createButtons = [
+        $("createCommunityButton"),
+        $("sideCreateButton")
+    ];
+
+    createButtons.forEach(button => {
+        if (!button) return;
+        button.disabled = !subscriptionStatusLoaded || !premiumActive;
+        button.title = !subscriptionStatusLoaded
+            ? "Membership status must be verified before creating a community."
+            : (!premiumActive
+                ? "An active Premium membership is required to create a community."
+                : "Create a community");
+        button.innerHTML = premiumActive && subscriptionStatusLoaded
+            ? '<i class="fa-solid fa-plus"></i> Create community'
+            : '<i class="fa-solid fa-crown"></i> Premium required';
+    });
+}
+
+function setupSubscriptionUpdates() {
+    if (subscriptionChannel || !currentUser?.id) return;
+
+    subscriptionChannel = db
+        .channel("communities-subscription-" + currentUser.id)
+        .on(
+            "postgres_changes",
+            {
+                event: "*",
+                schema: "public",
+                table: "user_subscriptions",
+                filter: "user_id=eq." + currentUser.id
+            },
+            () => loadPlatformSubscription()
+        )
+        .subscribe();
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") {
+            loadPlatformSubscription();
+        }
+    });
 }
 
 
@@ -1802,7 +1866,7 @@ async function createCommunityCard(community) {
     if (community.owner_id === currentUser.id) {
         ownerName.textContent = "You";
     } else {
-        ownerName.textContent = "GHANA CONNECT member";
+        ownerName.textContent = "LOVERS GH member";
     }
 
     owner.appendChild(ownerName);
@@ -1938,13 +2002,20 @@ async function renderCommunities() {
 
         if (!showingMyCommunities && !search && currentCategory === "all") {
             const createButton = document.createElement("button");
-
             createButton.type = "button";
             createButton.className = "button-primary";
-            createButton.innerHTML =
-                '<i class="fa-solid fa-plus"></i> Create community';
 
-            createButton.addEventListener("click", goToCreateCommunity);
+            if (subscriptionStatusLoaded && premiumActive) {
+                createButton.innerHTML =
+                    '<i class="fa-solid fa-plus"></i> Create community';
+                createButton.addEventListener("click", goToCreateCommunity);
+            } else {
+                createButton.innerHTML =
+                    '<i class="fa-solid fa-crown"></i> Upgrade to create';
+                createButton.addEventListener("click", () => {
+                    window.location.href = "premium.html";
+                });
+            }
 
             empty.appendChild(createButton);
         }
@@ -1989,6 +2060,17 @@ function openCommunity(communityId) {
 ========================================= */
 
 function goToCreateCommunity() {
+    if (!subscriptionStatusLoaded) {
+        showMessage("We must verify your membership before community creation.", true);
+        return;
+    }
+
+    if (!premiumActive) {
+        showMessage("Creating a community requires an active Premium membership. You can still discover and join communities for free.");
+        window.location.href = "premium.html";
+        return;
+    }
+
     window.location.href = "community-create.html";
 }
 
@@ -2147,7 +2229,7 @@ async function startPage() {
     try {
         if (!db) {
             throw new Error(
-                "The GHANA CONNECT Supabase client is not available."
+                "The LOVERS GH Supabase client is not available."
             );
         }
 
@@ -2158,6 +2240,7 @@ async function startPage() {
             return;
         }
 
+        setupSubscriptionUpdates();
         await loadPlatformSubscription();
 
         await loadCategories();

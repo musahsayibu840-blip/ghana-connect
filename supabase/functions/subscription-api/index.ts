@@ -23,24 +23,79 @@ async function requireUser(req: Request, db: SupabaseClient) {
 }
 
 async function getCurrentSubscription(db: SupabaseClient, userId: string) {
-  const { data, error } = await db
+  const { data: activeRows, error: activeError } = await db
     .from("user_subscriptions")
     .select("id,user_id,plan_id,price_id,status,provider,started_at,current_period_start,current_period_end,cancel_at_period_end,created_at,updated_at")
     .eq("user_id", userId)
-    .in("status", ["pending", "active", "past_due"])
+    .eq("status", "active")
+    .order("current_period_end", { ascending: false, nullsFirst: true })
     .order("updated_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  if (error) throw error;
-  if (data?.status === "active" && data.current_period_end && new Date(data.current_period_end).getTime() <= Date.now()) {
-    const { error: expireError } = await db.from("user_subscriptions").update({ status: "expired", updated_at: new Date().toISOString() }).eq("id", data.id).eq("status", "active");
+    .limit(20);
+  if (activeError) throw activeError;
+
+  const now = Date.now();
+  const validActiveRows = (activeRows || []).filter((row) => {
+    if (!row.current_period_end) return true;
+    const end = new Date(row.current_period_end).getTime();
+    return Number.isFinite(end) && end > now;
+  });
+
+  // Mark expired active rows as expired so future lookups do not keep
+  // reconsidering them.
+  const expiredRows = (activeRows || []).filter((row) => {
+    if (!row.current_period_end) return false;
+    const end = new Date(row.current_period_end).getTime();
+    return Number.isFinite(end) && end <= now;
+  });
+  for (const row of expiredRows) {
+    const { error: expireError } = await db
+      .from("user_subscriptions")
+      .update({ status: "expired", updated_at: new Date().toISOString() })
+      .eq("id", row.id)
+      .eq("user_id", userId)
+      .eq("status", "active");
     if (expireError) throw expireError;
-    return null;
   }
+
+  // A non-expiring active row is valid. Otherwise the row with the latest
+  // paid-through date wins. Pending/past-due rows never override valid access.
+  validActiveRows.sort((a, b) => {
+    const aEnd = a.current_period_end ? new Date(a.current_period_end).getTime() : Number.POSITIVE_INFINITY;
+    const bEnd = b.current_period_end ? new Date(b.current_period_end).getTime() : Number.POSITIVE_INFINITY;
+    if (aEnd !== bEnd) return bEnd - aEnd;
+    return new Date(b.updated_at || b.created_at || 0).getTime() -
+      new Date(a.updated_at || a.created_at || 0).getTime();
+  });
+
+  let data = validActiveRows[0] || null;
+  if (!data) {
+    const { data: pendingRows, error: pendingError } = await db
+      .from("user_subscriptions")
+      .select("id,user_id,plan_id,price_id,status,provider,started_at,current_period_start,current_period_end,cancel_at_period_end,created_at,updated_at")
+      .eq("user_id", userId)
+      .in("status", ["pending", "past_due"])
+      .order("updated_at", { ascending: false })
+      .limit(1);
+    if (pendingError) throw pendingError;
+    data = pendingRows?.[0] || null;
+  }
+
   if (!data) return null;
-  const { data: plan, error: planError } = await db.from("subscription_plans").select("plan_code,plan_name,billing_interval").eq("id", data.plan_id).maybeSingle();
+
+  const { data: plan, error: planError } = await db
+    .from("subscription_plans")
+    .select("plan_code,plan_name,billing_interval")
+    .eq("id", data.plan_id)
+    .maybeSingle();
   if (planError) throw planError;
-  return { ...data, ...(plan || {}), premiumActive: data.status === "active" && !!data.current_period_end && new Date(data.current_period_end).getTime() > Date.now() };
+
+  const periodEnd = data.current_period_end ? new Date(data.current_period_end).getTime() : null;
+  const periodIsValid = periodEnd === null || (Number.isFinite(periodEnd) && periodEnd > now);
+  return {
+    ...data,
+    ...(plan || {}),
+    premiumActive: data.status === "active" && periodIsValid
+  };
 }
 
 async function getPlanAndPrice(db: SupabaseClient, planCode: string): Promise<{ plan: Plan; price: Price }> {
@@ -124,7 +179,7 @@ async function handleAction(req: Request, db: SupabaseClient, user: { id: string
     const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") || "https://ghana-connect.netlify.app,http://localhost:8000,http://127.0.0.1:8000")
       .split(",").map((value) => value.trim()).filter(Boolean);
     const callback = new URL(callbackUrl || `${siteUrl}/premium.html`);
-    if (!allowedOrigins.includes(callback.origin) || (origin && !allowedOrigins.includes(origin))) throw new Error("The checkout return URL is not an approved GHANA CONNECT website origin.");
+    if (!allowedOrigins.includes(callback.origin) || (origin && !allowedOrigins.includes(origin))) throw new Error("The checkout return URL is not an approved LOVERS GH website origin.");
     if (callback.protocol !== "https:" && callback.hostname !== "localhost" && callback.hostname !== "127.0.0.1") throw new Error("Checkout must return to a secure HTTPS website.");
     if (!user.email) throw new Error("Your account does not have an email address for Paystack checkout.");
 

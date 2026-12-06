@@ -5,9 +5,10 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
 <meta name="theme-color" content="#f4f6f8">
 <meta name="description" content="Discover, create and share events across Ghana and the world.">
-<title>GHANA CONNECT | Events</title>
+<title>LOVERS GH | Events</title>
 
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -365,9 +366,9 @@ button:disabled {opacity:.55;cursor:not-allowed}
 
 <aside class="sidebar" id="sidebar">
     <a href="dashboard.html" class="brand">
-        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo">
+        <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" decoding="async">
         <div>
-            <div class="brand-name">GHANA CONNECT</div>
+            <div class="brand-name">LOVERS GH</div>
             <div class="brand-tagline">Connect · Date · Belong</div>
         </div>
     </a>
@@ -427,7 +428,7 @@ button:disabled {opacity:.55;cursor:not-allowed}
         <div class="topbar-left">
             <button class="menu-button" id="menuButton" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
             <div>
-                <div class="page-kicker">GHANA CONNECT</div>
+                <div class="page-kicker">LOVERS GH</div>
                 <h1 class="page-title">Events</h1>
             </div>
         </div>
@@ -519,7 +520,7 @@ button:disabled {opacity:.55;cursor:not-allowed}
             <div class="empty-state">
                 <i class="fa-solid fa-spinner fa-spin"></i>
                 <h3>Loading events</h3>
-                <p>Getting the latest events from GHANA CONNECT.</p>
+                <p>Getting the latest events from LOVERS GH.</p>
             </div>
         </section>
 
@@ -675,7 +676,7 @@ button:disabled {opacity:.55;cursor:not-allowed}
                 </div>
 
                 <p class="form-help" style="margin-top:15px">
-                    Paid-ticket and donation events require an active GHANA CONNECT Premium membership. Free events can be created by Free and Premium members.
+                    Paid-ticket and donation events require an active LOVERS GH Premium membership. Free events can be created by Free and Premium members.
                 </p>
 
                 <div class="form-footer">
@@ -744,7 +745,7 @@ button:disabled {opacity:.55;cursor:not-allowed}
 const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
 
-const supabaseClient = window.supabase.createClient(
+const supabaseClient = window.ghanaConnectSupabase || window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_ANON_KEY,
     {
@@ -755,6 +756,8 @@ const supabaseClient = window.supabase.createClient(
         }
     }
 );
+window.ghanaConnectSupabase = supabaseClient;
+window.supabaseClient = supabaseClient;
 
 /* =========================================================
    STATE
@@ -1005,7 +1008,7 @@ async function loadAccount() {
         currentProfile.display_name ||
         currentUser.user_metadata?.full_name ||
         currentUser.email ||
-        "GHANA CONNECT member";
+        "LOVERS GH member";
 
     document.getElementById("sidebarUserName").textContent = displayName;
 
@@ -1018,7 +1021,7 @@ async function loadAccount() {
     const avatar = document.getElementById("sidebarAvatar");
 
     if (avatarUrl && validURL(avatarUrl)) {
-        avatar.innerHTML = `<img src="${escapeHTML(avatarUrl)}" alt="Profile photo">`;
+        avatar.innerHTML = `<img src="${escapeHTML(avatarUrl)}" alt="Profile photo" decoding="async">`;
     } else {
         avatar.textContent = displayName.slice(0,2).toUpperCase();
     }
@@ -1182,7 +1185,7 @@ async function uploadEventMedia(eventId, file) {
 
     if (updateError) {
         await supabaseClient.storage.from("event-media").remove([uploaded.path]);
-        throw new Error("The media uploaded, but GHANA CONNECT could not attach it to the event: " + updateError.message);
+        throw new Error("The media uploaded, but LOVERS GH could not attach it to the event: " + updateError.message);
     }
 
     return uploaded.path;
@@ -1298,7 +1301,7 @@ function renderEvents() {
                         image
                             ? videoMedia
                                 ? `<video src="${escapeHTML(image)}" muted autoplay loop playsinline preload="metadata" aria-label="${escapeHTML(event.title)} video"></video>`
-                                : `<img src="${escapeHTML(image)}" alt="${escapeHTML(event.title)}" loading="lazy">`
+                                : `<img src="${escapeHTML(image)}" alt="${escapeHTML(event.title)}" loading="lazy" decoding="async">`
                             : `<div class="cover-placeholder"><i class="fa-regular fa-calendar-days"></i></div>`
                     }
                     <span class="event-category-label">${escapeHTML(categoryName)}</span>
@@ -1400,7 +1403,7 @@ function openEventDetails(eventId) {
             event.image_url
                 ? isEventVideo(event)
                     ? `<video src="${escapeHTML(event.image_url)}" class="detail-cover-video" controls playsinline preload="metadata"></video>`
-                    : `<img src="${escapeHTML(event.image_url)}" class="detail-cover" alt="${escapeHTML(event.title)}">`
+                    : `<img src="${escapeHTML(event.image_url)}" class="detail-cover" alt="${escapeHTML(event.title)}" decoding="async">`
                 : `<div class="detail-cover cover-placeholder"><i class="fa-regular fa-calendar-days"></i></div>`
         }
 
@@ -1511,7 +1514,7 @@ function openEventDetails(eventId) {
 
         ${
             isPaid
-                ? `<p class="form-help" style="margin-top:14px">Continue to Paystack to pay securely. After Paystack confirms your payment, GHANA CONNECT verifies it, issues your ticket(s), and opens My Tickets so you can view your ticket details and QR code.</p>`
+                ? `<p class="form-help" style="margin-top:14px">Continue to Paystack to pay securely. After Paystack confirms your payment, LOVERS GH verifies it, issues your ticket(s), and opens My Tickets so you can view your ticket details and QR code.</p>`
                 : ""
         }
 
@@ -1889,7 +1892,7 @@ async function beginEventPayment(paymentType, eventId, donationAmount, triggerBu
     // Prevent organisers from generating artificial ticket sales or donations
     // for their own events. Test checkout with a separate attendee account.
     if (String(event.organizer_id || "") === String(currentUser.id || "")) {
-        showMessage("You are the organiser of this event. Use a different GHANA CONNECT account to buy tickets or donate.", "error");
+        showMessage("You are the organiser of this event. Use a different LOVERS GH account to buy tickets or donate.", "error");
         return;
     }
 
@@ -2085,7 +2088,7 @@ async function shareEvent(eventId) {
 
     const shareData = {
         title:event.title,
-        text:"Check out this event on GHANA CONNECT.",
+        text:"Check out this event on LOVERS GH.",
         url:shareURL.toString()
     };
 

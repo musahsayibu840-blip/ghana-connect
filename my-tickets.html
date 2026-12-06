@@ -6,10 +6,11 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
 <meta name="theme-color" content="#f4f6f8">
-<meta name="description" content="View your confirmed GHANA CONNECT event tickets, refresh secure QR codes and check entry status.">
+<meta name="description" content="View your confirmed LOVERS GH event tickets, refresh secure QR codes and check entry status.">
 
-<title>GHANA CONNECT | My Tickets</title>
+<title>LOVERS GH | My Tickets</title>
 
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 
@@ -914,9 +915,9 @@ button:disabled {
 <aside class="sidebar" id="sidebar">
 
     <a href="dashboard.html" class="brand">
-        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo">
+        <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" decoding="async">
         <div>
-            <div class="brand-name">GHANA CONNECT</div>
+            <div class="brand-name">LOVERS GH</div>
             <div class="brand-tagline">Connect · Date · Belong</div>
         </div>
     </a>
@@ -984,7 +985,7 @@ button:disabled {
             </button>
 
             <div>
-                <div class="page-kicker">GHANA CONNECT</div>
+                <div class="page-kicker">LOVERS GH</div>
                 <h1 class="page-title">My Tickets</h1>
             </div>
         </div>
@@ -1036,7 +1037,7 @@ button:disabled {
         <div class="section-heading">
             <div>
                 <h3>Your tickets</h3>
-                <p>Tickets issued to your GHANA CONNECT account.</p>
+                <p>Tickets issued to your LOVERS GH account.</p>
             </div>
         </div>
 
@@ -1250,43 +1251,91 @@ document.querySelectorAll(".sidebar-link").forEach(link => {
 
 /* =====================================================
    LIVE PLATFORM SUBSCRIPTION
-   Uses the existing GHANA CONNECT subscription API.
-   No hard-coded Premium/Free status and no community plan.
+   Read the authenticated user's latest subscription directly
+   from user_subscriptions. No separate subscription API.
 ===================================================== */
+let subscriptionChannel = null;
+let subscriptionAuthListener = null;
+let subscriptionRequest = null;
+
 async function loadSidebarSubscription() {
     const label = $("sidebarUserPlan");
-    if (!label) return;
+    if (!label || !supabaseClient || !currentUser) return;
 
-    label.textContent = "Checking membership...";
+    if (subscriptionRequest) return subscriptionRequest;
 
-    try {
-        const { data, error } = await supabaseClient.functions.invoke(
-            "subscription-api",
-            { body: { action: "get-status" } }
-        );
+    subscriptionRequest = (async () => {
+        label.textContent = "Checking membership...";
 
-        if (error) throw error;
+        try {
+            const { data: subscription, error } = await supabaseClient
+                .from("user_subscriptions")
+                .select("status,current_period_start,current_period_end")
+                .eq("user_id", currentUser.id)
+                .order("current_period_start", { ascending: false, nullsFirst: false })
+                .limit(1)
+                .maybeSingle();
 
-        const subscription = data?.subscription || null;
-        const status = String(subscription?.status || "").toLowerCase();
-        const periodEnd = subscription?.current_period_end
-            ? new Date(subscription.current_period_end).getTime()
-            : 0;
+            if (error) throw error;
 
-        const premiumActive =
-            status === "active" &&
-            Number.isFinite(periodEnd) &&
-            periodEnd > Date.now();
+            const status = String(subscription?.status || "").toLowerCase();
+            const endValue = subscription?.current_period_end;
+            const endTime = endValue ? new Date(endValue).getTime() : null;
+            const hasValidEnd = !endValue || (Number.isFinite(endTime) && endTime > Date.now());
+            const premiumActive = status === "active" && hasValidEnd;
 
-        label.textContent = premiumActive ? "Premium member" : "Free member";
-        label.title = premiumActive
-            ? `Premium active until ${new Date(periodEnd).toLocaleDateString("en-GH")}`
-            : "Free membership";
-    } catch (error) {
-        console.error("Could not load GHANA CONNECT subscription:", error);
-        // A failed lookup must not be misreported as a confirmed Free plan.
-        label.textContent = "Membership unavailable";
-        label.title = "Could not verify your subscription. Refresh and try again.";
+            label.textContent = premiumActive ? "Premium member" : "Free member";
+            label.title = premiumActive
+                ? (endTime ? `Premium active until ${new Date(endTime).toLocaleDateString("en-GH")}` : "Premium membership is active.")
+                : "Free membership";
+        } catch (error) {
+            console.error("Could not load LOVERS GH subscription:", error);
+            label.textContent = "Membership unavailable";
+            label.title = "Could not verify your subscription. Refresh and try again.";
+        } finally {
+            subscriptionRequest = null;
+        }
+    })();
+
+    return subscriptionRequest;
+}
+
+function setupSubscriptionUpdates() {
+    if (!currentUser || !supabaseClient) return;
+
+    if (!subscriptionChannel) {
+        subscriptionChannel = supabaseClient
+            .channel(`my-tickets-subscription-${currentUser.id}`)
+            .on(
+                "postgres_changes",
+                {
+                    event: "*",
+                    schema: "public",
+                    table: "user_subscriptions",
+                    filter: `user_id=eq.${currentUser.id}`
+                },
+                () => loadSidebarSubscription()
+            )
+            .subscribe();
+    }
+
+    if (!subscriptionAuthListener) {
+        const { data } = supabaseClient.auth.onAuthStateChange((event, session) => {
+            if (
+                ["SIGNED_IN", "TOKEN_REFRESHED", "USER_UPDATED"].includes(event) &&
+                session?.user?.id === currentUser?.id
+            ) {
+                loadSidebarSubscription();
+            }
+        });
+        subscriptionAuthListener = data?.subscription || null;
+    }
+
+    if (!window.__myTicketsSubscriptionVisibilityBound) {
+        window.__myTicketsSubscriptionVisibilityBound = true;
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible") loadSidebarSubscription();
+        });
     }
 }
 
@@ -1297,7 +1346,7 @@ async function initializePage() {
         }
 
         /*
-          Reuse the existing GHANA CONNECT client if another
+          Reuse the existing LOVERS GH client if another
           page script has already created it.
         */
 
@@ -1337,7 +1386,8 @@ async function initializePage() {
 
         updateSidebarProfile(profile);
 
-        // Read the actual platform-wide membership from Supabase.
+        // Read and keep the actual platform-wide membership in sync.
+        setupSubscriptionUpdates();
         await loadSidebarSubscription();
         await loadTickets();
 
@@ -1591,7 +1641,7 @@ function renderTickets() {
                             ${escapeHTML(
                                 [event.category, event.event_format]
                                     .filter(Boolean)
-                                    .join(" · ") || "GHANA CONNECT EVENT"
+                                    .join(" · ") || "LOVERS GH EVENT"
                             )}
                         </div>
                     </div>

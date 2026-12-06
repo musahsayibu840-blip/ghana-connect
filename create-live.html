@@ -6,8 +6,9 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
 <meta name="theme-color" content="#f4f6f8">
-<title>GHANA CONNECT | Create Live Room</title>
+<title>LOVERS GH | Create Live Room</title>
 <link rel="icon" href="assets/logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
@@ -31,7 +32,7 @@ button{cursor:pointer;color:inherit}
 .ghana-stripe span:nth-child(2){background:#e8b83f}
 .ghana-stripe span:nth-child(3){background:#299b5a}
 
-/* SHARED GHANA CONNECT DASHBOARD */
+/* SHARED LOVERS GH DASHBOARD */
 .sidebar{position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar-width);display:flex;flex-direction:column;padding:22px 16px 17px;background:var(--sidebar);border-right:1px solid var(--border);overflow-y:auto;transition:transform .25s}
 .brand{display:flex;align-items:center;gap:11px;padding:5px 8px 22px;border-bottom:1px solid var(--border)}
 .brand-logo{width:43px;height:43px;object-fit:cover;border-radius:12px}
@@ -173,13 +174,13 @@ button{cursor:pointer;color:inherit}
 </head>
 <body>
 <div class="ghana-stripe"><span></span><span></span><span></span></div>
-<div class="loading-screen" id="loadingScreen"><div class="loading-content"><div class="spinner"></div>Preparing your GHANA CONNECT space...</div></div>
+<div class="loading-screen" id="loadingScreen"><div class="loading-content"><div class="spinner"></div>Preparing your LOVERS GH space...</div></div>
 <div class="overlay" id="sidebarOverlay"></div>
 
 <aside class="sidebar" id="sidebar">
  <a href="dashboard.html" class="brand">
-  <img src="assets/logo.jpeg" class="brand-logo" alt="GHANA CONNECT">
-  <div><div class="brand-name">GHANA CONNECT</div><div class="brand-tagline">Connect · Date · Belong</div></div>
+  <img src="assets/logo.jpeg" class="brand-logo" alt="LOVERS GH" decoding="async">
+  <div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div>
  </a>
 
  <div class="nav-label">Your space</div>
@@ -244,7 +245,7 @@ button{cursor:pointer;color:inherit}
   <div class="create-wrap">
    <section class="hero">
     <div class="hero-copy">
-     <div class="eyebrow">GHANA CONNECT LIVE</div>
+     <div class="eyebrow">LOVERS GH LIVE</div>
      <h2>Bring people <span>together.</span></h2>
      <p>Create a space for conversations, learning, networking and shared experiences. Choose your room format, decide who can join, and set a time that works for your audience.</p>
     </div>
@@ -312,13 +313,13 @@ button{cursor:pointer;color:inherit}
        <label class="cover-drop" id="coverDrop" for="coverImage">
         <input id="coverImage" type="file" accept="image/jpeg,image/png,image/webp">
         <span class="cover-placeholder"><i class="fa-solid fa-cloud-arrow-up"></i><strong>Choose a cover image</strong><span>JPG, PNG or WEBP · Maximum 5 MB</span></span>
-        <img class="cover-preview" id="coverPreview" alt="Selected cover preview">
+        <img class="cover-preview" id="coverPreview" alt="Selected cover preview" decoding="async">
        </label>
        <button class="cover-remove" id="removeCover" type="button"><i class="fa-solid fa-trash"></i> Remove cover</button>
       </section>
 
       <section class="form-panel">
-       <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span><div><h3>Save your live room</h3><p>Your room details and cover will be saved to GHANA CONNECT.</p></div></div>
+       <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span><div><h3>Save your live room</h3><p>Your room details and cover will be saved to LOVERS GH.</p></div></div>
        <div class="notice" style="margin-bottom:14px">
         <h4><i class="fa-solid fa-circle-info"></i> Important hosting status</h4>
         <p id="hostingNotice">Creating a room now saves it as Ready to host. It does not start an audio/video broadcast until the live media service is connected.</p>
@@ -340,12 +341,12 @@ button{cursor:pointer;color:inherit}
        <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-circle-info"></i></span><div><h3>Before you host</h3><p>Important information</p></div></div>
        <div class="notice">
         <h4><i class="fa-solid fa-shield-halved"></i> Hosting setup</h4>
-        <p>Room creation and scheduling are saved in GHANA CONNECT. Live audio/video broadcasting remains unavailable until a media provider and secure token service are connected. A saved room is not automatically live.</p>
+        <p>Room creation and scheduling are saved in LOVERS GH. Live audio/video broadcasting remains unavailable until a media provider and secure token service are connected. A saved room is not automatically live.</p>
        </div>
       </section>
 
       <section class="form-panel">
-       <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-crown"></i></span><div><h3>GHANA CONNECT Premium</h3><p>One platform membership</p></div></div>
+       <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-crown"></i></span><div><h3>LOVERS GH Premium</h3><p>One platform membership</p></div></div>
        <p style="color:var(--muted);font-size:10px;line-height:1.8">Public room discovery and joining are intended to remain free. Premium may provide extended hosting allowances and advanced creator tools. There is no separate Live Rooms subscription.</p>
        <a class="side-link" href="premium.html">Explore Premium <i class="fa-solid fa-arrow-right"></i></a>
       </section>
@@ -371,7 +372,7 @@ button{cursor:pointer;color:inherit}
    </form>
 
    <footer class="footer">
-    <span>© <span id="currentYear"></span> GHANA CONNECT · Connect · Date · Belong.</span>
+    <span>© <span id="currentYear"></span> LOVERS GH · Connect · Date · Belong.</span>
     <div class="footer-links"><a href="about.html">About</a><a href="safety.html">Safety</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></div>
    </footer>
   </div>
@@ -477,7 +478,7 @@ function setupNavigation() {
   const label = $("sidebarPlanStatus");
   if (!label || !(window.ghanaConnectSupabase || supabaseClient) || !currentUser) return;
   label.textContent = "Checking subscription…";
-  label.title = "Verifying your subscription with GHANA CONNECT.";
+  label.title = "Verifying your subscription with LOVERS GH.";
   try {
    const { data, error } = await (window.ghanaConnectSupabase || supabaseClient).functions.invoke("subscription-api", { body: { action: "get-status" } });
    if (error) {
@@ -489,19 +490,20 @@ function setupNavigation() {
    const sub = data.subscription || null;
    const status = String(sub?.status || "free").toLowerCase();
    const expiry = sub?.current_period_end ? new Date(sub.current_period_end) : null;
-   const validExpiry = expiry && Number.isFinite(expiry.getTime()) && expiry.getTime() > Date.now();
-   const premium = status === "active" && validExpiry;
+   const premium = sub?.premiumActive === true;
    if (premium) {
     const rawPlan = String(sub.plan_name || sub.plan?.name || sub.plan_code || "Premium").replace(/[_-]+/g," ").trim();
     const planName = rawPlan.replace(/\b\w/g, c => c.toUpperCase());
     label.textContent = planName + " · Active";
-    label.title = "Your " + planName + " subscription is active until " + expiry.toLocaleDateString("en-GH",{day:"numeric",month:"short",year:"numeric"}) + ".";
+    label.title = expiry && Number.isFinite(expiry.getTime())
+     ? "Your " + planName + " subscription is active until " + expiry.toLocaleDateString("en-GH",{day:"numeric",month:"short",year:"numeric"}) + "."
+     : "Your " + planName + " membership is active.";
    } else {
     label.textContent = "Free member";
     label.title = status === "active" ? "The subscription is marked active but its paid period has expired or is invalid." : "No active paid subscription was returned for this account.";
    }
   } catch (error) {
-   console.error("GHANA CONNECT subscription lookup failed:", error);
+   console.error("LOVERS GH subscription lookup failed:", error);
    label.textContent = "Membership unavailable";
    label.title = "Could not verify your subscription: " + (error.message || "Unknown error");
   }
@@ -795,7 +797,7 @@ async function initPage() {
   window.currentLiveUser = await loadAccount();
   if (!window.currentLiveUser) return;
  } catch (error) {
-  console.error("GHANA CONNECT account setup:", error);
+  console.error("LOVERS GH account setup:", error);
   showMessage("Account information could not be loaded: " + error.message, true);
  } finally {
   $("loadingScreen").style.display = "none";

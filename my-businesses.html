@@ -5,8 +5,9 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
 <meta name="theme-color" content="#f4f6f8">
-<title>My Businesses | GHANA CONNECT</title>
+<title>My Businesses | LOVERS GH</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +33,7 @@ button{cursor:pointer}
 /* Ghana flag accent stripe — shared with business.html */
 .stripe{position:fixed;z-index:1200;inset:0 0 auto;height:4px;display:grid;grid-template-columns:repeat(3,1fr)}
 .stripe span:nth-child(1){background:#ce3434}.stripe span:nth-child(2){background:#e8b83f}.stripe span:nth-child(3){background:#299b5a}
-/* Shared GHANA CONNECT sidebar — kept in sync with business.html */
+/* Shared LOVERS GH sidebar — kept in sync with business.html */
 .sidebar{position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar-width);display:flex;flex-direction:column;padding:23px 16px 17px;background:#0b0d10;border-right:1px solid var(--border);overflow:auto;transition:transform .25s}
 .brand{display:flex;align-items:center;gap:12px;padding:5px 8px 23px;border-bottom:1px solid var(--border)}
 .brand img{width:44px;height:44px;object-fit:cover;border-radius:13px}
@@ -183,7 +184,7 @@ h1{font-family:'Outfit',sans-serif;font-size:30px;line-height:1.15;font-weight:8
 <div class="stripe"><span></span><span></span><span></span></div>
 <div class="app">
  <aside class="sidebar" id="sidebar">
-<a class="brand" href="dashboard.html"><img src="assets/logo.jpeg" alt="GHANA CONNECT" onerror="this.style.display='none'"><div><b>GHANA CONNECT</b><small>Connect · Date · Belong</small></div></a>
+<a class="brand" href="dashboard.html"><img src="assets/logo.jpeg" alt="LOVERS GH" onerror="this.style.display='none'" decoding="async"><div><b>LOVERS GH</b><small>Connect · Date · Belong</small></div></a>
 <div class="nav-label">Your space</div><ul class="nav">
 <li><a href="dashboard.html"><i class="fa-solid fa-house"></i>Home feed</a></li><li><a href="discover.html"><i class="fa-solid fa-compass"></i>Discover people</a></li><li><a href="create.html"><i class="fa-solid fa-square-plus"></i>Create a post</a></li><li><a href="matches.html"><i class="fa-solid fa-heart"></i>Dating & matches</a></li><li><a href="messages.html"><i class="fa-solid fa-comments"></i>Messages</a></li></ul>
 <div class="nav-label">Explore Ghana</div><ul class="nav">
@@ -205,7 +206,7 @@ h1{font-family:'Outfit',sans-serif;font-size:30px;line-height:1.15;font-weight:8
    <div class="topbar-right">
     <a class="top-action" href="notifications.html" aria-label="Notifications"><i class="fa-regular fa-bell"></i></a>
     <a class="avatar-link" href="profile.html" title="My profile">
-     <img id="accountAvatar" class="avatar" alt="Profile photo" style="display:none">
+     <img id="accountAvatar" class="avatar" alt="Profile photo" style="display:none" decoding="async">
      <span id="avatarFallback" class="avatar avatar-fallback">U</span>
     </a>
    </div>
@@ -249,8 +250,8 @@ h1{font-family:'Outfit',sans-serif;font-size:30px;line-height:1.15;font-weight:8
 
 <script>
 /* =========================================================
-   GHANA CONNECT — MY BUSINESSES
-   Uses the existing GHANA CONNECT Supabase project.
+   LOVERS GH — MY BUSINESSES
+   Uses the existing LOVERS GH Supabase project.
    Session refresh is handled before business data is queried.
 ========================================================= */
 const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
@@ -397,7 +398,7 @@ async function loadActualSubscription() {
   const status = String(sub.status ?? sub.subscription_status ?? "").toLowerCase();
   const expiryValue = sub.current_period_end ?? sub.currentPeriodEnd ?? sub.period_end ?? sub.expires_at ?? null;
   const expiry = expiryValue ? new Date(expiryValue) : null;
-  const isActive = status === "active" && expiry && Number.isFinite(expiry.getTime()) && expiry.getTime() > Date.now();
+  const isActive = sub.premiumActive === true;
   if (isActive) {
    const rawPlanName = sub.plan_name || sub.plan?.name || sub.subscription_plan?.name || sub.plan_code || "Premium";
    const planName = String(rawPlanName).replace(/[_-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
@@ -466,10 +467,10 @@ function updateStats() {
 function makeCard(b) {
  const status = getStatus(b.status);
  const logoHTML = b.logo_url
-  ? `<img class="business-logo" src="${escapeHTML(b.logo_url)}" alt="Business logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="business-logo logo-fallback" style="display:none"><i class="fa-solid fa-store"></i></div>`
+  ? `<img class="business-logo" src="${escapeHTML(b.logo_url)}" alt="Business logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'" decoding="async"><div class="business-logo logo-fallback" style="display:none"><i class="fa-solid fa-store"></i></div>`
   : `<div class="business-logo logo-fallback"><i class="fa-solid fa-store"></i></div>`;
  const coverHTML = b.cover_url
-  ? `<img src="${escapeHTML(b.cover_url)}" alt="Business cover" onerror="this.style.display='none'">`
+  ? `<img src="${escapeHTML(b.cover_url)}" alt="Business cover" onerror="this.style.display='none'" decoding="async" loading="lazy">`
   : `<div class="cover-mark"><i class="fa-solid fa-building"></i></div>`;
  const rejection = status === "rejected" && b.rejection_reason
   ? `<div class="rejection-note">Review note: ${escapeHTML(b.rejection_reason)}</div>` : "";
@@ -517,7 +518,7 @@ function renderBusinesses() {
   grid.innerHTML = `<div class="empty-state">
    <div class="empty-icon"><i class="fa-solid fa-store"></i></div>
    <h3>${none?"You have no businesses yet":"No matching businesses"}</h3>
-   <p>${none?"Register your business on GHANA CONNECT to create a business presence and reach more people.":"Try another search or change the status filter."}</p>
+   <p>${none?"Register your business on LOVERS GH to create a business presence and reach more people.":"Try another search or change the status filter."}</p>
    ${none?'<a class="primary-btn" href="business-create.html"><i class="fa-solid fa-plus"></i>Register your first business</a>':'<button class="secondary-btn" id="clearFiltersBtn">Clear filters</button>'}
   </div>`;
   const clear = document.getElementById("clearFiltersBtn");

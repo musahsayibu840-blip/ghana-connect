@@ -6,8 +6,9 @@
 
 <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
   <meta name="theme-color" content="#f4f6f8">
-  <title>Create a post | GHANA CONNECT</title>
+  <title>Create a post | LOVERS GH</title>
   <link rel="icon" href="assets/logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -425,7 +426,7 @@
       .visibility-pill{display:none}
     }
   
-/* Dashboard sidebar — shared GHANA CONNECT design */
+/* Dashboard sidebar — shared LOVERS GH design */
 :root{
  --sidebar-width:258px;--sidebar-bg:#0b0d10;--nav-text:#b8bbc2;
  --panel-light:#171b21;--border:rgba(255,255,255,.08);
@@ -479,8 +480,8 @@
 
   <aside class="sidebar" id="sidebar">
     <a href="dashboard.html" class="brand">
-        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo" onerror="this.style.display='none'">
-        <div><div class="brand-name">GHANA CONNECT</div><div class="brand-tagline">Connect · Date · Belong</div></div>
+        <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" onerror="this.style.display='none'" decoding="async">
+        <div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div>
     </a>
 
     <div class="nav-label">Your space</div>
@@ -513,7 +514,7 @@
 
     <div class="sidebar-spacer"></div>
     <div class="sidebar-user">
-        <div class="avatar" id="sidebarAvatarFallback"><img id="sidebarAvatar" src="assets/logo.jpeg" alt="Your profile"></div>
+        <div class="avatar" id="sidebarAvatarFallback"><img id="sidebarAvatar" src="assets/logo.jpeg" alt="Your profile" decoding="async"></div>
         <div><div class="sidebar-user-name" id="sidebarName">Loading account...</div><div class="sidebar-user-plan" id="sidebarPlan">Checking membership...</div></div>
         <button class="logout-button" id="logoutBtn" type="button" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button>
     </div>
@@ -529,7 +530,7 @@
         <a class="icon-btn" href="notifications.html" title="Notifications">♧</a>
         <a class="icon-btn" href="messages.html" title="Messages" id="messagesTopLink">▤</a>
         <a class="top-profile" href="my-profile.html">
-          <img id="topAvatar" src="" alt="Profile picture" style="display:none">
+          <img id="topAvatar" src="" alt="Profile picture" style="display:none" decoding="async" loading="lazy">
           <div class="avatar" id="topAvatarFallback">?</div>
           <span id="topName">Account</span>
         </a>
@@ -551,7 +552,7 @@
       <div class="layout">
         <section class="composer-card">
           <div class="community-strip">
-            <img class="community-avatar" id="communityAvatar" src="" alt="Community" style="display:none">
+            <img class="community-avatar" id="communityAvatar" src="" alt="Community" style="display:none" decoding="async">
             <div class="community-avatar" id="communityAvatarFallback">C</div>
             <div class="community-meta">
               <strong id="communityName">Loading community...</strong>
@@ -632,7 +633,7 @@
               <div class="field" id="scheduleDateWrap" style="display:none">
                 <label for="scheduledAt">Publication date and time <span>Your local time</span></label>
                 <input id="scheduledAt" type="datetime-local">
-                <div class="schedule-help">Your post will remain a draft until the GHANA CONNECT server-side worker publishes it. The worker checks every five minutes.</div>
+                <div class="schedule-help">Your post will remain a draft until the LOVERS GH server-side worker publishes it. The worker checks every five minutes.</div>
               </div>
             </div>
 
@@ -658,7 +659,7 @@
               </div>
               <div class="preview-post">
                 <div class="preview-author">
-                  <img id="previewAvatar" src="" alt="Your profile">
+                  <img id="previewAvatar" src="" alt="Your profile" decoding="async" loading="lazy">
                   <div><strong id="previewName">Your profile</strong><small id="previewCommunity">Community</small></div>
                 </div>
                 <div class="preview-title" id="previewTitle" style="display:none"></div>
@@ -683,11 +684,11 @@
           <div class="side-card">
             <h3>Posting as</h3>
             <div class="profile-mini">
-              <img id="sideAvatar" src="" alt="Your account profile picture" style="display:none">
+              <img id="sideAvatar" src="" alt="Your account profile picture" style="display:none" decoding="async" loading="lazy">
               <div class="avatar" id="sideAvatarFallback">?</div>
-              <div><strong id="sideName">Loading account...</strong><span id="sideProfileLabel">GHANA CONNECT member</span></div>
+              <div><strong id="sideName">Loading account...</strong><span id="sideProfileLabel">LOVERS GH member</span></div>
             </div>
-            <p>Your post will appear in the selected community under your GHANA CONNECT account.</p>
+            <p>Your post will appear in the selected community under your LOVERS GH account.</p>
           </div>
 
           <div class="side-card">
@@ -792,7 +793,7 @@
         setAvatar("sideAvatar","sideAvatarFallback",imageUrl,name);
         $("sidebarName").textContent=name;$("topName").textContent=name;$("sideName").textContent=name;
         $("previewName").textContent=name;$("previewCommunity").textContent=community?.name||"Community";
-        $("sideProfileLabel").textContent="GHANA CONNECT member";
+        $("sideProfileLabel").textContent="LOVERS GH member";
         $("previewAvatar").src=imageUrl||"";window.currentGhanaConnectProfileImage=imageUrl||null;
       }
 
@@ -806,11 +807,11 @@
           if(error)throw error;
           const subscription=data?.subscription||null;
           const status=String(subscription?.status||"").toLowerCase();
-          const end=subscription?.current_period_end?new Date(subscription.current_period_end).getTime():NaN;
-          const active=status==="active"&&Number.isFinite(end)&&end>Date.now();
+          const end=subscription?.current_period_end?new Date(subscription.current_period_end).getTime():null;
+          const active=subscription?.premiumActive===true;
           label.textContent=active?"Premium member":"Free member";
           label.title=active
-            ?"Your GHANA CONNECT Premium subscription is active until "+new Date(end).toLocaleDateString()
+            ?(end!==null&&Number.isFinite(end)?"Your LOVERS GH Premium subscription is active until "+new Date(end).toLocaleDateString():"Your LOVERS GH Premium membership is active.")
             :"No active, unexpired Premium subscription was found.";
         }catch(error){
           console.error("Subscription status lookup:",error);

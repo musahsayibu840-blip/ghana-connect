@@ -6,9 +6,10 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
 <meta name="theme-color" content="#f4f6f8">
-<meta name="description" content="Create a community on GHANA CONNECT.">
-<title>GHANA CONNECT | Create Community</title>
+<meta name="description" content="Create a community on LOVERS GH.">
+<title>LOVERS GH | Create Community</title>
 
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -450,13 +451,13 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 <div class="overlay" id="sidebarOverlay"></div>
 
-<!-- SAME GHANA CONNECT DASHBOARD SIDEBAR -->
+<!-- SAME LOVERS GH DASHBOARD SIDEBAR -->
 <aside class="sidebar" id="sidebar">
 
     <a href="dashboard.html" class="brand">
-        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo">
+        <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" decoding="async">
         <div>
-            <div class="brand-name">GHANA CONNECT</div>
+            <div class="brand-name">LOVERS GH</div>
             <div class="brand-tagline">Connect · Date · Belong</div>
         </div>
     </a>
@@ -516,7 +517,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
             <i class="fa-solid fa-bars"></i>
         </button>
         <div>
-            <div class="page-kicker">GHANA CONNECT</div>
+            <div class="page-kicker">LOVERS GH</div>
             <h1 class="page-title">Create community</h1>
         </div>
     </div>
@@ -642,7 +643,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
                                     <div class="upload-title">Add profile picture</div>
                                     <div class="upload-sub">JPG, PNG, WebP or GIF<br>Maximum 10 MB</div>
                                 </div>
-                                <img class="upload-preview" id="avatarPreview" alt="Profile preview">
+                                <img class="upload-preview" id="avatarPreview" alt="Profile preview" decoding="async">
                                 <span class="upload-overlay">Change image</span>
                                 <button class="remove-image" id="removeAvatar" type="button" aria-label="Remove profile picture">×</button>
                             </div>
@@ -659,7 +660,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
                                     <div class="upload-title">Add cover image</div>
                                     <div class="upload-sub">JPG, PNG, WebP or GIF<br>Maximum 10 MB</div>
                                 </div>
-                                <img class="upload-preview" id="coverPreview" alt="Cover preview">
+                                <img class="upload-preview" id="coverPreview" alt="Cover preview" decoding="async" loading="lazy">
                                 <span class="upload-overlay">Change image</span>
                                 <button class="remove-image" id="removeCover" type="button" aria-label="Remove cover image">×</button>
                             </div>
@@ -826,7 +827,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
                 </p>
                 <div class="notice">
                     <strong>No community membership fees.</strong><br>
-                    GHANA CONNECT has one platform-wide Premium subscription.
+                    LOVERS GH has one platform-wide Premium subscription.
                     It does not make ordinary community joining or discussions
                     pay-to-use.
                 </div>
@@ -845,7 +846,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
     </div>
 
     <div class="footer">
-        © <span id="year"></span> GHANA CONNECT · Connect · Date · Belong
+        © <span id="year"></span> LOVERS GH · Connect · Date · Belong
     </div>
 
 </main>
@@ -902,17 +903,15 @@ async function loadSidebarSubscription() {
         const status = String(subscription?.status || "").toLowerCase();
         const periodEnd = subscription?.current_period_end
             ? new Date(subscription.current_period_end).getTime()
-            : NaN;
+            : null;
 
-        const isPremium =
-            status === "active" &&
-            Number.isFinite(periodEnd) &&
-            periodEnd > Date.now();
+        const isPremium = subscription?.premiumActive === true;
 
         if (isPremium) {
             label.textContent = "Premium member";
-            label.title = "Your GHANA CONNECT Premium subscription is active until " +
-                new Date(periodEnd).toLocaleDateString();
+            label.title = periodEnd
+                ? "Your LOVERS GH Premium subscription is active until " + new Date(periodEnd).toLocaleDateString()
+                : "Your LOVERS GH Premium membership is active.";
         } else {
             label.textContent = "Free member";
             label.title = "No active, unexpired Premium subscription was found.";

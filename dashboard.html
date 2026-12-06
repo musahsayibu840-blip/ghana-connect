@@ -5,6 +5,7 @@
 <script src="assets/js/platform-theme.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
 <meta name="theme-color" content="#08090b">
 <meta name="description" content="LOVERS GH — Connect. Date. Belong. Discover people and posts across Ghana.">
 <title>LOVERS GH | Home</title>
@@ -634,7 +635,7 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
 
 <aside class="sidebar" id="sidebar">
     <a href="dashboard.html" class="brand">
-        <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" onerror="this.style.display='none'">
+        <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" onerror="this.style.display='none'" decoding="async">
         <div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div>
     </a>
 
@@ -1136,39 +1137,28 @@ async function loadDashboardMembership() {
         return;
     }
 
-    // Keep the previous state visible while the latest database status loads.
     if (planLabel) planLabel.textContent = "Checking membership...";
     if (planTitle) planTitle.textContent = "Checking membership...";
     if (description) description.textContent = "Checking your platform-wide membership status...";
 
     try {
-        const now = new Date();
-        const nowIso = now.toISOString();
-
-        // Query the authenticated member's own subscription records directly.
-        // An active record with no end date is treated as non-expiring;
-        // otherwise its end date must be later than the current UTC time.
-        const { data: subscription, error } = await supabaseClient
-            .from("user_subscriptions")
-            .select("status,current_period_end,plan_id,price_id")
-            .eq("user_id", currentUser.id)
-            .eq("status", "active")
-            .or(`current_period_end.is.null,current_period_end.gt.${nowIso}`)
-            .order("current_period_end", { ascending: false, nullsFirst: false })
-            .limit(1)
-            .maybeSingle();
-
+        const { data, error } = await supabaseClient.functions.invoke("subscription-api", {
+            body: { action: "get-status" }
+        });
         if (error) throw error;
+        if (!data || data.success === false) {
+            throw new Error(data?.error || "Subscription status could not be verified.");
+        }
 
-        const hasPremiumAccess = Boolean(subscription);
+        const subscription = data.subscription || null;
+        const hasPremiumAccess = subscription?.premiumActive === true;
+        const endDate = hasPremiumAccess && subscription.current_period_end
+            ? new Intl.DateTimeFormat("en-GH", {
+                day: "numeric", month: "short", year: "numeric"
+              }).format(new Date(subscription.current_period_end))
+            : "";
 
         if (hasPremiumAccess) {
-            const endDate = subscription.current_period_end
-                ? new Intl.DateTimeFormat("en-GH", {
-                    day: "numeric", month: "short", year: "numeric"
-                  }).format(new Date(subscription.current_period_end))
-                : "";
-
             if (planLabel) planLabel.textContent = "Premium member";
             if (planTitle) planTitle.textContent = "Premium";
             if (description) {
@@ -1184,16 +1174,15 @@ async function loadDashboardMembership() {
             if (action) action.textContent = "Explore Premium";
         }
     } catch (error) {
-        console.error("Dashboard membership status (user_subscriptions):", error);
+        console.error("Dashboard membership status could not be verified:", error);
         if (planLabel) planLabel.textContent = "Membership unavailable";
         if (planTitle) planTitle.textContent = "Status unavailable";
         if (description) {
-            description.textContent = "We could not verify your membership right now. Please try again; this does not mean your account is Free.";
+            description.textContent = "We could not verify your membership right now. This does not mean your account is Free.";
         }
         if (action) action.textContent = "Check membership";
     }
 }
-
 /* Refresh membership when a subscription row changes, or when the member
    returns to the dashboard after completing a payment/renewal elsewhere. */
 function setupMembershipRefresh() {

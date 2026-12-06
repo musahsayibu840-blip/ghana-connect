@@ -6,9 +6,10 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
 <meta name="theme-color" content="#f4f6f8">
-<meta name="description" content="Manage GHANA CONNECT events, tickets, scanners and attendance.">
-<title>GHANA CONNECT | Manage Events</title>
+<meta name="description" content="Manage LOVERS GH events, tickets, scanners and attendance.">
+<title>LOVERS GH | Manage Events</title>
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -203,9 +204,9 @@ td{color:#e6e6e6}
 
 <aside class="sidebar" id="sidebar">
     <a href="dashboard.html" class="brand">
-        <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo">
+        <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" decoding="async">
         <div>
-            <div class="brand-name">GHANA CONNECT</div>
+            <div class="brand-name">LOVERS GH</div>
             <div class="brand-tagline">Connect · Date · Belong</div>
         </div>
     </a>
@@ -257,7 +258,7 @@ td{color:#e6e6e6}
             <i class="fa-solid fa-bars"></i>
         </button>
         <div>
-            <div class="page-kicker">GHANA CONNECT</div>
+            <div class="page-kicker">LOVERS GH</div>
             <h1 class="page-title">Manage my events</h1>
         </div>
     </div>
@@ -409,7 +410,7 @@ function statusBadge(status) {
 }
 
 function initials(name) {
-    return String(name || "GHANA CONNECT").trim().split(/\s+/).slice(0,2)
+    return String(name || "LOVERS GH").trim().split(/\s+/).slice(0,2)
         .map(part => part[0] || "").join("").toUpperCase();
 }
 
@@ -467,44 +468,89 @@ function setScanResult(type,title,message,extra="") {
 
 /* =====================================================
    LIVE PLATFORM SUBSCRIPTION
-   Uses the existing GHANA CONNECT subscription API.
-   No hard-coded Premium/Free status and no community plan.
+   Reads the user's latest record from user_subscriptions.
+   Database fields: status, plan_id, price_id,
+   current_period_start, current_period_end.
 ===================================================== */
+let subscriptionChannel = null;
+let subscriptionRefreshInProgress = false;
+
 async function loadSidebarSubscription() {
     const label = $("sidebarUserPlan");
-    if (!label) return;
+    if (!label || !currentUser?.id || subscriptionRefreshInProgress) return;
 
+    subscriptionRefreshInProgress = true;
     label.textContent = "Checking membership...";
 
     try {
-        const { data, error } = await supabaseClient.functions.invoke(
-            "subscription-api",
-            { body: { action: "get-status" } }
-        );
+        const { data: subscription, error } = await supabaseClient
+            .from("user_subscriptions")
+            .select("id,user_id,status,plan_id,price_id,current_period_start,current_period_end")
+            .eq("user_id", currentUser.id)
+            .order("current_period_start", { ascending: false, nullsFirst: false })
+            .limit(1)
+            .maybeSingle();
 
         if (error) throw error;
 
-        const subscription = data?.subscription || null;
-        const status = String(subscription?.status || "").toLowerCase();
-        const periodEnd = subscription?.current_period_end
-            ? new Date(subscription.current_period_end).getTime()
-            : 0;
+        if (!subscription) {
+            label.textContent = "Free member";
+            label.title = "No subscription record found. Your account is on the Free plan.";
+            return;
+        }
 
-        const premiumActive =
-            status === "active" &&
-            Number.isFinite(periodEnd) &&
-            periodEnd > Date.now();
+        const status = String(subscription.status || "").toLowerCase();
+        const endValue = subscription.current_period_end;
+        const endTime = endValue ? new Date(endValue).getTime() : null;
+        const hasValidEnd = endValue == null || Number.isFinite(endTime);
+        const isWithinPeriod = endTime == null || endTime > Date.now();
+        const premiumActive = status === "active" && hasValidEnd && isWithinPeriod;
 
-        label.textContent = premiumActive ? "Premium member" : "Free member";
-        label.title = premiumActive
-            ? `Premium active until ${new Date(periodEnd).toLocaleDateString("en-GH")}`
-            : "Free membership";
+        if (premiumActive) {
+            label.textContent = "Premium member";
+            label.title = endTime
+                ? `Premium active until ${new Date(endTime).toLocaleDateString("en-GH", { timeZone: "Africa/Accra" })}.`
+                : "Premium membership is active. No expiry date is recorded.";
+        } else {
+            label.textContent = "Free member";
+            label.title = status === "active" && !isWithinPeriod
+                ? "Your subscription period has expired."
+                : `Subscription status: ${status || "not active"}.`;
+        }
     } catch (error) {
-        console.error("Could not load GHANA CONNECT subscription:", error);
-        // A failed lookup must not be misreported as a confirmed Free plan.
+        console.error("Could not load LOVERS GH subscription from user_subscriptions:", error);
         label.textContent = "Membership unavailable";
-        label.title = "Could not verify your subscription. Refresh and try again.";
+        label.title = "Could not verify your subscription from the database. Check your connection and database SELECT policy.";
+    } finally {
+        subscriptionRefreshInProgress = false;
     }
+}
+
+function setupSubscriptionUpdates() {
+    if (!currentUser?.id) return;
+
+    if (subscriptionChannel) {
+        supabaseClient.removeChannel(subscriptionChannel);
+        subscriptionChannel = null;
+    }
+
+    subscriptionChannel = supabaseClient
+        .channel(`user-subscription-${currentUser.id}`)
+        .on(
+            "postgres_changes",
+            {
+                event: "*",
+                schema: "public",
+                table: "user_subscriptions",
+                filter: `user_id=eq.${currentUser.id}`
+            },
+            () => loadSidebarSubscription()
+        )
+        .subscribe();
+
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) loadSidebarSubscription();
+    });
 }
 
 async function initializePage() {
@@ -534,7 +580,8 @@ async function initializePage() {
         $("sidebarUserName").textContent = displayName;
         $("sidebarAvatar").textContent = initials(displayName);
 
-        // Read the actual platform-wide membership from Supabase.
+        // Read the actual platform-wide membership from user_subscriptions.
+        setupSubscriptionUpdates();
         await loadSidebarSubscription();
         await loadAllEvents();
     } catch (error) {
@@ -947,24 +994,24 @@ async function renderScanners() {
 
     $("detailContent").innerHTML = `
     <div class="detail-panel">
-        <div class="panel-heading"><div><h3>Scanner team</h3><p>Add trusted GHANA CONNECT members to check tickets for this event.</p></div><span class="status active">${activeCount} active</span></div>
+        <div class="panel-heading"><div><h3>Scanner team</h3><p>Add trusted LOVERS GH members to check tickets for this event.</p></div><span class="status active">${activeCount} active</span></div>
 
         <form id="addScannerForm">
-            <label class="muted" for="scannerEmail" style="font-size:11px">Scanner's registered GHANA CONNECT email</label>
+            <label class="muted" for="scannerEmail" style="font-size:11px">Scanner's registered LOVERS GH email</label>
             <div class="form-row">
                 <input class="form-input" id="scannerEmail" type="email" required maxlength="254" autocomplete="email" placeholder="staff@example.com">
                 <button class="button primary" id="addScannerButton" type="submit"><i class="fa-solid fa-user-plus"></i> Add scanner</button>
             </div>
         </form>
 
-        <div class="scan-tip"><strong>How scanner access works:</strong><br>The person must already have a GHANA CONNECT account. Assign their registered email to this event. They sign in with their own account and scan tickets. Never share your organiser password.</div>
+        <div class="scan-tip"><strong>How scanner access works:</strong><br>The person must already have a LOVERS GH account. Assign their registered email to this event. They sign in with their own account and scan tickets. Never share your organiser password.</div>
 
         <div style="margin:22px 0 12px"><h3 style="font-size:13px">Authorised staff</h3><p class="muted" style="font-size:10px;margin-top:5px">Each staff member uses their own account and phone.</p></div>
 
         ${list.length ? list.map(scanner => `
             <div class="scanner-item">
                 <div>
-                    <div class="scanner-name">GHANA CONNECT member</div>
+                    <div class="scanner-name">LOVERS GH member</div>
                     <div class="scanner-id">Account ID: ${escapeHTML(scanner.user_id)}</div>
                     <div class="scanner-id">Added ${escapeHTML(formatDate(scanner.created_at))}</div>
                 </div>
@@ -1088,7 +1135,7 @@ function renderScannerInterface() {
     <div class="detail-panel">
         <div class="scan-box">
             <div class="panel-heading">
-                <div><h3>Event ticket scanner</h3><p>Scan a GHANA CONNECT ticket QR code to validate entry.</p></div>
+                <div><h3>Event ticket scanner</h3><p>Scan a LOVERS GH ticket QR code to validate entry.</p></div>
                 <span class="status active">Authorised</span>
             </div>
 
@@ -1213,7 +1260,7 @@ async function startCamera() {
     }
 
     if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-        setScanResult("rejected","SECURE CONNECTION REQUIRED","Camera scanning requires HTTPS. Open GHANA CONNECT through its HTTPS website or localhost.");
+        setScanResult("rejected","SECURE CONNECTION REQUIRED","Camera scanning requires HTTPS. Open LOVERS GH through its HTTPS website or localhost.");
         showToast("Camera access requires HTTPS or localhost.","error");
         return;
     }
@@ -1374,7 +1421,7 @@ async function processScannedTicket(qrValue) {
     if (startButton) startButton.disabled = true;
     if (stopButton) stopButton.disabled = true;
 
-    setScanResult("","CHECKING TICKET...","Verifying this ticket securely with GHANA CONNECT.");
+    setScanResult("","CHECKING TICKET...","Verifying this ticket securely with LOVERS GH.");
 
     try {
         const {data,error} = await supabaseClient.rpc("redeem_event_ticket",{

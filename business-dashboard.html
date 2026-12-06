@@ -5,8 +5,9 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
 <meta name="theme-color" content="#f4f6f8">
-<title>Business Dashboard | GHANA CONNECT</title>
+<title>Business Dashboard | LOVERS GH</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +24,7 @@
 </head>
 <body>
 <aside class="sidebar" id="sidebar">
- <div class="brand"><img src="assets/logo.jpeg" alt="GHANA CONNECT" onerror="this.style.display='none'"><div><div class="brand-name">GHANA CONNECT</div><div class="brand-tag">Connect · Date · Belong</div></div></div>
+ <div class="brand"><img src="assets/logo.jpeg" alt="LOVERS GH" onerror="this.style.display='none'" decoding="async"><div><div class="brand-name">LOVERS GH</div><div class="brand-tag">Connect · Date · Belong</div></div></div>
  <div class="nav-label">MAIN MENU</div>
  <a class="nav-link" href="dashboard.html"><i class="fa-solid fa-house"></i>Home</a>
  <a class="nav-link" href="discover.html"><i class="fa-solid fa-compass"></i>Discover people</a>
@@ -48,7 +49,7 @@
 </aside>
 <div class="overlay" id="overlay"></div>
 <main class="main">
- <header class="topbar"><div class="topbar-left"><button class="mobile-menu" id="mobileMenu" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button><div class="breadcrumb">Business Center <span style="color:#555">/</span> <strong>Business Dashboard</strong></div></div><div class="topbar-right"><a class="top-action" href="messages.html" aria-label="Messages"><i class="fa-regular fa-comment-dots"></i></a><a class="top-action" href="notifications.html" aria-label="Notifications"><i class="fa-regular fa-bell"></i></a><a class="avatar-link" href="profile.html" title="My profile"><img id="accountAvatar" class="avatar" alt="Profile photo" style="display:none"><span id="avatarFallback" class="avatar avatar-fallback">U</span></a></div></header>
+ <header class="topbar"><div class="topbar-left"><button class="mobile-menu" id="mobileMenu" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button><div class="breadcrumb">Business Center <span style="color:#555">/</span> <strong>Business Dashboard</strong></div></div><div class="topbar-right"><a class="top-action" href="messages.html" aria-label="Messages"><i class="fa-regular fa-comment-dots"></i></a><a class="top-action" href="notifications.html" aria-label="Notifications"><i class="fa-regular fa-bell"></i></a><a class="avatar-link" href="profile.html" title="My profile"><img id="accountAvatar" class="avatar" alt="Profile photo" style="display:none" decoding="async"><span id="avatarFallback" class="avatar avatar-fallback">U</span></a></div></header>
  <section class="content">
   <div class="page-heading"><div><div class="eyebrow">YOUR BUSINESS SPACE</div><h1>Business Dashboard</h1><p class="subtitle">Manage your business information, monitor its listing review status and keep your public contact details current.</p></div><a class="primary-btn" href="business-create.html"><i class="fa-solid fa-plus"></i>Register a business</a></div>
   <div id="notice" class="notice" role="status" aria-live="polite"></div>
@@ -56,7 +57,7 @@
   <div id="dashboardContent">
    <div class="loading"><div class="spinner"></div>Loading your business dashboard…</div>
   </div>
-  <p class="footer-note">Dashboard information comes from your GHANA CONNECT business listing. Sales, bookings, reviews and customer enquiries are not displayed because those connected records are not configured in this database yet.</p>
+  <p class="footer-note">Dashboard information comes from your LOVERS GH business listing. Sales, bookings, reviews and customer enquiries are not displayed because those connected records are not configured in this database yet.</p>
  </section>
 </main>
 <script>
@@ -107,8 +108,8 @@ function renderEmpty(){
 function renderDashboard(){
  const b=currentBusiness();if(!b){renderEmpty();return;}
  const st=statusOf(b.status),loc=[b.city,b.region,b.country].filter(Boolean).join(', ')||b.address||'Location not provided';
- const cover=b.cover_url?`<img src="${esc(b.cover_url)}" alt="" onerror="this.remove()">`:'';
- const logo=b.logo_url?`<img src="${esc(b.logo_url)}" alt="${esc(b.name)} logo" onerror="this.parentElement.textContent='${esc(initials(b.name))}'">`:esc(initials(b.name));
+ const cover=b.cover_url?`<img src="${esc(b.cover_url)}" alt="" onerror="this.remove()" decoding="async" loading="lazy">`:'';
+ const logo=b.logo_url?`<img src="${esc(b.logo_url)}" alt="${esc(b.name)} logo" onerror="this.parentElement.textContent='${esc(initials(b.name))}'" decoding="async">`:esc(initials(b.name));
  const rejection=b.rejection_reason?`<div class="rejection show"><strong>Review feedback:</strong> ${esc(b.rejection_reason)}</div>`:'';
  const website=b.website?`<a href="${/^https?:\/\//i.test(b.website)?esc(b.website):'https://'+esc(b.website)}" target="_blank" rel="noopener noreferrer">${esc(b.website)}</a>`:'Not provided';
  $('dashboardContent').innerHTML=`
@@ -134,7 +135,7 @@ function renderDashboard(){
     ${rejection}
    </section>
    <section class="panel">
-    <div class="panel-head"><div><h2>Edit business information</h2><p class="panel-sub">Update your public business details. Listing approval status is controlled by GHANA CONNECT review and cannot be changed here.</p></div></div>
+    <div class="panel-head"><div><h2>Edit business information</h2><p class="panel-sub">Update your public business details. Listing approval status is controlled by LOVERS GH review and cannot be changed here.</p></div></div>
     <form id="editForm">
      <div class="edit-grid">
       <div class="field"><label for="f_name">Business name *</label><input id="f_name" name="name" maxlength="120" required value="${esc(b.name)}"></div>
@@ -177,7 +178,7 @@ async function saveBusiness(event){
  try{
   const run=()=>db.from('businesses').update({...payload,updated_at:new Date().toISOString()}).eq('id',b.id).eq('owner_id',currentUser.id).select('*').maybeSingle();
   const {data,error}=await withAuthRetry(run);if(error)throw error;if(!data)throw new Error('No business row was updated. Check that you still own this listing and that the owner update policy allows it.');
-  businesses=businesses.map(x=>x.id===data.id?data:x);renderDashboard();showNotice('Your business information has been updated. Its review status remains controlled by GHANA CONNECT.','success');
+  businesses=businesses.map(x=>x.id===data.id?data:x);renderDashboard();showNotice('Your business information has been updated. Its review status remains controlled by LOVERS GH.','success');
  }catch(e){console.error('Business update failed:',e);showNotice(e.message||'Could not save your business details.');}
  finally{const button=$('saveBtn');if(button){button.disabled=false;button.innerHTML='<i class="fa-solid fa-floppy-disk"></i>Save business details';}}
 }

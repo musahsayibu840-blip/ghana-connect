@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
 <meta name="theme-color" content="#08090b">
 <meta name="description" content="LOVERS GH Status — share moments and stay connected.">
 <title>LOVERS GH | Status & Stories</title>
@@ -44,7 +45,7 @@ html[data-theme="light"] body{background:var(--bg);color:var(--text)}html[data-t
 <div class="ghana-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
 <aside class="sidebar" id="sidebar">
-  <a href="dashboard.html" class="brand"><img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" onerror="this.style.display='none'"><div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div></a>
+  <a href="dashboard.html" class="brand"><img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" onerror="this.style.display='none'" decoding="async"><div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div></a>
   <div class="nav-label">Your space</div>
   <nav><ul class="sidebar-nav">
     <li><a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
@@ -159,8 +160,7 @@ window.LoversGHStatusQuota = {
       if(!data||data.success===false)throw new Error(data?.error||"Membership status unavailable");
       const sub=data.subscription||{};
       const planCode=String(sub.plan_code||sub.planCode||sub.plan?.plan_code||sub.plan?.planCode||"").toLowerCase();
-      const recognizedPlan=["premium_monthly","premium_yearly"].includes(planCode);
-      premium=String(sub.status||"").toLowerCase()==="active"&&(sub.premiumActive===true||recognizedPlan);
+      premium=sub.premiumActive===true;
       planKnown=true;
     }catch(e){console.warn("Status membership check:",e.message);}
     const now=new Date();
@@ -252,7 +252,7 @@ supabaseClient=null;
     return profile.name || profile.auth_name || profile.email_name || "Name unavailable";
   }
   function avatarFor(id) { return photos.get(id) || ""; }
-  function avatarMarkup(id, cls="") { const src=avatarFor(id), name=nameFor(id); return `<span class="${cls}">${src?`<img src="${esc(src)}" alt="">`:esc(initials(name))}</span>`; }
+  function avatarMarkup(id, cls="") { const src=avatarFor(id), name=nameFor(id); return `<span class="${cls}">${src?`<img src="${esc(src)}" alt="" decoding="async">`:esc(initials(name))}</span>`; }
   async function resolvePhotos(ids) {
     const unique=[...new Set(ids)].filter(Boolean).filter(id=>!photos.has(id));
     if(!unique.length)return;
@@ -310,8 +310,8 @@ supabaseClient=null;
     const strip=el("storiesStrip"); if(!strip)return;
     const mine=groups.find(g=>g.userId===user.id);
     const others=groups.filter(g=>g.userId!==user.id);
-    let html=`<button class="story-person" type="button" data-story-me><span class="story-ring me"><span class="story-avatar">${avatarFor(user.id)?`<img src="${esc(avatarFor(user.id))}" alt="">`:esc(initials(nameFor(user.id)))}</span><span class="story-plus"><i class="fa-solid fa-plus"></i></span></span><span class="story-person-name">My status</span></button>`;
-    html+=others.map(g=>`<button class="story-person" type="button" data-story-user="${esc(g.userId)}"><span class="story-ring ${g.unseen?"":"viewed"}"><span class="story-avatar">${avatarFor(g.userId)?`<img src="${esc(avatarFor(g.userId))}" alt="">`:esc(initials(nameFor(g.userId)))}</span></span><span class="story-person-name">${esc(nameFor(g.userId).split(/\s+/)[0])}</span></button>`).join("");
+    let html=`<button class="story-person" type="button" data-story-me><span class="story-ring me"><span class="story-avatar">${avatarFor(user.id)?`<img src="${esc(avatarFor(user.id))}" alt="" decoding="async" loading="lazy">`:esc(initials(nameFor(user.id)))}</span><span class="story-plus"><i class="fa-solid fa-plus"></i></span></span><span class="story-person-name">My status</span></button>`;
+    html+=others.map(g=>`<button class="story-person" type="button" data-story-user="${esc(g.userId)}"><span class="story-ring ${g.unseen?"":"viewed"}"><span class="story-avatar">${avatarFor(g.userId)?`<img src="${esc(avatarFor(g.userId))}" alt="" decoding="async" loading="lazy">`:esc(initials(nameFor(g.userId)))}</span></span><span class="story-person-name">${esc(nameFor(g.userId).split(/\s+/)[0])}</span></button>`).join("");
     if(mine)html+=`<button class="story-own-view" type="button" data-story-own-view><i class="fa-regular fa-eye"></i> View my active statuses (${mine.stories.length})</button>`;
     if(!others.length)html+=`<span class="story-muted">No other active statuses yet. Share the first update.</span>`;
     strip.innerHTML=html;
@@ -351,7 +351,7 @@ supabaseClient=null;
   }
   function setMode(mode){document.querySelectorAll(".story-tab").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));el("storyTextMode").hidden=mode!=="text";el("storyMediaMode").hidden=mode==="text";el("storyFile").accept=mode==="image"?"image/jpeg,image/png,image/webp,image/gif":"video/mp4,video/webm,video/quicktime";el("storyFile").value="";selectedFile=null;clearPreview();el("storyComposerError").textContent="";el("publishStory").dataset.mode=mode;}
   function clearPreview(){if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl="";el("storyMediaPreview").innerHTML="";el("storyMediaPreview").hidden=true;}
-  function previewFile(){clearPreview();const file=el("storyFile").files?.[0];if(!file)return;const mode=document.querySelector(".story-tab.active")?.dataset.mode;if(!ALLOWED.has(file.type)||!file.type.startsWith(mode==="image"?"image/":"video/")){el("storyComposerError").textContent="That file type is not supported for this status.";el("storyFile").value="";return;}if(file.size>MAX_BYTES){el("storyComposerError").textContent="This file is larger than the allowed upload size.";el("storyFile").value="";return;}selectedFile=file;previewUrl=URL.createObjectURL(file);el("storyMediaPreview").hidden=false;el("storyMediaPreview").innerHTML=mode==="image"?`<img src="${previewUrl}" alt="Status preview">`:`<video src="${previewUrl}" controls playsinline></video>`;el("storyComposerError").textContent="";}
+  function previewFile(){clearPreview();const file=el("storyFile").files?.[0];if(!file)return;const mode=document.querySelector(".story-tab.active")?.dataset.mode;if(!ALLOWED.has(file.type)||!file.type.startsWith(mode==="image"?"image/":"video/")){el("storyComposerError").textContent="That file type is not supported for this status.";el("storyFile").value="";return;}if(file.size>MAX_BYTES){el("storyComposerError").textContent="This file is larger than the allowed upload size.";el("storyFile").value="";return;}selectedFile=file;previewUrl=URL.createObjectURL(file);el("storyMediaPreview").hidden=false;el("storyMediaPreview").innerHTML=mode==="image"?`<img src="${previewUrl}" alt="Status preview" decoding="async" loading="lazy">`:`<video src="${previewUrl}" controls playsinline></video>`;el("storyComposerError").textContent="";}
   async function loadAudience(){const box=el("storyAudienceList");box.innerHTML='<span class="story-muted">Loading people…</span>';const {data,error}=await db.from("public_profiles").select("user_id,display_name").eq("discoverable",true).neq("user_id",user.id).order("display_name",{ascending:true}).limit(100);if(error){box.innerHTML='<span class="story-muted">Could not load people. Try again later.</span>';console.warn("Story audience list:",error.message);return;}const rows=data||[];await loadProfiles(rows.map(x=>x.user_id));box.innerHTML=rows.length?rows.map(p=>`<label><input type="checkbox" value="${esc(p.user_id)}">${avatarMarkup(p.user_id)}<span>${esc(p.display_name||nameFor(p.user_id))}</span></label>`).join(""):'<span class="story-muted">No discoverable members are available to select.</span>';}
   async function openComposer(){const allowed=await window.LoversGHStatusQuota.canPublish();if(!allowed){showStatusLimitPrompt();return;}setMode("text");el("storyText").value="";el("storyTextCount").textContent="0";el("storyTextPreview").querySelector(".story-preview-text").textContent="Your status preview";el("storyCaption").value="";el("storyAudienceType").value="public";el("storyAudienceWrap").hidden=true;el("storyComposerError").textContent="";el("publishStory").disabled=false;el("publishStory").textContent="Publish status";el("storyComposerOverlay").classList.add("open");el("storyComposerOverlay").setAttribute("aria-hidden","false");loadAudience();}
   function closeComposer(){el("storyComposerOverlay")?.classList.remove("open");el("storyComposerOverlay")?.setAttribute("aria-hidden","true");clearPreview();}
@@ -459,7 +459,7 @@ supabaseClient=null;
   function pauseTimer(){if(!activeTimer||paused)return;paused=true;clearTimer();}
   function resumeTimer(){if(!paused||!viewerStory)return;paused=false;startTimer(Math.max(1200,duration-(Date.now()-startedAt)));}
   function startTimer(ms){clearTimer();duration=ms;startedAt=Date.now();activeTimer=setTimeout(nextStory,ms);const bar=el("storyProgress").children[storyIndex];if(bar){bar.firstElementChild.style.transition=`width ${ms}ms linear`;requestAnimationFrame(()=>bar.firstElementChild.style.width="100%");}}
-  async function showStory(){clearTimer();paused=false;const story=currentGroup[storyIndex];if(!story){closeViewer();return;}if(new Date(story.expires_at).getTime()<=Date.now()){nextStory();return;}viewerStory=story;el("storyPauseButton").innerHTML='<i class="fa-solid fa-pause"></i>';el("storyPauseButton").title="Pause story";const isOwner=story.user_id===user.id;el("storyHeadName").textContent=nameFor(story.user_id);el("storyHeadTime").textContent=new Date(story.created_at).toLocaleString();el("storyHeadAvatar").innerHTML=avatarFor(story.user_id)?`<img src="${esc(avatarFor(story.user_id))}" alt="">`:esc(initials(nameFor(story.user_id)));el("storyDeleteButton").hidden=!isOwner;el("storyViewersButton").hidden=!isOwner;el("storyOwnerTools").hidden=!isOwner;el("storyActions").hidden=isOwner;el("storyActions").setAttribute("aria-hidden",String(isOwner));el("storyOwnerTools").setAttribute("aria-hidden",String(!isOwner));el("storyViewerCount").textContent="Loading views…";
+  async function showStory(){clearTimer();paused=false;const story=currentGroup[storyIndex];if(!story){closeViewer();return;}if(new Date(story.expires_at).getTime()<=Date.now()){nextStory();return;}viewerStory=story;el("storyPauseButton").innerHTML='<i class="fa-solid fa-pause"></i>';el("storyPauseButton").title="Pause story";const isOwner=story.user_id===user.id;el("storyHeadName").textContent=nameFor(story.user_id);el("storyHeadTime").textContent=new Date(story.created_at).toLocaleString();el("storyHeadAvatar").innerHTML=avatarFor(story.user_id)?`<img src="${esc(avatarFor(story.user_id))}" alt="" decoding="async" loading="lazy">`:esc(initials(nameFor(story.user_id)));el("storyDeleteButton").hidden=!isOwner;el("storyViewersButton").hidden=!isOwner;el("storyOwnerTools").hidden=!isOwner;el("storyActions").hidden=isOwner;el("storyActions").setAttribute("aria-hidden",String(isOwner));el("storyOwnerTools").setAttribute("aria-hidden",String(!isOwner));el("storyViewerCount").textContent="Loading views…";
     el("storyProgress").innerHTML=currentGroup.map((s,i)=>`<span><i style="width:${i<storyIndex?"100%":"0"}"></i></span>`).join("");const stage=el("storyStage");stage.querySelectorAll(".story-content").forEach(n=>n.remove());const content=document.createElement("div");content.className="story-content";content.style.cssText="position:absolute;inset:0;display:grid;place-items:center;background:"+(story.background_color||"#10141b")+";color:"+(story.text_color||"#fff");
     if(story.story_type==="text"){content.innerHTML=`<div class="story-stage-text">${esc(story.content)}</div>`;duration=Math.max(5000,Math.min(12000,(story.content||"").length*65));}
     else{try{const url=await signedMedia(story);if(story.story_type==="video"){const v=document.createElement("video");v.src=url;v.controls=true;v.playsInline=true;v.preload="metadata";content.appendChild(v);v.addEventListener("loadedmetadata",()=>{duration=Math.max(1000,(v.duration||10)*1000);if(!v.paused&&!activeTimer)startTimer(duration);});v.addEventListener("play",()=>{if(paused)resumeTimer();else if(!activeTimer)startTimer(duration);});v.addEventListener("pause",pauseTimer);v.addEventListener("ended",nextStory);duration=15000;v.play().catch(()=>{});}else{const img=document.createElement("img");img.src=url;img.alt="Status media";content.appendChild(img);duration=7000;}}catch(e){content.textContent="This status media is unavailable.";duration=4000;}}

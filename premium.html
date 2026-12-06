@@ -5,9 +5,10 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
 <meta name="theme-color" content="#f4f6f8">
-<meta name="description" content="Manage your GHANA CONNECT membership and explore Premium benefits across the platform.">
-<title>GHANA CONNECT | Premium</title>
+<meta name="description" content="Manage your LOVERS GH membership and explore Premium benefits across the platform.">
+<title>LOVERS GH | Premium</title>
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,8 +48,8 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}a{color:inherit;te
 
 <aside class="sidebar" id="sidebar">
   <a class="brand" href="dashboard.html">
-    <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo">
-    <div><div class="brand-name">GHANA CONNECT</div><div class="brand-tagline">Connect · Date · Belong</div></div>
+    <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" decoding="async">
+    <div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div>
   </a>
 
   <div class="nav-label">Your space</div>
@@ -91,7 +92,7 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}a{color:inherit;te
 <header class="topbar">
   <div class="topbar-left">
     <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
-    <div><div class="page-kicker">GHANA CONNECT</div><h1 class="page-title">Premium membership</h1></div>
+    <div><div class="page-kicker">LOVERS GH</div><h1 class="page-title">Premium membership</h1></div>
   </div>
   <div class="topbar-right">
     <a class="topbar-link" href="notifications.html" title="Notifications"><i class="fa-solid fa-bell"></i></a>
@@ -104,11 +105,11 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}a{color:inherit;te
   <section class="intro">
     <div class="intro-label">One membership. The whole platform.</div>
     <h2>More ways to connect.<br><span style="color:var(--gold)">More room to belong.</span></h2>
-    <p>Premium is one membership across GHANA CONNECT — from discovery and communities to events, businesses and live experiences. No separate feature subscriptions.</p>
+    <p>Premium is one membership across LOVERS GH — from discovery and communities to events, businesses and live experiences. No separate feature subscriptions.</p>
   </section>
 
   <section class="hero">
-    <div><div class="hero-kicker">YOUR GHANA CONNECT EXPERIENCE</div><h2>Unlock more of what brings us together.</h2><p>Grow your connections, access advanced tools and enjoy higher usage allowances as you explore the platform. Your essential account and safety features stay available on Free.</p></div>
+    <div><div class="hero-kicker">YOUR LOVERS GH EXPERIENCE</div><h2>Unlock more of what brings us together.</h2><p>Grow your connections, access advanced tools and enjoy higher usage allowances as you explore the platform. Your essential account and safety features stay available on Free.</p></div>
     <div class="hero-emblem"><i class="fa-solid fa-crown"></i></div>
   </section>
 
@@ -143,7 +144,7 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}a{color:inherit;te
 
     <article class="plan-card premium">
       <span class="popular">PREMIUM MEMBERSHIP</span>
-      <div class="plan-top"><div class="plan-icon"><i class="fa-solid fa-crown"></i></div><div><h4>Premium</h4><p class="plan-description">More tools and greater allowances across GHANA CONNECT.</p></div></div>
+      <div class="plan-top"><div class="plan-icon"><i class="fa-solid fa-crown"></i></div><div><h4>Premium</h4><p class="plan-description">More tools and greater allowances across LOVERS GH.</p></div></div>
       <div class="price" id="premiumPrice">GHS 24.99 <span>/ month</span></div><div class="price-note" id="premiumFine">Billed monthly. Secure payment confirmation required.</div>
       <ul class="plan-list">
         <li><i class="fa-solid fa-check"></i> Everything included in Free</li>
@@ -159,7 +160,7 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}a{color:inherit;te
   </section>
 
   <section>
-    <div class="section-heading"><div><h3>Premium across the platform</h3><p>Your membership travels with you throughout GHANA CONNECT.</p></div></div>
+    <div class="section-heading"><div><h3>Premium across the platform</h3><p>Your membership travels with you throughout LOVERS GH.</p></div></div>
     <div class="feature-grid">
       <div class="feature"><div class="feature-icon"><i class="fa-solid fa-compass"></i></div><strong>Discover & connect</strong><span>Advanced discovery tools and increased visibility options.</span></div>
       <div class="feature"><div class="feature-icon"><i class="fa-solid fa-people-group"></i></div><strong>Communities</strong><span>Additional administration capabilities and community insights.</span></div>
@@ -176,7 +177,7 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}a{color:inherit;te
   </section>
 
   <div class="footnote"><strong style="color:#e6e7e9">A note about other purchases</strong><br>Profile Boosts, event promotion and business advertising are separate optional purchases. They are not additional Premium subscriptions. Basic safety, blocking, reporting and ordinary community participation remain free.</div>
-  <footer class="footer">GHANA CONNECT · CONNECT · DATE · BELONG<br>Premium benefits and usage limits are subject to the platform's published terms.</footer>
+  <footer class="footer">LOVERS GH · CONNECT · DATE · BELONG<br>Premium benefits and usage limits are subject to the platform's published terms.</footer>
 </main>
 </div>
 
@@ -439,11 +440,8 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}a{color:inherit;te
     const status = String(subscription?.status || "free").toLowerCase();
     const periodEnd = subscription?.current_period_end
       ? new Date(subscription.current_period_end).getTime()
-      : 0;
-    currentPremiumActive =
-      status === "active" &&
-      Number.isFinite(periodEnd) &&
-      periodEnd > Date.now();
+      : null;
+    currentPremiumActive = subscription?.premiumActive === true;
 
     $("membershipStatus").className = `status-pill ${status}`;
     $("membershipStatus").innerHTML =
@@ -457,7 +455,7 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}a{color:inherit;te
       }
       $("accountTitle").textContent = "Your Premium membership is active";
       $("accountDescription").textContent =
-        `${subscription.plan_name || "Premium"} is active until ${formatDate(subscription.current_period_end)}. GHANA CONNECT uses manual renewal; you will not be charged automatically.`;
+        `${subscription.plan_name || "Premium"} is active until ${formatDate(subscription.current_period_end)}. LOVERS GH uses manual renewal; you will not be charged automatically.`;
       $("sidebarUserPlan").textContent = "Premium member";
     } else {
       $("accountTitle").textContent = "You are on the Free membership";
@@ -589,7 +587,7 @@ button,a{font:inherit;-webkit-tap-highlight-color:transparent}a{color:inherit;te
       }
       await handlePaymentReturn();
     } catch (error) {
-      console.error("GHANA CONNECT Premium initialization:",error);
+      console.error("LOVERS GH Premium initialization:",error);
       showNotice(error.message || "Unable to load your membership. Please try again.","error");
       $("accountTitle").textContent = "Membership information unavailable";
       $("accountDescription").textContent = "We could not retrieve your current subscription details.";

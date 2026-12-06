@@ -5,8 +5,9 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
 <meta name="theme-color" content="#f4f6f8">
-<title>My Live Sessions | GHANA CONNECT</title>
+<title>My Live Sessions | LOVERS GH</title>
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,8 +145,8 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
 
 <aside class="sidebar" id="sidebar">
  <a href="dashboard.html" class="brand">
-  <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo" onerror="this.style.display='none'">
-  <div><div class="brand-name">GHANA CONNECT</div><div class="brand-tagline">Connect · Date · Belong</div></div>
+  <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" onerror="this.style.display='none'" decoding="async">
+  <div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div>
  </a>
  <div class="nav-label">Your space</div>
  <nav><ul class="sidebar-nav">
@@ -206,7 +207,7 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
 <div class="page-wrap">
  <section class="hero">
   <div class="hero-copy">
-   <div class="eyebrow">YOUR GHANA CONNECT LIVE SPACE</div>
+   <div class="eyebrow">YOUR LOVERS GH LIVE SPACE</div>
    <h2>Your rooms. <span>Your people.</span></h2>
    <p>Manage the live rooms you host and the sessions you have joined. Check schedules, revisit room details, copy room links and manage your participation from one place.</p>
   </div>
@@ -245,7 +246,7 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
   <div class="loading-state" style="grid-column:1/-1"><div class="spinner"></div>Loading your live sessions…</div>
  </section>
 
- <footer class="footer"><span>© <span id="currentYear"></span> GHANA CONNECT · Connect · Date · Belong</span><span>Room management · Your live activity</span></footer>
+ <footer class="footer"><span>© <span id="currentYear"></span> LOVERS GH · Connect · Date · Belong</span><span>Room management · Your live activity</span></footer>
 </div>
 </main>
 </div>
@@ -349,7 +350,7 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
   const label = $("sidebarPlanStatus");
   if (!label || !db || !currentUser) return;
   label.textContent = "Checking subscription…";
-  label.title = "Verifying your subscription with GHANA CONNECT.";
+  label.title = "Verifying your subscription with LOVERS GH.";
   try {
    const { data, error } = await db.functions.invoke("subscription-api", { body: { action: "get-status" } });
    if (error) {
@@ -361,19 +362,20 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
    const sub = data.subscription || null;
    const status = String(sub?.status || "free").toLowerCase();
    const expiry = sub?.current_period_end ? new Date(sub.current_period_end) : null;
-   const validExpiry = expiry && Number.isFinite(expiry.getTime()) && expiry.getTime() > Date.now();
-   const premium = status === "active" && validExpiry;
+   const premium = sub?.premiumActive === true;
    if (premium) {
     const rawPlan = String(sub.plan_name || sub.plan?.name || sub.plan_code || "Premium").replace(/[_-]+/g," ").trim();
     const planName = rawPlan.replace(/\b\w/g, c => c.toUpperCase());
     label.textContent = planName + " · Active";
-    label.title = "Your " + planName + " subscription is active until " + expiry.toLocaleDateString("en-GH",{day:"numeric",month:"short",year:"numeric"}) + ".";
+    label.title = expiry && Number.isFinite(expiry.getTime())
+     ? "Your " + planName + " subscription is active until " + expiry.toLocaleDateString("en-GH",{day:"numeric",month:"short",year:"numeric"}) + "."
+     : "Your " + planName + " membership is active.";
    } else {
     label.textContent = "Free member";
     label.title = status === "active" ? "The subscription is marked active but its paid period has expired or is invalid." : "No active paid subscription was returned for this account.";
    }
   } catch (error) {
-   console.error("GHANA CONNECT subscription lookup failed:", error);
+   console.error("LOVERS GH subscription lookup failed:", error);
    label.textContent = "Membership unavailable";
    label.title = "Could not verify your subscription: " + (error.message || "Unknown error");
   }
@@ -381,7 +383,9 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
 
  async function loadAccount() {
   if (!window.supabase?.createClient) throw new Error("Supabase did not load. Check your internet connection and refresh.");
-  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  db = window.ghanaConnectSupabase || window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  window.ghanaConnectSupabase = db;
+  window.supabaseClient = db;
   const {data:authData,error:authError} = await db.auth.getUser();
   if (authError) throw authError;
   currentUser = authData?.user;
@@ -453,7 +457,7 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
    const hostNames = await getProfileNames(rooms.map(room => room.host_user_id));
    rooms = rooms.map(room => ({
     ...room,
-    hostName: room.host_user_id === currentUser.id ? currentName : (hostNames[room.host_user_id] || "GHANA CONNECT host")
+    hostName: room.host_user_id === currentUser.id ? currentName : (hostNames[room.host_user_id] || "LOVERS GH host")
    }));
    const covers = await Promise.all(rooms.map(room => getCoverUrl(room.cover_path)));
    rooms = rooms.map((room,index) => ({...room,coverUrl:covers[index]}));
@@ -504,7 +508,7 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
   const when = room.scheduled_at ? formatDate(room.scheduled_at) : (room.started_at ? "Started " + formatDate(room.started_at) : "Created " + formatDate(room.created_at));
   const roleText = isHost ? "You are the host" : "Joined as " + (room.participantRole || "listener");
   const cover = room.coverUrl
-   ? `<img src="${esc(room.coverUrl)}" alt="${esc(room.title || "Live room")} cover" loading="lazy"><div class="cover-overlay"></div>`
+   ? `<img src="${esc(room.coverUrl)}" alt="${esc(room.title || "Live room")} cover" loading="lazy" decoding="async"><div class="cover-overlay"></div>`
    : '<div class="cover-overlay"></div>';
   const canLeave = !isHost && room.ownership === "joined";
   const canEnd = isHost && status === "live";

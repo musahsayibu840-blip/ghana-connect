@@ -6,8 +6,9 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
 <meta name="theme-color" content="#f4f6f8">
-<title>Community | GHANA CONNECT</title>
+<title>Community | LOVERS GH</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -279,7 +280,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
  .feed-tools select{width:100%}
 }
 
-/* Exact GHANA CONNECT dashboard sidebar system */
+/* Exact LOVERS GH dashboard sidebar system */
 :root{
  --sidebar-width:258px;--sidebar-bg:#0b0d10;--nav-text:#b8bbc2;
  --panel-light:#171b21;--border:rgba(255,255,255,.08);
@@ -329,8 +330,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
 <aside class="sidebar" id="sidebar">
 <a class="brand" href="dashboard.html">
-<img alt="GHANA CONNECT logo" class="brand-logo" onerror="this.style.display='none'" src="assets/logo.jpeg"/>
-<div><div class="brand-name">GHANA CONNECT</div><div class="brand-tagline">Connect · Date · Belong</div></div>
+<img alt="LOVERS GH logo" class="brand-logo" onerror="this.style.display='none'" src="assets/logo.jpeg" decoding="async">
+<div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div>
 </a>
 <div class="nav-label">Your space</div>
 <nav><ul class="sidebar-nav">
@@ -358,7 +359,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i><span>Help &amp; support</span></a></li>
 </ul></nav>
 <div class="sidebar-spacer"></div>
-<div class="sidebar-user"><div class="avatar" id="sidebarAvatarFallback"><img alt="Your profile" id="sidebarAvatar" src="assets/logo.jpeg"/></div><div><div class="sidebar-user-name" id="sidebarUserName">Loading account...</div><div class="sidebar-user-plan" id="sidebarPlan">Checking membership...</div></div><button aria-label="Log out" class="logout-button" id="sidebarLogout" type="button"><i class="fa-solid fa-right-from-bracket"></i></button></div>
+<div class="sidebar-user"><div class="avatar" id="sidebarAvatarFallback"><img alt="Your profile" id="sidebarAvatar" src="assets/logo.jpeg" decoding="async"></div><div><div class="sidebar-user-name" id="sidebarUserName">Loading account...</div><div class="sidebar-user-plan" id="sidebarPlan">Checking membership...</div></div><button aria-label="Log out" class="logout-button" id="sidebarLogout" type="button"><i class="fa-solid fa-right-from-bracket"></i></button></div>
 </aside>
 
 <div class="overlay" id="sidebarOverlay"></div>
@@ -373,8 +374,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
    <a class="icon-btn" href="messages.html" title="Messages"><i class="fa-regular fa-message"></i><span id="messageBadge"></span></a>
    <a class="icon-btn" href="notifications.html" title="Notifications"><i class="fa-regular fa-bell"></i></a>
    <div class="top-user">
-    <img class="top-avatar" id="topAvatar" src="assets/logo.jpeg" alt="Profile">
-    <div><div class="top-user-name" id="topName">Your account</div><div class="top-user-sub">GHANA CONNECT</div></div>
+    <img class="top-avatar" id="topAvatar" src="assets/logo.jpeg" alt="Profile" decoding="async">
+    <div><div class="top-user-name" id="topName">Your account</div><div class="top-user-sub">LOVERS GH</div></div>
    </div>
   </div>
  </header>
@@ -395,13 +396,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
   <div id="communityPage" class="hidden">
    <section class="community-cover">
-    <img id="coverImage" alt="Community cover">
+    <img id="coverImage" alt="Community cover" decoding="async" loading="lazy">
     <div class="cover-shade"></div>
-    <span class="cover-label"><i class="fa-solid fa-people-group"></i> GHANA CONNECT COMMUNITY</span>
+    <span class="cover-label"><i class="fa-solid fa-people-group"></i> LOVERS GH COMMUNITY</span>
    </section>
 
    <section class="community-head">
-    <div class="community-avatar" id="avatarFallback"><i class="fa-solid fa-people-group"></i><img id="communityAvatar" alt="Community avatar"></div>
+    <div class="community-avatar" id="avatarFallback"><i class="fa-solid fa-people-group"></i><img id="communityAvatar" alt="Community avatar" decoding="async" loading="lazy"></div>
     <div class="community-info">
      <h1 class="community-name" id="communityName">Community</h1>
      <div class="community-meta">
@@ -443,7 +444,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
         <span class="status-chip"><i class="fa-solid fa-users"></i> Community</span>
        </div>
        <a href="#" id="createPostLink" class="composer-shortcut">
-        <img class="user-avatar" id="composerAvatar" src="assets/logo.jpeg" alt="">
+        <img class="user-avatar" id="composerAvatar" src="assets/logo.jpeg" alt="" decoding="async">
         <span>Write something for the community...</span>
         <span style="margin-left:auto;color:var(--gold)"><i class="fa-solid fa-pen"></i></span>
        </a>
@@ -554,7 +555,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
       <div class="panel">
        <div class="panel-heading"><h3 class="panel-title">Invitations</h3><span class="status-chip">Member access</span></div>
-       <p class="section-note" style="margin:0 0 13px">Find a GHANA CONNECT account by name, username, or email. Select the correct person before sending an invitation.</p>
+       <p class="section-note" style="margin:0 0 13px">Find a LOVERS GH account by name, username, or email. Select the correct person before sending an invitation.</p>
        <button class="btn btn-gold btn-small" id="openInviteSearch" type="button"><i class="fa-solid fa-user-plus"></i> Find and invite a member</button>
        <p class="section-note" style="margin-top:10px">The invitation is sent through the existing secure community invitation function. Email addresses are used only to find matching accounts and are not shown in the results.</p>
       </div>
@@ -572,7 +573,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
         <label>Profile picture</label>
         <div class="section-note" style="margin-bottom:8px">JPG, PNG, WebP or GIF · Maximum 10 MB</div>
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-         <img id="appearanceAvatarPreview" class="user-avatar" src="assets/logo.jpeg" alt="Community profile picture" style="width:64px;height:64px;border-radius:15px">
+         <img id="appearanceAvatarPreview" class="user-avatar" src="assets/logo.jpeg" alt="Community profile picture" style="width:64px;height:64px;border-radius:15px" decoding="async">
          <button class="btn btn-small" id="chooseCommunityAvatar" type="button"><i class="fa-solid fa-upload"></i> Add profile picture</button>
          <input id="communityAvatarFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
         </div>
@@ -580,7 +581,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
        <div class="field">
         <label>Cover image</label>
         <div class="section-note" style="margin-bottom:8px">JPG, PNG, WebP or GIF · Maximum 10 MB</div>
-        <img id="appearanceCoverPreview" src="assets/logo.jpeg" alt="Community cover preview" style="display:block;width:100%;height:110px;object-fit:cover;border-radius:11px;border:1px solid var(--line);margin-bottom:9px">
+        <img id="appearanceCoverPreview" src="assets/logo.jpeg" alt="Community cover preview" style="display:block;width:100%;height:110px;object-fit:cover;border-radius:11px;border:1px solid var(--line);margin-bottom:9px" decoding="async">
         <button class="btn btn-small" id="chooseCommunityCover" type="button"><i class="fa-solid fa-upload"></i> Add cover image</button>
         <input id="communityCoverFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
        </div>
@@ -601,7 +602,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
      <!-- FUTURE FEATURES -->
      <section class="tab-panel hidden" id="tab-future">
       <div class="panel">
-       <div class="panel-heading"><div><h3 class="panel-title">More community features</h3><div class="panel-subtitle">The next generation of GHANA CONNECT communities</div></div><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--gold)"></i></div>
+       <div class="panel-heading"><div><h3 class="panel-title">More community features</h3><div class="panel-subtitle">The next generation of LOVERS GH communities</div></div><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--gold)"></i></div>
        <div class="future-grid">
         <div class="future-card"><i class="fa-solid fa-tower-broadcast"></i><h4>Live audio discussions</h4><p>Host live community conversations, panels, and Q&A sessions.</p></div>
         <div class="future-card"><i class="fa-solid fa-video"></i><h4>Live video rooms</h4><p>Bring community members together through live video discussions.</p></div>
@@ -636,7 +637,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
      <div class="panel">
       <div class="panel-heading"><h3 class="panel-title">Community owner</h3></div>
       <div class="member-row" style="border:0;padding:0">
-       <img class="user-avatar" id="ownerAvatar" src="assets/logo.jpeg" alt="">
+       <img class="user-avatar" id="ownerAvatar" src="assets/logo.jpeg" alt="" decoding="async">
        <div><div class="member-name" id="ownerName">Community owner</div><div class="member-role">Owner</div></div>
       </div>
      </div>
@@ -665,7 +666,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* =========================================================
-   GHANA CONNECT — COMMUNITY DETAILS
+   LOVERS GH — COMMUNITY DETAILS
    Existing Supabase community functions are used where known.
    ========================================================= */
 
@@ -719,17 +720,15 @@ async function loadSidebarSubscription() {
         const status = String(subscription?.status || "").toLowerCase();
         const periodEnd = subscription?.current_period_end
             ? new Date(subscription.current_period_end).getTime()
-            : NaN;
+            : null;
 
-        const isPremium =
-            status === "active" &&
-            Number.isFinite(periodEnd) &&
-            periodEnd > Date.now();
+        const isPremium = subscription?.premiumActive === true;
 
         if (isPremium) {
             label.textContent = "Premium member";
-            label.title = "Your GHANA CONNECT Premium subscription is active until " +
-                new Date(periodEnd).toLocaleDateString();
+            label.title = periodEnd
+                ? "Your LOVERS GH Premium subscription is active until " + new Date(periodEnd).toLocaleDateString()
+                : "Your LOVERS GH Premium membership is active.";
         } else {
             label.textContent = "Free member";
             label.title = "No active, unexpired Premium subscription was found.";
@@ -1054,7 +1053,7 @@ async function renderPost(post){
   renderedMediaCount++;
   mediaHTML+='<div>'+ (video
    ?'<video controls preload="metadata" src="'+escapeHTML(url)+'"></video>'
-   :'<img loading="lazy" src="'+escapeHTML(url)+'" alt="Community post media">')+'</div>';
+   :'<img loading="lazy" src="'+escapeHTML(url)+'" alt="Community post media" decoding="async">')+'</div>';
   signedMedia.push({url,video});
  }
  const own=post.author_id===currentUser.id;
@@ -1065,7 +1064,7 @@ async function renderPost(post){
   card.id="post-"+post.id;
  card.innerHTML=`
   <div class="post-top">
-   <img class="user-avatar" src="${escapeHTML(authorAvatar||"assets/logo.jpeg")}" alt="">
+   <img class="user-avatar" src="${escapeHTML(authorAvatar||"assets/logo.jpeg")}" alt="" decoding="async">
    <div><div class="post-author">${escapeHTML(authorName)} ${pinned?'<span class="status-chip gold">Pinned</span>':""}</div>
    <div class="post-date">${formatDate(post.created_at)} · ${escapeHTML(post.post_type||"discussion")}</div></div>
    <button class="icon-btn post-menu" data-post-menu="${escapeHTML(post.id)}" title="Post options"><i class="fa-solid fa-ellipsis"></i></button>
@@ -1134,7 +1133,7 @@ async function loadPostComments(postId){
    const avatar=await resolveProfilePhoto(profile);
    const item=document.createElement("div");
    item.className="comment-item"+(comment.parent_comment_id?" comment-reply":"");
-   item.innerHTML='<div class="comment-head"><img class="user-avatar" src="'+escapeHTML(avatar||"assets/logo.jpeg")+'" alt=""><strong class="member-name">'+escapeHTML(authorName)+'</strong><span class="post-date">'+escapeHTML(formatDate(comment.created_at))+'</span></div><div class="comment-text">'+escapeHTML(comment.body)+'</div><div class="comment-tools"><button data-comment-reaction="'+escapeHTML(comment.id)+'"><i class="fa-regular fa-heart"></i> Like</button><button data-reply-comment="'+escapeHTML(comment.id)+'">Reply</button></div>';
+   item.innerHTML='<div class="comment-head"><img class="user-avatar" src="'+escapeHTML(avatar||"assets/logo.jpeg")+'" alt="" decoding="async"><strong class="member-name">'+escapeHTML(authorName)+'</strong><span class="post-date">'+escapeHTML(formatDate(comment.created_at))+'</span></div><div class="comment-text">'+escapeHTML(comment.body)+'</div><div class="comment-tools"><button data-comment-reaction="'+escapeHTML(comment.id)+'"><i class="fa-regular fa-heart"></i> Like</button><button data-reply-comment="'+escapeHTML(comment.id)+'">Reply</button></div>';
    area.appendChild(item);
   }
   area.dataset.loaded="yes";
@@ -1258,14 +1257,14 @@ async function loadMembers(){
   $("membersEmpty").classList.add("hidden");
   for(const row of memberRows){
    const {data:profile}=await db.from("profiles").select("*").eq("id",row.user_id).maybeSingle();
-   const name=profile?.full_name||profile?.display_name||"GHANA CONNECT member";
+   const name=profile?.full_name||profile?.display_name||"LOVERS GH member";
    const memberAvatar=await resolveProfilePhoto(profile||{});
    const role=row.user_id===community.owner_id?"Owner":row.role||"Member";
    const item=document.createElement("div");
    item.className="member-card";
    item.dataset.memberName=name.toLowerCase();
    item.innerHTML=`
-    <img class="user-avatar" src="${escapeHTML(memberAvatar||"assets/logo.jpeg")}" alt="">
+    <img class="user-avatar" src="${escapeHTML(memberAvatar||"assets/logo.jpeg")}" alt="" decoding="async">
     <div class="member-info"><div class="member-name">${escapeHTML(name)}</div><div class="member-role">${escapeHTML(role)}</div></div>
     ${isManager&&row.user_id!==currentUser.id?'<button class="btn btn-small" data-member-action="'+escapeHTML(row.user_id)+'" title="Member actions"><i class="fa-solid fa-ellipsis"></i></button>':""}
    `;
@@ -1308,7 +1307,7 @@ let inviteSearchSequence=0;
 let selectedInviteProfile=null;
 
 function inviteProfileName(profile={}){
- return profile.full_name||profile.display_name||profile.name||profile.username||profile.handle||"GHANA CONNECT member";
+ return profile.full_name||profile.display_name||profile.name||profile.username||profile.handle||"LOVERS GH member";
 }
 function inviteProfileHandle(profile={}){
  const value=profile.username||profile.handle||profile.user_name||"";
@@ -1322,8 +1321,8 @@ function openInviteModal(){
   <div class="modal-backdrop" id="inviteBackdrop">
    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="inviteModalTitle">
     <h3 id="inviteModalTitle"><i class="fa-solid fa-user-plus" style="color:var(--gold)"></i> Invite someone</h3>
-    <p>Search for a registered GHANA CONNECT member by their full name or registered email address. Email addresses are never shown in search results.</p>
-    <div class="field"><label for="inviteSearchInput">Find a GHANA CONNECT member</label><input id="inviteSearchInput" autocomplete="off" placeholder="Type a full name or registered email..."></div>
+    <p>Search for a registered LOVERS GH member by their full name or registered email address. Email addresses are never shown in search results.</p>
+    <div class="field"><label for="inviteSearchInput">Find a LOVERS GH member</label><input id="inviteSearchInput" autocomplete="off" placeholder="Type a full name or registered email..."></div>
     <div id="inviteSearchStatus" class="section-note" aria-live="polite">Enter at least 2 characters to search.</div>
     <div id="inviteSearchResults" class="invite-results"></div>
     <div id="inviteSelected" class="invite-selected hidden"></div>
@@ -1339,7 +1338,7 @@ function openInviteModal(){
   $("sendInviteNow").disabled=true;
   const term=$("inviteSearchInput").value.trim();
   if(term.length<2){$("inviteSearchStatus").textContent="Enter at least 2 characters to search.";$("inviteSearchResults").innerHTML="";return}
-  $("inviteSearchStatus").textContent="Searching GHANA CONNECT accounts...";
+  $("inviteSearchStatus").textContent="Searching LOVERS GH accounts...";
   inviteSearchTimer=setTimeout(()=>searchInviteProfiles(term),350);
  });
  $("inviteSearchInput").focus();
@@ -1351,7 +1350,7 @@ async function searchInviteProfiles(term){
  if(!status||!results)return;
 
  results.innerHTML="";
- status.textContent="Searching GHANA CONNECT accounts...";
+ status.textContent="Searching LOVERS GH accounts...";
 
  try{
   // Profiles are protected by RLS (users can read only their own profile).
@@ -1366,7 +1365,7 @@ async function searchInviteProfiles(term){
 
   const candidates=(data||[])
    .filter(row=>row?.user_id && row.user_id!==currentUser.id)
-   .map(row=>({id:row.user_id,full_name:row.full_name||"GHANA CONNECT member"}));
+   .map(row=>({id:row.user_id,full_name:row.full_name||"LOVERS GH member"}));
 
   results.innerHTML="";
   if(!candidates.length){
@@ -1380,7 +1379,7 @@ async function searchInviteProfiles(term){
    const button=document.createElement("button");
    button.type="button";
    button.className="invite-result";
-   button.innerHTML='<img src="assets/logo.jpeg" alt=""><span class="invite-person"><span class="invite-name">'+escapeHTML(name)+'</span><span class="invite-handle">GHANA CONNECT member</span></span><i class="fa-solid fa-chevron-right" style="color:var(--gold)"></i>';
+   button.innerHTML='<img src="assets/logo.jpeg" alt="" decoding="async"><span class="invite-person"><span class="invite-name">'+escapeHTML(name)+'</span><span class="invite-handle">LOVERS GH member</span></span><i class="fa-solid fa-chevron-right" style="color:var(--gold)"></i>';
    button.addEventListener("click",()=>{
     selectedInviteProfile=profile;
     results.querySelectorAll(".invite-result").forEach(node=>node.classList.remove("selected"));
@@ -1396,7 +1395,7 @@ async function searchInviteProfiles(term){
   console.error("Community invite member search failed:",error);
   const message=error?.message||"Please try again.";
   status.textContent=message.includes("search_community_invite_members")
-   ?"Member search is not installed yet. Run the GHANA CONNECT invitation-search SQL supplied with this page, then try again."
+   ?"Member search is not installed yet. Run the LOVERS GH invitation-search SQL supplied with this page, then try again."
    :"Could not search accounts: "+message;
  }
 }
@@ -1601,7 +1600,7 @@ function renderMedia(){
 /* SHARE */
 function openShareModal(){
  const url=location.href;
- const description=community?.description||"Join this GHANA CONNECT community.";
+ const description=community?.description||"Join this LOVERS GH community.";
  const root=$("modalRoot");
  root.innerHTML=`
   <div class="modal-backdrop" id="shareBackdrop">

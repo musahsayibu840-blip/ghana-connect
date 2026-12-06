@@ -5,14 +5,15 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
   <meta name="theme-color" content="#f4f6f8">
-  <meta name="description" content="View your mutual connections on GHANA CONNECT.">
-  <title>Dating & Matches | GHANA CONNECT</title>
+  <meta name="description" content="View your mutual connections on LOVERS GH.">
+  <title>Dating & Matches | LOVERS GH</title>
   <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
   <style>
     :root {
       --bg:#08090b;
@@ -888,9 +889,9 @@
   <!-- SHARED DASHBOARD SIDEBAR -->
   <aside class="sidebar" id="sidebar">
     <a href="dashboard.html" class="brand">
-      <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" class="brand-logo" onerror="this.style.display='none'">
+      <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" onerror="this.style.display='none'" decoding="async">
       <div>
-        <div class="brand-name">GHANA CONNECT</div>
+        <div class="brand-name">LOVERS GH</div>
         <div class="brand-tagline">Connect · Date · Belong</div>
       </div>
     </a>
@@ -951,7 +952,7 @@
           <i class="fa-solid fa-bars"></i>
         </button>
         <div>
-          <div class="page-kicker">GHANA CONNECT</div>
+          <div class="page-kicker">LOVERS GH</div>
           <h1 class="page-title">Dating & Matches</h1>
         </div>
       </div>
@@ -997,7 +998,7 @@
         </div>
         <div class="summary-note">
           Mutual connections<br>
-          on GHANA CONNECT
+          on LOVERS GH
         </div>
       </section>
 
@@ -1021,7 +1022,7 @@
       </section>
 
       <footer class="footer">
-        GHANA CONNECT · CONNECT · DATE · BELONG
+        LOVERS GH · CONNECT · DATE · BELONG
       </footer>
     </main>
   </div>
@@ -1034,7 +1035,7 @@
   "use strict";
 
   /* ==========================================
-     SHARED GHANA CONNECT SUPABASE CLIENT
+     SHARED LOVERS GH SUPABASE CLIENT
   ========================================== */
 
   const SUPABASE_URL =
@@ -1049,6 +1050,9 @@
   let allMatches = [];
   let activeFilter = "all";
   let authSubscription = null;
+  let membershipChannel = null;
+  let membershipRequest = null;
+  let lastMembershipUserId = null;
 
   const $ = id => document.getElementById(id);
 
@@ -1095,7 +1099,7 @@
   }
 
   function setAccountName(name) {
-    const value = name || "GHANA CONNECT member";
+    const value = name || "LOVERS GH member";
 
     $("sidebarUserName").textContent = value;
     $("headerUserName").textContent = value;
@@ -1151,12 +1155,16 @@
   ========================================== */
 
   async function initializeSupabase() {
-    if (!window.supabase?.createClient) {
-      throw new Error("Supabase library did not load.");
-    }
+    // Reuse the platform-wide client whenever it already exists.
+    db = window.ghanaConnectSupabase || null;
 
-    db = window.ghanaConnectSupabase ||
-      window.supabase.createClient(
+    // Fallback only when this page is opened without the shared client.
+    if (!db) {
+      if (!window.supabase?.createClient) {
+        throw new Error("Supabase client is unavailable.");
+      }
+
+      db = window.supabase.createClient(
         SUPABASE_URL,
         SUPABASE_ANON_KEY,
         {
@@ -1168,7 +1176,8 @@
         }
       );
 
-    window.ghanaConnectSupabase = db;
+      window.ghanaConnectSupabase = db;
+    }
 
     const { data, error } = await db.auth.getSession();
 
@@ -1237,54 +1246,103 @@
 
     setAccountName(name);
 
-    await loadMembership();
+    // Load membership independently so it cannot delay the matches query.
+    refreshMembership();
+    setupMembershipRefresh();
 
     return true;
   }
 
   /* ==========================================
-     PLATFORM-WIDE MEMBERSHIP STATUS
-     Same subscription-api action as dashboard.
-     This is display only; it does not restrict
-     access to matches.
+     REAL SUBSCRIPTION STATUS
+     Reads the authenticated user's latest row
+     directly from public.user_subscriptions.
   ========================================== */
 
   async function loadMembership() {
     const label = $("sidebarUserPlan");
 
+    if (!db || !currentUser?.id) {
+      label.textContent = "Membership unavailable";
+      return;
+    }
+
+    const userId = currentUser.id;
+
     try {
-      const { data, error } = await db.functions.invoke(
-        "subscription-api",
-        {
-          body: {
-            action: "get-status"
-          }
-        }
-      );
+      const { data: subscription, error } = await db
+        .from("user_subscriptions")
+        .select("status,current_period_start,current_period_end,plan_id,price_id")
+        .eq("user_id", userId)
+        .order("current_period_start", { ascending: false, nullsFirst: false })
+        .limit(1)
+        .maybeSingle();
 
       if (error) throw error;
+      if (currentUser?.id !== userId) return;
 
-      if (!data || data.success === false) {
-        throw new Error(
-          data?.error || "Membership status unavailable"
-        );
-      }
+      const expiry = subscription?.current_period_end
+        ? Date.parse(subscription.current_period_end)
+        : null;
 
-      const subscription = data.subscription || null;
+      const isUnexpired = expiry === null ||
+        (Number.isFinite(expiry) && expiry > Date.now());
 
-      label.textContent =
-        String(subscription?.status || "free").toLowerCase() === "active"
-          ? "Premium member"
-          : "Free member";
+      const isPremium =
+        String(subscription?.status || "").toLowerCase() === "active" &&
+        isUnexpired;
+
+      label.textContent = isPremium ? "Premium member" : "Free member";
+      label.dataset.subscriptionStatus = isPremium ? "premium" : "free";
 
     } catch (error) {
-      console.warn(
-        "Membership status could not be verified:",
-        error
-      );
-
+      console.warn("Subscription status could not be verified:", error);
       label.textContent = "Membership unavailable";
+      label.dataset.subscriptionStatus = "unavailable";
     }
+  }
+
+  function refreshMembership() {
+    if (!currentUser?.id) return Promise.resolve();
+    if (membershipRequest) return membershipRequest;
+
+    membershipRequest = loadMembership().finally(() => {
+      membershipRequest = null;
+    });
+
+    return membershipRequest;
+  }
+
+  function setupMembershipRefresh() {
+    if (!db || !currentUser?.id) return;
+
+    const userId = currentUser.id;
+    if (lastMembershipUserId === userId && membershipChannel) return;
+
+    if (membershipChannel) {
+      db.removeChannel(membershipChannel);
+      membershipChannel = null;
+    }
+
+    lastMembershipUserId = userId;
+
+    membershipChannel = db
+      .channel("matches-subscription-" + userId)
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "user_subscriptions",
+          filter: "user_id=eq." + userId
+        },
+        () => refreshMembership()
+      )
+      .subscribe(status => {
+        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+          console.warn("Subscription Realtime unavailable; focus refresh remains enabled.");
+        }
+      });
   }
 
   /* ==========================================
@@ -1415,7 +1473,7 @@
 
     $("matchesGrid").innerHTML = rows.map(match => {
       const name =
-        match.display_name || "GHANA CONNECT member";
+        match.display_name || "LOVERS GH member";
 
       const location = getLocation(match);
       const gender = match.gender || "";
@@ -1476,7 +1534,7 @@
           </div>
 
           <div class="details">
-            ${chips || '<span class="detail-chip">GHANA CONNECT member</span>'}
+            ${chips || '<span class="detail-chip">LOVERS GH member</span>'}
           </div>
 
           <div class="card-actions">
@@ -1538,6 +1596,19 @@
       } = db.auth.onAuthStateChange((event, session) => {
         if (event === "SIGNED_OUT" || !session) {
           window.location.replace("login.html");
+          return;
+        }
+
+        if (
+          event === "SIGNED_IN" ||
+          event === "TOKEN_REFRESHED" ||
+          event === "USER_UPDATED"
+        ) {
+          if (session.user?.id) {
+            currentUser = session.user;
+            refreshMembership();
+            setupMembershipRefresh();
+          }
         }
       });
 
@@ -1562,7 +1633,7 @@
           </div>
 
           <div class="state-title">
-            GHANA CONNECT could not start
+            LOVERS GH could not start
           </div>
 
           <p class="state-text">
@@ -1606,9 +1677,24 @@
     if (event.key === "Escape") closeSidebar();
   });
 
+  window.addEventListener("focus", () => {
+    refreshMembership();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      refreshMembership();
+    }
+  });
+
   window.addEventListener("beforeunload", () => {
     if (authSubscription) {
       authSubscription.unsubscribe();
+    }
+
+    if (membershipChannel && db) {
+      db.removeChannel(membershipChannel);
+      membershipChannel = null;
     }
   });
 

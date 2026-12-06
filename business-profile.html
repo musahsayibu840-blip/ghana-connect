@@ -6,8 +6,9 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
   <meta name="theme-color" content="#f4f6f8">
-  <title>Business Profile | GHANA CONNECT</title>
+  <title>Business Profile | LOVERS GH</title>
   <link rel="icon" href="assets/logo.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -663,9 +664,9 @@
 
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="dashboard.html">
-      <img src="assets/logo.jpeg" alt="GHANA CONNECT logo" onerror="this.style.display='none'">
+      <img src="assets/logo.jpeg" alt="LOVERS GH logo" onerror="this.style.display='none'" decoding="async">
       <span>
-        <span class="brand-name">GHANA CONNECT</span>
+        <span class="brand-name">LOVERS GH</span>
         <span class="brand-tag">Connect · Date · Belong</span>
       </span>
     </a>
@@ -700,7 +701,7 @@
 
     <div class="sidebar-bottom">
       <div class="premium-card">
-        <strong><i class="fa-solid fa-gem" style="color:var(--gold)"></i> GHANA CONNECT Premium</strong>
+        <strong><i class="fa-solid fa-gem" style="color:var(--gold)"></i> LOVERS GH Premium</strong>
         <p>Unlock more ways to connect, grow and belong.</p>
         <a href="premium.html">Explore Premium <i class="fa-solid fa-arrow-right"></i></a>
       </div>
@@ -753,7 +754,7 @@
       </div>
 
       <div class="footer">
-        © <span id="year"></span> GHANA CONNECT · Connect · Date · Belong
+        © <span id="year"></span> LOVERS GH · Connect · Date · Belong
       </div>
     </section>
   </main>
@@ -1046,11 +1047,11 @@
     const email = String(business.email || "").trim();
 
     const logoHtml = logo
-      ? `<img src="${escapeHtml(logo)}" alt="${name} logo" onerror="this.remove()">`
+      ? `<img src="${escapeHtml(logo)}" alt="${name} logo" onerror="this.remove()" decoding="async">`
       : `<i class="fa-solid fa-store"></i>`;
 
     const coverHtml = cover
-      ? `<img src="${escapeHtml(cover)}" alt="${name} cover" onerror="this.remove()">`
+      ? `<img src="${escapeHtml(cover)}" alt="${name} cover" onerror="this.remove()" decoding="async" loading="lazy">`
       : `<div class="cover-fallback"><i class="fa-solid fa-store"></i></div>`;
 
     const contactItems = [
