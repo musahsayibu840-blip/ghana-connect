@@ -226,6 +226,14 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
   <article class="stat"><div class="stat-icon"><i class="fa-solid fa-microphone-lines"></i></div><div><div class="stat-label">Rooms you host</div><div class="stat-value" id="hostingCount">—</div></div></article>
  </section>
 
+<section class="panel" id="liveQuotaPanel" style="margin-top:14px">
+ <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+  <div><span class="premium-label">LIVE HOSTING ALLOWANCE</span><h3 id="liveQuotaPlan" style="font-family:'Playfair Display',serif;font-size:17px">Checking your plan…</h3><p id="liveQuotaText" style="margin-top:6px;color:var(--muted);font-size:10px;line-height:1.7">Checking monthly room usage from the database.</p></div>
+  <a class="btn gold" id="liveQuotaPremiumLink" href="premium.html">Explore Premium</a>
+ </div>
+ <div id="liveQuotaProgress" style="height:7px;margin-top:13px;overflow:hidden;border-radius:10px;background:rgba(255,255,255,.08)"><div id="liveQuotaBar" style="height:100%;width:0;background:var(--gold);border-radius:10px"></div></div>
+</section>
+
  <div class="section-head">
   <div><h3>Manage your sessions</h3><p>Your hosting activity and rooms you have joined, in one list.</p></div>
   <button class="btn" id="refreshButton" type="button"><i class="fa-solid fa-rotate"></i>Refresh</button>
@@ -276,7 +284,7 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
  };
  const isPast = room => ["ended","cancelled","failed"].includes(room.status);
  const isUpcoming = room => room.status === "scheduled" || (!!room.scheduled_at && new Date(room.scheduled_at) > new Date() && room.status !== "live");
- let db = null, currentUser = null, currentName = "Member", rooms = [], activeFilter = "all", searchTerm = "", realtimeChannel = null, toastTimer = null, loading = false;
+ let db = null, currentUser = null, currentName = "Member", rooms = [], activeFilter = "all", searchTerm = "", realtimeChannel = null, toastTimer = null, loading = false, liveQuota = null;
 
  function showMessage(message, error = false) {
   const box = $("pageMessage");
@@ -326,7 +334,7 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
    renderRooms();
   });
   $("logoutButton").addEventListener("click", signOut);
-  $("refreshButton").addEventListener("click", () => loadSessions(true));
+  $("refreshButton").addEventListener("click", async () => { await loadLiveQuota(); await loadSessions(true); });
   document.querySelectorAll("[data-filter]").forEach(button => {
    button.addEventListener("click", () => {
     activeFilter = button.dataset.filter;
@@ -348,9 +356,9 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
 
  async function loadActualSubscription() {
   const label = $("sidebarPlanStatus");
-  if (!label || !db || !currentUser) return;
+  if (!label || !db || !currentUser) return false;
   label.textContent = "Checking subscription…";
-  label.title = "Verifying your subscription with LOVERS GH.";
+  label.title = "Verifying your membership using the LOVERS GH Premium account service.";
   try {
    const { data, error } = await db.functions.invoke("subscription-api", { body: { action: "get-status" } });
    if (error) {
@@ -361,23 +369,64 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
    if (!data || data.success === false) throw new Error(data?.error || "Subscription status was not returned.");
    const sub = data.subscription || null;
    const status = String(sub?.status || "free").toLowerCase();
-   const expiry = sub?.current_period_end ? new Date(sub.current_period_end) : null;
-   const premium = sub?.premiumActive === true;
+   const periodEnd = sub?.current_period_end ? new Date(sub.current_period_end).getTime() : 0;
+   const premium = status === "active" && Number.isFinite(periodEnd) && periodEnd > Date.now();
+   window.ghanaConnectPremium = premium;
+   window.ghanaConnectSubscription = sub;
    if (premium) {
     const rawPlan = String(sub.plan_name || sub.plan?.name || sub.plan_code || "Premium").replace(/[_-]+/g," ").trim();
     const planName = rawPlan.replace(/\b\w/g, c => c.toUpperCase());
     label.textContent = planName + " · Active";
-    label.title = expiry && Number.isFinite(expiry.getTime())
-     ? "Your " + planName + " subscription is active until " + expiry.toLocaleDateString("en-GH",{day:"numeric",month:"short",year:"numeric"}) + "."
-     : "Your " + planName + " membership is active.";
+    label.title = "Your " + planName + " membership is active until " + new Date(periodEnd).toLocaleDateString("en-GH",{day:"numeric",month:"short",year:"numeric"}) + ".";
    } else {
     label.textContent = "Free member";
-    label.title = status === "active" ? "The subscription is marked active but its paid period has expired or is invalid." : "No active paid subscription was returned for this account.";
+    label.title = status === "active" ? "The subscription is marked active, but the paid period has expired or is invalid." : "No active paid subscription was returned for this account.";
    }
+   return true;
   } catch (error) {
    console.error("LOVERS GH subscription lookup failed:", error);
+   window.ghanaConnectPremium = null;
+   window.ghanaConnectSubscription = null;
    label.textContent = "Membership unavailable";
    label.title = "Could not verify your subscription: " + (error.message || "Unknown error");
+   return false;
+  }
+ }
+
+ async function loadLiveQuota() {
+  const plan = $("liveQuotaPlan"), detail = $("liveQuotaText"), bar = $("liveQuotaBar");
+  if (!db || !currentUser) return null;
+  plan.textContent = "Checking allowance…";
+  try {
+   const {data,error} = await db.rpc("get_my_live_room_quota");
+   if (error) throw error;
+   if (!data || typeof data !== "object") throw new Error("The live-room quota service returned no data.");
+   liveQuota = data;
+   const premium = window.ghanaConnectPremium === true;
+   if (Boolean(data.is_premium) !== premium) throw new Error("Premium status and database hosting allowance do not match. Refresh or contact support.");
+   if (premium) {
+    plan.textContent = "Premium · Unlimited live rooms";
+    detail.textContent = "Your active platform Premium membership includes unlimited live-room creation this month.";
+    bar.style.width = "100%"; bar.style.background = "var(--green)";
+    $("liveQuotaPremiumLink").textContent = "Manage Premium membership";
+   } else {
+    const used = Number(data.rooms_created || 0), limit = Number(data.monthly_limit || 2);
+    const remaining = Math.max(0, Number(data.remaining ?? (limit - used)));
+    plan.textContent = "Free · " + remaining + " of " + limit + " rooms remaining";
+    detail.textContent = used + " of " + limit + " free rooms used this month. The allowance resets " +
+     (data.period_end ? "on " + new Date(data.period_end + "T00:00:00Z").toLocaleDateString("en-GH",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}) : "at the start of next month") +
+     ". Premium gives unlimited live-room creation.";
+    bar.style.width = Math.min(100,used / limit * 100) + "%";
+    bar.style.background = remaining > 0 ? "var(--gold)" : "var(--red)";
+    $("liveQuotaPremiumLink").textContent = "Upgrade for unlimited hosting";
+   }
+   return data;
+  } catch (error) {
+   console.error("Live-room quota lookup:",error);
+   plan.textContent = "Hosting allowance unavailable";
+   detail.textContent = error.message || "Could not verify your monthly hosting allowance.";
+   liveQuota = null;
+   return null;
   }
  }
 
@@ -390,7 +439,13 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
   if (authError) throw authError;
   currentUser = authData?.user;
   if (!currentUser) { location.replace("login.html"); return false; }
-  await loadActualSubscription();
+  const membershipVerified = await loadActualSubscription();
+  if (membershipVerified) {
+   await loadLiveQuota();
+  } else {
+   $("liveQuotaPlan").textContent = "Membership unavailable";
+   $("liveQuotaText").textContent = "We could not verify your Premium status. Refresh when the account service is available.";
+  }
 
   const {data:profile,error:profileError} = await db.from("profiles").select("id,full_name").eq("id",currentUser.id).maybeSingle();
   if (profileError) console.warn("Profile lookup:", profileError.message);

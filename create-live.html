@@ -345,11 +345,12 @@ button{cursor:pointer;color:inherit}
        </div>
       </section>
 
-      <section class="form-panel">
-       <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-crown"></i></span><div><h3>LOVERS GH Premium</h3><p>One platform membership</p></div></div>
-       <p style="color:var(--muted);font-size:10px;line-height:1.8">Public room discovery and joining are intended to remain free. Premium may provide extended hosting allowances and advanced creator tools. There is no separate Live Rooms subscription.</p>
-       <a class="side-link" href="premium.html">Explore Premium <i class="fa-solid fa-arrow-right"></i></a>
-      </section>
+      <section class="form-panel" id="liveQuotaPanel">
+        <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-gauge-high"></i></span><div><h3>Your hosting allowance</h3><p id="liveQuotaPlan">Checking your account plan…</p></div></div>
+        <p id="liveQuotaText" style="color:var(--muted);font-size:10px;line-height:1.8">Checking your monthly room allowance from the LOVERS GH database.</p>
+        <div id="liveQuotaProgress" style="height:7px;margin-top:12px;overflow:hidden;border-radius:10px;background:rgba(255,255,255,.08)"><div id="liveQuotaBar" style="height:100%;width:0;background:var(--gold);border-radius:10px;transition:width .2s"></div></div>
+        <a class="side-link" id="liveQuotaPremiumLink" href="premium.html">Explore Premium <i class="fa-solid fa-arrow-right"></i></a>
+       </section>
 
       <section class="form-panel">
        <div class="section-heading"><span class="section-icon"><i class="fa-solid fa-heart"></i></span><div><h3>Community guidelines</h3><p>Keep conversations welcoming</p></div></div>
@@ -391,6 +392,7 @@ const LIVE_MEDIA_BUCKET = "live-media";
 
 const $ = id => document.getElementById(id);
 let supabaseClient = null;
+let db = null;
 let currentUser = null;
 let coverObjectUrl = null;
 let isSaving = false;
@@ -476,9 +478,9 @@ function setupNavigation() {
 
  async function loadActualSubscription() {
   const label = $("sidebarPlanStatus");
-  if (!label || !(window.ghanaConnectSupabase || supabaseClient) || !currentUser) return;
+  if (!label || !(window.ghanaConnectSupabase || supabaseClient) || !currentUser) return false;
   label.textContent = "Checking subscription…";
-  label.title = "Verifying your subscription with LOVERS GH.";
+  label.title = "Verifying your membership using the LOVERS GH Premium account service.";
   try {
    const { data, error } = await (window.ghanaConnectSupabase || supabaseClient).functions.invoke("subscription-api", { body: { action: "get-status" } });
    if (error) {
@@ -489,31 +491,79 @@ function setupNavigation() {
    if (!data || data.success === false) throw new Error(data?.error || "Subscription status was not returned.");
    const sub = data.subscription || null;
    const status = String(sub?.status || "free").toLowerCase();
-   const expiry = sub?.current_period_end ? new Date(sub.current_period_end) : null;
-   const premium = sub?.premiumActive === true;
+   const periodEnd = sub?.current_period_end ? new Date(sub.current_period_end).getTime() : 0;
+   const premium = status === "active" && Number.isFinite(periodEnd) && periodEnd > Date.now();
+   window.ghanaConnectPremium = premium;
+   window.ghanaConnectSubscription = sub;
    if (premium) {
     const rawPlan = String(sub.plan_name || sub.plan?.name || sub.plan_code || "Premium").replace(/[_-]+/g," ").trim();
     const planName = rawPlan.replace(/\b\w/g, c => c.toUpperCase());
     label.textContent = planName + " · Active";
-    label.title = expiry && Number.isFinite(expiry.getTime())
-     ? "Your " + planName + " subscription is active until " + expiry.toLocaleDateString("en-GH",{day:"numeric",month:"short",year:"numeric"}) + "."
-     : "Your " + planName + " membership is active.";
+    label.title = "Your " + planName + " membership is active until " + new Date(periodEnd).toLocaleDateString("en-GH",{day:"numeric",month:"short",year:"numeric"}) + ".";
    } else {
     label.textContent = "Free member";
-    label.title = status === "active" ? "The subscription is marked active but its paid period has expired or is invalid." : "No active paid subscription was returned for this account.";
+    label.title = status === "active" ? "The subscription is marked active, but the paid period has expired or is invalid." : "No active paid subscription was returned for this account.";
    }
+   return true;
   } catch (error) {
    console.error("LOVERS GH subscription lookup failed:", error);
+   window.ghanaConnectPremium = null;
+   window.ghanaConnectSubscription = null;
    label.textContent = "Membership unavailable";
    label.title = "Could not verify your subscription: " + (error.message || "Unknown error");
+   return false;
   }
  }
+
+async function loadLiveQuota() {
+ const plan = $("liveQuotaPlan"), detail = $("liveQuotaText"), bar = $("liveQuotaBar");
+ const button = $("createRoomButton");
+ if (!db || !currentUser) return null;
+ plan.textContent = "Loading allowance…";
+ detail.textContent = "Checking monthly room usage.";
+ try {
+  const { data, error } = await db.rpc("get_my_live_room_quota");
+  if (error) throw error;
+  if (!data || typeof data !== "object") throw new Error("The live-room quota service returned no data.");
+  liveQuota = data;
+  const premium = window.ghanaConnectPremium === true;
+  if (Boolean(data.is_premium) !== premium) throw new Error("Your Premium status could not be synchronised with the database. Refresh or contact support.");
+  if (premium) {
+   plan.textContent = "Premium · Unlimited";
+   detail.textContent = "Your active platform Premium membership allows unlimited live-room creation this month.";
+   bar.style.width = "100%"; bar.style.background = "var(--green)";
+   $("liveQuotaPremiumLink").textContent = "Manage Premium membership →";
+  } else {
+   const used = Number(data.rooms_created || 0), limit = Number(data.monthly_limit || 2);
+   const remaining = Math.max(0, Number(data.remaining ?? (limit - used)));
+   plan.textContent = "Free · " + remaining + " of " + limit + " rooms remaining";
+   detail.textContent = used + " of " + limit + " free live rooms created this month. The allowance resets on " +
+    (data.period_end ? new Date(data.period_end + "T00:00:00Z").toLocaleDateString("en-GH",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}) : "the first day of next month") +
+    ". Upgrade to Premium for unlimited room creation.";
+   bar.style.width = Math.min(100, used / limit * 100) + "%";
+   bar.style.background = remaining > 0 ? "var(--gold)" : "var(--red)";
+   $("liveQuotaPremiumLink").textContent = "Get unlimited hosting with Premium →";
+   if (remaining <= 0) { button.disabled = true; button.title = "Free monthly live-room limit reached. Upgrade to Premium or wait for next month."; }
+  }
+  return data;
+ } catch (error) {
+  console.error("Live-room quota lookup:", error);
+  plan.textContent = "Hosting allowance unavailable";
+  detail.textContent = error.message || "Could not verify your monthly hosting allowance.";
+  button.disabled = true;
+  button.title = "Cannot create a room until the database confirms your allowance.";
+  liveQuota = null;
+  return null;
+ }
+}
 
 async function loadAccount() {
  if (!window.supabase?.createClient) throw new Error("Supabase library did not load.");
 
  supabaseClient = window.ghanaConnectSupabase || window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
  window.ghanaConnectSupabase = supabaseClient;
+ db = supabaseClient;
+ window.supabaseClient = supabaseClient;
  const { data: authData, error: authError } = await supabaseClient.auth.getUser();
  if (authError) throw authError;
 
@@ -523,7 +573,14 @@ async function loadAccount() {
   return null;
  }
  currentUser = user;
- await loadActualSubscription();
+ membershipVerified = await loadActualSubscription();
+ if (membershipVerified) {
+  await loadLiveQuota();
+ } else {
+  $("liveQuotaPlan").textContent = "Membership unavailable";
+  $("liveQuotaText").textContent = "We could not verify your Premium status. Room creation is paused until the account service is available.";
+ }
+ setSavingState(false);
 
  const { data: profile, error: profileError } = await supabaseClient
   .from("profiles")
@@ -622,7 +679,8 @@ function getScheduledAt() {
 function setSavingState(saving) {
  isSaving = saving;
  const button = $("createRoomButton");
- button.disabled = saving;
+ button.disabled = saving || !membershipVerified || !liveQuota ||
+  (window.ghanaConnectPremium !== true && Number(liveQuota.remaining ?? 0) <= 0);
  button.innerHTML = saving
   ? '<i class="fa-solid fa-spinner fa-spin"></i> Saving room...'
   : '<i class="fa-solid fa-plus"></i> Create live room';
@@ -654,6 +712,8 @@ function renderSavedRoom(room, coverFile, startMode) {
 }
 
 async function createRoom(user) {
+ if (!membershipVerified || !liveQuota) throw new Error("Your membership and monthly hosting allowance have not been verified. Refresh and try again.");
+ if (window.ghanaConnectPremium !== true && Number(liveQuota.remaining ?? 0) <= 0) throw new Error("You have used your 2 free live rooms for this month. Upgrade to Premium for unlimited room creation.");
  const title = $("roomTitle").value.trim();
  const description = $("roomDescription").value.trim();
  const startMode = selectedValue("startMode");
@@ -676,7 +736,26 @@ async function createRoom(user) {
   if (coverFile.size > 5 * 1024 * 1024) throw new Error("Cover image must be 5 MB or smaller.");
  }
 
+ // Generate the room UUID before uploading a cover. This prevents a failed
+ // cover upload from consuming one of the member's monthly room creations.
+ const roomId = crypto.randomUUID();
+ let coverPath = null;
+ if (coverFile) {
+  const extension = coverFile.type === "image/jpeg" ? "jpg" :
+   coverFile.type === "image/png" ? "png" : "webp";
+  coverPath = `${user.id}/${roomId}/cover.${extension}`;
+  const { error: uploadError } = await supabaseClient.storage
+   .from(LIVE_MEDIA_BUCKET)
+   .upload(coverPath, coverFile, {
+    cacheControl: "3600",
+    contentType: coverFile.type,
+    upsert: false
+   });
+  if (uploadError) throw new Error("The cover could not be uploaded, so no room was created: " + uploadError.message);
+ }
+
  const roomPayload = {
+  id: roomId,
   host_user_id: user.id,
   title,
   description: description || null,
@@ -685,54 +764,23 @@ async function createRoom(user) {
   format: selectedValue("format"),
   visibility: selectedValue("visibility"),
   status: startMode === "scheduled" ? "scheduled" : "ready",
-  scheduled_at: scheduledAt
+  scheduled_at: scheduledAt,
+  cover_path: coverPath
  };
 
- // First save the room to obtain its UUID for a secure per-room cover path.
- const { data: insertedRoom, error: insertError } = await supabaseClient
+ const { data: finalRoom, error: insertError } = await supabaseClient
   .from("live_rooms")
   .insert(roomPayload)
-  .select("id,host_user_id,title,description,category,language,format,visibility,status,scheduled_at,created_at")
+  .select("id,host_user_id,title,description,category,language,format,visibility,status,scheduled_at,cover_path,created_at")
   .single();
 
- if (insertError) throw insertError;
-
- let finalRoom = insertedRoom;
- if (coverFile) {
-  const extension = coverFile.type === "image/jpeg" ? "jpg" :
-   coverFile.type === "image/png" ? "png" : "webp";
-  const coverPath = `${user.id}/${insertedRoom.id}/cover.${extension}`;
-
-  const { error: uploadError } = await supabaseClient.storage
-   .from(LIVE_MEDIA_BUCKET)
-   .upload(coverPath, coverFile, {
-    cacheControl: "3600",
-    contentType: coverFile.type,
-    upsert: true
-   });
-
-  if (uploadError) {
-   // Roll back the room row if its selected cover could not be uploaded.
-   await supabaseClient.from("live_rooms").delete().eq("id", insertedRoom.id).eq("host_user_id", user.id);
-   throw new Error("Room was not completed because the cover upload failed: " + uploadError.message);
-  }
-
-  const { data: updatedRoom, error: updateError } = await supabaseClient
-   .from("live_rooms")
-   .update({ cover_path: coverPath })
-   .eq("id", insertedRoom.id)
-   .eq("host_user_id", user.id)
-   .select("id,host_user_id,title,description,category,language,format,visibility,status,scheduled_at,cover_path,created_at")
-   .single();
-
-  if (updateError) {
-   await supabaseClient.storage.from(LIVE_MEDIA_BUCKET).remove([coverPath]);
-   await supabaseClient.from("live_rooms").delete().eq("id", insertedRoom.id).eq("host_user_id", user.id);
-   throw new Error("The cover uploaded, but the room could not be finalized: " + updateError.message);
-  }
-  finalRoom = updatedRoom;
+ if (insertError) {
+  if (coverPath) await supabaseClient.storage.from(LIVE_MEDIA_BUCKET).remove([coverPath]);
+  throw insertError;
  }
 
+ await loadLiveQuota();
+ setSavingState(false);
  renderSavedRoom(finalRoom, coverFile, startMode);
  showMessage(startMode === "scheduled" ? "Your live session was saved." : "Your room was saved and is ready to host.");
  const destination = startMode === "scheduled"

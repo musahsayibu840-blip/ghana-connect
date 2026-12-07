@@ -125,7 +125,7 @@
   <section class="stats-row" aria-label="Live room summary">
     <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-tower-broadcast"></i></div><div><div class="stat-value" id="liveRoomCount">—</div><div class="stat-label">Live rooms found</div></div></div>
     <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-headphones"></i></div><div><div class="stat-value">Free</div><div class="stat-label">Join public rooms</div></div></div>
-    <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-crown"></i></div><div><div class="stat-value">Optional</div><div class="stat-label">Premium for extended hosting benefits</div></div></div>
+    <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-crown"></i></div><div><div class="stat-value">2 / month</div><div class="stat-label">Free hosting · Premium unlimited</div></div></div>
   </section>
 
   <div class="main-layout">
@@ -157,7 +157,7 @@
       <section class="panel premium-panel">
         <div class="premium-label"><i class="fa-solid fa-crown"></i> LOVERS GH MEMBERSHIP</div>
         <h3>Live access for everyone</h3>
-        <p>Free members can join public live rooms. Premium is intended for extended hosting allowances and advanced creator tools, not ordinary participation.</p>
+        <p>Free members can create up to 2 live rooms per calendar month. Premium members can create unlimited rooms. Discovering and joining public rooms remains free.</p>
         <a href="premium.html" class="button-primary"><i class="fa-solid fa-crown"></i> Explore Premium</a>
       </section>
       <section class="panel">
@@ -327,9 +327,9 @@ function showEmpty(title, description, icon = "fa-tower-broadcast") {
 
  async function loadActualSubscription() {
   const label = $("sidebarPlanStatus");
-  if (!label || !db || !currentUser) return;
+  if (!label || !db || !currentUser) return false;
   label.textContent = "Checking subscription…";
-  label.title = "Verifying your subscription with LOVERS GH.";
+  label.title = "Verifying your membership using the LOVERS GH Premium account service.";
   try {
    const { data, error } = await db.functions.invoke("subscription-api", { body: { action: "get-status" } });
    if (error) {
@@ -340,26 +340,29 @@ function showEmpty(title, description, icon = "fa-tower-broadcast") {
    if (!data || data.success === false) throw new Error(data?.error || "Subscription status was not returned.");
    const sub = data.subscription || null;
    const status = String(sub?.status || "free").toLowerCase();
-   const expiry = sub?.current_period_end ? new Date(sub.current_period_end) : null;
-   const premium = sub?.premiumActive === true;
+   const periodEnd = sub?.current_period_end ? new Date(sub.current_period_end).getTime() : 0;
+   const premium = status === "active" && Number.isFinite(periodEnd) && periodEnd > Date.now();
+   window.ghanaConnectPremium = premium;
+   window.ghanaConnectSubscription = sub;
    if (premium) {
     const rawPlan = String(sub.plan_name || sub.plan?.name || sub.plan_code || "Premium").replace(/[_-]+/g," ").trim();
     const planName = rawPlan.replace(/\b\w/g, c => c.toUpperCase());
     label.textContent = planName + " · Active";
-    label.title = expiry && Number.isFinite(expiry.getTime())
-     ? "Your " + planName + " subscription is active until " + expiry.toLocaleDateString("en-GH",{day:"numeric",month:"short",year:"numeric"}) + "."
-     : "Your " + planName + " membership is active.";
+    label.title = "Your " + planName + " membership is active until " + new Date(periodEnd).toLocaleDateString("en-GH",{day:"numeric",month:"short",year:"numeric"}) + ".";
    } else {
     label.textContent = "Free member";
-    label.title = status === "active" ? "The subscription is marked active but its paid period has expired or is invalid." : "No active paid subscription was returned for this account.";
+    label.title = status === "active" ? "The subscription is marked active, but the paid period has expired or is invalid." : "No active paid subscription was returned for this account.";
    }
+   return true;
   } catch (error) {
    console.error("LOVERS GH subscription lookup failed:", error);
+   window.ghanaConnectPremium = null;
+   window.ghanaConnectSubscription = null;
    label.textContent = "Membership unavailable";
    label.title = "Could not verify your subscription: " + (error.message || "Unknown error");
+   return false;
   }
  }
-
 async function loadAccount() {
   let result = await db.auth.getUser();
 
@@ -416,7 +419,6 @@ async function loadAccount() {
   $("headerUserName").textContent = name;
   setAvatar("sidebarAvatar", name, photo);
   setAvatar("headerAvatar", name, photo);
-  $("sidebarPlanStatus").textContent = "LOVERS GH member";
   return true;
 }
 
