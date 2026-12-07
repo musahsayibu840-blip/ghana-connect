@@ -1142,6 +1142,8 @@ async function loadDashboardMembership() {
     if (description) description.textContent = "Checking your platform-wide membership status...";
 
     try {
+        // Match premium.html: use the same authenticated subscription endpoint
+        // and interpret the returned status + paid-through date the same way.
         const { data, error } = await supabaseClient.functions.invoke("subscription-api", {
             body: { action: "get-status" }
         });
@@ -1151,25 +1153,39 @@ async function loadDashboardMembership() {
         }
 
         const subscription = data.subscription || null;
-        const hasPremiumAccess = subscription?.premiumActive === true;
-        const endDate = hasPremiumAccess && subscription.current_period_end
+        const status = String(subscription?.status || "").toLowerCase();
+        const periodEnd = subscription?.current_period_end
+            ? new Date(subscription.current_period_end).getTime()
+            : 0;
+
+        // This is deliberately identical to premium.html's membership rule:
+        // only an active record with a valid, future paid-through date is Premium.
+        const hasPremiumAccess =
+            status === "active" &&
+            Number.isFinite(periodEnd) &&
+            periodEnd > Date.now();
+
+        const endDate = hasPremiumAccess
             ? new Intl.DateTimeFormat("en-GH", {
-                day: "numeric", month: "short", year: "numeric"
-              }).format(new Date(subscription.current_period_end))
+                day: "numeric", month: "short", year: "numeric",
+                timeZone: "Africa/Accra"
+              }).format(new Date(periodEnd))
             : "";
 
         if (hasPremiumAccess) {
             if (planLabel) planLabel.textContent = "Premium member";
-            if (planTitle) planTitle.textContent = "Premium";
+            if (planTitle) planTitle.textContent = subscription.plan_name || "Premium";
             if (description) {
-                description.textContent = `Your Premium membership is active.${endDate ? ` Current period ends ${endDate}.` : " Your membership has no recorded end date."}`;
+                description.textContent = `Your Premium membership is active.${endDate ? ` Current period ends ${endDate}.` : ""}`;
             }
             if (action) action.textContent = "Manage membership";
         } else {
             if (planLabel) planLabel.textContent = "Free member";
             if (planTitle) planTitle.textContent = "Free";
             if (description) {
-                description.textContent = "You are currently on the Free membership. Explore Premium for platform-wide benefits.";
+                description.textContent = status === "active"
+                    ? "Your previous Premium period has ended. Renew on the Premium page to restore Premium access."
+                    : "You are currently on the Free membership. Explore Premium for platform-wide benefits.";
             }
             if (action) action.textContent = "Explore Premium";
         }

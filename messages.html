@@ -350,74 +350,86 @@ async function loadProfile() {
   $("headerAvatar").textContent =
     initials(profile.full_name);
 
-  $("sidebarUserPlan").textContent =
-    "Checking Premium...";
+  await loadMessagesMembership();
+}
 
+let messagesMembershipChannel = null;
+let messagesMembershipRefreshBound = false;
+
+async function loadMessagesMembership() {
+  const label = $("sidebarUserPlan");
+  if (!label || !user?.id || !db) return;
+
+  label.textContent = "Checking membership...";
   try {
-    const { data: subscriptionData, error: subscriptionError } =
-      await db.functions.invoke("subscription-api", {
-        body: {
-          action: "get-status"
-        }
-      });
-
-    if (subscriptionError) {
-      throw subscriptionError;
+    const { data, error } = await db.functions.invoke("subscription-api", {
+      body: { action: "get-status" }
+    });
+    if (error) throw error;
+    if (!data || data.success === false) {
+      throw new Error(data?.error || "Subscription status could not be verified.");
     }
 
-    if (!subscriptionData) {
-      throw new Error("No subscription information returned.");
-    }
+    const subscription = data.subscription || null;
+    const status = String(subscription?.status || "").toLowerCase();
+    const periodEnd = subscription?.current_period_end
+      ? new Date(subscription.current_period_end).getTime()
+      : 0;
 
-    // Support the subscription response formats already used
-    // by the LOVERS GH frontend.
-    const subscription =
-      subscriptionData.subscription || {};
+    // Same rule used by premium.html: active status plus an unexpired period.
+    const isPremium = status === "active" &&
+      Number.isFinite(periodEnd) &&
+      periodEnd > Date.now();
 
-    const plan =
-      subscriptionData.plan ||
-      subscription.plan ||
-      {};
+    const planName = subscription?.plan_name || subscription?.plan_code || "Premium";
+    label.textContent = isPremium ? `Premium · ${planName}` : "Free member";
+    label.title = isPremium
+      ? `Premium active until ${new Date(periodEnd).toLocaleDateString("en-GH", { timeZone: "Africa/Accra" })}.`
+      : status === "active"
+        ? "The paid-through date has passed. Renew on the Premium page to restore Premium access."
+        : "No active Premium membership was returned for this account.";
 
-    const planName =
-      subscriptionData.plan_name ||
-      plan.plan_name ||
-      plan.name ||
-      subscription.plan_name ||
-      subscriptionData.plan_code ||
-      subscription.plan_code ||
-      "LOVERS GH Member";
-
-    const status = String(subscription.status || "").toLowerCase();
-    const isPremium = subscription.premiumActive === true;
-
-    $("sidebarUserPlan").textContent = isPremium
-      ? "Premium · " + planName
-      : "Free member";
-
-    // Keep the actual returned subscription information
-    // available to other frontend components.
     window.ghanaConnectPremium = {
-      planName,
+      isPremium,
+      planName: isPremium ? planName : "Free",
       status,
-      subscription: subscriptionData
+      currentPeriodEnd: subscription?.current_period_end || null
     };
-
-    console.log(
-      "LOVERS GH Premium status loaded:",
-      window.ghanaConnectPremium
-    );
-
   } catch (subscriptionError) {
-    console.error(
-      "Premium subscription loading failed:",
-      subscriptionError
-    );
+    console.error("Premium membership loading failed:", subscriptionError);
+    label.textContent = "Membership unavailable";
+    label.title = "We could not verify your membership. This does not mean your account is Free.";
+  }
+}
 
-    // Do not falsely tell a subscribed user that
-    // their subscription has been cancelled.
-    $("sidebarUserPlan").textContent =
-      "Premium status unavailable";
+function setupMessagesMembershipRefresh() {
+  if (!user?.id || !db) return;
+
+  if (messagesMembershipChannel) {
+    db.removeChannel(messagesMembershipChannel);
+    messagesMembershipChannel = null;
+  }
+
+  messagesMembershipChannel = db
+    .channel(`messages-membership-${user.id}`)
+    .on("postgres_changes", {
+      event: "*",
+      schema: "public",
+      table: "user_subscriptions",
+      filter: `user_id=eq.${user.id}`
+    }, () => loadMessagesMembership())
+    .subscribe(status => {
+      if (status === "CHANNEL_ERROR") {
+        console.warn("Messages membership realtime channel could not connect.");
+      }
+    });
+
+  if (!messagesMembershipRefreshBound) {
+    messagesMembershipRefreshBound = true;
+    window.addEventListener("focus", () => loadMessagesMembership());
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) loadMessagesMembership();
+    });
   }
 }
 
@@ -782,7 +794,7 @@ function setupEvents(){
   window.addEventListener("beforeunload",()=>{if(callStream)callStream.getTracks().forEach(t=>t.stop());if(peerConnection)peerConnection.close()});
 }
 async function boot(){
-  try{const ok=await initializeSupabase();if(!ok)return;setupTheme();await loadProfile();initializeUnreadBadge();setupEvents();await loadConversations()}
+  try{const ok=await initializeSupabase();if(!ok)return;setupTheme();await loadProfile();setupMessagesMembershipRefresh();initializeUnreadBadge();setupEvents();await loadConversations()}
   catch(e){console.error("LOVERS GH Messages:",e);$("conversationList").innerHTML=`<div class="notice">Messages could not load. ${escapeHTML(e.message)}</div>`;toast(e.message,true)}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();

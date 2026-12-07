@@ -748,8 +748,17 @@
 
       function getClient() {
         if (window.ghanaConnectSupabase) return window.ghanaConnectSupabase;
-        if (window.supabaseClient) return window.supabaseClient;
-        if (window.supabase?.createClient) return window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+        if (window.supabaseClient) {
+          window.ghanaConnectSupabase = window.supabaseClient;
+          return window.ghanaConnectSupabase;
+        }
+
+        if (window.supabase?.createClient) {
+          window.ghanaConnectSupabase = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+          return window.ghanaConnectSupabase;
+        }
+
         throw new Error("Supabase could not be initialized. Check the shared Supabase setup.");
       }
       function showToast(message) {
@@ -797,28 +806,57 @@
         $("previewAvatar").src=imageUrl||"";window.currentGhanaConnectProfileImage=imageUrl||null;
       }
 
-      async function loadSidebarSubscription(){
-        const label=$("sidebarPlan");
-        if(!label||!supabaseClient||!currentUser)return;
-        label.textContent="Checking membership...";
-        label.removeAttribute("title");
-        try{
-          const {data,error}=await supabaseClient.functions.invoke("subscription-api",{body:{action:"get-status"}});
-          if(error)throw error;
-          const subscription=data?.subscription||null;
-          const status=String(subscription?.status||"").toLowerCase();
-          const end=subscription?.current_period_end?new Date(subscription.current_period_end).getTime():null;
-          const active=subscription?.premiumActive===true;
-          label.textContent=active?"Premium member":"Free member";
-          label.title=active
-            ?(end!==null&&Number.isFinite(end)?"Your LOVERS GH Premium subscription is active until "+new Date(end).toLocaleDateString():"Your LOVERS GH Premium membership is active.")
-            :"No active, unexpired Premium subscription was found.";
-        }catch(error){
-          console.error("Subscription status lookup:",error);
-          label.textContent="Membership unavailable";
-          label.title="Could not verify your subscription. Refresh and try again.";
+      async function loadSidebarSubscription() {
+    const label = $("sidebarPlan");
+    if (!label || !supabaseClient || !currentUser) return;
+
+    label.textContent = "Checking membership...";
+    label.removeAttribute("title");
+
+    try {
+        const { data, error } = await supabaseClient.functions.invoke(
+            "subscription-api",
+            { body: { action: "get-status" } }
+        );
+
+        if (error) {
+            let message = error.message || "The subscription service could not be reached.";
+            try {
+                const payload = await error.context?.json?.();
+                if (payload?.error) message = payload.error;
+            } catch (_) {}
+            throw new Error(message);
         }
-      }
+
+        if (!data || data.success === false) {
+            throw new Error(data?.error || "The subscription request was unsuccessful.");
+        }
+
+        const subscription = data.subscription || null;
+        const status = String(subscription?.status || "free").toLowerCase();
+        const periodEnd = subscription?.current_period_end
+            ? new Date(subscription.current_period_end).getTime()
+            : 0;
+
+        // Exact membership test used by premium.html.
+        const isPremium = status === "active"
+            && Number.isFinite(periodEnd)
+            && periodEnd > Date.now();
+
+        if (isPremium) {
+            const planName = subscription.plan_name || "Premium";
+            label.textContent = "Premium member";
+            label.title = `${planName} is active until ${new Date(periodEnd).toLocaleDateString()}.`;
+        } else {
+            label.textContent = "Free member";
+            label.title = "No active, unexpired Premium subscription was found.";
+        }
+    } catch (error) {
+        console.error("Subscription status lookup:", error);
+        label.textContent = "Membership unavailable";
+        label.title = error.message || "Could not verify your subscription. Please refresh or try again.";
+    }
+}
       async function loadAccount(){
         const {data,error}=await supabaseClient.auth.getUser();
         if(error||!data?.user){location.href="login.html";return false;}

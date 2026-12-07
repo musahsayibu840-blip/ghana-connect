@@ -897,21 +897,34 @@ async function loadSidebarSubscription() {
             { body: { action: "get-status" } }
         );
 
-        if (error) throw error;
+        if (error) {
+            let message = error.message || "The subscription service could not be reached.";
+            try {
+                const payload = await error.context?.json?.();
+                if (payload?.error) message = payload.error;
+            } catch (_) {}
+            throw new Error(message);
+        }
 
-        const subscription = data?.subscription || null;
-        const status = String(subscription?.status || "").toLowerCase();
+        if (!data || data.success === false) {
+            throw new Error(data?.error || "The subscription request was unsuccessful.");
+        }
+
+        const subscription = data.subscription || null;
+        const status = String(subscription?.status || "free").toLowerCase();
         const periodEnd = subscription?.current_period_end
             ? new Date(subscription.current_period_end).getTime()
-            : null;
+            : 0;
 
-        const isPremium = subscription?.premiumActive === true;
+        // Exact membership test used by premium.html.
+        const isPremium = status === "active"
+            && Number.isFinite(periodEnd)
+            && periodEnd > Date.now();
 
         if (isPremium) {
+            const planName = subscription.plan_name || "Premium";
             label.textContent = "Premium member";
-            label.title = periodEnd
-                ? "Your LOVERS GH Premium subscription is active until " + new Date(periodEnd).toLocaleDateString()
-                : "Your LOVERS GH Premium membership is active.";
+            label.title = `${planName} is active until ${new Date(periodEnd).toLocaleDateString()}.`;
         } else {
             label.textContent = "Free member";
             label.title = "No active, unexpired Premium subscription was found.";
@@ -919,7 +932,7 @@ async function loadSidebarSubscription() {
     } catch (error) {
         console.error("Subscription status lookup:", error);
         label.textContent = "Membership unavailable";
-        label.title = "Could not verify your subscription. Please refresh or try again.";
+        label.title = error.message || "Could not verify your subscription. Please refresh or try again.";
     }
 }
 
