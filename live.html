@@ -150,7 +150,7 @@
 
       <div class="section-heading upcoming-heading"><div><h2>Upcoming sessions</h2><p>Scheduled rooms that have not started yet.</p></div></div>
       <div class="room-grid" id="upcomingGrid"><div class="loading-state">Checking scheduled sessions...</div></div>
-      <div class="notice"><strong>Live Rooms journey:</strong> Discover sessions here, create and schedule them on <code>create-live.html</code>, enter a session through <code>live-room.html?id=ROOM_ID</code>, and manage your sessions on <code>my-live-sessions.html</code>. Actual broadcasting and joining will only be enabled after the database, permissions and audio/video provider are connected.</div>
+      <div class="notice"><strong>Live Rooms:</strong> Public rooms appear here automatically after the host connects their microphone and the room is successfully marked live. Select any live room to join, react and take part in the conversation. Create or schedule a room on <code>create-live.html</code>, and manage your sessions on <code>my-live-sessions.html</code>.</div>
     </section>
 
     <aside class="side-stack">
@@ -204,7 +204,7 @@ const db = window.ghanaConnectSupabase;
 const $ = id => document.getElementById(id);
 
 const LIVE_MEDIA_BUCKET = "live-media";
-const ROOM_SELECT = "id,host_user_id,title,description,category,language,format,visibility,status,scheduled_at,cover_path,created_at";
+const ROOM_SELECT = "id,host_user_id,title,description,category,language,format,visibility,status,scheduled_at,started_at,cover_path,created_at";
 
 let currentUser = null;
 let currentProfile = null;
@@ -581,7 +581,7 @@ function renderRooms() {
       liveRooms.length ? "No rooms match your filters" : "No public rooms are live right now",
       liveRooms.length
         ? "Try another search, room format or topic."
-        : "Rooms appear here only after their status is changed to live by the actual broadcast workflow. Ready-to-host rooms are not advertised as live."
+        : "No public room is broadcasting right now. When a host connects and the secure live-start confirmation succeeds, the room will appear here automatically. Use Refresh if you have just started a session."
     );
     return;
   }
@@ -777,7 +777,7 @@ function bindEvents() {
 
   $("hostInfoButton").addEventListener("click", () => {
     showMessage(
-      "Creating a room saves its details as Ready to host. A room appears in the live list only after a real broadcast workflow changes its status to live.",
+      "A public room appears in Live Now after its host has connected their microphone and the secure live-start confirmation succeeds. If the host is already broadcasting, use Refresh to reload the list.",
       false
     );
   });
