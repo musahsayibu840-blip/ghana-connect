@@ -185,15 +185,17 @@ html[data-theme="light"] .chat-message{color:#202630}
         <button class="reaction" type="button" data-reaction="😂" aria-label="Laugh">😂</button>
         <button class="reaction" type="button" data-reaction="🎉" aria-label="Celebrate">🎉</button>
       </div>
+      <div class="stage-toolbar"><span><i class="fa-solid fa-signal"></i> Live stage · <span id="stageStatus">Waiting for media</span></span><div><button type="button" id="screenShareButton" hidden><i class="fa-solid fa-display"></i> Share screen</button> <button type="button" id="copyRoomLink"><i class="fa-solid fa-link"></i> Copy invite link</button></div></div>
       <div class="room-tools">
         <span class="small-note">Live for <span id="liveTimer">00:00</span> · Share this room with friends</span>
-        <button type="button" id="copyRoomLink"> <i class="fa-solid fa-link"></i> Copy invite link</button>
+        <span class="small-note"><i class="fa-solid fa-users"></i> <span id="stagePeople">0</span> connected</span>
       </div>
     </section>
     <aside class="side">
       <section class="side-card"><h2>Connection</h2><div class="status-line"><span class="status-mark" id="connectionMark"></span><span id="connectionText">Waiting for room details…</span></div><div class="notice" id="roomNotice">Your browser may ask for microphone or camera permission when you join as a host or approved speaker.</div></section>
+      <section class="side-card" id="hostRequestCard" hidden><h2>Speaker requests <span class="count-badge" id="requestCount">0</span></h2><div id="speakerRequests" class="host-tools"><div class="status-line">New requests will appear here.</div></div><div class="chat-muted">Approve a request to bring that listener onto the live stage. They will be prompted to reconnect with speaker access.</div></section>
       <section class="side-card"><h2>People in this room <span id="peopleCount" style="color:var(--muted);font-weight:500">(0)</span></h2><div class="people" id="peopleList"><div class="status-line">Participant list will appear after joining.</div></div></section>
-      <section class="side-card"><h2>Live chat</h2><div class="chat-log" id="chatLog" aria-live="polite"><div class="status-line">Messages sent here are visible to people currently connected to this live room.</div></div><form class="chat-form" id="chatForm"><input id="chatInput" maxlength="500" autocomplete="off" placeholder="Say something respectful…" aria-label="Chat message"><button type="submit">Send</button></form><div class="notice">Live chat is temporary and is not saved as a private message.</div></section>
+      <section class="side-card"><div class="chat-head"><h2 style="margin:0">Live chat</h2><small id="chatStatus">Connecting…</small></div><div class="chat-log" id="chatLog" aria-live="polite"><div class="status-line">Messages from people connected to this room appear here.</div></div><form class="chat-form" id="chatForm"><input id="chatInput" maxlength="500" autocomplete="off" placeholder="Say something respectful…" aria-label="Chat message"><button type="submit">Send</button></form><div class="chat-muted">Live chat is temporary and is not saved as a private message. Please keep it respectful.</div></section>
     </aside>
   </main>
   <p class="footer-note">Please respect everyone in the room. Hosts and moderators can manage participant access. Never share private information with people you do not trust.</p>
@@ -211,6 +213,8 @@ html[data-theme="light"] .chat-message{color:#202630}
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let db, user, roomRecord, liveRoom, isHost = false, canPublish = false, joined = false, leaving = false;
   let localMicOn = false, localCameraOn = false, liveStartedAt = null, timerInterval = null;
+  let participantRefreshTimer = null, participantChannel = null, speakerRequestCount = 0;
+  let isModerator = false, reconnectingForSpeaker = false;
   const participantNames = new Map();
 
   function toast(message, error = false) {
@@ -261,20 +265,150 @@ html[data-theme="light"] .chat-message{color:#202630}
   }
   function renderPeople() {
     const people = [];
-    if (liveRoom?.localParticipant) people.push({identity:liveRoom.localParticipant.identity,name:'You',role:isHost?'Host':'You'});
-    if (liveRoom) liveRoom.remoteParticipants.forEach(p => people.push({identity:p.identity,name:getDisplayName(p),role:'Participant'}));
+    if (liveRoom?.localParticipant) people.push({identity:liveRoom.localParticipant.identity,name:'You',role:isHost?'Host':(isModerator?'Moderator':'You'),userId:user.id});
+    if (liveRoom) liveRoom.remoteParticipants.forEach(p => people.push({identity:p.identity,name:getDisplayName(p),role:p.metadata ? (()=>{try{return JSON.parse(p.metadata).role||'Participant'}catch(_){return 'Participant'}})() : 'Participant',userId:p.identity}));
     $('peopleCount').textContent = '(' + people.length + ')';
+    $('stagePeople').textContent = String(people.length);
     const list = $('peopleList'); list.replaceChildren();
     if (!people.length) { list.textContent = 'No participants are connected yet.'; return; }
     people.forEach(p => {
-      const row = document.createElement('div'); row.className = 'person-row';
+      const wrap = document.createElement('div'); wrap.className = 'member-row';
+      const row = document.createElement('div'); row.className = 'member-top';
       const avatar = document.createElement('div'); avatar.className = 'avatar'; avatar.textContent = initials(p.name);
       const info = document.createElement('div'); info.className = 'person-info';
       const strong = document.createElement('strong'); strong.textContent = p.name;
       const small = document.createElement('small'); small.textContent = p.identity;
       const role = document.createElement('span'); role.className = 'role'; role.textContent = p.role;
-      info.append(strong,small); row.append(avatar,info,role); list.appendChild(row);
+      info.append(strong,small); row.append(avatar,info,role); wrap.appendChild(row);
+      if ((isHost || isModerator) && p.userId && p.userId !== user.id) {
+        const actions = document.createElement('div'); actions.className = 'member-actions';
+        const participantRow = participantRows.find(x=>x.user_id===p.userId);
+        const addAction = (label,action,cls='') => { const b=document.createElement('button'); b.type='button'; b.className='mini-btn '+cls; b.textContent=label; b.addEventListener('click',()=>moderateParticipant(p.userId,action,b)); actions.appendChild(b); };
+        if (participantRow?.role === 'speaker') addAction('Move to listener','demote');
+        else addAction('Invite to stage','speaker','approve');
+        if (participantRow?.is_muted) addAction('Unmute','unmute'); else addAction('Mute','mute');
+        if (isHost && participantRow?.role !== 'moderator') addAction('Make moderator','promote_moderator');
+        addAction('Remove','remove','remove');
+        wrap.appendChild(actions);
+      }
+      list.appendChild(wrap);
     });
+  }
+  let participantRows = [];
+
+  async function refreshRoomParticipants() {
+    if (!roomRecord || !joined) return;
+    const {data,error} = await db.from('live_participants')
+      .select('user_id,role,status,is_muted,speaker_requested,joined_at')
+      .eq('room_id',roomRecord.id).eq('status','joined');
+    if (error) { console.warn('Could not refresh room participants:',error.message); return; }
+    participantRows = data || [];
+    if(liveRoom) liveRoom.remoteParticipants.forEach(p=>participantNames.set(p.identity,getDisplayName(p)));
+    isModerator = participantRows.some(x=>x.user_id===user.id && x.role==='moderator');
+    const myRow=participantRows.find(x=>x.user_id===user.id);
+    if(!canPublish && myRow?.speaker_requested){$('requestSpeakButton').textContent='Request pending';$('requestSpeakButton').disabled=true;}
+    const requests = participantRows.filter(x=>x.speaker_requested && x.user_id!==user.id);
+    $('hostRequestCard').hidden = !(isHost || isModerator);
+    if (isHost || isModerator) renderSpeakerRequests(requests);
+    renderPeople();
+  }
+
+  function renderSpeakerRequests(requests) {
+    $('requestCount').textContent = String(requests.length);
+    const root=$('speakerRequests'); root.replaceChildren();
+    if (!requests.length) { const empty=document.createElement('div'); empty.className='status-line'; empty.textContent='No pending speaker requests.'; root.appendChild(empty); return; }
+    requests.forEach(row=>{
+      const item=document.createElement('div'); item.className='request-row';
+      const avatar=document.createElement('div'); avatar.className='avatar'; avatar.textContent=initials(participantNames.get(row.user_id)||('Member '+row.user_id.slice(0,5)));
+      const copy=document.createElement('div'); copy.className='request-copy';
+      const name=document.createElement('strong'); name.textContent=participantNames.get(row.user_id)||('Member '+row.user_id.slice(0,8));
+      const meta=document.createElement('small'); meta.textContent='Wants to join the stage';
+      copy.append(name,meta);
+      const buttons=document.createElement('div'); buttons.className='request-actions';
+      const approve=document.createElement('button'); approve.type='button'; approve.className='mini-btn approve'; approve.textContent='Approve'; approve.addEventListener('click',()=>moderateParticipant(row.user_id,'speaker',approve));
+      const decline=document.createElement('button'); decline.type='button'; decline.className='mini-btn remove'; decline.textContent='Decline'; decline.addEventListener('click',()=>declineSpeakerRequest(row.user_id,decline));
+      buttons.append(approve,decline); copy.appendChild(buttons); item.append(avatar,copy); root.appendChild(item);
+    });
+  }
+
+  async function moderateParticipant(targetUserId, action, button) {
+    if (!isHost && !isModerator) return toast('Only the host or a moderator can manage participants.',true);
+    if (button) { button.disabled=true; }
+    try {
+      const {error}=await db.rpc('live_room_moderate_participant',{p_room_id:roomRecord.id,p_user_id:targetUserId,p_action:action});
+      if(error) throw error;
+      if(action==='speaker') {
+        await publishRoomData({type:'speaker-approved',target_user_id:targetUserId});
+        toast('Speaker access approved. The listener will reconnect to join the stage.');
+      } else if(action==='remove') {
+        await publishRoomData({type:'participant-removed',target_user_id:targetUserId});
+        toast('Participant removed from the room.');
+      } else if(action==='mute') {
+        await publishRoomData({type:'participant-muted',target_user_id:targetUserId});
+        toast('Participant muted in room settings.');
+      } else if(action==='unmute') {
+        await publishRoomData({type:'participant-unmuted',target_user_id:targetUserId});
+        toast('Participant unmuted in room settings.');
+      } else toast('Participant settings updated.');
+      await refreshRoomParticipants();
+    } catch(error) { toast(error.message||'Could not update participant.',true); }
+    finally { if(button) button.disabled=false; }
+  }
+
+  async function declineSpeakerRequest(targetUserId, button) {
+    if(button) button.disabled=true;
+    try {
+      const {error}=await db.rpc('live_room_decline_speaker_request',{p_room_id:roomRecord.id,p_user_id:targetUserId});
+      if(error) throw error;
+      await publishRoomData({type:'speaker-declined',target_user_id:targetUserId});
+      toast('Speaker request declined.');
+      await refreshRoomParticipants();
+    } catch(error) { toast(error.message||'Could not decline request. Run the live-room speaker-request migration first.',true); }
+    finally { if(button) button.disabled=false; }
+  }
+
+  async function handleModerationMessage(message) {
+    if(message.target_user_id!==user.id) return;
+    if(message.type==='speaker-approved') {
+      toast('The host approved your speaker request. Connecting your microphone…');
+      await upgradeToSpeaker();
+    } else if(message.type==='speaker-declined') {
+      $('requestSpeakButton').disabled=false; $('requestSpeakButton').textContent='Request to speak';
+      toast('The host declined your speaker request.');
+    } else if(message.type==='participant-muted') {
+      if(liveRoom?.localParticipant) await liveRoom.localParticipant.setMicrophoneEnabled(false);
+      localMicOn=false; updateControlLabels(); toast('The host muted your microphone.');
+    } else if(message.type==='participant-unmuted') {
+      toast('The host updated your mute status. Turn your microphone on when ready.');
+    } else if(message.type==='participant-removed') {
+      toast('You were removed from this live room.',true);
+      await leaveRoom(false);
+    }
+  }
+
+  async function upgradeToSpeaker() {
+    if(reconnectingForSpeaker) return;
+    reconnectingForSpeaker=true;
+    try {
+      if(liveRoom) await liveRoom.disconnect();
+      liveRoom=null; canPublish=false;
+      const {data,error}=await db.from('live_participants').select('role,status,is_muted').eq('room_id',roomRecord.id).eq('user_id',user.id).maybeSingle();
+      if(error) throw error;
+      if(!data || data.status!=='joined' || data.role!=='speaker') throw new Error('Speaker approval has not reached the database yet.');
+      await connectLiveKit(data);
+      toast('You are now on stage. Your microphone is ready.');
+    } catch(error) { toast(error.message||'Could not activate speaker access. Refresh the room.',true); }
+    finally { reconnectingForSpeaker=false; }
+  }
+
+  function subscribeParticipantUpdates() {
+    if (participantRefreshTimer) clearInterval(participantRefreshTimer);
+    participantRefreshTimer=setInterval(refreshRoomParticipants,4000);
+    try {
+      participantChannel=db.channel('live-room-participants-'+roomRecord.id)
+        .on('postgres_changes',{event:'*',schema:'public',table:'live_participants',filter:'room_id=eq.'+roomRecord.id},()=>refreshRoomParticipants())
+        .subscribe();
+    } catch(error) { console.warn('Realtime participant subscription unavailable:',error); }
   }
   function setupRoomEvents() {
     const E = LivekitClient.RoomEvent;
@@ -289,8 +423,9 @@ html[data-theme="light"] .chat-message{color:#202630}
     liveRoom.on(E.DataReceived, (payload, participant) => {
       try {
         const message = JSON.parse(new TextDecoder().decode(payload));
-        if (message.type === 'chat') appendChat(message.name || getDisplayName(participant), message.text);
-        if (message.type === 'reaction') toast((message.name || getDisplayName(participant)) + ' ' + message.emoji);
+        if (message.type === 'chat') appendChat(message.name || getDisplayName(participant), message.text, false);
+        if (message.type === 'reaction') showFloatingReaction(message.emoji, message.name || getDisplayName(participant));
+        if (message.type === 'speaker-approved' || message.type === 'speaker-declined' || message.type === 'participant-muted' || message.type === 'participant-unmuted' || message.type === 'participant-removed') handleModerationMessage(message).catch(e=>toast(e.message,true));
       } catch (error) { console.warn('Ignored malformed live-room data packet.', error); }
     });
     liveRoom.on(E.ParticipantConnected, renderPeople);
@@ -298,7 +433,7 @@ html[data-theme="light"] .chat-message{color:#202630}
       const id = 'remote-' + String(participant.identity).replace(/[^a-zA-Z0-9_-]/g,'_');
       document.getElementById(id)?.remove(); renderPeople();
     });
-    liveRoom.on(E.Disconnected, () => { setConnection('Disconnected from LiveKit.', 'bad'); if (!leaving) toast('Your live connection was interrupted.', true); });
+    liveRoom.on(E.Disconnected, () => { setConnection('Disconnected from LiveKit.', 'bad'); if (!leaving && !reconnectingForSpeaker) toast('Your live connection was interrupted.', true); });
     liveRoom.on(E.AudioPlaybackStatusChanged, () => { $('audioPlaybackButton').hidden = !!liveRoom.canPlaybackAudio; });
     liveRoom.on(E.LocalTrackPublished, (publication) => {
       if (publication.track) attachTrack(publication.track, liveRoom.localParticipant, true);
@@ -333,13 +468,61 @@ html[data-theme="light"] .chat-message{color:#202630}
     return joinedRow;
   }
   async function getToken() {
-    const {data,error} = await db.functions.invoke('livekit-token',{body:{room_id:roomRecord.id}});
+    const {data, error} = await db.functions.invoke('livekit-token', {
+      body: { room_id: roomRecord.id }
+    });
+
     if (error) {
-      let message = error.message || 'Token request failed.';
-      try { const body = await error.context?.json?.(); if (body?.error) message = body.error; } catch (_) {}
-      throw new Error(message);
+      let message = error.message || 'The LiveKit token request failed.';
+      let status = error.status || error.context?.status || null;
+      let detail = '';
+
+      // Supabase FunctionsHttpError stores the actual HTTP Response in context.
+      try {
+        const response = error.context;
+        if (response && typeof response.clone === 'function') {
+          const copy = response.clone();
+          const contentType = copy.headers?.get('content-type') || '';
+          if (contentType.includes('application/json')) {
+            const body = await copy.json();
+            if (body?.error) message = body.error;
+            if (body?.request_id) detail = ' (Reference: ' + body.request_id + ')';
+            if (body?.stage) detail += ' [Stage: ' + body.stage + ']';
+          } else {
+            const text = await copy.text();
+            if (text) message = text.slice(0, 500);
+          }
+        } else if (response && typeof response.json === 'function') {
+          const body = await response.json();
+          if (body?.error) message = body.error;
+          if (body?.request_id) detail = ' (Reference: ' + body.request_id + ')';
+          if (body?.stage) detail += ' [Stage: ' + body.stage + ']';
+        }
+      } catch (readError) {
+        console.warn('Could not read LiveKit function error response:', readError);
+      }
+
+      console.error('LiveKit token endpoint failed:', {
+        status,
+        message,
+        functionError: error,
+        roomId: roomRecord?.id
+      });
+
+      throw new Error(
+        'LiveKit token service failed' +
+        (status ? ' (HTTP ' + status + ')' : '') +
+        ': ' + message + detail
+      );
     }
-    if (!data?.success || !data.token || !data.server_url) throw new Error(data?.error || 'The LiveKit token service returned an incomplete response.');
+
+    if (!data?.token || !data?.server_url) {
+      console.error('LiveKit token endpoint returned an incomplete payload:', data);
+      throw new Error(data?.error || 'The LiveKit token service returned an incomplete response.');
+    }
+
+    data.can_publish = data.can_publish === true || data.permissions?.can_publish === true;
+    data.can_publish_data = data.can_publish_data === true || data.permissions?.can_publish_data === true;
     return data;
   }
   async function connectLiveKit(participantRow) {
@@ -350,15 +533,17 @@ html[data-theme="light"] .chat-message{color:#202630}
     setupRoomEvents();
     await liveRoom.connect(tokenData.server_url,tokenData.token,{autoSubscribe:true});
     joined = true;
-    setConnection('Connected to LiveKit.', 'ok');
+    setConnection('Connected to LiveKit.', 'ok'); $('chatStatus').textContent='Connected'; $('stageStatus').textContent='Media connected';
     renderPeople();
     $('engagementControls').hidden = false;
+    $('chatStatus').textContent = canPublish || tokenData.can_publish_data ? 'Connected' : 'Chat permission unavailable';
     for (const p of liveRoom.remoteParticipants.values()) {
       for (const pub of p.trackPublications.values()) if (pub.track) attachTrack(pub.track,p,false);
     }
     if (canPublish) {
       $('hostControls').hidden = false;
       $('listenerControls').hidden = true;
+      $('screenShareButton').hidden = false;
       try {
         await liveRoom.localParticipant.setMicrophoneEnabled(true);
         localMicOn = true; updateControlLabels();
@@ -386,9 +571,10 @@ html[data-theme="light"] .chat-message{color:#202630}
     } else {
       $('hostControls').hidden = true;
       $('listenerControls').hidden = false;
+      $('screenShareButton').hidden = true;
       $('requestSpeakButton').hidden = participantRow.role === 'speaker';
       $('requestSpeakButton').textContent = participantRow.role === 'speaker' ? 'Speaker access granted' : 'Request to speak';
-      $('requestSpeakButton').disabled = participantRow.role === 'speaker';
+      $('requestSpeakButton').disabled = participantRow.role === 'speaker' || participantRow.role === 'moderator';
       if (!liveRoom.canPlaybackAudio) $('audioPlaybackButton').hidden = false;
       if (roomRecord.status === 'live') { setRoomState('Live',true); startLiveTimer(roomRecord.started_at); }
     }
@@ -407,15 +593,31 @@ html[data-theme="light"] .chat-message{color:#202630}
     if (!liveRoom || !canPublish) return;
     localCameraOn = !localCameraOn; await liveRoom.localParticipant.setCameraEnabled(localCameraOn); updateControlLabels();
   }
-  function appendChat(name, message) {
+  async function toggleScreenShare() {
+    if (!liveRoom || !canPublish) return;
+    try {
+      const enabled=!!liveRoom.localParticipant.isScreenShareEnabled;
+      await liveRoom.localParticipant.setScreenShareEnabled(!enabled);
+      $('screenShareButton').innerHTML=enabled?'<i class="fa-solid fa-display"></i> Share screen':'<i class="fa-solid fa-stop"></i> Stop sharing';
+    } catch(error) { toast('Screen sharing could not start: '+error.message,true); }
+  }
+  function appendChat(name, message, mine=false) {
     const log = $('chatLog');
     const empty = log.querySelector('.status-line');
     if (empty) empty.remove();
-    const item = document.createElement('div'); item.className = 'chat-message';
-    const who = document.createElement('strong'); who.textContent = name;
+    const item = document.createElement('div'); item.className = 'chat-message'+(mine?' mine':'');
+    const who = document.createElement('strong'); who.textContent = mine ? 'You' : name;
     const body = document.createElement('span'); body.textContent = message;
-    item.append(who, body); log.appendChild(item); log.scrollTop = log.scrollHeight;
-    while (log.children.length > 80) log.firstElementChild.remove();
+    const time = document.createElement('span'); time.className='chat-time'; time.textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    item.append(who, body, time); log.appendChild(item); log.scrollTop = log.scrollHeight;
+    while (log.children.length > 100) log.firstElementChild.remove();
+  }
+  function showFloatingReaction(emoji,name) {
+    toast((name||'Someone')+' '+emoji);
+    const stage=$('videoGrid');
+    const bubble=document.createElement('div'); bubble.textContent=emoji;
+    Object.assign(bubble.style,{position:'absolute',zIndex:5,right:(12+Math.random()*65)+'%',bottom:'22px',fontSize:'30px',pointerEvents:'none',animation:'reactionFloat 2.2s ease-out forwards'});
+    stage.style.position='relative'; stage.appendChild(bubble); setTimeout(()=>bubble.remove(),2300);
   }
   async function publishRoomData(payload) {
     if (!liveRoom || !joined) throw new Error('Join the live room before sending a message.');
@@ -430,7 +632,7 @@ html[data-theme="light"] .chat-message{color:#202630}
     try {
       const name = $('sidebarUserName').textContent || 'Member';
       await publishRoomData({type:'chat',name,text:value});
-      appendChat('You', value); input.value = '';
+      appendChat('You', value, true); input.value = '';
     } catch (error) { toast(error.message || 'Could not send message.', true); }
   }
   async function sendReaction(emoji) {
@@ -488,8 +690,9 @@ html[data-theme="light"] .chat-message{color:#202630}
     try {
       const {error} = await db.rpc('live_room_request_speaker',{p_room_id:roomRecord.id});
       if (error) throw error;
-      $('requestSpeakButton').textContent = 'Request sent';
-      toast('Your request has been sent to the host. If approved, refresh this room to receive speaker access.');
+      $('requestSpeakButton').textContent = 'Request pending';
+      $('requestSpeakButton').disabled = true;
+      toast('Your request has been sent to the host. You will be connected automatically if approved.');
     } catch (error) { $('requestSpeakButton').disabled = false; toast(error.message || 'Could not send your request.',true); }
   }
   async function leaveRoom(endForEveryone = false) {
@@ -504,6 +707,8 @@ html[data-theme="light"] .chat-message{color:#202630}
       }
       if (liveRoom) await liveRoom.disconnect();
       if (timerInterval) clearInterval(timerInterval);
+      if (participantRefreshTimer) clearInterval(participantRefreshTimer);
+      if (participantChannel) await db.removeChannel(participantChannel);
       joined = false;
       window.location.assign(endForEveryone ? 'live.html' : (isHost ? 'my-live-sessions.html' : 'live.html'));
     } catch (error) { leaving = false; toast(error.message || 'Could not leave the room.',true); }
@@ -524,21 +729,24 @@ html[data-theme="light"] .chat-message{color:#202630}
     const participantRow = await ensureParticipant();
     setConnection('Requesting secure LiveKit access…','warn');
     await connectLiveKit(participantRow);
+    await refreshRoomParticipants();
+    subscribeParticipantUpdates();
     $('audioPlaybackButton').addEventListener('click',async()=>{try{await liveRoom.startAudio();$('audioPlaybackButton').hidden=true;}catch(e){toast('Tap again to enable audio playback.',true);}});
     $('micButton').addEventListener('click',()=>toggleMic().catch(e=>toast(e.message,true)));
     $('cameraButton').addEventListener('click',()=>toggleCamera().catch(e=>toast(e.message,true)));
     $('requestSpeakButton').addEventListener('click',requestSpeaker);
+    $('screenShareButton').addEventListener('click',()=>toggleScreenShare());
     $('leaveButton').addEventListener('click',()=>leaveRoom(false));
     $('endButton').addEventListener('click',()=>{if(confirm('End this live room for everyone?')) leaveRoom(true);});
   }
-  window.addEventListener('beforeunload',()=>{ if(timerInterval) clearInterval(timerInterval); if(liveRoom) liveRoom.disconnect(); });
+  window.addEventListener('beforeunload',()=>{ if(timerInterval) clearInterval(timerInterval); if(participantRefreshTimer) clearInterval(participantRefreshTimer); if(liveRoom) liveRoom.disconnect(); });
   init().catch(error=>{
     console.error('LOVERS GH LiveKit room error:',error);
     setConnection(error.message || 'Room connection failed.','bad');
     setRoomState('Unavailable');
     $('roomTitle').textContent = 'Unable to join this room';
     $('roomDescription').textContent = error.message || 'An unexpected error prevented the room from opening.';
-    $('stagePlaceholder').innerHTML = '<i>!</i><strong>Room connection failed</strong><span>Return to Live Rooms and try again. If this continues, share the browser console error.</span>';
+    $('stagePlaceholder').innerHTML = '<i>!</i><strong>Room connection failed</strong><span>Open Supabase Edge Function logs for livekit-token and check the matching request. Do not share API secrets or access tokens.</span>';
     toast(error.message || 'Could not join the live room.',true);
   });
 })();
