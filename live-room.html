@@ -120,6 +120,171 @@ html[data-theme="light"] .chat-message{color:#202630}
     .blocked-empty{color:var(--muted);font-size:10px;line-height:1.6}
     .connection-a11y{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
+
+/* LOVERS GH immersive live-stage redesign */
+.shell{width:min(1600px,calc(100% - 48px));padding:18px 0 30px}
+.layout{display:block;max-width:1400px;margin:0 auto}
+.main-card{border-radius:18px}
+.room-head{padding:15px 20px 13px}
+.room-head .description,.room-head .chips{display:none}
+.room-head .eyebrow{font-size:8px}
+.room-head .title-row{margin-top:4px;align-items:center}
+.room-head .title-row h1{font-size:clamp(18px,2.2vw,27px)}
+.stage{position:relative;padding:0;background:#050608;overflow:hidden}
+.video-grid{display:grid;grid-template-columns:1fr;grid-auto-rows:minmax(360px, min(76vh,850px));gap:3px;min-height:360px}
+.video-grid:has(.tile:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(300px,min(72vh,760px))}
+.video-grid:has(.tile:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(260px,min(48vh,520px))}
+.tile{min-height:0;border:0;border-radius:0;background:#111720}
+.tile .person{gap:8px}
+.tile .avatar{width:74px;height:74px}
+.tile-name{left:14px;bottom:14px;padding:7px 11px;border-radius:8px;font-size:11px;background:rgba(0,0,0,.7)}
+.tile.host-tile{outline:2px solid rgba(245,199,107,.72);outline-offset:-2px}
+.tile.host-tile .tile-name:after{content:"HOST";margin-left:8px;padding:3px 6px;border-radius:5px;background:#f5c76b;color:#17130a;font-size:8px;letter-spacing:.7px}
+.stage-top-overlay{position:absolute;z-index:8;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.stage-live-badge,.viewer-count-button{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 11px;border:1px solid rgba(255,255,255,.17);border-radius:30px;background:rgba(7,9,12,.72);backdrop-filter:blur(12px);color:#fff;font-size:11px;font-weight:800}
+.stage-live-badge{color:#ff9ba1;letter-spacing:1px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#ff4857;box-shadow:0 0 0 4px rgba(255,72,87,.15)}
+.viewer-count-button{cursor:pointer;font-variant-numeric:tabular-nums}
+.viewer-count-button:hover{border-color:rgba(245,199,107,.65);color:#ffe3a0}
+.viewer-count-button i{color:#f5c76b}
+.audience-popover{position:absolute;z-index:12;top:57px;right:14px;width:min(320px,calc(100% - 28px));max-height:min(58vh,440px);overflow:auto;padding:13px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:rgba(12,15,20,.96);backdrop-filter:blur(18px);box-shadow:0 16px 50px #0008;color:#fff}
+.audience-popover[hidden]{display:none}
+.audience-popover-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:12px}
+.audience-popover-head span{color:#f5c76b;font-weight:800}
+.audience-popover .people-dropdown{display:grid;gap:7px;margin:0}
+.audience-popover .member-row{padding:8px;border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.045)}
+.audience-popover .person-info strong{color:#fff}
+.audience-popover .person-info small{color:#aab0ba}
+.audience-popover .role{color:#c3c8d0}
+.audience-popover .member-actions{margin-left:46px}
+.live-chat-overlay{position:absolute;z-index:7;right:13px;bottom:13px;width:min(370px,48%);height:min(38%,270px);display:flex;align-items:flex-end;pointer-events:none;overflow:hidden}
+.live-chat-stream{width:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;max-height:100%;overflow:hidden;mask-image:linear-gradient(to bottom,transparent 0%,black 18%)}
+.chat-empty{align-self:flex-end;padding:5px 9px;border-radius:9px;background:rgba(0,0,0,.35);color:rgba(255,255,255,.55);font-size:9px}
+.live-chat-item{display:flex;align-items:flex-start;gap:7px;max-width:100%;padding:5px 9px;border-radius:12px;background:rgba(5,7,10,.48);color:#fff;backdrop-filter:blur(7px);animation:chatRise .35s ease-out both}
+.live-chat-item img,.live-chat-item .chat-avatar{width:23px;height:23px;flex:0 0 23px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.25)}
+.live-chat-item .chat-avatar{display:grid;place-items:center;background:rgba(245,199,107,.2);color:#ffe3a0;font-size:8px;font-weight:800}
+.live-chat-copy{min-width:0;display:block;font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+.live-chat-copy strong{display:block;margin-bottom:1px;color:#ffe0a0;font-size:9px;font-weight:800}
+.live-chat-copy span{color:#fff}
+@keyframes chatRise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.stage-chat-form{display:flex;gap:8px;padding:10px 13px;background:#0b0e13;border-top:1px solid rgba(255,255,255,.08)}
+.stage-chat-form input{min-width:0;flex:1;height:39px;padding:0 13px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:#171c24;color:#fff;font:500 11px "DM Sans",sans-serif;outline:none}
+.stage-chat-form input:focus{border-color:rgba(245,199,107,.65)}
+.stage-chat-form button{width:40px;height:39px;border:0;border-radius:50%;background:#f5c76b;color:#17130a;cursor:pointer}
+.compact-room-tools{padding:8px 14px}
+.side{display:none}
+.engagement{padding:9px}
+.control-row{padding:10px}
+@media(max-width:1000px){.shell{width:calc(100% - 24px)}}
+@media(max-width:700px){
+  .shell{width:100%;padding:0 0 18px}
+  .main-card{border:0;border-radius:0}
+  .room-head{padding:12px 14px}
+  .room-head .title-row h1{font-size:17px}
+  .room-head .live-pill{margin:0;font-size:8px;padding:6px 8px}
+  .stage{padding:0}
+  .video-grid{grid-auto-rows:minmax(430px,calc(100svh - 250px));min-height:430px}
+  .video-grid:has(.tile:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(300px,calc(72svh - 150px))}
+  .video-grid:has(.tile:nth-child(3)){grid-auto-rows:minmax(230px,calc(42svh - 80px))}
+  .tile{min-height:0}
+  .tile .avatar{width:58px;height:58px;font-size:18px}
+  .stage-top-overlay{top:10px;left:10px;right:10px}
+  .stage-live-badge,.viewer-count-button{min-height:31px;padding:0 9px;font-size:10px}
+  .audience-popover{top:49px;right:10px;width:min(310px,calc(100% - 20px))}
+  .live-chat-overlay{right:8px;bottom:9px;width:min(290px,68%);height:34%;max-height:220px}
+  .live-chat-item{gap:5px;padding:4px 7px}
+  .live-chat-item img,.live-chat-item .chat-avatar{width:20px;height:20px;flex-basis:20px}
+  .live-chat-copy{font-size:9px}
+  .live-chat-copy strong{font-size:8px}
+  .stage-chat-form{padding:8px 10px}
+  .stage-chat-form input{height:37px}
+  .control-row{gap:7px}
+  .control{width:42px;height:40px}
+}
+@media(min-width:1100px){
+  .video-grid{grid-auto-rows:minmax(480px,min(78vh,900px))}
+  .video-grid:has(.tile:nth-child(2)){grid-auto-rows:minmax(400px,min(75vh,820px))}
+}
+
+/* Final refinement: clear floating chat, compact composer, moderation below the stage */
+.live-chat-overlay{
+  right:14px;bottom:12px;width:min(310px,30%);height:min(27%,210px);
+  align-items:flex-end;background:transparent!important;border:0!important;
+}
+.live-chat-stream{gap:5px;background:transparent!important;mask-image:linear-gradient(to bottom,transparent 0%,black 10%)}
+.live-chat-item{
+  width:fit-content;max-width:100%;padding:2px 0;background:transparent!important;
+  border:0!important;box-shadow:none!important;backdrop-filter:none!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 9px rgba(0,0,0,.9);
+}
+.live-chat-item img,.live-chat-item .chat-avatar{width:21px;height:21px;flex-basis:21px;box-shadow:0 1px 7px #0009}
+.live-chat-copy{font-size:10px;line-height:1.3;text-shadow:0 1px 5px #000,0 0 8px #000}
+.live-chat-copy strong{font-size:9px;color:#ffe2a0;text-shadow:0 1px 5px #000,0 0 8px #000}
+.live-chat-copy span{color:#fff;text-shadow:0 1px 5px #000,0 0 8px #000}
+.chat-empty{padding:0;background:transparent!important;color:rgba(255,255,255,.8);text-shadow:0 1px 5px #000}
+.stage-chat-form{width:min(360px,calc(100% - 28px));margin:9px auto 11px;padding:0;background:transparent;border:0;justify-content:center}
+.stage-chat-form input{height:35px;max-width:300px;border-radius:18px;font-size:10px}
+.stage-chat-form button{width:35px;height:35px;flex:0 0 35px}
+.below-stage-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 15px 15px;background:var(--panel)}
+.moderation-card{min-width:0;padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--panel2)}
+.moderation-card h2{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:12px}
+.moderation-card h2 i{color:var(--gold)}
+.moderation-card .blocked-item{background:var(--panel)}
+.moderation-card .chat-muted{margin-top:9px;color:var(--muted);font-size:9px;line-height:1.5}
+@media(max-width:700px){
+  .live-chat-overlay{right:9px;bottom:8px;width:min(245px,64%);height:25%;max-height:155px}
+  .live-chat-item{gap:5px;padding:1px 0}
+  .live-chat-item img,.live-chat-item .chat-avatar{width:19px;height:19px;flex-basis:19px}
+  .live-chat-copy{font-size:9px}
+  .live-chat-copy strong{font-size:8px}
+  .stage-chat-form{width:min(290px,calc(100% - 24px));margin:8px auto 10px}
+  .stage-chat-form input{height:34px;padding:0 11px}
+  .stage-chat-form button{width:34px;height:34px;flex-basis:34px}
+  .below-stage-tools{grid-template-columns:1fr;padding:0 10px 12px;gap:9px}
+}
+@media(min-width:701px){.stage-chat-form input{flex:0 1 285px}}
+
+  /* Single-screen live layout: host camera fills the stage; overlays stay on top. */
+.video-grid{
+  position:relative!important;display:block!important;width:100%;height:min(78svh,820px)!important;
+  min-height:520px!important;grid-template-columns:none!important;grid-auto-rows:unset!important;gap:0!important;
+  overflow:hidden;background:#050608;
+}
+.video-grid .tile{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;
+}
+.video-grid:has(.tile.host-tile) .tile.host-tile,
+.video-grid:not(:has(.tile.host-tile)) .tile:first-child{
+  z-index:1!important;display:flex!important;inset:0!important;width:100%!important;height:100%!important;
+  border:0!important;outline:0!important;
+}
+.video-grid .tile video,
+.video-grid .tile audio{width:100%;height:100%;object-fit:cover}
+/* Additional speakers remain visible as small picture-in-picture tiles, not split screens. */
+.video-grid:has(.tile.host-tile) .tile:not(.host-tile),
+.video-grid:not(:has(.tile.host-tile)) .tile:not(:first-child){
+  z-index:5!important;top:auto!important;right:auto!important;bottom:14px!important;
+  left:14px!important;width:clamp(105px,16vw,170px)!important;height:clamp(82px,12vw,128px)!important;
+  min-height:0!important;border:1px solid rgba(255,255,255,.7)!important;border-radius:12px!important;
+  overflow:hidden!important;box-shadow:0 8px 24px rgba(0,0,0,.42)!important;
+}
+.video-grid .tile:nth-child(3){left:calc(14px + clamp(105px,16vw,170px) + 9px)!important}
+.video-grid .tile:nth-child(4){left:calc(14px + (clamp(105px,16vw,170px) + 9px)*2)!important}
+.video-grid .tile:not(.host-tile) .tile-name{left:6px;bottom:6px;padding:4px 6px;font-size:9px}
+.stage-top-overlay{z-index:10!important}
+.audience-popover{z-index:15!important}
+.live-chat-overlay{z-index:9!important;right:14px!important;bottom:13px!important;width:min(310px,32%)!important;height:min(31%,230px)!important}
+@media(max-width:700px){
+  .video-grid{height:calc(100svh - 220px)!important;min-height:440px!important;max-height:760px!important}
+  .video-grid:has(.tile.host-tile) .tile:not(.host-tile),
+  .video-grid:not(:has(.tile.host-tile)) .tile:not(:first-child){
+    bottom:10px!important;left:10px!important;width:104px!important;height:82px!important;border-radius:9px!important;
+  }
+  .video-grid .tile:nth-child(3){left:123px!important}
+  .video-grid .tile:nth-child(4){left:236px!important}
+  .live-chat-overlay{right:8px!important;bottom:9px!important;width:min(235px,62%)!important;height:26%!important;max-height:160px!important}
+}
   </style>
 </head>
 <body>
@@ -190,7 +355,16 @@ html[data-theme="light"] .chat-message{color:#202630}
         <p class="description" id="roomDescription">Checking your sign-in and room access.</p>
         <div class="chips" id="roomMeta"></div>
       </div>
-      <div class="stage"><div class="video-grid" id="videoGrid"><div class="empty-stage" id="stagePlaceholder"><i>◉</i><strong>Preparing your live room</strong><span>Your audio and video connection will appear here.</span></div></div></div>
+      <div class="stage" id="liveStage">
+        <div class="video-grid" id="videoGrid"><div class="empty-stage" id="stagePlaceholder"><i>◉</i><strong>Preparing your live room</strong><span>Connecting…</span></div></div>
+        <div class="stage-top-overlay">
+          <span class="stage-live-badge"><i class="live-dot"></i> LIVE</span>
+          <button class="viewer-count-button" id="peopleToggle" type="button" aria-expanded="false" aria-controls="peopleList"><i class="fa-solid fa-eye"></i><span id="peopleCount">0</span></button>
+        </div>
+        <div class="audience-popover" id="peopleList" hidden><div class="audience-popover-head"><strong>Watching now</strong><span id="audienceCountLabel">0</span></div><div class="people-dropdown" id="audienceRows"><div class="status-line">Audience will appear here.</div></div></div>
+        <div class="live-chat-overlay" id="liveChatOverlay" aria-live="polite"><div class="live-chat-stream" id="chatLog"><div class="chat-empty">Live chat appears here</div></div></div>
+      </div>
+      <form class="stage-chat-form" id="chatForm"><input id="chatInput" maxlength="500" autocomplete="off" placeholder="Say something…" aria-label="Live chat message"><button type="submit" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button></form>
       <div class="control-row" id="hostControls" hidden>
         <div class="control-wrap"><button class="control" id="micButton" type="button" aria-label="Mute microphone" title="Mute microphone">🎙</button><span class="control-label" id="micLabel">Mic on</span></div>
         <div class="control-wrap" id="cameraControl"><button class="control" id="cameraButton" type="button" aria-label="Turn camera off" title="Turn camera off">▣</button><span class="control-label" id="cameraLabel">Camera on</span></div>
@@ -210,20 +384,19 @@ html[data-theme="light"] .chat-message{color:#202630}
         <button class="reaction" type="button" data-reaction="🎉" aria-label="Celebrate">🎉</button>
       </div>
       <div class="stage-toolbar"><span><i class="fa-solid fa-signal"></i> Live stage · <span id="stageStatus">Waiting for media</span></span><div><button type="button" id="screenShareButton" hidden><i class="fa-solid fa-display"></i> Share screen</button> <button type="button" id="copyRoomLink"><i class="fa-solid fa-link"></i> Copy invite link</button></div></div>
-      <div class="room-tools">
-        <span class="small-note">Live for <span id="liveTimer">00:00</span> · Share this room with friends</span>
-        <span class="small-note"><i class="fa-solid fa-users"></i> <span id="stagePeople">0</span> connected</span>
+      <div class="room-tools compact-room-tools">
+        <span class="small-note"><span id="liveTimer">00:00</span></span>
+      </div>
+      <div class="below-stage-tools">
+        <section class="side-card moderation-card" id="blockedMembersCard" hidden><h2><i class="fa-solid fa-user-shield"></i> Blocked members</h2><div class="blocked-list" id="blockedMembersList"><div class="blocked-empty">No blocked members.</div></div><div class="chat-muted">Only the host can restore blocked members to this room.</div></section>
+        <section class="side-card moderation-card" id="hostRequestCard" hidden><h2>Speaker requests <span class="count-badge" id="requestCount">0</span></h2><div id="speakerRequests" class="host-tools"><div class="status-line">New requests will appear here.</div></div><div class="chat-muted">Approve a request to bring that listener onto the live stage. They will be prompted to reconnect with speaker access.</div></section>
       </div>
     </section>
     <aside class="side">
       <div class="connection-a11y" aria-live="polite"><span class="status-mark" id="connectionMark"></span><span id="connectionText">Waiting for room details…</span><span id="roomNotice"></span></div>
-      <section class="side-card" id="blockedMembersCard" hidden><h2>Blocked members</h2><div class="blocked-list" id="blockedMembersList"><div class="blocked-empty">No blocked members.</div></div><div class="chat-muted">Only the host can restore blocked members to this room.</div></section>
-      <section class="side-card" id="hostRequestCard" hidden><h2>Speaker requests <span class="count-badge" id="requestCount">0</span></h2><div id="speakerRequests" class="host-tools"><div class="status-line">New requests will appear here.</div></div><div class="chat-muted">Approve a request to bring that listener onto the live stage. They will be prompted to reconnect with speaker access.</div></section>
-      <section class="side-card"><div class="people-heading"><h2 style="margin:0">People in this room</h2><button class="people-toggle" id="peopleToggle" type="button" aria-expanded="false" aria-controls="peopleList"><span class="count" id="peopleCount">0</span><span>View audience</span><i class="fa-solid fa-chevron-down" id="peopleChevron"></i></button></div><div class="people-dropdown" id="peopleList" hidden><div class="status-line">Audience will appear after joining.</div></div></section>
-      <section class="side-card"><div class="chat-head"><h2 style="margin:0">Live chat</h2><small id="chatStatus">Connecting…</small></div><div class="chat-log" id="chatLog" aria-live="polite"><div class="status-line">Messages from people connected to this room appear here.</div></div><form class="chat-form" id="chatForm"><input id="chatInput" maxlength="500" autocomplete="off" placeholder="Say something respectful…" aria-label="Chat message"><button type="submit">Send</button></form><div class="chat-muted">Live chat is temporary and is not saved as a private message. Please keep it respectful.</div></section>
     </aside>
   </main>
-  <p class="footer-note">Please respect everyone in the room. Hosts and moderators can manage participant access. Never share private information with people you do not trust.</p>
+  
 </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -243,6 +416,7 @@ html[data-theme="light"] .chat-message{color:#202630}
   const participantNames = new Map();
   const profilesById = new Map();
   let blockedRows = [];
+  let roomHostName = 'Host';
 
   function toast(message, error = false) {
     const el = $('toast'); el.textContent = message; el.classList.toggle('error', error); el.hidden = false;
@@ -261,22 +435,27 @@ html[data-theme="light"] .chat-message{color:#202630}
     try { const meta = JSON.parse(participant.metadata || '{}'); if (meta.name) return meta.name; } catch (_) {}
     return participant.name || participant.identity || fallback;
   }
-  function makeTile(id, name, local = false) {
+  function makeTile(id, name, local = false, hostTile = false) {
     let tile = document.getElementById(id);
     if (tile) return tile;
     tile = document.createElement('div'); tile.className = 'tile'; tile.id = id;
     const person = document.createElement('div'); person.className = 'person';
     const avatar = document.createElement('div'); avatar.className = 'avatar'; avatar.textContent = initials(name);
-    const label = document.createElement('span'); label.textContent = local ? name + ' · You' : name;
+    const label = document.createElement('span'); label.textContent = name;
     person.append(avatar, label); tile.appendChild(person);
-    const nameTag = document.createElement('div'); nameTag.className = 'tile-name'; nameTag.textContent = local ? name + ' · You' : name; tile.appendChild(nameTag);
+    if (hostTile || (local && isHost)) {
+      tile.classList.add('host-tile');
+      const nameTag = document.createElement('div'); nameTag.className = 'tile-name'; nameTag.textContent = (local ? roomHostName : name) || 'Host'; tile.appendChild(nameTag);
+    }
     $('videoGrid').appendChild(tile); $('stagePlaceholder').hidden = true;
     return tile;
   }
   function attachTrack(track, participant, local = false) {
     const name = local ? 'You' : getDisplayName(participant);
     const id = local ? 'local-tile' : 'remote-' + String(participant.identity).replace(/[^a-zA-Z0-9_-]/g,'_');
-    const tile = makeTile(id, name, local);
+    let remoteIsHost = false;
+    if (!local) { try { remoteIsHost = JSON.parse(participant.metadata || '{}').role === 'host'; } catch (_) {} }
+    const tile = makeTile(id, name, local, remoteIsHost);
     const element = track.attach();
     if (track.kind === 'video') {
       element.autoplay = true; element.playsInline = true; element.muted = local;
@@ -322,7 +501,7 @@ html[data-theme="light"] .chat-message{color:#202630}
     return fallback;
   }
   async function loadParticipantProfiles(userIds) {
-    const ids = [...new Set(userIds.filter(id => id && id !== user.id && !profilesById.has(id)))];
+    const ids = [...new Set(userIds.filter(id => id && !profilesById.has(id)))];
     if (!ids.length) return;
     // SELECT * keeps this compatible with profile schemas that use different avatar column names.
     let {data,error} = await db.from('profiles').select('*').in('id', ids);
@@ -346,9 +525,10 @@ html[data-theme="light"] .chat-message{color:#202630}
       const profile = profilesById.get(identity);
       people.push({identity,name:profile?.full_name || getDisplayName(p),role,userId:identity});
     });
-    $('peopleCount').textContent = String(people.length);
-    $('stagePeople').textContent = String(people.length);
-    const list = $('peopleList'); list.replaceChildren();
+    const count = people.length;
+    $('peopleCount').textContent = count >= 1000 ? (count / 1000).toFixed(count >= 10000 ? 0 : 1).replace(/\.0$/,'') + 'k' : String(count);
+    $('audienceCountLabel').textContent = count.toLocaleString();
+    const list = $('audienceRows'); list.replaceChildren();
     if (!people.length) { list.textContent = 'No participants are connected yet.'; return; }
     people.forEach(p => {
       const wrap = document.createElement('div'); wrap.className = 'member-row';
@@ -357,14 +537,13 @@ html[data-theme="light"] .chat-message{color:#202630}
       const avatar = makeProfileAvatar(profile, p.name);
       const info = document.createElement('div'); info.className = 'person-info';
       const strong = document.createElement('strong'); strong.textContent = p.name;
-      const small = document.createElement('small'); small.textContent = p.userId === user.id ? 'You' : p.role;
+      const small = document.createElement('small'); small.textContent = p.userId === user.id ? (isHost ? 'Host · You' : 'You') : (p.role === 'speaker' ? 'On stage' : 'Watching');
       info.append(strong,small);
       if (p.userId && p.userId !== user.id) {
         const link = document.createElement('a'); link.className = 'member-profile'; link.href = profileLink(p.userId);
         link.title = 'View ' + p.name + "'s profile"; link.append(avatar,info); row.append(link);
       } else row.append(avatar,info);
-      const role = document.createElement('span'); role.className = 'role'; role.textContent = p.role;
-      row.append(role); wrap.appendChild(row);
+      wrap.appendChild(row);
       if ((isHost || isModerator) && p.userId && p.userId !== user.id) {
         const actions = document.createElement('div'); actions.className = 'member-actions';
         const participantRow = participantRows.find(x=>x.user_id===p.userId);
@@ -584,15 +763,18 @@ html[data-theme="light"] .chat-message{color:#202630}
     liveRoom.on(E.DataReceived, (payload, participant) => {
       try {
         const message = JSON.parse(new TextDecoder().decode(payload));
-        if (message.type === 'chat') appendChat(message.name || getDisplayName(participant), message.text, false);
+        if (message.type === 'chat') {
+          const senderId = participant?.identity || '';
+          loadParticipantProfiles([senderId]).then(() => appendChat(message.name || profilesById.get(senderId)?.full_name || getDisplayName(participant), message.text, false, senderId));
+        }
         if (message.type === 'reaction') showFloatingReaction(message.emoji, message.name || getDisplayName(participant));
         if (message.type === 'speaker-approved' || message.type === 'speaker-declined' || message.type === 'participant-muted' || message.type === 'participant-unmuted' || message.type === 'participant-removed' || message.type === 'participant-blocked') handleModerationMessage(message).catch(e=>toast(e.message,true));
       } catch (error) { console.warn('Ignored malformed live-room data packet.', error); }
     });
-    liveRoom.on(E.ParticipantConnected, renderPeople);
+    liveRoom.on(E.ParticipantConnected, () => { renderPeople(); refreshRoomParticipants().catch(e=>console.warn(e)); });
     liveRoom.on(E.ParticipantDisconnected, participant => {
       const id = 'remote-' + String(participant.identity).replace(/[^a-zA-Z0-9_-]/g,'_');
-      document.getElementById(id)?.remove(); renderPeople();
+      document.getElementById(id)?.remove(); renderPeople(); refreshRoomParticipants().catch(e=>console.warn(e));
     });
     liveRoom.on(E.Disconnected, () => { setConnection('Disconnected from LiveKit.', 'bad'); if (!leaving && !reconnectingForSpeaker) toast('Your live connection was interrupted.', true); });
     liveRoom.on(E.AudioPlaybackStatusChanged, () => { $('audioPlaybackButton').hidden = !!liveRoom.canPlaybackAudio; });
@@ -649,10 +831,10 @@ html[data-theme="light"] .chat-message{color:#202630}
     setupRoomEvents();
     await liveRoom.connect(tokenData.server_url,tokenData.token,{autoSubscribe:true});
     joined = true;
-    setConnection('Connected to LiveKit.', 'ok'); $('chatStatus').textContent='Connected'; $('stageStatus').textContent='Media connected';
+    setConnection('Connected to LiveKit.', 'ok'); $('stageStatus').textContent='Media connected';
     renderPeople();
     $('engagementControls').hidden = false;
-    $('chatStatus').textContent = canPublish || tokenData.can_publish_data ? 'Connected' : 'Chat permission unavailable';
+
     for (const p of liveRoom.remoteParticipants.values()) {
       for (const pub of p.trackPublications.values()) if (pub.track) attachTrack(pub.track,p,false);
     }
@@ -716,16 +898,20 @@ html[data-theme="light"] .chat-message{color:#202630}
       $('screenShareButton').innerHTML=enabled?'<i class="fa-solid fa-display"></i> Share screen':'<i class="fa-solid fa-stop"></i> Stop sharing';
     } catch(error) { toast('Screen sharing could not start: '+error.message,true); }
   }
-  function appendChat(name, message, mine=false) {
+  function appendChat(name, message, mine=false, senderId='') {
     const log = $('chatLog');
-    const empty = log.querySelector('.status-line');
+    const empty = log.querySelector('.chat-empty');
     if (empty) empty.remove();
-    const item = document.createElement('div'); item.className = 'chat-message'+(mine?' mine':'');
-    const who = document.createElement('strong'); who.textContent = mine ? 'You' : name;
+    const item = document.createElement('div'); item.className = 'live-chat-item';
+    const profile = profilesById.get(senderId || (mine ? user.id : ''));
+    const avatar = makeProfileAvatar(profile, name, 'chat-avatar');
+    item.appendChild(avatar);
+    const copy = document.createElement('span'); copy.className = 'live-chat-copy';
+    const who = document.createElement('strong'); who.textContent = mine ? (profile?.full_name || name || 'You') : (profile?.full_name || name || 'Member');
     const body = document.createElement('span'); body.textContent = message;
-    const time = document.createElement('span'); time.className='chat-time'; time.textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-    item.append(who, body, time); log.appendChild(item); log.scrollTop = log.scrollHeight;
-    while (log.children.length > 100) log.firstElementChild.remove();
+    copy.append(who,body); item.appendChild(copy); log.appendChild(item);
+    while (log.children.length > 5) log.firstElementChild.remove();
+    log.scrollTop = log.scrollHeight;
   }
   function showFloatingReaction(emoji,name) {
     toast((name||'Someone')+' '+emoji);
@@ -747,7 +933,7 @@ html[data-theme="light"] .chat-message{color:#202630}
     try {
       const name = $('sidebarUserName').textContent || 'Member';
       await publishRoomData({type:'chat',name,text:value});
-      appendChat('You', value, true); input.value = '';
+      appendChat($('sidebarUserName').textContent || 'You', value, true, user.id); input.value = '';
     } catch (error) { toast(error.message || 'Could not send message.', true); }
   }
   async function sendReaction(emoji) {
@@ -774,7 +960,9 @@ html[data-theme="light"] .chat-message{color:#202630}
     if (error) console.warn('Profile name lookup failed:',error.message);
     const name = profile?.full_name || user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || 'Member';
     $('sidebarUserName').textContent = name;
+    if (isHost) roomHostName = name;
     $('sidebarAvatar').textContent = initials(name);
+    if (isHost) roomHostName = name;
     try {
       const {data} = await db.functions.invoke('subscription-api',{body:{action:'get-status'}});
       const sub = data?.subscription;
@@ -802,9 +990,6 @@ html[data-theme="light"] .chat-message{color:#202630}
       const expanded=$('peopleToggle').getAttribute('aria-expanded')==='true';
       $('peopleToggle').setAttribute('aria-expanded',String(!expanded));
       $('peopleList').hidden=expanded;
-      $('peopleToggle').querySelector('span:nth-child(2)').textContent=expanded?'View audience':'Hide audience';
-      $('peopleChevron').classList.toggle('fa-chevron-up',!expanded);
-      $('peopleChevron').classList.toggle('fa-chevron-down',expanded);
     });
     document.querySelectorAll('[data-reaction]').forEach(button=>button.addEventListener('click',()=>sendReaction(button.dataset.reaction)));
   }
