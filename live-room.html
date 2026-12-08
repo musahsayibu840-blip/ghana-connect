@@ -285,7 +285,55 @@ html[data-theme="light"] .chat-message{color:#202630}
   .video-grid .tile:nth-child(4){left:236px!important}
   .live-chat-overlay{right:8px!important;bottom:9px!important;width:min(235px,62%)!important;height:26%!important;max-height:160px!important}
 }
-  </style>
+
+/* Final camera-preview and single-stage safeguards */
+.video-grid{display:block!important;position:relative!important;overflow:hidden!important}
+.video-grid .tile{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+.video-grid:has(.tile.host-tile) .tile.host-tile{z-index:1!important;inset:0!important;width:100%!important;height:100%!important}
+.video-grid:has(.tile.host-tile) .tile:not(.host-tile){z-index:6!important;inset:auto auto 14px 14px!important;width:clamp(105px,16vw,170px)!important;height:clamp(82px,12vw,128px)!important}
+.video-grid:not(:has(.tile.host-tile)) .tile:first-child{z-index:1!important;inset:0!important;width:100%!important;height:100%!important}
+.video-grid:not(:has(.tile.host-tile)) .tile:not(:first-child){z-index:6!important;inset:auto auto 14px 14px!important;width:clamp(105px,16vw,170px)!important;height:clamp(82px,12vw,128px)!important}
+.tile video{display:block!important;visibility:visible!important;opacity:1!important}
+@media(max-width:700px){
+  .video-grid:has(.tile.host-tile) .tile:not(.host-tile),
+  .video-grid:not(:has(.tile.host-tile)) .tile:not(:first-child){inset:auto auto 10px 10px!important;width:104px!important;height:82px!important}
+}
+#local-camera-preview{display:block!important;visibility:visible!important;opacity:1!important;z-index:2!important;background:#050608!important}
+#local-tile .person{z-index:1}
+
+  
+/* User-selectable host/guest video layouts */
+.stage-layout-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;padding:10px 12px;background:#0b0e13;border-top:1px solid rgba(255,255,255,.08)}
+.stage-layout-label{margin-right:auto;color:#aab3c0;font-size:9px;font-weight:800;letter-spacing:1px}
+.stage-layout-btn{border:1px solid rgba(255,255,255,.18);border-radius:8px;background:#171d26;color:#dce2eb;padding:8px 11px;font-size:10px;font-weight:700;cursor:pointer}
+.stage-layout-btn.active{background:#f5c76b;border-color:#f5c76b;color:#17130a}
+.video-grid.layout-host-large .tile.host-tile{z-index:4!important;inset:0!important;width:100%!important;height:100%!important;border-radius:0!important}
+.video-grid.layout-host-large .tile:not(.host-tile){z-index:6!important;inset:auto 14px 14px auto!important;width:clamp(130px,19vw,220px)!important;height:clamp(100px,15vw,165px)!important;border:2px solid rgba(255,255,255,.8)!important;border-radius:12px!important}
+.video-grid.layout-guest-large .tile.host-tile{z-index:6!important;inset:auto auto 14px 14px!important;width:clamp(130px,19vw,220px)!important;height:clamp(100px,15vw,165px)!important;border:2px solid rgba(255,255,255,.8)!important;border-radius:12px!important}
+.video-grid.layout-guest-large .tile.featured-guest{z-index:4!important;inset:0!important;width:100%!important;height:100%!important;border-radius:0!important}
+.video-grid.layout-guest-large .tile:not(.host-tile):not(.featured-guest){z-index:7!important;inset:auto 14px 14px auto!important;width:clamp(105px,16vw,170px)!important;height:clamp(82px,12vw,128px)!important;border:1px solid rgba(255,255,255,.8)!important;border-radius:12px!important}
+.video-grid.layout-equal{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:1fr!important;gap:3px!important;height:min(78svh,820px)!important;min-height:520px!important}
+.video-grid.layout-equal .tile{position:relative!important;inset:auto!important;width:100%!important;height:100%!important;min-height:0!important;border-radius:0!important;z-index:1!important}
+.video-grid.layout-equal .tile.host-tile,.video-grid.layout-equal .tile:not(.host-tile){width:100%!important;height:100%!important}
+.video-grid.layout-equal .tile:nth-child(n+3){display:none!important}
+.video-grid.layout-equal .tile video{object-fit:cover!important}
+@media(max-width:700px){.stage-layout-toolbar{justify-content:center;padding:8px}.stage-layout-label{width:100%;text-align:center;margin:0 0 2px}.stage-layout-btn{flex:1;padding:8px 5px;font-size:9px}.video-grid.layout-host-large .tile:not(.host-tile){inset:auto 9px 10px auto!important;width:112px!important;height:86px!important}.video-grid.layout-guest-large .tile.host-tile{inset:auto auto 10px 9px!important;width:112px!important;height:86px!important}.video-grid.layout-guest-large .tile:not(.host-tile):not(.featured-guest){inset:auto 9px 10px auto!important;width:100px!important;height:78px!important}.video-grid.layout-equal{height:calc(100svh - 260px)!important;min-height:400px!important;max-height:700px!important}}
+
+/* Final LOVERS GH stage behavior: one dominant participant + draggable floating participant. */
+.video-grid{display:block!important;position:relative!important;width:100%!important;height:min(78svh,820px)!important;min-height:440px!important;max-height:900px!important;overflow:hidden!important;background:#050608!important;touch-action:pan-y!important}
+.video-grid .tile{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;display:flex!important}
+.video-grid.layout-host-large .tile.host-tile{z-index:2!important;inset:0!important;width:100%!important;height:100%!important}
+.video-grid.layout-host-large .tile:not(.host-tile){z-index:8!important;top:auto!important;left:auto!important;right:16px!important;bottom:16px!important;width:clamp(116px,19vw,220px)!important;height:clamp(88px,15vw,165px)!important;border:2px solid rgba(255,255,255,.9)!important;border-radius:13px!important;box-shadow:0 8px 28px #0009!important;cursor:grab!important;touch-action:none!important}
+.video-grid.layout-guest-large .tile.featured-guest{z-index:2!important;inset:0!important;width:100%!important;height:100%!important}
+.video-grid.layout-guest-large .tile.host-tile{z-index:8!important;top:auto!important;left:auto!important;right:16px!important;bottom:16px!important;width:clamp(116px,19vw,220px)!important;height:clamp(88px,15vw,165px)!important;border:2px solid rgba(255,255,255,.9)!important;border-radius:13px!important;box-shadow:0 8px 28px #0009!important;cursor:grab!important;touch-action:none!important}
+.video-grid .tile.pip-tile{left:var(--pip-left,auto)!important;top:var(--pip-top,auto)!important;right:var(--pip-right,16px)!important;bottom:var(--pip-bottom,16px)!important}
+.video-grid .tile.pip-tile.is-dragging{cursor:grabbing!important;z-index:20!important;transition:none!important}
+.video-grid .tile.pip-tile:not(.host-tile):not(.featured-guest){width:clamp(100px,15vw,170px)!important;height:clamp(76px,12vw,128px)!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:11px!important;box-shadow:0 8px 24px #0008!important;cursor:grab!important;touch-action:none!important}
+.video-grid .tile video{width:100%!important;height:100%!important;object-fit:cover!important}
+.stage-layout-toolbar{justify-content:flex-end}
+@media(max-width:700px){.video-grid{height:calc(100svh - 220px)!important;min-height:400px!important;max-height:720px!important}.video-grid.layout-host-large .tile:not(.host-tile),.video-grid.layout-guest-large .tile.host-tile{right:10px!important;bottom:10px!important;width:108px!important;height:82px!important}.video-grid .tile.pip-tile:not(.host-tile):not(.featured-guest){width:96px!important;height:74px!important}.stage-layout-toolbar{justify-content:center}}
+
+</style>
 </head>
 <body>
 <div class="ghana-bar" aria-hidden="true"></div>
@@ -364,16 +412,23 @@ html[data-theme="light"] .chat-message{color:#202630}
         <div class="audience-popover" id="peopleList" hidden><div class="audience-popover-head"><strong>Watching now</strong><span id="audienceCountLabel">0</span></div><div class="people-dropdown" id="audienceRows"><div class="status-line">Audience will appear here.</div></div></div>
         <div class="live-chat-overlay" id="liveChatOverlay" aria-live="polite"><div class="live-chat-stream" id="chatLog"><div class="chat-empty">Live chat appears here</div></div></div>
       </div>
+      <div class="stage-layout-toolbar" role="group" aria-label="Video layout">
+        <span class="stage-layout-label">SCREEN LAYOUT</span>
+        <button type="button" class="stage-layout-btn active" data-stage-layout="host-large" aria-pressed="true">Host large</button>
+        <button type="button" class="stage-layout-btn" data-stage-layout="guest-large" aria-pressed="false">Guest large</button>
+
+      </div>
       <form class="stage-chat-form" id="chatForm"><input id="chatInput" maxlength="500" autocomplete="off" placeholder="Say something…" aria-label="Live chat message"><button type="submit" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button></form>
       <div class="control-row" id="hostControls" hidden>
         <div class="control-wrap"><button class="control" id="micButton" type="button" aria-label="Mute microphone" title="Mute microphone">🎙</button><span class="control-label" id="micLabel">Mic on</span></div>
         <div class="control-wrap" id="cameraControl"><button class="control" id="cameraButton" type="button" aria-label="Turn camera off" title="Turn camera off">▣</button><span class="control-label" id="cameraLabel">Camera on</span></div>
-        <div class="control-wrap"><button class="control end" id="endButton" type="button">End live</button><span class="control-label">Host controls</span></div>
+        <div class="control-wrap" id="endLiveControl"><button class="control end" id="endButton" type="button">End live</button><span class="control-label">Host only</span></div>
+        <div class="control-wrap"><button class="control" id="publisherLeaveButton" type="button" aria-label="Leave live" title="Leave live">↗</button><span class="control-label">Leave live</span></div>
       </div>
       <div class="control-row" id="listenerControls" hidden>
         <button class="btn gold" id="requestSpeakButton" type="button">Request to speak</button>
         <button class="btn" id="audioPlaybackButton" type="button" hidden>Tap to enable audio</button>
-        <button class="btn danger" id="leaveButton" type="button">Leave room</button>
+        <button class="btn danger" id="leaveButton" type="button">Leave live</button>
       </div>
       <div class="engagement" id="engagementControls" hidden>
         <span class="small-note">Send a reaction</span>
@@ -431,6 +486,67 @@ html[data-theme="light"] .chat-message{color:#202630}
     $('roomState').innerHTML = '<span class="dot"></span>' + esc(label);
     $('roomState').classList.toggle('live', live);
   }
+  let currentStageLayout = 'host-large';
+  function applyStageLayout(mode) {
+    const grid = $('videoGrid');
+    if (!grid) return;
+    const safeMode = ['host-large','guest-large'].includes(mode) ? mode : 'host-large';
+    currentStageLayout = safeMode;
+    const tiles = [...grid.querySelectorAll('.tile')];
+    tiles.forEach(tile => {
+      tile.classList.remove('featured-guest','pip-tile');
+      tile.style.removeProperty('--pip-left'); tile.style.removeProperty('--pip-top');
+      tile.style.removeProperty('--pip-right'); tile.style.removeProperty('--pip-bottom');
+    });
+    const hostTile = grid.querySelector('.tile.host-tile') || (isHost ? grid.querySelector('#local-tile') : null) || tiles[0] || null;
+    const firstGuest = tiles.find(tile => tile !== hostTile);
+    if (firstGuest) firstGuest.classList.add('featured-guest');
+    grid.classList.remove('layout-host-large','layout-guest-large','layout-equal');
+    grid.classList.add('layout-' + safeMode);
+    tiles.forEach(tile => {
+      const isLarge = safeMode === 'host-large' ? tile === hostTile : tile === firstGuest;
+      if (!isLarge) tile.classList.add('pip-tile');
+    });
+    document.querySelectorAll('[data-stage-layout]').forEach(button => {
+      const active = button.dataset.stageLayout === safeMode;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+  function enablePictureInPictureDragging() {
+    const grid = $('videoGrid');
+    if (!grid || grid.dataset.dragReady === '1') return;
+    grid.dataset.dragReady = '1';
+    let drag = null;
+    grid.addEventListener('pointerdown', event => {
+      const tile = event.target.closest('.tile.pip-tile');
+      if (!tile || event.button !== 0) return;
+      const bounds = grid.getBoundingClientRect();
+      const rect = tile.getBoundingClientRect();
+      drag = {tile, pointerId:event.pointerId, startX:event.clientX, startY:event.clientY,
+        left:rect.left-bounds.left, top:rect.top-bounds.top, width:rect.width, height:rect.height};
+      tile.classList.add('is-dragging');
+      tile.style.setProperty('--pip-left', drag.left+'px');
+      tile.style.setProperty('--pip-top', drag.top+'px');
+      tile.style.setProperty('--pip-right','auto'); tile.style.setProperty('--pip-bottom','auto');
+      tile.setPointerCapture?.(event.pointerId);
+      event.preventDefault();
+    });
+    grid.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      const bounds = grid.getBoundingClientRect();
+      const left = Math.max(0, Math.min(bounds.width-drag.width, drag.left + event.clientX-drag.startX));
+      const top = Math.max(0, Math.min(bounds.height-drag.height, drag.top + event.clientY-drag.startY));
+      drag.tile.style.setProperty('--pip-left',left+'px');
+      drag.tile.style.setProperty('--pip-top',top+'px');
+    });
+    const stop = event => { if (!drag || (event.pointerId != null && event.pointerId !== drag.pointerId)) return; drag.tile.classList.remove('is-dragging'); drag=null; };
+    grid.addEventListener('pointerup',stop); grid.addEventListener('pointercancel',stop);
+  }
+  function refreshStageTiles() {
+    if (!$('videoGrid')?.querySelector('.tile')) return;
+    applyStageLayout(currentStageLayout);
+  }
   function getDisplayName(participant, fallback = 'Member') {
     try { const meta = JSON.parse(participant.metadata || '{}'); if (meta.name) return meta.name; } catch (_) {}
     return participant.name || participant.identity || fallback;
@@ -438,7 +554,7 @@ html[data-theme="light"] .chat-message{color:#202630}
   function makeTile(id, name, local = false, hostTile = false) {
     let tile = document.getElementById(id);
     if (tile) return tile;
-    tile = document.createElement('div'); tile.className = 'tile'; tile.id = id;
+    tile = document.createElement('div'); tile.className = 'tile' + (hostTile || (local && isHost) ? ' host-tile' : ' guest-tile'); tile.id = id;
     const person = document.createElement('div'); person.className = 'person';
     const avatar = document.createElement('div'); avatar.className = 'avatar'; avatar.textContent = initials(name);
     const label = document.createElement('span'); label.textContent = name;
@@ -448,6 +564,7 @@ html[data-theme="light"] .chat-message{color:#202630}
       const nameTag = document.createElement('div'); nameTag.className = 'tile-name'; nameTag.textContent = (local ? roomHostName : name) || 'Host'; tile.appendChild(nameTag);
     }
     $('videoGrid').appendChild(tile); $('stagePlaceholder').hidden = true;
+    requestAnimationFrame(refreshStageTiles);
     return tile;
   }
   function attachTrack(track, participant, local = false) {
@@ -456,18 +573,76 @@ html[data-theme="light"] .chat-message{color:#202630}
     let remoteIsHost = false;
     if (!local) { try { remoteIsHost = JSON.parse(participant.metadata || '{}').role === 'host'; } catch (_) {} }
     const tile = makeTile(id, name, local, remoteIsHost);
+    const trackKey = track.sid || track.mediaStreamTrack?.id || (track.kind + '-' + (local ? 'local' : participant.identity));
+    const existing = tile.querySelector('[data-livekit-track="' + CSS.escape(String(trackKey)) + '"]');
+    if (existing) {
+      if (track.kind === 'video' && existing instanceof HTMLVideoElement) {
+        existing.autoplay = true; existing.playsInline = true; existing.muted = local;
+        existing.play().catch(() => {});
+      }
+      return;
+    }
     const element = track.attach();
+    element.dataset.livekitTrack = String(trackKey);
     if (track.kind === 'video') {
       element.autoplay = true; element.playsInline = true; element.muted = local;
+      element.setAttribute('playsinline','');
       element.style.position = 'absolute'; element.style.inset = '0'; element.style.width = '100%'; element.style.height = '100%'; element.style.objectFit = 'cover';
       const person = tile.querySelector('.person'); if (person) person.style.display = 'none';
       tile.insertBefore(element, tile.firstChild);
+      // Local previews can be published successfully but remain visually blank unless playback is started.
+      const playAttempt = element.play();
+      if (playAttempt && typeof playAttempt.catch === 'function') playAttempt.catch(error => console.warn('Video preview playback is waiting for browser permission:', error));
     } else {
       element.autoplay = true; element.style.display = 'none'; tile.appendChild(element);
     }
   }
   function detachTrack(track) {
     track.detach().forEach(el => el.remove());
+  }
+  function attachLocalCameraPreview(track) {
+    if (!track || track.kind !== 'video' || !track.mediaStreamTrack) return false;
+    const tile = makeTile('local-tile', 'You', true, isHost);
+    let video = tile.querySelector('#local-camera-preview');
+    if (!video) {
+      video = document.createElement('video');
+      video.id = 'local-camera-preview';
+      video.autoplay = true;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+      video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;background:#050608;transform:scaleX(-1);';
+      tile.insertBefore(video, tile.firstChild);
+    }
+    const current = video.srcObject;
+    const currentTrack = current instanceof MediaStream ? current.getVideoTracks()[0] : null;
+    if (currentTrack !== track.mediaStreamTrack) {
+      video.srcObject = new MediaStream([track.mediaStreamTrack]);
+    }
+    video.onloadedmetadata = () => video.play().catch(err => console.warn('Local camera preview play was blocked:', err));
+    video.play().catch(err => console.warn('Local camera preview play was blocked:', err));
+    const person = tile.querySelector('.person');
+    if (person) person.style.display = 'none';
+    $('stagePlaceholder').hidden = true;
+    return true;
+  }
+  async function attachLocalPublishedTracks() {
+    if (!liveRoom?.localParticipant) return;
+    let cameraTrack = null;
+    for (const publication of liveRoom.localParticipant.trackPublications.values()) {
+      const track = publication.track;
+      if (track && (track.kind === 'video' || publication.kind === 'video')) cameraTrack = track;
+    }
+    if (cameraTrack) {
+      // Re-attach after the browser has created the camera track; this is more reliable
+      // for local previews than relying only on the SDK's generic attach event.
+      attachLocalCameraPreview(cameraTrack);
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const preview = $('local-camera-preview');
+      if (preview && preview.paused) await preview.play().catch(err => console.warn('Local preview is not playing yet:', err));
+    }
   }
   function profilePhoto(profile) {
     if (!profile) return '';
@@ -555,7 +730,7 @@ html[data-theme="light"] .chat-message{color:#202630}
         else addAction('Invite to stage','speaker','approve');
         if (participantRow?.is_muted) addAction('Unmute','unmute'); else addAction('Mute','mute');
         if (isHost && participantRow?.role !== 'moderator') addAction('Make moderator','promote_moderator');
-        addAction('Remove','remove','remove');
+        addAction('Remove from live','remove','remove');
         if (isHost) addAction('Block from room','block','remove');
         wrap.appendChild(actions);
       }
@@ -569,9 +744,16 @@ html[data-theme="light"] .chat-message{color:#202630}
     if (!roomRecord || !joined) return;
     const {data,error} = await db.from('live_participants')
       .select('user_id,role,status,is_muted,speaker_requested,joined_at')
-      .eq('room_id',roomRecord.id).eq('status','joined');
+      .eq('room_id',roomRecord.id);
     if (error) { console.warn('Could not refresh room participants:',error.message); return; }
-    participantRows = data || [];
+    const allMembershipRows = data || [];
+    const ownMembership = allMembershipRows.find(row => row.user_id === user.id);
+    participantRows = allMembershipRows.filter(row => row.status === 'joined');
+    if (joined && ownMembership && ownMembership.status !== 'joined' && !leaving) {
+      toast('You are no longer a participant in this live room.', true);
+      await leaveRoom(false, true);
+      return;
+    }
     if(liveRoom) liveRoom.remoteParticipants.forEach(p=>participantNames.set(p.identity,getDisplayName(p)));
     await loadParticipantProfiles(participantRows.map(x=>x.user_id));
     isModerator = participantRows.some(x=>x.user_id===user.id && x.role==='moderator');
@@ -665,6 +847,7 @@ html[data-theme="light"] .chat-message{color:#202630}
 
   async function moderateParticipant(targetUserId, action, button) {
     if (!isHost && !isModerator) return toast('Only the host or a moderator can manage participants.',true);
+    if (action === 'remove' && !confirm('Remove this person from the live room now? They will be disconnected.')) return;
     if (button) { button.disabled=true; }
     try {
       if (action === 'block') return await blockMember(targetUserId, button);
@@ -674,8 +857,8 @@ html[data-theme="light"] .chat-message{color:#202630}
         await publishRoomData({type:'speaker-approved',target_user_id:targetUserId});
         toast('Speaker access approved. The listener will reconnect to join the stage.');
       } else if(action==='remove') {
-        await publishRoomData({type:'participant-removed',target_user_id:targetUserId});
-        toast('Participant removed from the room.');
+        try { await publishRoomData({type:'participant-removed',target_user_id:targetUserId}); } catch (broadcastError) { console.warn('Removal broadcast failed; membership status will be used as fallback.',broadcastError); }
+        toast('Participant removed from the live room.');
       } else if(action==='mute') {
         await publishRoomData({type:'participant-muted',target_user_id:targetUserId});
         toast('Participant muted in room settings.');
@@ -750,9 +933,20 @@ html[data-theme="light"] .chat-message{color:#202630}
         .subscribe();
     } catch(error) { console.warn('Realtime participant subscription unavailable:',error); }
   }
+  async function ensureRemoteVideoSubscriptions(participant) {
+    if (!participant?.trackPublications) return;
+    for (const publication of participant.trackPublications.values()) {
+      if (publication.kind !== 'video') continue;
+      try {
+        if (typeof publication.setSubscribed === 'function' && !publication.isSubscribed) await publication.setSubscribed(true);
+        if (publication.track) attachTrack(publication.track, participant, false);
+      } catch (error) { console.warn('Could not subscribe to remote camera:', participant.identity, error); }
+    }
+  }
   function setupRoomEvents() {
     const E = LivekitClient.RoomEvent;
     liveRoom.on(E.TrackSubscribed, (track, publication, participant) => { attachTrack(track, participant, false); renderPeople(); });
+    if (E.TrackPublished) liveRoom.on(E.TrackPublished, (publication, participant) => { if (publication.kind === 'video') ensureRemoteVideoSubscriptions(participant).catch(e=>console.warn(e)); });
     liveRoom.on(E.TrackUnsubscribed, (track, publication, participant) => {
       detachTrack(track);
       const id = 'remote-' + String(participant.identity).replace(/[^a-zA-Z0-9_-]/g,'_');
@@ -771,17 +965,33 @@ html[data-theme="light"] .chat-message{color:#202630}
         if (message.type === 'speaker-approved' || message.type === 'speaker-declined' || message.type === 'participant-muted' || message.type === 'participant-unmuted' || message.type === 'participant-removed' || message.type === 'participant-blocked') handleModerationMessage(message).catch(e=>toast(e.message,true));
       } catch (error) { console.warn('Ignored malformed live-room data packet.', error); }
     });
-    liveRoom.on(E.ParticipantConnected, () => { renderPeople(); refreshRoomParticipants().catch(e=>console.warn(e)); });
+    liveRoom.on(E.ParticipantConnected, participant => { ensureRemoteVideoSubscriptions(participant).catch(e=>console.warn(e)); renderPeople(); refreshRoomParticipants().catch(e=>console.warn(e)); });
     liveRoom.on(E.ParticipantDisconnected, participant => {
       const id = 'remote-' + String(participant.identity).replace(/[^a-zA-Z0-9_-]/g,'_');
       document.getElementById(id)?.remove(); renderPeople(); refreshRoomParticipants().catch(e=>console.warn(e));
     });
     liveRoom.on(E.Disconnected, () => { setConnection('Disconnected from LiveKit.', 'bad'); if (!leaving && !reconnectingForSpeaker) toast('Your live connection was interrupted.', true); });
     liveRoom.on(E.AudioPlaybackStatusChanged, () => { $('audioPlaybackButton').hidden = !!liveRoom.canPlaybackAudio; });
-    liveRoom.on(E.LocalTrackPublished, (publication) => {
-      if (publication.track) attachTrack(publication.track, liveRoom.localParticipant, true);
+    liveRoom.on(E.LocalTrackPublished, publication => {
+      if (!publication.track) return;
+      if (publication.track.kind === 'video' || publication.kind === 'video') {
+        attachLocalCameraPreview(publication.track);
+      } else {
+        attachTrack(publication.track, liveRoom.localParticipant, true);
+      }
     });
-    liveRoom.on(E.LocalTrackUnpublished, publication => { if (publication.track) detachTrack(publication.track); });
+    liveRoom.on(E.LocalTrackUnpublished, publication => {
+      if (publication.track) {
+        if (publication.track.kind === 'video' || publication.kind === 'video') {
+          const preview = $('local-camera-preview');
+          if (preview) { preview.pause(); preview.srcObject = null; preview.remove(); }
+          const localTile = $('local-tile');
+          if (localTile) { const person = localTile.querySelector('.person'); if (person) person.style.display = 'grid'; }
+        } else {
+          detachTrack(publication.track);
+        }
+      }
+    });
   }
   async function loadRoom(id) {
     const {data,error} = await db.from('live_rooms').select('id,host_user_id,title,description,category,language,format,visibility,status,scheduled_at,started_at,ended_at,cover_path').eq('id',id).maybeSingle();
@@ -836,6 +1046,7 @@ html[data-theme="light"] .chat-message{color:#202630}
     $('engagementControls').hidden = false;
 
     for (const p of liveRoom.remoteParticipants.values()) {
+      await ensureRemoteVideoSubscriptions(p);
       for (const pub of p.trackPublications.values()) if (pub.track) attachTrack(pub.track,p,false);
     }
     if (canPublish) {
@@ -848,7 +1059,10 @@ html[data-theme="light"] .chat-message{color:#202630}
         if (roomRecord.format === 'video') {
           try {
             await liveRoom.localParticipant.setCameraEnabled(true);
-            localCameraOn = true; updateControlLabels();
+            localCameraOn = true;
+            await attachLocalPublishedTracks();
+            updateControlLabels();
+            $('stageStatus').textContent = $('local-camera-preview') ? 'Camera and microphone live' : 'Camera is on; preparing local preview';
           } catch (cameraError) {
             toast('Your microphone is live, but camera access failed: ' + cameraError.message, true);
           }
@@ -865,6 +1079,8 @@ html[data-theme="light"] .chat-message{color:#202630}
         startLiveTimer(roomRecord.started_at);
       } else if (roomRecord.status === 'live') { setRoomState('Live',true); startLiveTimer(roomRecord.started_at); }
       $('endButton').hidden = !isHost;
+      $('endLiveControl').hidden = !isHost;
+      $('publisherLeaveButton').hidden = false;
     } else {
       $('hostControls').hidden = true;
       $('listenerControls').hidden = false;
@@ -888,7 +1104,33 @@ html[data-theme="light"] .chat-message{color:#202630}
   }
   async function toggleCamera() {
     if (!liveRoom || !canPublish) return;
-    localCameraOn = !localCameraOn; await liveRoom.localParticipant.setCameraEnabled(localCameraOn); updateControlLabels();
+    const enable = !localCameraOn;
+    try {
+      await liveRoom.localParticipant.setCameraEnabled(enable);
+      localCameraOn = enable;
+      if (enable) {
+        await attachLocalPublishedTracks();
+        if (!$('local-camera-preview')) {
+          // A short bounded retry handles browsers that publish the camera just after
+          // setCameraEnabled resolves.
+          for (let attempt = 0; attempt < 8 && !$('local-camera-preview'); attempt++) {
+            await new Promise(resolve => setTimeout(resolve, 150));
+            await attachLocalPublishedTracks();
+          }
+        }
+        if (!$('local-camera-preview')) throw new Error('The camera is enabled but the local preview track is unavailable. Check Windows camera permission and whether another app is using the camera.');
+      } else {
+        const preview = $('local-camera-preview');
+        if (preview) { preview.pause(); preview.srcObject = null; preview.remove(); }
+        const tile = $('local-tile');
+        const person = tile?.querySelector('.person'); if (person) person.style.display = 'grid';
+      }
+      updateControlLabels();
+    } catch (error) {
+      localCameraOn = !!liveRoom.localParticipant.isCameraEnabled;
+      updateControlLabels();
+      toast('Camera preview issue: ' + error.message, true);
+    }
   }
   async function toggleScreenShare() {
     if (!liveRoom || !canPublish) return;
@@ -991,6 +1233,9 @@ html[data-theme="light"] .chat-message{color:#202630}
       $('peopleToggle').setAttribute('aria-expanded',String(!expanded));
       $('peopleList').hidden=expanded;
     });
+    document.querySelectorAll('[data-stage-layout]').forEach(button=>button.addEventListener('click',()=>applyStageLayout(button.dataset.stageLayout)));
+    enablePictureInPictureDragging();
+    applyStageLayout('host-large');
     document.querySelectorAll('[data-reaction]').forEach(button=>button.addEventListener('click',()=>sendReaction(button.dataset.reaction)));
   }
   async function requestSpeaker() {
@@ -1003,13 +1248,13 @@ html[data-theme="light"] .chat-message{color:#202630}
       toast('Your request has been sent to the host. You will be connected automatically if approved.');
     } catch (error) { $('requestSpeakButton').disabled = false; toast(error.message || 'Could not send your request.',true); }
   }
-  async function leaveRoom(endForEveryone = false) {
+  async function leaveRoom(endForEveryone = false, membershipAlreadyChanged = false) {
     if (leaving) return; leaving = true;
     try {
       if (endForEveryone && isHost) {
         const {error} = await db.rpc('live_room_end',{p_room_id:roomRecord.id});
         if (error) throw error;
-      } else if (joined) {
+      } else if (joined && !membershipAlreadyChanged) {
         const {error} = await db.rpc('live_room_leave',{p_room_id:roomRecord.id});
         if (error) console.warn('Participant leave update failed:',error.message);
       }
@@ -1044,7 +1289,14 @@ html[data-theme="light"] .chat-message{color:#202630}
     $('cameraButton').addEventListener('click',()=>toggleCamera().catch(e=>toast(e.message,true)));
     $('requestSpeakButton').addEventListener('click',requestSpeaker);
     $('screenShareButton').addEventListener('click',()=>toggleScreenShare());
-    $('leaveButton').addEventListener('click',()=>leaveRoom(false));
+    $('leaveButton').addEventListener('click',()=>{
+      if (isHost && !confirm('Leave this live room without ending it? Other participants may remain connected.')) return;
+      leaveRoom(false);
+    });
+    $('publisherLeaveButton').addEventListener('click',()=>{
+      if (isHost && !confirm('Leave this live room without ending it? Other participants may remain connected.')) return;
+      leaveRoom(false);
+    });
     $('endButton').addEventListener('click',()=>{if(confirm('End this live room for everyone?')) leaveRoom(true);});
   }
   window.addEventListener('beforeunload',()=>{ if(timerInterval) clearInterval(timerInterval); if(participantRefreshTimer) clearInterval(participantRefreshTimer); if(liveRoom) liveRoom.disconnect(); });
