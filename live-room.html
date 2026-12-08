@@ -96,6 +96,30 @@ html[data-theme="light"] .topbar-link{background:#f4f6f8;color:#202630}
 html[data-theme="light"] .chat-log{background:#f5f7f9}
 html[data-theme="light"] .chat-message{color:#202630}
 
+
+    .people-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .people-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);padding:7px 10px;font:700 11px "DM Sans",sans-serif;cursor:pointer}
+    .people-toggle:hover{border-color:rgba(245,199,107,.45);color:var(--gold)}
+    .people-toggle .count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:20px;background:rgba(245,199,107,.14);color:var(--gold)}
+    .people-dropdown{display:grid;gap:9px;margin-top:12px}
+    .people-dropdown[hidden]{display:none}
+    .member-row{padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+    .member-top{display:flex;align-items:center;gap:9px;min-width:0}
+    .member-avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;object-fit:cover;border:1px solid rgba(245,199,107,.28);background:rgba(245,199,107,.12)}
+    .member-profile{display:flex;align-items:center;gap:9px;min-width:0;flex:1;color:inherit;text-decoration:none}
+    .member-profile:hover .person-info strong{color:var(--gold)}
+    .member-actions{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 0 47px}
+    .mini-btn{min-height:28px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:700 9px "DM Sans",sans-serif;cursor:pointer}
+    .mini-btn:hover{border-color:rgba(245,199,107,.45);color:var(--gold)}
+    .mini-btn:disabled{opacity:.5;cursor:wait}
+    .mini-btn.remove{border-color:rgba(224,90,98,.3);color:#ff9ca2}
+    .mini-btn.approve{border-color:rgba(53,185,120,.35);color:#6fe0a6}
+    .blocked-list{display:grid;gap:8px}
+    .blocked-item{display:flex;align-items:center;gap:9px;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+    .blocked-item .person-info{flex:1}
+    .blocked-empty{color:var(--muted);font-size:10px;line-height:1.6}
+    .connection-a11y{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
   </style>
 </head>
 <body>
@@ -192,9 +216,10 @@ html[data-theme="light"] .chat-message{color:#202630}
       </div>
     </section>
     <aside class="side">
-      <section class="side-card"><h2>Connection</h2><div class="status-line"><span class="status-mark" id="connectionMark"></span><span id="connectionText">Waiting for room details…</span></div><div class="notice" id="roomNotice">Your browser may ask for microphone or camera permission when you join as a host or approved speaker.</div></section>
+      <div class="connection-a11y" aria-live="polite"><span class="status-mark" id="connectionMark"></span><span id="connectionText">Waiting for room details…</span><span id="roomNotice"></span></div>
+      <section class="side-card" id="blockedMembersCard" hidden><h2>Blocked members</h2><div class="blocked-list" id="blockedMembersList"><div class="blocked-empty">No blocked members.</div></div><div class="chat-muted">Only the host can restore blocked members to this room.</div></section>
       <section class="side-card" id="hostRequestCard" hidden><h2>Speaker requests <span class="count-badge" id="requestCount">0</span></h2><div id="speakerRequests" class="host-tools"><div class="status-line">New requests will appear here.</div></div><div class="chat-muted">Approve a request to bring that listener onto the live stage. They will be prompted to reconnect with speaker access.</div></section>
-      <section class="side-card"><h2>People in this room <span id="peopleCount" style="color:var(--muted);font-weight:500">(0)</span></h2><div class="people" id="peopleList"><div class="status-line">Participant list will appear after joining.</div></div></section>
+      <section class="side-card"><div class="people-heading"><h2 style="margin:0">People in this room</h2><button class="people-toggle" id="peopleToggle" type="button" aria-expanded="false" aria-controls="peopleList"><span class="count" id="peopleCount">0</span><span>View audience</span><i class="fa-solid fa-chevron-down" id="peopleChevron"></i></button></div><div class="people-dropdown" id="peopleList" hidden><div class="status-line">Audience will appear after joining.</div></div></section>
       <section class="side-card"><div class="chat-head"><h2 style="margin:0">Live chat</h2><small id="chatStatus">Connecting…</small></div><div class="chat-log" id="chatLog" aria-live="polite"><div class="status-line">Messages from people connected to this room appear here.</div></div><form class="chat-form" id="chatForm"><input id="chatInput" maxlength="500" autocomplete="off" placeholder="Say something respectful…" aria-label="Chat message"><button type="submit">Send</button></form><div class="chat-muted">Live chat is temporary and is not saved as a private message. Please keep it respectful.</div></section>
     </aside>
   </main>
@@ -216,6 +241,8 @@ html[data-theme="light"] .chat-message{color:#202630}
   let participantRefreshTimer = null, participantChannel = null, speakerRequestCount = 0;
   let isModerator = false, reconnectingForSpeaker = false;
   const participantNames = new Map();
+  const profilesById = new Map();
+  let blockedRows = [];
 
   function toast(message, error = false) {
     const el = $('toast'); el.textContent = message; el.classList.toggle('error', error); el.hidden = false;
@@ -263,37 +290,100 @@ html[data-theme="light"] .chat-message{color:#202630}
   function detachTrack(track) {
     track.detach().forEach(el => el.remove());
   }
+  function profilePhoto(profile) {
+    if (!profile) return '';
+    const keys = ['avatar_url','profile_photo_url','profile_picture_url','profile_image_url','profile_picture','photo_url','avatar','image_url','picture_url','avatar_path','profile_photo_path','profile_picture_path','photo_path'];
+    for (const key of keys) {
+      const value = profile[key];
+      if (typeof value === 'string' && value.trim()) {
+        const path = value.trim();
+        if (/^https?:\/\//i.test(path)) return path;
+        for (const bucket of ['avatars','profile-photos','profile-images','profiles']) {
+          try {
+            const publicUrl = db.storage.from(bucket).getPublicUrl(path).data?.publicUrl;
+            if (publicUrl) return publicUrl;
+          } catch (_) {}
+        }
+      }
+    }
+    return '';
+  }
+  function makeProfileAvatar(profile, name, className='member-avatar') {
+    const photo = profilePhoto(profile);
+    if (photo) {
+      const img = document.createElement('img');
+      img.className = className; img.src = photo; img.alt = name + ' profile picture';
+      img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+      img.onerror = () => { const fallback=document.createElement('div'); fallback.className='avatar '+className; fallback.textContent=initials(name); img.replaceWith(fallback); };
+      return img;
+    }
+    const fallback = document.createElement('div');
+    fallback.className = 'avatar ' + className; fallback.textContent = initials(name);
+    return fallback;
+  }
+  async function loadParticipantProfiles(userIds) {
+    const ids = [...new Set(userIds.filter(id => id && id !== user.id && !profilesById.has(id)))];
+    if (!ids.length) return;
+    // SELECT * keeps this compatible with profile schemas that use different avatar column names.
+    let {data,error} = await db.from('profiles').select('*').in('id', ids);
+    if (error || !(data || []).length) {
+      const fallback = await db.from('public_profiles').select('*').in('id', ids);
+      if (!fallback.error && (fallback.data || []).length) { data = fallback.data; error = null; }
+      else if (error) console.warn('Could not load audience profile details:', error.message);
+    }
+    (data || []).forEach(profile => profilesById.set(profile.id || profile.user_id, profile));
+  }
+  function profileLink(userId) {
+    return 'discover-profile.html?id=' + encodeURIComponent(userId) + '&user_id=' + encodeURIComponent(userId);
+  }
   function renderPeople() {
     const people = [];
     if (liveRoom?.localParticipant) people.push({identity:liveRoom.localParticipant.identity,name:'You',role:isHost?'Host':(isModerator?'Moderator':'You'),userId:user.id});
-    if (liveRoom) liveRoom.remoteParticipants.forEach(p => people.push({identity:p.identity,name:getDisplayName(p),role:p.metadata ? (()=>{try{return JSON.parse(p.metadata).role||'Participant'}catch(_){return 'Participant'}})() : 'Participant',userId:p.identity}));
-    $('peopleCount').textContent = '(' + people.length + ')';
+    if (liveRoom) liveRoom.remoteParticipants.forEach(p => {
+      const identity = p.identity;
+      let role = 'Participant';
+      try { role = JSON.parse(p.metadata || '{}').role || role; } catch (_) {}
+      const profile = profilesById.get(identity);
+      people.push({identity,name:profile?.full_name || getDisplayName(p),role,userId:identity});
+    });
+    $('peopleCount').textContent = String(people.length);
     $('stagePeople').textContent = String(people.length);
     const list = $('peopleList'); list.replaceChildren();
     if (!people.length) { list.textContent = 'No participants are connected yet.'; return; }
     people.forEach(p => {
       const wrap = document.createElement('div'); wrap.className = 'member-row';
       const row = document.createElement('div'); row.className = 'member-top';
-      const avatar = document.createElement('div'); avatar.className = 'avatar'; avatar.textContent = initials(p.name);
+      const profile = profilesById.get(p.userId);
+      const avatar = makeProfileAvatar(profile, p.name);
       const info = document.createElement('div'); info.className = 'person-info';
       const strong = document.createElement('strong'); strong.textContent = p.name;
-      const small = document.createElement('small'); small.textContent = p.identity;
+      const small = document.createElement('small'); small.textContent = p.userId === user.id ? 'You' : p.role;
+      info.append(strong,small);
+      if (p.userId && p.userId !== user.id) {
+        const link = document.createElement('a'); link.className = 'member-profile'; link.href = profileLink(p.userId);
+        link.title = 'View ' + p.name + "'s profile"; link.append(avatar,info); row.append(link);
+      } else row.append(avatar,info);
       const role = document.createElement('span'); role.className = 'role'; role.textContent = p.role;
-      info.append(strong,small); row.append(avatar,info,role); wrap.appendChild(row);
+      row.append(role); wrap.appendChild(row);
       if ((isHost || isModerator) && p.userId && p.userId !== user.id) {
         const actions = document.createElement('div'); actions.className = 'member-actions';
         const participantRow = participantRows.find(x=>x.user_id===p.userId);
-        const addAction = (label,action,cls='') => { const b=document.createElement('button'); b.type='button'; b.className='mini-btn '+cls; b.textContent=label; b.addEventListener('click',()=>moderateParticipant(p.userId,action,b)); actions.appendChild(b); };
+        const addAction = (label,action,cls='') => {
+          const b=document.createElement('button'); b.type='button'; b.className='mini-btn '+cls; b.textContent=label;
+          b.addEventListener('click',()=>moderateParticipant(p.userId,action,b)); actions.appendChild(b);
+        };
         if (participantRow?.role === 'speaker') addAction('Move to listener','demote');
         else addAction('Invite to stage','speaker','approve');
         if (participantRow?.is_muted) addAction('Unmute','unmute'); else addAction('Mute','mute');
         if (isHost && participantRow?.role !== 'moderator') addAction('Make moderator','promote_moderator');
         addAction('Remove','remove','remove');
+        if (isHost) addAction('Block from room','block','remove');
         wrap.appendChild(actions);
       }
       list.appendChild(wrap);
     });
   }
+
   let participantRows = [];
 
   async function refreshRoomParticipants() {
@@ -304,13 +394,76 @@ html[data-theme="light"] .chat-message{color:#202630}
     if (error) { console.warn('Could not refresh room participants:',error.message); return; }
     participantRows = data || [];
     if(liveRoom) liveRoom.remoteParticipants.forEach(p=>participantNames.set(p.identity,getDisplayName(p)));
+    await loadParticipantProfiles(participantRows.map(x=>x.user_id));
     isModerator = participantRows.some(x=>x.user_id===user.id && x.role==='moderator');
+    await refreshBlockedMembers();
     const myRow=participantRows.find(x=>x.user_id===user.id);
     if(!canPublish && myRow?.speaker_requested){$('requestSpeakButton').textContent='Request pending';$('requestSpeakButton').disabled=true;}
     const requests = participantRows.filter(x=>x.speaker_requested && x.user_id!==user.id);
     $('hostRequestCard').hidden = !(isHost || isModerator);
     if (isHost || isModerator) renderSpeakerRequests(requests);
     renderPeople();
+  }
+
+  async function refreshBlockedMembers() {
+    if (!isHost || !roomRecord) return;
+    const {data,error} = await db.from('live_room_blocks')
+      .select('user_id,created_at')
+      .eq('room_id',roomRecord.id)
+      .order('created_at',{ascending:false});
+    if (error) {
+      console.warn('Could not load blocked members:', error.message);
+      $('blockedMembersCard').hidden = false;
+      $('blockedMembersList').textContent = 'Blocked-member list is unavailable. Apply the live-room moderation SQL migration.';
+      return;
+    }
+    blockedRows = data || [];
+    await loadParticipantProfiles(blockedRows.map(x=>x.user_id));
+    renderBlockedMembers();
+  }
+  function renderBlockedMembers() {
+    $('blockedMembersCard').hidden = !isHost;
+    const root=$('blockedMembersList'); root.replaceChildren();
+    if (!blockedRows.length) {
+      const empty=document.createElement('div'); empty.className='blocked-empty'; empty.textContent='No blocked members in this room.';
+      root.appendChild(empty); return;
+    }
+    blockedRows.forEach(row=>{
+      const profile=profilesById.get(row.user_id);
+      const name=profile?.full_name || 'LOVERS GH member';
+      const item=document.createElement('div'); item.className='blocked-item';
+      item.appendChild(makeProfileAvatar(profile,name));
+      const copy=document.createElement('div'); copy.className='person-info';
+      const title=document.createElement('strong'); title.textContent=name;
+      const meta=document.createElement('small'); meta.textContent='Blocked from this room';
+      copy.append(title,meta);
+      const restore=document.createElement('button'); restore.type='button'; restore.className='mini-btn approve'; restore.textContent='Unblock';
+      restore.addEventListener('click',()=>unblockMember(row.user_id,restore));
+      item.append(copy,restore); root.appendChild(item);
+    });
+  }
+  async function blockMember(targetUserId, button) {
+    if (!isHost) return toast('Only the room host can block and restore members.',true);
+    if (button) button.disabled=true;
+    try {
+      const {error}=await db.rpc('live_room_block_participant',{p_room_id:roomRecord.id,p_user_id:targetUserId});
+      if (error) throw error;
+      try { await publishRoomData({type:'participant-blocked',target_user_id:targetUserId}); } catch (_) {}
+      toast('Member blocked from this room.');
+      await refreshRoomParticipants();
+    } catch(error) { toast(error.message || 'Could not block this member. Apply the live-room moderation SQL migration first.',true); }
+    finally { if(button) button.disabled=false; }
+  }
+  async function unblockMember(targetUserId, button) {
+    if (!isHost) return toast('Only the room host can unblock members.',true);
+    if (button) button.disabled=true;
+    try {
+      const {error}=await db.rpc('live_room_unblock_participant',{p_room_id:roomRecord.id,p_user_id:targetUserId});
+      if (error) throw error;
+      toast('Member unblocked. They can now rejoin this room.');
+      await refreshBlockedMembers();
+    } catch(error) { toast(error.message || 'Could not unblock this member.',true); }
+    finally { if(button) button.disabled=false; }
   }
 
   function renderSpeakerRequests(requests) {
@@ -335,6 +488,7 @@ html[data-theme="light"] .chat-message{color:#202630}
     if (!isHost && !isModerator) return toast('Only the host or a moderator can manage participants.',true);
     if (button) { button.disabled=true; }
     try {
+      if (action === 'block') return await blockMember(targetUserId, button);
       const {error}=await db.rpc('live_room_moderate_participant',{p_room_id:roomRecord.id,p_user_id:targetUserId,p_action:action});
       if(error) throw error;
       if(action==='speaker') {
@@ -383,6 +537,13 @@ html[data-theme="light"] .chat-message{color:#202630}
     } else if(message.type==='participant-removed') {
       toast('You were removed from this live room.',true);
       await leaveRoom(false);
+    } else if(message.type==='participant-blocked') {
+      toast('The host blocked your access to this room.',true);
+      leaving = true;
+      if (liveRoom) await liveRoom.disconnect();
+      if (timerInterval) clearInterval(timerInterval);
+      if (participantRefreshTimer) clearInterval(participantRefreshTimer);
+      location.replace('live.html');
     }
   }
 
@@ -425,7 +586,7 @@ html[data-theme="light"] .chat-message{color:#202630}
         const message = JSON.parse(new TextDecoder().decode(payload));
         if (message.type === 'chat') appendChat(message.name || getDisplayName(participant), message.text, false);
         if (message.type === 'reaction') showFloatingReaction(message.emoji, message.name || getDisplayName(participant));
-        if (message.type === 'speaker-approved' || message.type === 'speaker-declined' || message.type === 'participant-muted' || message.type === 'participant-unmuted' || message.type === 'participant-removed') handleModerationMessage(message).catch(e=>toast(e.message,true));
+        if (message.type === 'speaker-approved' || message.type === 'speaker-declined' || message.type === 'participant-muted' || message.type === 'participant-unmuted' || message.type === 'participant-removed' || message.type === 'participant-blocked') handleModerationMessage(message).catch(e=>toast(e.message,true));
       } catch (error) { console.warn('Ignored malformed live-room data packet.', error); }
     });
     liveRoom.on(E.ParticipantConnected, renderPeople);
@@ -452,10 +613,11 @@ html[data-theme="light"] .chat-message{color:#202630}
     $('roomMeta').innerHTML = [data.category,data.language,data.format === 'video' ? 'Audio + video' : 'Audio room',data.visibility,data.status].filter(Boolean).map(v=>'<span class="chip">'+esc(v)+'</span>').join('');
     setRoomState(data.status === 'live' ? 'Live' : data.status === 'scheduled' ? 'Scheduled' : 'Ready');
     $('cameraControl').hidden = String(data.format || '').toLowerCase() !== 'video';
-    if (isHost) $('roomNotice').textContent = 'You are the host. Allow microphone access; video rooms will also request camera access. Your room is discoverable after the secure start confirmation succeeds.';
-    else $('roomNotice').textContent = 'You joined as a listener. Your microphone and camera stay off unless the host approves you as a speaker.';
   }
   async function ensureParticipant() {
+    const {data:block,error:blockError} = await db.from('live_room_blocks').select('user_id').eq('room_id',roomRecord.id).eq('user_id',user.id).maybeSingle();
+    if (blockError && blockError.code !== 'PGRST116') throw new Error('Could not verify room access. The live-room moderation migration may not be installed.');
+    if (block) throw new Error('The host has blocked your access to this room. Contact the host if you believe this is a mistake.');
     const {data:existing,error:checkError} = await db.from('live_participants').select('role,status,is_muted').eq('room_id',roomRecord.id).eq('user_id',user.id).maybeSingle();
     if (checkError) throw checkError;
     if (existing && ['removed','banned','blocked'].includes(String(existing.status).toLowerCase())) throw new Error('You have been removed or blocked from this room.');
@@ -468,59 +630,13 @@ html[data-theme="light"] .chat-message{color:#202630}
     return joinedRow;
   }
   async function getToken() {
-    const {data, error} = await db.functions.invoke('livekit-token', {
-      body: { room_id: roomRecord.id }
-    });
-
+    const {data,error} = await db.functions.invoke('livekit-token',{body:{room_id:roomRecord.id}});
     if (error) {
-      let message = error.message || 'The LiveKit token request failed.';
-      let status = error.status || error.context?.status || null;
-      let detail = '';
-
-      // Supabase FunctionsHttpError stores the actual HTTP Response in context.
-      try {
-        const response = error.context;
-        if (response && typeof response.clone === 'function') {
-          const copy = response.clone();
-          const contentType = copy.headers?.get('content-type') || '';
-          if (contentType.includes('application/json')) {
-            const body = await copy.json();
-            if (body?.error) message = body.error;
-            if (body?.request_id) detail = ' (Reference: ' + body.request_id + ')';
-            if (body?.stage) detail += ' [Stage: ' + body.stage + ']';
-          } else {
-            const text = await copy.text();
-            if (text) message = text.slice(0, 500);
-          }
-        } else if (response && typeof response.json === 'function') {
-          const body = await response.json();
-          if (body?.error) message = body.error;
-          if (body?.request_id) detail = ' (Reference: ' + body.request_id + ')';
-          if (body?.stage) detail += ' [Stage: ' + body.stage + ']';
-        }
-      } catch (readError) {
-        console.warn('Could not read LiveKit function error response:', readError);
-      }
-
-      console.error('LiveKit token endpoint failed:', {
-        status,
-        message,
-        functionError: error,
-        roomId: roomRecord?.id
-      });
-
-      throw new Error(
-        'LiveKit token service failed' +
-        (status ? ' (HTTP ' + status + ')' : '') +
-        ': ' + message + detail
-      );
+      let message = error.message || 'Token request failed.';
+      try { const body = await error.context?.json?.(); if (body?.error) message = body.error; } catch (_) {}
+      throw new Error(message);
     }
-
-    if (!data?.token || !data?.server_url) {
-      console.error('LiveKit token endpoint returned an incomplete payload:', data);
-      throw new Error(data?.error || 'The LiveKit token service returned an incomplete response.');
-    }
-
+    if (!data?.token || !data?.server_url) throw new Error(data?.error || 'The LiveKit token service returned an incomplete response.');
     data.can_publish = data.can_publish === true || data.permissions?.can_publish === true;
     data.can_publish_data = data.can_publish_data === true || data.permissions?.can_publish_data === true;
     return data;
@@ -553,7 +669,6 @@ html[data-theme="light"] .chat-message{color:#202630}
             localCameraOn = true; updateControlLabels();
           } catch (cameraError) {
             toast('Your microphone is live, but camera access failed: ' + cameraError.message, true);
-            $('roomNotice').textContent = 'Your audio is connected. Allow camera access and use the camera button to try again.';
           }
         }
       } catch (mediaError) {
@@ -683,6 +798,14 @@ html[data-theme="light"] .chat-message{color:#202630}
       catch (_) { toast('Copy was blocked by your browser. Copy the page URL from the address bar.',true); }
     });
     $('chatForm').addEventListener('submit',sendChat);
+    $('peopleToggle').addEventListener('click',()=>{
+      const expanded=$('peopleToggle').getAttribute('aria-expanded')==='true';
+      $('peopleToggle').setAttribute('aria-expanded',String(!expanded));
+      $('peopleList').hidden=expanded;
+      $('peopleToggle').querySelector('span:nth-child(2)').textContent=expanded?'View audience':'Hide audience';
+      $('peopleChevron').classList.toggle('fa-chevron-up',!expanded);
+      $('peopleChevron').classList.toggle('fa-chevron-down',expanded);
+    });
     document.querySelectorAll('[data-reaction]').forEach(button=>button.addEventListener('click',()=>sendReaction(button.dataset.reaction)));
   }
   async function requestSpeaker() {
@@ -746,7 +869,7 @@ html[data-theme="light"] .chat-message{color:#202630}
     setRoomState('Unavailable');
     $('roomTitle').textContent = 'Unable to join this room';
     $('roomDescription').textContent = error.message || 'An unexpected error prevented the room from opening.';
-    $('stagePlaceholder').innerHTML = '<i>!</i><strong>Room connection failed</strong><span>Open Supabase Edge Function logs for livekit-token and check the matching request. Do not share API secrets or access tokens.</span>';
+    $('stagePlaceholder').innerHTML = '<i>!</i><strong>Room connection failed</strong><span>Return to Live Rooms and try again. If this continues, share the browser console error.</span>';
     toast(error.message || 'Could not join the live room.',true);
   });
 })();
