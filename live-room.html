@@ -1037,6 +1037,9 @@ html[data-theme="light"] .chat-message{color:#202630}
     if (!window.LivekitClient?.Room) throw new Error('LiveKit browser SDK did not load. Refresh and try again.');
     const tokenData = await getToken();
     canPublish = tokenData.can_publish === true;
+    if (isHost && !canPublish) {
+      throw new Error('LiveKit access was issued without host publishing permission. The livekit-token Edge Function must grant canPublish to the room host; no broadcast has started.');
+    }
     liveRoom = new LivekitClient.Room({adaptiveStream:true,dynacast:true,stopLocalTrackOnUnpublish:true});
     setupRoomEvents();
     await liveRoom.connect(tokenData.server_url,tokenData.token,{autoSubscribe:true});
@@ -1074,7 +1077,13 @@ html[data-theme="light"] .chat-message{color:#202630}
       }
       if (isHost && roomRecord.status !== 'live') {
         const {error:startError} = await db.rpc('live_room_start',{p_room_id:roomRecord.id});
-        if (startError) throw new Error('Media connected, but the room could not be marked live: ' + startError.message);
+        if (startError) {
+          try { await liveRoom.localParticipant.setMicrophoneEnabled(false); } catch (_) {}
+          try { await liveRoom.localParticipant.setCameraEnabled(false); } catch (_) {}
+          try { await liveRoom.disconnect(); } catch (_) {}
+          joined = false;
+          throw new Error('Your media connected, but Supabase could not confirm the room as Live. The broadcast was disconnected to avoid showing a false Live status. ' + startError.message);
+        }
         roomRecord.status = 'live'; roomRecord.started_at = new Date().toISOString(); setRoomState('Live',true);
         startLiveTimer(roomRecord.started_at);
       } else if (roomRecord.status === 'live') { setRoomState('Live',true); startLiveTimer(roomRecord.started_at); }

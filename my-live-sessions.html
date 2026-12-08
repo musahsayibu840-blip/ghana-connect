@@ -567,7 +567,7 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
    : '<div class="cover-overlay"></div>';
   const canLeave = !isHost && room.ownership === "joined";
   const canEnd = isHost && status === "live";
-  const openLabel = isPast(room) ? "View room" : (status === "live" ? "Enter room" : "Open room");
+  const openLabel = isPast(room) ? "View room" : (status === "live" ? "Enter room" : (isHost && status === "ready" ? "Start hosting" : "Open room"));
   return `<article class="room-card" data-room-id="${esc(room.id)}">
    <div class="room-cover">${cover}
     <div class="cover-badges">
