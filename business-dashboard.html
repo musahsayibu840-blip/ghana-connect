@@ -19,38 +19,102 @@
 @media(max-width:1100px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){:root{--sidebar-width:0px}.sidebar{width:260px;transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mobile-menu{display:block}.topbar{height:65px;padding:0 16px}.content{padding:23px 15px}.page-heading{flex-direction:column}.page-heading .primary-btn{width:100%}h1{font-size:26px}.business-details,.edit-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 @media(max-width:430px){.stats{gap:9px}.stat-card{padding:13px}.stat-number{font-size:21px}.selector-row{align-items:stretch}.selector-row select{max-width:none}.panel{padding:15px}.business-title h2{font-size:17px}}
+
+:root{--sidebar:258px;--sidebar-width:258px;--sidebar-bg:#0b0d10;--nav-text:#b8bbc2;--panel-light:#171b21;--gold-light:#ffe6a3;--border:rgba(255,255,255,.08)}
+.sidebar{position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar-width);display:flex;flex-direction:column;padding:24px 17px 18px;background:var(--sidebar-bg);border-right:1px solid var(--border);overflow-y:auto;transition:transform .25s}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px;border-bottom:1px solid var(--border)}
+.brand-logo{width:45px;height:45px;flex:0 0 45px;object-fit:cover;border-radius:13px;background:var(--panel-light)}
+.brand-name{font-family:"Playfair Display",serif;color:var(--gold);font-size:19px;font-weight:800}
+.brand-tagline{margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1.15px;text-transform:uppercase}
+.nav-label{padding:23px 11px 9px;color:#737782;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.sidebar-nav{list-style:none;display:grid;gap:5px}
+.sidebar-link{min-height:45px;display:flex;align-items:center;gap:13px;padding:0 12px;border:1px solid transparent;border-radius:11px;color:var(--nav-text);font-size:13px;font-weight:600}
+.sidebar-link i{width:19px;color:#9296a0;text-align:center}
+.sidebar-link:hover{background:var(--panel-light);color:var(--text)}
+.sidebar-link.active{background:rgba(245,199,107,.10);border-color:rgba(245,199,107,.17);color:var(--gold-light)}
+.sidebar-link.active i{color:var(--gold)}
+.sidebar-spacer{flex:1;min-height:25px}
+.sidebar-user{display:flex;align-items:center;gap:10px;margin-top:20px;padding:13px 8px 2px;border-top:1px solid var(--border)}
+.avatar{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-weight:800;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.sidebar-user-name{max-width:135px;overflow:hidden;font-size:12px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-user-plan{margin-top:3px;color:var(--muted);font-size:10px}
+.logout-button{width:34px;height:34px;margin-left:auto;border:0;border-radius:9px;background:transparent;color:#999da6}
+.logout-button:hover{background:rgba(217,75,75,.12);color:#ff7777}
+
+.business-membership-banner{display:flex;align-items:center;gap:16px;margin:0 0 22px;padding:17px 19px;border:1px solid rgba(245,199,107,.2);border-radius:15px;background:linear-gradient(110deg,rgba(245,199,107,.10),rgba(17,20,25,.96) 58%);color:var(--text)}
+.business-membership-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:rgba(245,199,107,.13);color:var(--gold);font-size:17px}
+.business-membership-copy{min-width:0;flex:1}
+.business-membership-eyebrow{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.3px}
+.business-membership-copy h2{margin-top:3px;font-size:15px;font-weight:800}
+.business-membership-copy p{margin-top:4px;color:var(--muted);font-size:11px;line-height:1.55}
+.business-membership-copy small{display:block;margin-top:5px;color:#c4c7ce;font-size:10px}
+.business-membership-action{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;padding:10px 13px;border-radius:9px;background:var(--gold);color:#17120a;font-size:10px;font-weight:800;text-decoration:none}
+.business-membership-action:hover{filter:brightness(1.06)}
+@media(max-width:950px){.sidebar{transform:translateX(-105%)}.sidebar.open{transform:translateX(0)}.main,.main-area{margin-left:0}.menu-button,.mobile-menu,.menu,.menu-btn{display:grid!important;place-items:center}}
+@media(max-width:650px){.business-membership-banner{align-items:flex-start;flex-wrap:wrap;padding:14px}.business-membership-copy{flex-basis:calc(100% - 60px)}.business-membership-action{margin-left:58px}.sidebar{width:258px}}
+
 </style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
 </head>
 <body>
 <aside class="sidebar" id="sidebar">
- <div class="brand"><img src="assets/logo.jpeg" alt="LOVERS GH" onerror="this.style.display='none'" decoding="async"><div><div class="brand-name">LOVERS GH</div><div class="brand-tag">Connect · Date · Belong</div></div></div>
- <div class="nav-label">MAIN MENU</div>
- <a class="nav-link" href="dashboard.html"><i class="fa-solid fa-house"></i>Home</a>
- <a class="nav-link" href="discover.html"><i class="fa-solid fa-compass"></i>Discover people</a>
- <a class="nav-link" href="create.html"><i class="fa-solid fa-square-plus"></i>Create post</a>
- <a class="nav-link" href="matches.html"><i class="fa-solid fa-heart"></i>Dating &amp; matches</a>
- <a class="nav-link" href="messages.html"><i class="fa-solid fa-message"></i>Messages</a>
- <a class="nav-link" href="events.html"><i class="fa-solid fa-calendar-days"></i>Events</a>
- <a class="nav-link" href="my-tickets.html"><i class="fa-solid fa-ticket"></i>My Tickets</a>
- <a class="nav-link" href="communities.html"><i class="fa-solid fa-users"></i>Communities</a>
- <a class="nav-link" href="live.html"><i class="fa-solid fa-tower-broadcast"></i>Live rooms</a>
- <div class="nav-label">BUSINESS CENTER</div>
- <a class="nav-link" href="business.html"><i class="fa-solid fa-store"></i>Discover businesses</a>
- <a class="nav-link" href="business-create.html"><i class="fa-solid fa-circle-plus"></i>Register a business</a>
- <a class="nav-link" href="my-businesses.html"><i class="fa-solid fa-briefcase"></i>My businesses</a>
- <a class="nav-link sub active" href="business-dashboard.html"><i class="fa-solid fa-chart-line"></i>Business dashboard</a>
- <div class="nav-label">PERSONAL</div>
- <a class="nav-link" href="profile.html"><i class="fa-solid fa-user"></i>My profile</a>
- <a class="nav-link" href="notifications.html"><i class="fa-solid fa-bell"></i>Notifications</a>
- <a class="nav-link" href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i>AI assistant</a>
- <a class="nav-link" href="premium.html"><i class="fa-solid fa-crown"></i>Premium plans</a>
- <div class="sidebar-bottom"><a class="nav-link" href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a><a class="nav-link" href="support.html"><i class="fa-solid fa-circle-question"></i>Help &amp; support</a></div>
+    <a href="dashboard.html" class="brand">
+        <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" onerror="this.style.display='none'" decoding="async">
+        <div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div>
+    </a>
+
+    <div class="nav-label">Your space</div>
+    <nav><ul class="sidebar-nav">
+        <li><a class="sidebar-link active" href="dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
+        <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
+        <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i><span>Create a post</span></a></li>
+        <li><a class="sidebar-link" href="status.html"><i class="fa-solid fa-circle-play"></i><span>Status & stories</span></a></li>
+        <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i><span>Dating & matches</span></a></li>
+        <li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a></li>
+    </ul></nav>
+
+    <div class="nav-label">Explore Ghana</div>
+    <nav><ul class="sidebar-nav">
+        <li><a class="sidebar-link" href="events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
+        <li><a class="sidebar-link" href="my-tickets.html"><i class="fa-solid fa-ticket"></i><span>My Tickets</span></a></li>
+        <li><a class="sidebar-link" href="communities.html"><i class="fa-solid fa-people-group"></i><span>Communities</span></a></li>
+        <li><a class="sidebar-link" href="live.html"><i class="fa-solid fa-tower-broadcast"></i><span>Live rooms</span></a></li>
+        <li><a class="sidebar-link active" href="business.html" aria-current="page"><i class="fa-solid fa-store"></i><span>Businesses</span></a></li>
+    </ul></nav>
+
+    <div class="nav-label">Your account</div>
+    <nav><ul class="sidebar-nav">
+        <li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i><span>My profile</span></a></li>
+        <li><a class="sidebar-link" href="notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
+        <li><a class="sidebar-link" href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI assistant</span></a></li>
+        <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i><span>Premium plans</span></a></li>
+        <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+        <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i><span>Help & support</span></a></li>
+    </ul></nav>
+
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar">G</div>
+        <div><div class="sidebar-user-name" id="sidebarUserName">Loading account...</div><div class="sidebar-user-plan" id="sidebarUserPlan">Checking membership...</div></div>
+        <button class="logout-button" id="logoutButton" type="button" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
 </aside>
 <div class="overlay" id="overlay"></div>
 <main class="main">
  <header class="topbar"><div class="topbar-left"><button class="mobile-menu" id="mobileMenu" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button><div class="breadcrumb">Business Center <span style="color:#555">/</span> <strong>Business Dashboard</strong></div></div><div class="topbar-right"><a class="top-action" href="messages.html" aria-label="Messages"><i class="fa-regular fa-comment-dots"></i></a><a class="top-action" href="notifications.html" aria-label="Notifications"><i class="fa-regular fa-bell"></i></a><a class="avatar-link" href="profile.html" title="My profile"><img id="accountAvatar" class="avatar" alt="Profile photo" style="display:none" decoding="async"><span id="avatarFallback" class="avatar avatar-fallback">U</span></a></div></header>
  <section class="content">
+<section class="business-membership-banner" id="businessMembershipBanner" aria-live="polite">
+  <div class="business-membership-icon"><i class="fa-solid fa-crown"></i></div>
+  <div class="business-membership-copy">
+    <div class="business-membership-eyebrow">YOUR LOVERS GH MEMBERSHIP</div>
+    <h2 id="businessMembershipStatus">Checking membership…</h2>
+    <p id="businessMembershipDescription">Your membership and business listing allowance are being checked against your account.</p>
+    <small id="businessListingUsage">Checking business listing usage…</small>
+  </div>
+  <a class="business-membership-action" id="businessMembershipAction" href="premium.html">Explore Premium <i class="fa-solid fa-arrow-right"></i></a>
+</section>
+
   <div class="page-heading"><div><div class="eyebrow">YOUR BUSINESS SPACE</div><h1>Business Dashboard</h1><p class="subtitle">Manage your business information, monitor its listing review status and keep your public contact details current.</p></div><a class="primary-btn" href="business-create.html"><i class="fa-solid fa-plus"></i>Register a business</a></div>
   <div id="notice" class="notice" role="status" aria-live="polite"></div>
   <div class="selector-row"><label for="businessSelect"><i class="fa-solid fa-store" style="color:var(--gold);margin-right:6px"></i>Choose a business</label><select id="businessSelect" disabled><option>Loading your businesses…</option></select><button class="secondary-btn" id="refreshBtn"><i class="fa-solid fa-rotate"></i>Refresh</button></div>
@@ -64,7 +128,7 @@
 'use strict';
 const SUPABASE_URL='https://icmoskjyhldsqcyxhxui.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});
+const db=window.ghanaConnectSupabase||window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});window.ghanaConnectSupabase=db;
 const $=id=>document.getElementById(id);
 let currentUser=null,businesses=[],selectedBusinessId=null,authRedirecting=false;
 const fields=['name','category','description','phone','whatsapp','email','website','address','city','region','country'];
@@ -208,5 +272,215 @@ $('overlay').addEventListener('click',()=>{$('sidebar').classList.remove('open')
 db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'&&!authRedirecting)login();});
 loadBusinesses();
 </script>
+
+<script>
+/* LOVERS GH shared dashboard sidebar + platform membership display.
+   Uses the same subscription-api rule as dashboard.html. */
+(() => {
+  "use strict";
+  const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+  const $ = id => document.getElementById(id);
+
+  async function startSharedSidebar() {
+    if (!window.supabase?.createClient) {
+      console.warn("LOVERS GH sidebar: Supabase library is unavailable.");
+      setMembershipUnavailable("Account service did not load.");
+      return;
+    }
+
+    const db = window.ghanaConnectSupabase ||
+      window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+        auth: { autoRefreshToken:true, persistSession:true, detectSessionInUrl:true, flowType:"pkce" }
+      });
+    window.ghanaConnectSupabase = db;
+
+    try {
+      const { data, error } = await db.auth.getSession();
+      if (error) throw error;
+      const user = data?.session?.user || null;
+
+      if (!user) {
+        $("sidebarUserName") && ($("sidebarUserName").textContent = "Guest");
+        $("sidebarAvatar") && ($("sidebarAvatar").textContent = "G");
+        setMembership("Guest account", "Sign in to view membership", "guest", false);
+        if ($("businessMembershipStatus")) $("businessMembershipStatus").textContent = "Sign in to view membership";
+        if ($("businessMembershipDescription")) $("businessMembershipDescription").textContent = "Sign in to LOVERS GH to see your membership benefits and business listing allowance.";
+        if ($("businessListingUsage")) $("businessListingUsage").textContent = "Sign in to register and manage a business listing.";
+        bindLogout(db);
+        return;
+      }
+
+      let profile = {};
+      try {
+        const result = await db.from("profiles").select("*").eq("id", user.id).maybeSingle();
+        if (result.error) throw result.error;
+        profile = result.data || {};
+      } catch (error) {
+        console.warn("LOVERS GH sidebar profile lookup:", error.message || error);
+      }
+
+      const name = profile.full_name || profile.display_name ||
+        user.user_metadata?.full_name || user.user_metadata?.name ||
+        user.email?.split("@")[0] || "Member";
+      if ($("sidebarUserName")) $("sidebarUserName").textContent = name;
+      const avatar = $("sidebarAvatar");
+      if (avatar) {
+        avatar.textContent = (name.trim().split(/\s+/).map(x => x[0]).join("").slice(0,2) || "G").toUpperCase();
+        let photo = profile.avatar_url || profile.profile_photo_url || profile.photo_url ||
+          profile.profile_picture_url || profile.profile_picture || profile.avatar ||
+          profile.image_url || profile.picture || profile.photo ||
+          user.user_metadata?.avatar_url || user.user_metadata?.picture || "";
+        try {
+          const photos = await db.from("profile_photos")
+            .select("storage_path,position,created_at")
+            .eq("user_id", user.id)
+            .order("position", {ascending:true})
+            .order("created_at", {ascending:true})
+            .limit(5);
+          if (!photos.error && photos.data?.length) {
+            photo = photos.data.find(p => Number(p.position) === 1)?.storage_path || photos.data[0].storage_path || photo;
+          }
+        } catch (_) {}
+        if (photo && !/^https?:\/\//i.test(photo) && !photo.startsWith("data:")) {
+          const path = String(photo).replace(/^\/+/, "").replace(/^profile-photos\//, "");
+          try {
+            const signed = await db.storage.from("profile-photos").createSignedUrl(path, 3600);
+            if (!signed.error && signed.data?.signedUrl) photo = signed.data.signedUrl;
+          } catch (_) {}
+        }
+        if (photo) {
+          const img = document.createElement("img");
+          img.src = photo;
+          img.alt = "Profile photo";
+          img.onerror = () => { avatar.textContent = name.trim().charAt(0).toUpperCase() || "G"; };
+          avatar.replaceChildren(img);
+        }
+      }
+
+      // Pages that already implement this endpoint call are allowed to own it;
+      // other business pages use the shared implementation below.
+      await refreshMembership(db, user);
+
+      // Refresh the visible status when a member returns from payment/renewal.
+      if (!window.__loversGhBusinessMembershipRefreshBound) {
+        window.__loversGhBusinessMembershipRefreshBound = true;
+        window.addEventListener("focus", () => refreshMembership(db, user));
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") refreshMembership(db, user);
+        });
+        try {
+          db.channel("business-sidebar-membership-" + user.id)
+            .on("postgres_changes", {event:"*",schema:"public",table:"user_subscriptions",filter:"user_id=eq." + user.id}, () => refreshMembership(db, user))
+            .subscribe();
+        } catch (e) { console.warn("Membership realtime listener unavailable:", e); }
+      }
+
+      bindLogout(db);
+    } catch (error) {
+      console.error("LOVERS GH sidebar initialization:", error);
+      setMembershipUnavailable(error.message || "Membership could not be checked.");
+      bindLogout(db);
+    }
+  }
+
+  async function refreshMembership(db, user) {
+    setMembership("Checking membership…", "Checking your current subscription", "loading", false);
+    try {
+      const { data, error } = await db.functions.invoke("subscription-api", { body:{action:"get-status"} });
+      if (error) throw error;
+      if (!data || data.success === false || data.error) {
+        throw new Error(data?.message || data?.error || "Subscription status was not returned.");
+      }
+      const sub = data.subscription ?? data.data?.subscription ?? data.data ?? data;
+      const status = String(sub?.status ?? sub?.subscription_status ?? "").toLowerCase();
+      const expiryValue = sub?.current_period_end ?? sub?.currentPeriodEnd ?? sub?.period_end ?? sub?.expires_at ?? null;
+      const expiry = expiryValue ? new Date(expiryValue).getTime() : 0;
+      const premium = status === "active" && Number.isFinite(expiry) && expiry > Date.now();
+      const planName = sub?.plan_name || sub?.plan?.name || sub?.subscription_plan?.name || sub?.plan_code || "Premium";
+      const label = premium ? String(planName).replace(/[_-]+/g," ").replace(/\b\w/g,c=>c.toUpperCase()) + " member" : "Free member";
+      const detail = premium ? "Active membership" : "One business listing is free";
+      setMembership(label, detail, premium ? "active" : "free", premium);
+      window.__loversGhMembershipState = {
+        checked:true, isPremium:premium, planName:premium ? planName : "Free",
+        status, currentPeriodEnd:expiryValue || null, checkedAt:Date.now()
+      };
+      updateMembershipBanner(db, user, premium);
+    } catch (error) {
+      console.error("Business membership lookup failed:", error);
+      setMembershipUnavailable(error.message || "Refresh to check membership.");
+      window.__loversGhMembershipState = {checked:true,isPremium:false,unavailable:true,checkedAt:Date.now()};
+      const description = $("businessMembershipDescription");
+      if (description) description.textContent = "Membership could not be verified. We will not assume you are Free or Premium until the subscription service responds.";
+      const usage = $("businessListingUsage");
+      if (usage) usage.textContent = "Listing allowance unavailable.";
+    }
+  }
+
+  async function updateMembershipBanner(db, user, premium) {
+    const status = $("businessMembershipStatus");
+    const description = $("businessMembershipDescription");
+    const usage = $("businessListingUsage");
+    const action = $("businessMembershipAction");
+    if (status) status.textContent = premium ? "Premium member" : "Free member";
+    if (description) description.textContent = premium
+      ? "Your active LOVERS GH Premium membership allows up to 5 business listings. Each listing still follows the normal approval process."
+      : "Your Free membership includes one public business listing. Customers can discover it, view your contact details and contact you directly.";
+    if (action) {
+      action.textContent = premium ? "Manage Premium " : "Explore Premium ";
+      action.href = "premium.html";
+      const arrow = document.createElement("i"); arrow.className = "fa-solid fa-arrow-right"; action.append(arrow);
+    }
+    if (usage && user?.id) {
+      usage.textContent = "Checking your business listing usage…";
+      try {
+        const {count,error} = await db.from("businesses").select("id",{count:"exact",head:true}).eq("owner_id",user.id);
+        if (error) throw error;
+        const limit = premium ? 5 : 1;
+        usage.textContent = `Business listings used: ${count || 0} of ${limit}. ${premium ? "Premium allowance." : "Upgrade to Premium for up to 5 listings."}`;
+      } catch (error) {
+        console.warn("Business listing usage could not be read:", error.message || error);
+        usage.textContent = "Your business listing allowance is shown above; usage could not be loaded.";
+      }
+    } else if (usage) {
+      usage.textContent = "Sign in to register and manage a business listing.";
+    }
+  }
+
+  function setMembership(label, detail, state, premium) {
+    const el = $("sidebarUserPlan");
+    if (el) {
+      el.textContent = detail ? label + " · " + detail : label;
+      el.dataset.membershipState = state || "unknown";
+      el.title = detail ? label + " — " + detail : label;
+    }
+    const status = $("businessMembershipStatus");
+    if (status && state === "guest") status.textContent = "Sign in to view membership";
+  }
+  function setMembershipUnavailable(message) {
+    setMembership("Membership unavailable", message || "Refresh to try again", "error", false);
+  }
+  function bindLogout(db) {
+    const button = $("logoutButton");
+    if (!button || button.dataset.bound === "true") return;
+    button.dataset.bound = "true";
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      try {
+        const {error} = await db.auth.signOut();
+        if (error) throw error;
+        window.location.replace("login.html");
+      } catch (error) {
+        console.error("Sign out failed:", error);
+        button.disabled = false;
+      }
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startSharedSidebar, {once:true});
+  else startSharedSidebar();
+})();
+</script>
+
 </body>
 </html>

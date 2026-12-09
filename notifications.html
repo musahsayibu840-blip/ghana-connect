@@ -69,6 +69,8 @@
     .avatar{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-size:13px;font-weight:800}
     .sidebar-user-name{max-width:140px;overflow:hidden;color:#eee;font-size:12px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
     .sidebar-user-plan{margin-top:3px;color:var(--muted);font-size:10px}
+    .sidebar-user-plan.is-premium{color:var(--gold);font-weight:800}
+    .avatar img,.topbar-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
     .logout-button{width:34px;height:34px;margin-left:auto;border:0;border-radius:9px;background:transparent;color:#999da6}
     .logout-button:hover{background:rgba(217,75,75,.12);color:#ff7777}
 
@@ -512,9 +514,8 @@
     }
 
     /*
-      Keep the subscription status check for the account label.
-      The Premium promotional card and its related links have been removed.
-      Subscription status is still retrieved from the trusted Edge Function.
+      Membership is verified from the server response and the paid-through date.
+      A stale premiumActive flag alone must never grant or display Premium.
     */
     async function loadSidebarSubscription() {
       const label = $("sidebarUserPlan");
@@ -545,24 +546,18 @@
           throw new Error(data?.error || "Could not retrieve membership status.");
         }
 
-        const subscription = data.subscription || null;
-        const status = String(subscription?.status || "free").toLowerCase();
+        const subscription = data.subscription || data.data?.subscription || null;
+        const status = String(subscription?.status || "").toLowerCase();
+        const periodEndValue = subscription?.current_period_end || subscription?.currentPeriodEnd || null;
+        const periodEnd = periodEndValue ? new Date(periodEndValue) : null;
+        const hasValidEndDate = !!periodEnd && !Number.isNaN(periodEnd.getTime());
+        const premiumActive = status === "active" && hasValidEndDate && periodEnd.getTime() > Date.now();
 
-        const premiumActive = subscription?.premiumActive === true;
-
-        if (premiumActive) {
-          const endDate = subscription?.current_period_end
-            ? new Date(subscription.current_period_end)
-            : null;
-
-          label.textContent = "Premium member";
-          label.title = endDate && !Number.isNaN(endDate.getTime())
-            ? `Membership period ends ${endDate.toLocaleDateString("en-GH")}`
-            : "Your LOVERS GH Premium membership";
-        } else {
-          label.textContent = "Free member";
-          label.title = "Free LOVERS GH membership";
-        }
+        label.classList.toggle("is-premium", premiumActive);
+        label.textContent = premiumActive ? "Premium member" : "Free member";
+        label.title = premiumActive
+          ? `Premium membership active until ${periodEnd.toLocaleDateString("en-GH")}`
+          : "Free LOVERS GH membership";
 
         return subscription;
 
@@ -849,6 +844,53 @@
       });
     }
 
+    function resolveProfileImage(value) {
+      if (typeof value !== "string" || !value.trim()) return null;
+      const raw = value.trim();
+
+      // Keep absolute image URLs (including Supabase public/signed URLs) intact.
+      if (/^https?:\/\//i.test(raw)) {
+        try {
+          const url = new URL(raw);
+          return ["http:", "https:"].includes(url.protocol) ? url.href : null;
+        } catch (_) { return null; }
+      }
+
+      // Some profiles store a Storage object path instead of a full URL.
+      const path = raw.replace(/^\/+/, "");
+      if (!path || path.includes("..")) return null;
+      for (const bucket of ["avatars", "profile-photos", "profile-images", "profile_pictures", "profile-pictures"]) {
+        try {
+          const result = db.storage.from(bucket).getPublicUrl(path);
+          if (result?.data?.publicUrl) return result.data.publicUrl;
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function setAvatar(element, name, imageUrl) {
+      const letters = initials(name);
+      element.replaceChildren();
+      element.setAttribute("aria-label", `${name} profile photo`);
+      element.title = name;
+
+      if (imageUrl) {
+        const image = document.createElement("img");
+        image.src = imageUrl;
+        image.alt = `${name} profile photo`;
+        image.loading = "eager";
+        image.referrerPolicy = "no-referrer";
+        image.onerror = () => {
+          element.replaceChildren(document.createTextNode(letters));
+          element.setAttribute("aria-label", `${name} initials`);
+        };
+        element.appendChild(image);
+      } else {
+        element.textContent = letters;
+        element.setAttribute("aria-label", `${name} initials`);
+      }
+    }
+
     async function setupAccount() {
       const { data, error } = await db.auth.getUser();
 
@@ -863,14 +905,15 @@
         return false;
       }
 
+      // Select the profile row without assuming one particular avatar column name.
       const { data:profile, error:profileError } = await db
         .from("profiles")
-        .select("full_name")
+        .select("*")
         .eq("id", currentUser.id)
         .maybeSingle();
 
       if (profileError) {
-        console.warn("Profile name lookup failed:", profileError.message);
+        console.warn("Profile lookup failed:", profileError.message);
       }
 
       const name =
@@ -880,11 +923,24 @@
         currentUser.email ||
         "Member";
 
-      const letters = initials(name);
+      const avatarValue = [
+        profile?.avatar_url,
+        profile?.profile_picture_url,
+        profile?.profile_image_url,
+        profile?.profile_photo_url,
+        profile?.profile_picture,
+        profile?.profile_image,
+        profile?.photo_url,
+        profile?.image_url,
+        profile?.avatar,
+        currentUser.user_metadata?.avatar_url,
+        currentUser.user_metadata?.picture
+      ].find(value => typeof value === "string" && value.trim());
+      const imageUrl = resolveProfileImage(avatarValue);
 
       $("sidebarUserName").textContent = name;
-      $("sidebarAvatar").textContent = letters;
-      $("topAvatar").textContent = letters;
+      setAvatar($("sidebarAvatar"), name, imageUrl);
+      setAvatar($("topAvatar"), name, imageUrl);
 
       $("logoutButton").addEventListener("click", async () => {
         $("logoutButton").disabled = true;
