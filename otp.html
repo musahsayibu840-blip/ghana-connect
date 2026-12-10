@@ -2,166 +2,257 @@
 <html lang="en" data-theme="light">
 <head>
 <script src="assets/js/platform-theme.js"></script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
 <meta name="theme-color" content="#f4f6f8">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
 <title>Verify Your Phone | LOVERS GH</title>
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/lovers-auth.js"></script>
-
 <style>
-:root{
-  --bg:#08090b; --panel2:#171a1e; --gold:#fcd116; --gold-light:#ffe6a3;
-  --red:#ce1126; --green:#006b3f; --white:#f7f5ef; --muted:#9a9da5;
-  --border:rgba(255,255,255,.09); --danger:#ff7474; --success:#48d597;
-}
+:root{--bg:#08090b;--gold:#fcd116;--gold-light:#ffe6a3;--red:#ce1126;--green:#006b3f;--white:#f7f5ef;--muted:#9a9da5;--border:rgba(255,255,255,.09);--danger:#ff7474;--success:#48d597}
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 15px;
-  color:var(--white);font-family:'DM Sans',sans-serif;
-  background:radial-gradient(ellipse at 10% 0%,rgba(206,17,38,.10),transparent 35%),
-             radial-gradient(ellipse at 90% 20%,rgba(0,107,63,.10),transparent 35%),var(--bg);
-}
-button,input{font:inherit}
-.page{width:100%;max-width:480px}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 15px;color:var(--white);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 10% 0%,rgba(206,17,38,.10),transparent 35%),radial-gradient(ellipse at 90% 20%,rgba(0,107,63,.10),transparent 35%),var(--bg)}
+button,input{font:inherit}.page{width:100%;max-width:480px}
 .container{background:rgba(17,19,22,.97);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 25px 90px rgba(0,0,0,.4)}
 .flag-line{height:5px;background:linear-gradient(to right,var(--red) 0 33.33%,var(--gold) 33.33% 66.66%,var(--green) 66.66% 100%)}
 .kente-strip{height:7px;opacity:.7;background:repeating-linear-gradient(90deg,#ce1126 0 10px,#fcd116 10px 20px,#006b3f 20px 30px,#111316 30px 40px)}
-.content{padding:32px 34px 32px}
-
+.content{padding:32px 34px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white);font-size:18px;font-weight:800;letter-spacing:1.2px;margin-bottom:28px}
-.brand img{width:44px;height:44px;object-fit:cover;border-radius:12px}
-.brand small{display:block;margin-top:4px;color:var(--gold);font-size:9px;letter-spacing:2px}
-
+.brand img{width:44px;height:44px;object-fit:cover;border-radius:12px}.brand small{display:block;margin-top:4px;color:var(--gold);font-size:9px;letter-spacing:2px}
 .icon{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;color:var(--gold);background:rgba(252,209,22,.10);border:1px solid rgba(252,209,22,.18);margin-bottom:18px;font-size:20px}
-h1{margin-bottom:10px;font-family:'Playfair Display',serif;font-size:30px;line-height:1.2}
-h1 span{color:var(--gold)}
-.lead{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:22px}
-.lead strong{color:var(--white);overflow-wrap:anywhere}
-
-.email-box{margin-bottom:18px}
-.email-box label{display:block;margin-bottom:8px;font-size:12px;font-weight:700}
-.email-box input{width:100%;min-height:47px;padding:0 14px;color:var(--white);background:#0d0f12;border:1px solid #33373d;border-radius:10px;outline:none;font-size:13px}
-.email-box input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(252,209,22,.08)}
-
-.code-row{display:flex;justify-content:center;gap:9px;margin:6px 0 20px}
-.code-input{
-  width:50px;height:58px;text-align:center;font-size:22px;font-weight:800;color:var(--white);
-  background:#0d0f12;border:1px solid #33373d;border-radius:12px;outline:none;transition:.2s;
-}
-.code-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(252,209,22,.10)}
+h1{margin-bottom:10px;font-family:'Playfair Display',serif;font-size:30px;line-height:1.2}h1 span{color:var(--gold)}
+.lead{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:22px}.lead strong{color:var(--white);overflow-wrap:anywhere}
+.field{margin-bottom:16px}.field label{display:block;margin-bottom:8px;font-size:12px;font-weight:700}
+.field input{width:100%;min-height:49px;padding:0 14px;color:var(--white);background:#0d0f12;border:1px solid #33373d;border-radius:10px;outline:none;font-size:14px}
+.field input:focus,.code-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(252,209,22,.09)}
+.field small{display:block;margin-top:7px;color:var(--muted);font-size:11px;line-height:1.5}
+.code-row{display:flex;justify-content:center;gap:9px;margin:8px 0 20px}
+.code-input{width:50px;height:58px;text-align:center;font-size:22px;font-weight:800;color:var(--white);background:#0d0f12;border:1px solid #33373d;border-radius:12px;outline:none;transition:.2s}
 .code-input.error{border-color:var(--danger)}
-
-.verify{
-  width:100%;min-height:52px;border:none;border-radius:10px;cursor:pointer;color:#18140a;
-  background:linear-gradient(110deg,#fcd116,#ffe6a3);font-size:13px;font-weight:800;
-}
-.verify:hover:not(:disabled){filter:brightness(1.05)}
-.verify:disabled{opacity:.6;cursor:not-allowed}
-
+.primary{width:100%;min-height:52px;border:0;border-radius:10px;cursor:pointer;color:#18140a;background:linear-gradient(110deg,#fcd116,#ffe6a3);font-size:13px;font-weight:800}
+.primary:hover:not(:disabled){filter:brightness(1.05)}.primary:disabled{opacity:.6;cursor:not-allowed}
+.secondary{width:100%;min-height:45px;margin-top:10px;border:1px solid rgba(252,209,22,.35);border-radius:10px;background:transparent;color:var(--gold);font-size:12px;font-weight:700;cursor:pointer}
+.secondary:disabled{opacity:.45;cursor:not-allowed}
 .message{display:none;margin:16px 0;padding:13px 15px;border-radius:10px;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 .message.error{display:block;color:#ffaaaa;border:1px solid rgba(255,116,116,.25);background:rgba(255,116,116,.08)}
 .message.success{display:block;color:var(--success);border:1px solid rgba(72,213,151,.25);background:rgba(72,213,151,.08)}
 .message.info{display:block;color:var(--gold-light);border:1px solid rgba(252,209,22,.25);background:rgba(252,209,22,.07)}
-
-.resend{margin-top:20px;text-align:center;color:var(--muted);font-size:12px}
-.resend button{background:none;border:0;color:var(--gold);font-weight:700;cursor:pointer;text-decoration:underline;margin-top:6px}
-.resend button:disabled{color:#767980;cursor:not-allowed;text-decoration:none}
-
-.tips{margin-top:22px;padding:14px;border:1px solid #51482d;border-left:3px solid var(--gold);border-radius:10px;background:rgba(252,209,22,.045);color:var(--muted);font-size:11px;line-height:1.7}
-.tips strong{color:var(--gold)}
-.links{margin-top:18px;text-align:center;font-size:12px}
-.links a{color:var(--muted);text-decoration:none}
-.links a:hover{color:var(--gold)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(max-width:420px){
-  .content{padding:26px 18px}
-  .code-row{gap:6px}
-  .code-input{width:44px;height:54px;font-size:20px}
-}
+.resend{margin-top:16px;text-align:center;color:var(--muted);font-size:12px}.resend button{background:none;border:0;color:var(--gold);font-weight:700;cursor:pointer;text-decoration:underline;margin-top:6px}.resend button:disabled{color:#767980;cursor:not-allowed;text-decoration:none}
+.tips{margin-top:22px;padding:14px;border:1px solid #51482d;border-left:3px solid var(--gold);border-radius:10px;background:rgba(252,209,22,.045);color:var(--muted);font-size:11px;line-height:1.7}.tips strong{color:var(--gold)}
+.links{margin-top:18px;text-align:center;font-size:12px}.links a{color:var(--muted);text-decoration:none}.links a:hover{color:var(--gold)}
+[hidden]{display:none!important}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:420px){.content{padding:26px 18px}.code-row{gap:6px}.code-input{width:44px;height:54px;font-size:20px}}
 </style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
 </head>
-
 <body>
-<main class="page">
-<div class="container">
-<div class="flag-line"></div>
-<div class="kente-strip"></div>
-
+<main class="page"><div class="container">
+<div class="flag-line"></div><div class="kente-strip"></div>
 <div class="content">
-  <a href="welcome.html" class="brand">
-    <img src="assets/logo.jpeg" alt="LOVERS GH logo" id="brandLogo" decoding="async">
-    <span>LOVERS GH<small>CONNECT &bull; DATE &bull; BELONG</small></span>
-  </a>
+<a href="welcome.html" class="brand"><img src="assets/logo.jpeg" alt="LOVERS GH logo" decoding="async"><span>LOVERS GH<small>CONNECT &bull; DATE &bull; BELONG</small></span></a>
+<div class="icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+<h1>Verify your <span>phone</span></h1>
+<p class="lead" id="lead">Enter the phone number you used to register. We will send you a 6-digit code.</p>
 
-  <div class="icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
-  <h1>Verify your <span>phone</span></h1>
-  <p class="lead" id="lead">Enter the 6-digit SMS code sent to your phone.</p>
-
-  <div class="email-box" id="emailBox" hidden>
-    <label for="phoneInput">Phone number</label>
-    <input type="tel" id="phoneInput" placeholder="+233 24 123 4567" autocomplete="tel" inputmode="tel">
-  </div>
-
-  <form id="otpForm" novalidate>
-    <div class="code-row" id="codeRow">
-      <input class="code-input" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
-      <input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 2">
-      <input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 3">
-      <input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 4">
-      <input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 5">
-      <input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 6">
-    </div>
-    <button type="submit" class="verify" id="verifyBtn">Verify phone</button>
-  </form>
-
-  <div id="message" class="message" role="alert"></div>
-
-  <div class="resend">
-    Did not get the SMS?<br>
-    <button type="button" id="resendBtn" disabled>Send a new code</button>
-  </div>
-
-  <div class="tips"><strong>Tip:</strong> check your phone signal and SMS inbox. Never share this code with anyone. LOVERS GH staff will never ask for it.</div>
-
-  <div class="links"><a href="register.html">&larr; Back to sign up</a> &nbsp;&bull;&nbsp; <a href="login.html">Log in</a></div>
+<div class="field" id="phoneBox">
+<label for="phoneInput">Ghana phone number</label>
+<input type="tel" id="phoneInput" placeholder="024 123 4567 or +233 24 123 4567" autocomplete="tel" inputmode="tel" maxlength="20">
+<small>Both formats are accepted: 0241234567 and +233241234567.</small>
 </div>
+
+<div id="codeSection" hidden>
+<p class="lead" id="codeLead">Enter the latest 6-digit SMS code sent to your phone.</p>
+<form id="otpForm" novalidate>
+<div class="code-row" id="codeRow">
+<input class="code-input" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+<input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+<input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+<input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+<input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+<input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 6">
 </div>
-</main>
+<button type="submit" class="primary" id="verifyBtn">Verify phone</button>
+</form>
+</div>
+
+<button type="button" class="primary" id="sendBtn">Send verification code</button>
+<button type="button" class="secondary" id="changePhoneBtn" hidden>Change phone number</button>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+<div class="resend" id="resendWrap" hidden>Did not receive the SMS?<br><button type="button" id="resendBtn">Send a new code</button></div>
+<div class="tips"><strong>Tip:</strong> Check your phone signal and SMS inbox. Use only the newest code. Never share your code with anyone. LOVERS GH staff will never ask for it.</div>
+<div class="links"><a href="register.html">&larr; Back to sign up</a> &nbsp;&bull;&nbsp; <a href="login.html">Log in</a></div>
+</div></div></main>
 
 <script>
 "use strict";
-var auth=window.LoversAuth,db=auth.client,$=function(id){return document.getElementById(id)};
-var inputs=Array.prototype.slice.call(document.querySelectorAll(".code-input")),form=$("otpForm"),verifyBtn=$("verifyBtn"),message=$("message"),resend=$("resendBtn"),lead=$("lead"),phoneBox=$("emailBox"),phoneInput=$("phoneInput");
-var phone="",email="",busy=false,wrong=0,cooldown=60,timer=null;
-function show(t,type){message.textContent=t;message.className="message "+(type||"error");}
-function getCode(){return inputs.map(function(x){return x.value;}).join("");}
-function clearCode(){inputs.forEach(function(x){x.value="";x.classList.remove("error");});inputs[0].focus();}
-try{phone=sessionStorage.getItem("lgh_pending_phone")||"";email=sessionStorage.getItem("lgh_pending_email")||"";}catch(e){}
-if(phone){lead.textContent="We sent a 6-digit verification code to "+phone+". Enter it below.";phoneBox.hidden=true;startCooldown();}else{phoneBox.hidden=false;lead.textContent="Enter the phone number used to create your account and the SMS code.";resend.disabled=false;}
-function getPhone(){return phone||auth.normalizePhone(phoneInput.value,"+233");}
-inputs.forEach(function(box,i){box.addEventListener("input",function(){box.value=box.value.replace(/\D/g,"").slice(0,1);if(box.value&&i<inputs.length-1)inputs[i+1].focus();if(getCode().length===6)verify();});box.addEventListener("keydown",function(e){if(e.key==="Backspace"&&!box.value&&i>0)inputs[i-1].focus();if(e.key==="ArrowLeft"&&i>0)inputs[i-1].focus();if(e.key==="ArrowRight"&&i<inputs.length-1)inputs[i+1].focus();});box.addEventListener("paste",function(e){var v=(e.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"").slice(0,6);if(!v)return;e.preventDefault();v.split("").forEach(function(d,j){inputs[j].value=d;});inputs[Math.min(v.length,6)-1].focus();if(v.length===6)verify();});});
-async function verify(){if(busy)return;var ph=getPhone(),code=getCode();if(!ph){show("Enter a valid phone number first.");phoneInput.focus();return;}if(code.length!==6){show("Enter all 6 digits.");return;}busy=true;verifyBtn.disabled=true;verifyBtn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Verifying…';
- try{var r=await db.auth.verifyOtp({phone:ph,token:code,type:"sms"});if(r.error)throw r.error;var user=r.data.user||r.data.session&&r.data.session.user;if(!user||!auth.isVerified(user))throw new Error("PHONE_CONFIRMATION_NOT_RETURNED");
-  try{sessionStorage.removeItem("lgh_pending_phone");sessionStorage.removeItem("lgh_pending_email");}catch(e){}
-  if(email){try{var mail=await db.auth.updateUser({email:email},{emailRedirectTo:location.origin+"/auth-callback.html"});if(mail.error)throw mail.error;var meta=user.user_metadata||{};try{await db.auth.updateUser({data:{...meta,optional_email:email,optional_email_linked:email,optional_email_link_sent_at:new Date().toISOString()}});}catch(metaErr){console.warn("Email link sent but metadata marker could not be saved",metaErr);}show("Phone verified. We sent a confirmation link to your email. You can continue now; email confirmation is optional.","success");}catch(mailErr){console.warn("Optional email link could not be sent",mailErr&&mailErr.message);show("Phone verified. You can continue to your profile now and add or confirm an email later.","success");}}
-  else show("Phone verified. Opening your profile setup…","success");
-  setTimeout(function(){location.replace("profile-setup.html");},700);
- }catch(e){console.warn("SMS verification failed",e&&e.code);wrong++;inputs.forEach(function(x){x.classList.add("error");});if(e.status===429||String(e.code||"").includes("rate_limit"))show("Too many requests. Wait a little before trying again.");else if(wrong>=5){show("Too many incorrect codes. Request a new code after the resend timer.");wrong=0;}else show("That code is incorrect or expired. Check the latest SMS and try again.");clearCode();}
- finally{busy=false;verifyBtn.disabled=false;verifyBtn.textContent="Verify phone";}}
-form.addEventListener("submit",function(e){e.preventDefault();verify();});
-function startCooldown(){if(timer)clearInterval(timer);var left=60;resend.disabled=true;resend.textContent="Send a new code ("+left+"s)";timer=setInterval(function(){left--;if(left<=0){clearInterval(timer);timer=null;resend.disabled=false;resend.textContent="Send a new code";}else resend.textContent="Send a new code ("+left+"s)";},1000);}
-resend.addEventListener("click",async function(){if(resend.disabled)return;var ph=getPhone();if(!ph){show("Enter a valid phone number first.");phoneInput.focus();return;}resend.disabled=true;try{var r=await db.auth.resend({type:"sms",phone:ph});if(r.error)throw r.error;phone=ph;show("A new SMS code has been requested. Use the newest code.","success");try{sessionStorage.setItem("lgh_pending_phone",phone);}catch(e){}startCooldown();}catch(e){console.warn("SMS resend rejected",e&&e.code);show(e.status===429?"SMS limit reached. Please wait before requesting another code.":"We could not send another SMS. Wait a minute and try again.");resend.disabled=false;}});
-inputs[0].focus();
+(function(){
+  var auth=window.LoversAuth;
+  var db=auth&&auth.client;
+  var $=function(id){return document.getElementById(id);};
+  var phoneBox=$("phoneBox"),phoneInput=$("phoneInput"),codeSection=$("codeSection");
+  var sendBtn=$("sendBtn"),verifyBtn=$("verifyBtn"),changeBtn=$("changePhoneBtn");
+  var resendWrap=$("resendWrap"),resendBtn=$("resendBtn"),message=$("message"),lead=$("lead"),codeLead=$("codeLead");
+  var form=$("otpForm"),inputs=Array.prototype.slice.call(document.querySelectorAll(".code-input"));
+  var phone="",email="",busy=false,timer=null;
+
+  function show(text,type){message.textContent=text;message.className="message "+(type||"error");}
+  function clearMessage(){message.textContent="";message.className="message";}
+  function normalizeGhanaPhone(value){
+    var raw=String(value||"").trim();
+    var digits=raw.replace(/\D/g,"");
+    if(raw.charAt(0)==="+"){
+      if(!/^\+233[25]\d{8}$/.test("+"+digits))return null;
+      return "+"+digits;
+    }
+    if(/^0[25]\d{8}$/.test(digits))return "+233"+digits.slice(1);
+    return null;
+  }
+  function getCode(){return inputs.map(function(x){return x.value;}).join("");}
+  function clearCode(){inputs.forEach(function(x){x.value="";x.classList.remove("error");});}
+  function setBusy(button,on,label){
+    button.disabled=on;
+    if(on){button.dataset.original=button.textContent;button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> '+label;}
+    else{button.textContent=button.dataset.original||label;}
+  }
+  function startCooldown(){
+    if(timer)clearInterval(timer);
+    var left=60;
+    resendBtn.disabled=true;resendBtn.textContent="Send a new code ("+left+"s)";
+    timer=setInterval(function(){
+      left--;
+      if(left<=0){clearInterval(timer);timer=null;resendBtn.disabled=false;resendBtn.textContent="Send a new code";}
+      else resendBtn.textContent="Send a new code ("+left+"s)";
+    },1000);
+  }
+  function showCodeStep(normalized){
+    phone=normalized;
+    phoneBox.hidden=true;sendBtn.hidden=true;codeSection.hidden=false;
+    changeBtn.hidden=false;resendWrap.hidden=false;
+    codeLead.textContent="Enter the latest 6-digit SMS code sent to "+phone+".";
+    clearCode();inputs[0].focus();
+  }
+  function showPhoneStep(){
+    phone="";phoneBox.hidden=false;sendBtn.hidden=false;codeSection.hidden=true;
+    changeBtn.hidden=true;resendWrap.hidden=true;lead.textContent="Enter your Ghana phone number. We will send a 6-digit verification code.";
+    phoneInput.focus();
+  }
+  function friendlySmsError(error){
+    var code=String(error&&error.code||"").toLowerCase();
+    var msg=String(error&&error.message||"").toLowerCase();
+    var status=Number(error&&error.status||0);
+    if(status===429||code.includes("rate")||msg.includes("rate limit"))return "Too many SMS requests. Please wait before trying again.";
+    if(msg.includes("hook")||msg.includes("webhook")||msg.includes("internal server"))return "The SMS service could not complete the request. This may be a Supabase SMS Hook or Arkesel delivery configuration issue. Please try again later.";
+    if(msg.includes("phone")||code.includes("phone"))return "The phone number was rejected. Enter a valid Ghana mobile number, such as 0241234567 or +233241234567.";
+    return "We could not request the SMS. Please try again. If it keeps failing, the SMS provider or sender-ID approval needs to be checked.";
+  }
+  async function requestCode(isResend){
+    if(busy)return;
+    var normalized=phone||normalizeGhanaPhone(phoneInput.value);
+    if(!normalized){show("Enter a valid Ghana mobile number: 0241234567 or +233241234567.");phoneInput.focus();return;}
+    if(!db||!db.auth){show("Authentication service is unavailable. Refresh the page and try again.");return;}
+    busy=true;var button=isResend?resendBtn:sendBtn;setBusy(button,true,"Sending…");
+    try{
+      var result=await db.auth.resend({type:"sms",phone:normalized});
+      if(result.error)throw result.error;
+      try{sessionStorage.setItem("lgh_pending_phone",normalized);}catch(e){}
+      phone=normalized;showCodeStep(normalized);
+      show("A verification code request was accepted. Check your SMS inbox. If no message arrives, the SMS provider may not have delivered it.","success");
+      startCooldown();
+    }catch(error){
+      console.error("LOVERS GH SMS request failed",{
+        status:error&&error.status,code:error&&error.code,message:error&&error.message
+      });
+      show(friendlySmsError(error));
+      if(isResend){resendBtn.disabled=false;resendBtn.textContent="Send a new code";}
+    }finally{
+      busy=false;
+      if(!isResend)setBusy(sendBtn,false,"Send verification code");
+      else if(resendBtn.disabled&& !timer){resendBtn.disabled=false;resendBtn.textContent="Send a new code";}
+    }
+  }
+  async function verify(){
+    if(busy)return;
+    var normalized=phone||normalizeGhanaPhone(phoneInput.value),code=getCode();
+    if(!normalized){show("Enter a valid Ghana phone number first.");showPhoneStep();return;}
+    if(!/^\d{6}$/.test(code)){show("Enter all 6 digits of the latest SMS code.");return;}
+    busy=true;setBusy(verifyBtn,true,"Verifying…");
+    try{
+      var result=await db.auth.verifyOtp({phone:normalized,token:code,type:"sms"});
+      if(result.error)throw result.error;
+      var user=result.data&& (result.data.user||(result.data.session&&result.data.session.user));
+      if(!user||!auth.isVerified(user))throw new Error("PHONE_CONFIRMATION_NOT_RETURNED");
+      try{sessionStorage.removeItem("lgh_pending_phone");sessionStorage.removeItem("lgh_pending_email");}catch(e){}
+      if(email){
+        try{
+          var mail=await db.auth.updateUser({email:email},{emailRedirectTo:location.origin+"/auth-callback.html"});
+          if(mail.error)throw mail.error;
+          var meta=user.user_metadata||{};
+          try{await db.auth.updateUser({data:Object.assign({},meta,{optional_email:email,optional_email_linked:email,optional_email_link_sent_at:new Date().toISOString()})});}catch(metaErr){console.warn("Optional email metadata update failed",metaErr);}
+          show("Phone verified. A confirmation link was sent to your email. Email confirmation is optional for continuing.","success");
+        }catch(mailError){console.warn("Optional email confirmation could not be sent",mailError);show("Phone verified. You can continue and add or confirm an email later.","success");}
+      }else show("Phone verified. Opening your profile setup…","success");
+      setTimeout(function(){location.replace("profile-setup.html");},800);
+    }catch(error){
+      console.error("LOVERS GH OTP verification failed",{status:error&&error.status,code:error&&error.code,message:error&&error.message});
+      inputs.forEach(function(input){input.classList.add("error");});
+      var codeName=String(error&&error.code||"").toLowerCase(),msg=String(error&&error.message||"").toLowerCase();
+      if(error&&error.status===429)show("Too many verification attempts. Wait before trying again.");
+      else if(codeName.includes("expired")||msg.includes("expired"))show("This code has expired. Request a new code and use the newest SMS.");
+      else if(codeName.includes("invalid")||msg.includes("token")||msg.includes("otp"))show("That code is incorrect or expired. Request a new code if necessary, then enter the latest 6 digits.");
+      else show("We could not verify this code. Please request a fresh code and try again.");
+      clearCode();
+    }finally{busy=false;setBusy(verifyBtn,false,"Verify phone");}
+  }
+
+  sendBtn.addEventListener("click",function(){requestCode(false);});
+  resendBtn.addEventListener("click",function(){requestCode(true);});
+  changeBtn.addEventListener("click",function(){try{sessionStorage.removeItem("lgh_pending_phone");}catch(e){}clearMessage();showPhoneStep();});
+  form.addEventListener("submit",function(event){event.preventDefault();verify();});
+  inputs.forEach(function(input,index){
+    input.addEventListener("input",function(){
+      input.value=input.value.replace(/\D/g,"").slice(0,1);
+      input.classList.remove("error");
+      if(input.value&&index<inputs.length-1)inputs[index+1].focus();
+      if(getCode().length===6)verify();
+    });
+    input.addEventListener("keydown",function(event){
+      if(event.key==="Backspace"&&!input.value&&index>0)inputs[index-1].focus();
+      if(event.key==="ArrowLeft"&&index>0)inputs[index-1].focus();
+      if(event.key==="ArrowRight"&&index<inputs.length-1)inputs[index+1].focus();
+    });
+    input.addEventListener("paste",function(event){
+      var value=(event.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"").slice(0,6);
+      if(!value)return;
+      event.preventDefault();
+      value.split("").forEach(function(digit,i){inputs[i].value=digit;});
+      inputs[Math.min(value.length,6)-1].focus();
+      if(value.length===6)verify();
+    });
+  });
+
+  try{
+    phone=sessionStorage.getItem("lgh_pending_phone")||"";
+    email=sessionStorage.getItem("lgh_pending_email")||"";
+  }catch(e){}
+  if(phone){
+    var stored=normalizeGhanaPhone(phone);
+    if(stored){
+      showCodeStep(stored);
+      lead.textContent="A verification request was made during registration. Enter the code sent to your phone, or request another code below.";
+      sendBtn.hidden=true;resendWrap.hidden=false;changeBtn.hidden=false;
+      startCooldown();
+    }else{
+      try{sessionStorage.removeItem("lgh_pending_phone");}catch(e){}
+      showPhoneStep();
+    }
+  }else showPhoneStep();
+})();
 </script>
 </body>
 </html>
