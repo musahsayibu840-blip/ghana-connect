@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
 <meta name="theme-color" content="#f4f6f8">
-<title>Verify Your Email | LOVERS GH</title>
+<title>Verify Your Phone | LOVERS GH</title>
 <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/lovers-auth.js"></script>
 
 <style>
 :root{
@@ -102,13 +103,13 @@ h1 span{color:var(--gold)}
     <span>LOVERS GH<small>CONNECT &bull; DATE &bull; BELONG</small></span>
   </a>
 
-  <div class="icon"><i class="fa-solid fa-envelope-circle-check"></i></div>
-  <h1>Check your <span>email</span></h1>
-  <p class="lead" id="lead">Enter the 6-digit code we sent you.</p>
+  <div class="icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+  <h1>Verify your <span>phone</span></h1>
+  <p class="lead" id="lead">Enter the 6-digit SMS code sent to your phone.</p>
 
   <div class="email-box" id="emailBox" hidden>
-    <label for="emailInput">The email you registered with</label>
-    <input type="email" id="emailInput" placeholder="you@example.com" autocomplete="email" inputmode="email">
+    <label for="phoneInput">Phone number</label>
+    <input type="tel" id="phoneInput" placeholder="+233 24 123 4567" autocomplete="tel" inputmode="tel">
   </div>
 
   <form id="otpForm" novalidate>
@@ -120,17 +121,17 @@ h1 span{color:var(--gold)}
       <input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 5">
       <input class="code-input" inputmode="numeric" maxlength="1" aria-label="Digit 6">
     </div>
-    <button type="submit" class="verify" id="verifyBtn">Verify email</button>
+    <button type="submit" class="verify" id="verifyBtn">Verify phone</button>
   </form>
 
   <div id="message" class="message" role="alert"></div>
 
   <div class="resend">
-    Did not get the code?<br>
+    Did not get the SMS?<br>
     <button type="button" id="resendBtn" disabled>Send a new code</button>
   </div>
 
-  <div class="tips"><strong>Tip:</strong> check your spam or junk folder. Never share this code with anyone. LOVERS GH staff will never ask for it.</div>
+  <div class="tips"><strong>Tip:</strong> check your phone signal and SMS inbox. Never share this code with anyone. LOVERS GH staff will never ask for it.</div>
 
   <div class="links"><a href="register.html">&larr; Back to sign up</a> &nbsp;&bull;&nbsp; <a href="login.html">Log in</a></div>
 </div>
@@ -139,229 +140,27 @@ h1 span{color:var(--gold)}
 
 <script>
 "use strict";
-
-var SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
-var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
-
-var PAGE_NEXT = "profile-setup.html";   /* after the email is confirmed */
-var PAGE_REGISTER = "register.html";
-var RESEND_SECONDS = 60;
-var MAX_WRONG_TRIES = 5;
-var LOCK_SECONDS = 60;
-
-var inputs = Array.prototype.slice.call(document.querySelectorAll(".code-input"));
-var form = document.getElementById("otpForm");
-var verifyBtn = document.getElementById("verifyBtn");
-var messageBox = document.getElementById("message");
-var resendBtn = document.getElementById("resendBtn");
-var lead = document.getElementById("lead");
-var emailBox = document.getElementById("emailBox");
-var emailInput = document.getElementById("emailInput");
-var brandLogo = document.getElementById("brandLogo");
-
-var pendingEmail = "";
-var resendLeft = 0;
-var resendTimer = null;
-var wrongTries = 0;
-var lockedUntil = 0;
-var verifying = false;
-
-function showMessage(text, type) { messageBox.textContent = text; messageBox.className = "message " + (type || "error"); }
-function clearMessage() { messageBox.textContent = ""; messageBox.className = "message"; }
-
-brandLogo.addEventListener("error", function () { brandLogo.style.display = "none"; });
-
-if (!window.supabase || typeof window.supabase.createClient !== "function") {
-  showMessage("We could not load the verification service. Check your internet connection and refresh the page.");
-  verifyBtn.disabled = true;
-  throw new Error("Supabase library did not load.");
-}
-
-var supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
-});
-
-/* ---------- Which email are we verifying? ---------- */
-
-function maskEmail(address) {
-  var parts = address.split("@");
-  if (parts.length !== 2) { return address; }
-  var name = parts[0];
-  var shown = name.length <= 2 ? name.charAt(0) : name.slice(0, 2);
-  return shown + "***@" + parts[1];
-}
-
-function showEmailInLead() {
-  lead.textContent = "";
-  lead.appendChild(document.createTextNode("We sent a 6-digit code to "));
-  var strong = document.createElement("strong");
-  strong.textContent = maskEmail(pendingEmail);
-  lead.appendChild(strong);
-  lead.appendChild(document.createTextNode(". It can take a minute to arrive."));
-}
-
-try { pendingEmail = sessionStorage.getItem("gc_pending_email") || ""; } catch (error) { pendingEmail = ""; }
-
-if (pendingEmail) {
-  showEmailInLead();
-  startResendCooldown();
-} else {
-  emailBox.hidden = false;
-  lead.textContent = "Enter your email and the 6-digit code we sent you.";
-  resendBtn.disabled = false;
-}
-
-function currentEmail() {
-  if (pendingEmail) { return pendingEmail; }
-  return emailInput.value.trim().toLowerCase();
-}
-
-/* ---------- The six boxes ---------- */
-
-function getCode() { return inputs.map(function (box) { return box.value; }).join(""); }
-
-function clearCode() {
-  inputs.forEach(function (box) { box.value = ""; box.classList.remove("error"); });
-  inputs[0].focus();
-}
-
-inputs.forEach(function (box, index) {
-  box.addEventListener("input", function () {
-    box.value = box.value.replace(/\D/g, "").slice(0, 1);
-    box.classList.remove("error");
-    if (box.value && index < inputs.length - 1) { inputs[index + 1].focus(); }
-    if (getCode().length === 6) { submitCode(); }
-  });
-
-  box.addEventListener("keydown", function (event) {
-    if (event.key === "Backspace" && !box.value && index > 0) { inputs[index - 1].focus(); }
-    if (event.key === "ArrowLeft" && index > 0) { inputs[index - 1].focus(); }
-    if (event.key === "ArrowRight" && index < inputs.length - 1) { inputs[index + 1].focus(); }
-  });
-
-  box.addEventListener("paste", function (event) {
-    var pasted = (event.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 6);
-    if (!pasted) { return; }
-    event.preventDefault();
-    pasted.split("").forEach(function (digit, i) { inputs[i].value = digit; });
-    inputs[Math.min(pasted.length, 6) - 1].focus();
-    if (pasted.length === 6) { submitCode(); }
-  });
-});
-
-/* ---------- Verify ---------- */
-
-function describeVerifyError(error) {
-  var code = String(error.code || "").toLowerCase();
-  var text = String(error.message || "").toLowerCase();
-  if (code === "otp_expired" || text.indexOf("expired") !== -1 || text.indexOf("invalid") !== -1) {
-    return "That code is not correct, or it has expired. Check the newest email, or ask for a new code.";
-  }
-  if (code.indexOf("rate_limit") !== -1 || error.status === 429) { return "Too many attempts. Please wait a minute and try again."; }
-  if (text.indexOf("fetch") !== -1 || text.indexOf("network") !== -1) { return "We could not reach the server. Check your internet connection and try again."; }
-  return "We could not verify that code. Please try again.";
-}
-
-async function submitCode() {
-  if (verifying) { return; }
-  clearMessage();
-
-  var now = Date.now();
-  if (now < lockedUntil) {
-    showMessage("Too many wrong codes. Please wait " + Math.ceil((lockedUntil - now) / 1000) + " seconds, or ask for a new code.");
-    return;
-  }
-
-  var email = currentEmail();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showMessage("Please enter the email you registered with."); emailInput.focus(); return; }
-
-  var code = getCode();
-  if (code.length !== 6) { showMessage("Please enter all 6 digits."); return; }
-
-  verifying = true;
-  verifyBtn.disabled = true;
-  verifyBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verifying...';
-
-  try {
-    var result = await supabaseClient.auth.verifyOtp({ email: email, token: code, type: "signup" });
-
-    if (result.error) {
-      console.error("Verify error:", result.error.code || result.error.message);
-      wrongTries += 1;
-      inputs.forEach(function (box) { box.classList.add("error"); });
-      if (wrongTries >= MAX_WRONG_TRIES) {
-        lockedUntil = Date.now() + LOCK_SECONDS * 1000;
-        wrongTries = 0;
-        showMessage("Too many wrong codes. Please wait a minute, or ask for a new code.");
-      } else {
-        showMessage(describeVerifyError(result.error));
-      }
-      clearCode();
-      return;
-    }
-
-    try { sessionStorage.removeItem("gc_pending_email"); } catch (error) { /* ignore */ }
-    showMessage("Email confirmed. Opening your profile setup...", "success");
-    window.location.replace(PAGE_NEXT);
-  } catch (error) {
-    console.error("Verify failed:", error);
-    showMessage("Something went wrong. Check your internet connection and try again.");
-  } finally {
-    verifying = false;
-    if (!/Opening/.test(messageBox.textContent)) {
-      verifyBtn.disabled = false;
-      verifyBtn.textContent = "Verify email";
-    }
-  }
-}
-
-form.addEventListener("submit", function (event) { event.preventDefault(); submitCode(); });
-
-/* ---------- Send a new code ---------- */
-
-function startResendCooldown() {
-  resendLeft = RESEND_SECONDS;
-  resendBtn.disabled = true;
-  resendBtn.textContent = "Send a new code (" + resendLeft + "s)";
-  if (resendTimer) { clearInterval(resendTimer); }
-  resendTimer = setInterval(function () {
-    resendLeft -= 1;
-    if (resendLeft <= 0) {
-      clearInterval(resendTimer);
-      resendTimer = null;
-      resendBtn.disabled = false;
-      resendBtn.textContent = "Send a new code";
-    } else {
-      resendBtn.textContent = "Send a new code (" + resendLeft + "s)";
-    }
-  }, 1000);
-}
-
-resendBtn.addEventListener("click", async function () {
-  var email = currentEmail();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showMessage("Please enter the email you registered with."); emailInput.focus(); return; }
-
-  resendBtn.disabled = true;
-  clearMessage();
-
-  try {
-    var result = await supabaseClient.auth.resend({ type: "signup", email: email });
-    if (result.error) {
-      console.error("Resend error:", result.error.code || result.error.message);
-      showMessage("We could not send a new code right now. Please wait a few minutes and try again.");
-      resendBtn.disabled = false;
-      return;
-    }
-    wrongTries = 0;
-    showMessage("A new code has been sent. Use the newest email.", "success");
-    startResendCooldown();
-  } catch (error) {
-    console.error("Resend failed:", error);
-    showMessage("Something went wrong. Please try again.");
-    resendBtn.disabled = false;
-  }
-});
-
+var auth=window.LoversAuth,db=auth.client,$=function(id){return document.getElementById(id)};
+var inputs=Array.prototype.slice.call(document.querySelectorAll(".code-input")),form=$("otpForm"),verifyBtn=$("verifyBtn"),message=$("message"),resend=$("resendBtn"),lead=$("lead"),phoneBox=$("emailBox"),phoneInput=$("phoneInput");
+var phone="",email="",busy=false,wrong=0,cooldown=60,timer=null;
+function show(t,type){message.textContent=t;message.className="message "+(type||"error");}
+function getCode(){return inputs.map(function(x){return x.value;}).join("");}
+function clearCode(){inputs.forEach(function(x){x.value="";x.classList.remove("error");});inputs[0].focus();}
+try{phone=sessionStorage.getItem("lgh_pending_phone")||"";email=sessionStorage.getItem("lgh_pending_email")||"";}catch(e){}
+if(phone){lead.textContent="We sent a 6-digit verification code to "+phone+". Enter it below.";phoneBox.hidden=true;startCooldown();}else{phoneBox.hidden=false;lead.textContent="Enter the phone number used to create your account and the SMS code.";resend.disabled=false;}
+function getPhone(){return phone||auth.normalizePhone(phoneInput.value,"+233");}
+inputs.forEach(function(box,i){box.addEventListener("input",function(){box.value=box.value.replace(/\D/g,"").slice(0,1);if(box.value&&i<inputs.length-1)inputs[i+1].focus();if(getCode().length===6)verify();});box.addEventListener("keydown",function(e){if(e.key==="Backspace"&&!box.value&&i>0)inputs[i-1].focus();if(e.key==="ArrowLeft"&&i>0)inputs[i-1].focus();if(e.key==="ArrowRight"&&i<inputs.length-1)inputs[i+1].focus();});box.addEventListener("paste",function(e){var v=(e.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"").slice(0,6);if(!v)return;e.preventDefault();v.split("").forEach(function(d,j){inputs[j].value=d;});inputs[Math.min(v.length,6)-1].focus();if(v.length===6)verify();});});
+async function verify(){if(busy)return;var ph=getPhone(),code=getCode();if(!ph){show("Enter a valid phone number first.");phoneInput.focus();return;}if(code.length!==6){show("Enter all 6 digits.");return;}busy=true;verifyBtn.disabled=true;verifyBtn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Verifying…';
+ try{var r=await db.auth.verifyOtp({phone:ph,token:code,type:"sms"});if(r.error)throw r.error;var user=r.data.user||r.data.session&&r.data.session.user;if(!user||!auth.isVerified(user))throw new Error("PHONE_CONFIRMATION_NOT_RETURNED");
+  try{sessionStorage.removeItem("lgh_pending_phone");sessionStorage.removeItem("lgh_pending_email");}catch(e){}
+  if(email){try{var mail=await db.auth.updateUser({email:email},{emailRedirectTo:location.origin+"/auth-callback.html"});if(mail.error)throw mail.error;var meta=user.user_metadata||{};try{await db.auth.updateUser({data:{...meta,optional_email:email,optional_email_linked:email,optional_email_link_sent_at:new Date().toISOString()}});}catch(metaErr){console.warn("Email link sent but metadata marker could not be saved",metaErr);}show("Phone verified. We sent a confirmation link to your email. You can continue now; email confirmation is optional.","success");}catch(mailErr){console.warn("Optional email link could not be sent",mailErr&&mailErr.message);show("Phone verified. You can continue to your profile now and add or confirm an email later.","success");}}
+  else show("Phone verified. Opening your profile setup…","success");
+  setTimeout(function(){location.replace("profile-setup.html");},700);
+ }catch(e){console.warn("SMS verification failed",e&&e.code);wrong++;inputs.forEach(function(x){x.classList.add("error");});if(e.status===429||String(e.code||"").includes("rate_limit"))show("Too many requests. Wait a little before trying again.");else if(wrong>=5){show("Too many incorrect codes. Request a new code after the resend timer.");wrong=0;}else show("That code is incorrect or expired. Check the latest SMS and try again.");clearCode();}
+ finally{busy=false;verifyBtn.disabled=false;verifyBtn.textContent="Verify phone";}}
+form.addEventListener("submit",function(e){e.preventDefault();verify();});
+function startCooldown(){if(timer)clearInterval(timer);var left=60;resend.disabled=true;resend.textContent="Send a new code ("+left+"s)";timer=setInterval(function(){left--;if(left<=0){clearInterval(timer);timer=null;resend.disabled=false;resend.textContent="Send a new code";}else resend.textContent="Send a new code ("+left+"s)";},1000);}
+resend.addEventListener("click",async function(){if(resend.disabled)return;var ph=getPhone();if(!ph){show("Enter a valid phone number first.");phoneInput.focus();return;}resend.disabled=true;try{var r=await db.auth.resend({type:"sms",phone:ph});if(r.error)throw r.error;phone=ph;show("A new SMS code has been requested. Use the newest code.","success");try{sessionStorage.setItem("lgh_pending_phone",phone);}catch(e){}startCooldown();}catch(e){console.warn("SMS resend rejected",e&&e.code);show(e.status===429?"SMS limit reached. Please wait before requesting another code.":"We could not send another SMS. Wait a minute and try again.");resend.disabled=false;}});
 inputs[0].focus();
 </script>
 </body>

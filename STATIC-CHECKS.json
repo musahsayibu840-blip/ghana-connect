@@ -1,0 +1,38 @@
+{
+  "register(3).html": {
+    "source_css_sha256": [
+      "5fed095feb83aba5ee81499583ec49caf83199c1935c990c59f64759f6d49ecb"
+    ],
+    "rebuilt_css_sha256": [
+      "5fed095feb83aba5ee81499583ec49caf83199c1935c990c59f64759f6d49ecb"
+    ],
+    "css_unchanged": true
+  },
+  "otp(5).html": {
+    "source_css_sha256": [
+      "e9b8373ac350fae9b57f958e1dcbb45a3e376b3c26a79afa096d3934455374f9"
+    ],
+    "rebuilt_css_sha256": [
+      "e9b8373ac350fae9b57f958e1dcbb45a3e376b3c26a79afa096d3934455374f9"
+    ],
+    "css_unchanged": true
+  },
+  "profile-setup(4).html": {
+    "source_css_sha256": [
+      "add855cebd0b0a3cdf85de1bf9045ba7bcc7b5a3324fbacb1869a505dec05e9f"
+    ],
+    "rebuilt_css_sha256": [
+      "add855cebd0b0a3cdf85de1bf9045ba7bcc7b5a3324fbacb1869a505dec05e9f"
+    ],
+    "css_unchanged": true
+  },
+  "profile-step3(3).html": {
+    "source_css_sha256": [
+      "cccbe3f233603417c4c3646868ff5f80436ee0d24f2a516be3c424a1bc02f518"
+    ],
+    "rebuilt_css_sha256": [
+      "cccbe3f233603417c4c3646868ff5f80436ee0d24f2a516be3c424a1bc02f518"
+    ],
+    "css_unchanged": true
+  }
+}

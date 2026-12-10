@@ -15,6 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/lovers-auth.js"></script>
 
 <style>
 :root {
@@ -383,9 +384,7 @@ if (!window.supabase || typeof window.supabase.createClient !== "function") {
   throw new Error("Supabase library did not load.");
 }
 
-var supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true }
-});
+var supabaseClient = window.LoversAuth.client;
 
 /* ---------- Photos: build the three slots ---------- */
 
@@ -688,7 +687,7 @@ async function start() {
 
   var sessionResult = await supabaseClient.auth.getSession();
   var session = sessionResult.data && sessionResult.data.session;
-  if (!session || !session.user || !session.user.email_confirmed_at) {
+  if (!session || !session.user || !window.LoversAuth.isVerified(session.user)) {
     window.location.replace(PAGE_LOGIN);
     return;
   }
