@@ -415,7 +415,7 @@ button:disabled {opacity:.55;cursor:not-allowed}
         <div class="avatar" id="sidebarAvatar">GC</div>
         <div>
             <div class="sidebar-user-name" id="sidebarUserName">Loading account...</div>
-            <div class="sidebar-user-plan" id="sidebarUserPlan">Premium Monthly</div>
+            <div class="sidebar-user-plan" id="sidebarUserPlan">Checking membership...</div>
         </div>
         <button class="logout-button" id="logoutButton" title="Log out" aria-label="Log out">
             <i class="fa-solid fa-right-from-bracket"></i>
@@ -1026,7 +1026,51 @@ async function loadAccount() {
         avatar.textContent = displayName.slice(0,2).toUpperCase();
     }
 
+    await loadEventsMembership();
     return true;
+}
+
+async function loadEventsMembership() {
+    const label = document.getElementById("sidebarUserPlan");
+    if (!label) return;
+    label.textContent = "Checking membership...";
+    try {
+        const { data, error } = await supabaseClient.functions.invoke("subscription-api", {
+            body: { action: "get-status" }
+        });
+        if (error) throw error;
+        if (!data || typeof data !== "object" || data.success === false) {
+            throw new Error(data?.error || "Invalid membership response.");
+        }
+        const result = data.data && typeof data.data === "object"
+            ? { ...data, ...data.data }
+            : data;
+        const sub = result.subscription || result.currentSubscription || null;
+        const explicit = typeof sub?.premiumActive === "boolean" ? sub.premiumActive
+            : typeof result.premiumActive === "boolean" ? result.premiumActive
+            : typeof result.isPremium === "boolean" ? result.isPremium : null;
+        let known = false;
+        let premium = false;
+        if (explicit !== null) {
+            known = true;
+            premium = explicit &&
+                String(sub?.status || "active").toLowerCase() === "active" &&
+                (!sub?.current_period_end || Date.parse(sub.current_period_end) > Date.now());
+        } else {
+            const status = String(sub?.status || result.status || "").toLowerCase();
+            const planCode = String(sub?.plan_code || sub?.plan?.plan_code || "").toLowerCase();
+            if (status === "free") known = true;
+            else if (status === "active" && planCode.startsWith("premium") && sub?.current_period_end) {
+                known = true;
+                premium = Date.parse(sub.current_period_end) > Date.now();
+            }
+        }
+        if (!known) throw new Error("The service did not confirm a Free or Premium entitlement.");
+        label.textContent = premium ? "Premium member" : "Free member";
+    } catch (error) {
+        console.warn("Events membership check:", error);
+        label.textContent = "Membership status unavailable";
+    }
 }
 
 /* =========================================================

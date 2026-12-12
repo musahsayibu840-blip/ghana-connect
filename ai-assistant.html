@@ -93,7 +93,38 @@ function resolveAvatar(profile,user){let fields=['avatar_url','profile_picture_u
 async function publicAvatar(path){if(!path)return null;if(/^https?:\/\//i.test(path)||path.startsWith('data:'))return path;let clean=String(path).replace(/^\/+/,''),buckets=['avatars','profile-photos','profile-images','profile_pictures','profile-pictures'];let first=clean.split('/')[0];if(buckets.includes(first)){buckets=[first,...buckets.filter(x=>x!==first)];clean=clean.slice(first.length+1);}for(const bucket of buckets){try{let pub=db.storage.from(bucket).getPublicUrl(clean).data?.publicUrl;if(pub)return pub;let signed=await db.storage.from(bucket).createSignedUrl(clean,3600);if(!signed.error&&signed.data?.signedUrl)return signed.data.signedUrl;}catch(e){}}return null;}
 function setAvatar(name,url){let fallback=initials(name);for(let id of ['sidebarAvatar','topAvatar']){let el=$(id);el.replaceChildren();if(url){let img=new Image();img.src=url;img.alt='Profile photo';img.onerror=()=>{el.textContent=fallback;};el.referrerPolicy='no-referrer';el.onload=()=>{};el.className='';el.style.width='100%';el.style.height='100%';el.style.objectFit='cover';el.style.borderRadius='inherit';el.addEventListener('error',()=>{el.replaceChildren();el.textContent=fallback;},{once:true});el.appendChild(img);}else el.textContent=fallback;}}
 async function loadProfile(){let {data:p,error}=await db.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();if(error)console.warn('profiles lookup:',error.message);let profile=p||{};let alt=await db.from('public_profiles').select('*').eq('id',currentUser.id).maybeSingle();if(!alt.error&&alt.data)profile={...alt.data,...profile};let name=profile?.full_name||currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||currentUser.email?.split('@')[0]||'Member';$('userName').textContent=name;let photo=await publicAvatar(resolveAvatar(profile,currentUser));setAvatar(name,photo);}
-async function checkMembership(){try{let {data,error}=await db.functions.invoke(SUBSCRIPTION_FUNCTION,{body:{action:'get-status'}});if(error)throw error;subscription=data?.subscription||data?.data?.subscription||data;let active=String(subscription?.status||'').toLowerCase()==='active';let expiry=subscription?.current_period_end||subscription?.currentPeriodEnd||subscription?.period_end;let premium=active&&expiry&&Date.parse(expiry)>Date.now();$('userPlan').textContent=premium?'Premium member':'LOVERS GH member';}catch(e){console.warn('Membership check unavailable:',e.message);$('userPlan').textContent='LOVERS GH member';}}
+async function checkMembership(){
+ const el=$('userPlan');el.textContent='Checking membership...';
+ try{
+  const {data,error}=await db.functions.invoke(SUBSCRIPTION_FUNCTION,{body:{action:'get-status'}});
+  if(error)throw error;
+  if(!data||typeof data!=='object'||data.success===false)throw new Error(data?.error||'Membership service returned an invalid response.');
+  const result=data.data&&typeof data.data==='object'?{...data,...data.data}:data;
+  const sub=result.subscription||result.currentSubscription||null;
+  const explicit=typeof sub?.premiumActive==='boolean'?sub.premiumActive:
+    typeof result.premiumActive==='boolean'?result.premiumActive:
+    typeof result.isPremium==='boolean'?result.isPremium:null;
+  let premium=false,known=false;
+  if(explicit!==null){
+   known=true;
+   premium=explicit&&String(sub?.status||'active').toLowerCase()==='active'&&
+    (!sub?.current_period_end||Date.parse(sub.current_period_end)>Date.now());
+  }else{
+   const status=String(sub?.status||result.status||'').toLowerCase();
+   const planCode=String(sub?.plan_code||sub?.plan?.plan_code||'').toLowerCase();
+   if(status==='free'){known=true;}
+   else if(status==='active'&&planCode.startsWith('premium')&&sub?.current_period_end){
+    known=true;premium=Date.parse(sub.current_period_end)>Date.now();
+   }
+  }
+  if(!known)throw new Error('The response did not confirm a Free or Premium entitlement.');
+  subscription=sub||result;
+  el.textContent=premium?'Premium member':'Free member';
+ }catch(e){
+  console.warn('Membership check unavailable:',e);
+  el.textContent='Membership status unavailable';
+ }
+}
 async function setup(){let {data,error}=await db.auth.getUser();if(error)throw error;currentUser=data?.user;if(!currentUser){location.replace('index.html?next='+encodeURIComponent('ai-assistant.html'));return false;}await loadProfile();await checkMembership();return true;}
 function exportChat(){let c=activeConversation();if(!c?.messages?.length){toast('There is no conversation to export.');return;}let content=[`LOVERS GH AI — ${c.title}`,'',...c.messages.map(m=>`${m.role==='user'?'YOU':'LOVERS GH AI'}\n${m.content}\n`)].join('\n');let url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='lovers-gh-ai-'+new Date().toISOString().slice(0,10)+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function deleteChat(){let c=activeConversation();if(!c)return;if(!confirm('Permanently delete this conversation and its messages from your account?'))return;try{let {error}=await db.from('ai_conversations').delete().eq('id',c.id).eq('user_id',currentUser.id);if(error)throw error;conversations=conversations.filter(x=>x.id!==c.id);activeId=conversations[0]?.id||null;if(activeId)await loadMessages(activeId);else renderMessages();renderList();toast('Conversation deleted.');}catch(e){showNotice('Could not delete conversation: '+e.message);}}

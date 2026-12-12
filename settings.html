@@ -115,23 +115,60 @@ function setMembershipStatus(status,label){const el=$("membershipStatus");el.cla
 function setMembershipUnavailable(message){subscriptionAvailable=false;currentSubscription=null;$("membershipPlanName").textContent="Membership unavailable";$("membershipPlanCaption").textContent="We could not confirm your current membership.";$("membershipInterval").textContent="Not available";$("membershipStart").textContent="Not available";$("membershipEnd").textContent="Not available";$("membershipRenewal").textContent="Not available";$("sidebarPlan").textContent="Membership unavailable";setMembershipStatus("unavailable","Unable to verify");$("membershipNotice").textContent="We could not retrieve your membership status. This does not mean your subscription is Free. Please refresh or try again later.";if(message)console.warn("Membership unavailable:",message)}
 function formatInterval(v){if(!v||v==="free")return"No paid billing interval";return({monthly:"Monthly",yearly:"Yearly"})[v]||String(v)}
 function renderMembership(sub,entitlement){
- currentSubscription=sub;subscriptionAvailable=true;
- let status=String(sub?.status||"unknown").toLowerCase();
- if(typeof entitlement==="boolean")status=entitlement?"active":"free";
- else if(status==="active"&&sub?.current_period_end&&new Date(sub.current_period_end).getTime()<=Date.now())status="free";
- const isPremium=status==="active";
- $("membershipPlanName").textContent=isPremium?(sub?.plan_name||"Premium"):"Free";
- $("membershipPlanCaption").textContent=isPremium?(sub?.plan_code?"Plan: "+sub.plan_code:"Your LOVERS GH Premium membership"):"You are currently using the free LOVERS GH membership.";
+ currentSubscription=sub;
+ const rawStatus=String(sub?.status||"").toLowerCase();
+ let isPremium=false,known=false,status=rawStatus;
+ if(typeof entitlement==="boolean"){
+  known=true;
+  isPremium=entitlement&&rawStatus!=="pending"&&rawStatus!=="past_due"&&rawStatus!=="cancelled"&&rawStatus!=="canceled";
+  if(isPremium&&sub?.current_period_end){
+   const expiry=Date.parse(sub.current_period_end);
+   if(!Number.isFinite(expiry)||expiry<=Date.now())isPremium=false;
+  }
+  status=isPremium?"active":"free";
+ }else if(rawStatus==="free"){
+  known=true;status="free";
+ }else if(rawStatus==="active"){
+  const planCode=String(sub?.plan_code||sub?.plan?.plan_code||"").toLowerCase();
+  if(planCode.startsWith("premium")&&sub?.current_period_end){
+   const expiry=Date.parse(sub.current_period_end);
+   if(Number.isFinite(expiry)){known=true;isPremium=expiry>Date.now();status=isPremium?"active":"free";}
+  }else if(planCode.startsWith("premium")&&!sub?.current_period_end){
+   // Match Premium's server-authoritative contract: active + Premium plan is valid
+   // when the API omits an expiry only if an explicit entitlement was supplied.
+   known=false;
+  }
+ }else if(["pending","past_due"].includes(rawStatus)){
+  known=true;
+ }
+ if(!known){
+  setMembershipUnavailable("The subscription API did not return a confirmed Free or Premium entitlement.");
+  return;
+ }
+ subscriptionAvailable=true;
+ const plan=sub?.plan_name||sub?.plan?.plan_name||"Premium";
+ $("membershipPlanName").textContent=isPremium?plan:"Free";
+ $("membershipPlanCaption").textContent=isPremium
+  ?(sub?.plan_code?"Plan: "+sub.plan_code:"Your LOVERS GH Premium membership")
+  :"You are currently using the free LOVERS GH membership.";
  $("membershipInterval").textContent=isPremium?formatInterval(sub?.billing_interval):"Free";
  $("membershipStart").textContent=isPremium?safeDate(sub?.current_period_start||sub?.started_at):"Not applicable";
  $("membershipEnd").textContent=isPremium?safeDate(sub?.current_period_end):"No paid period";
  $("membershipRenewal").textContent=isPremium?"Manual renewal — pay again when ready":status==="pending"?"Payment pending":status==="past_due"?"Payment needs attention":"Not applicable";
- $("sidebarPlan").textContent=isPremium?"Premium member":status==="free"?"Free member":status==="pending"?"Payment pending":"Membership status unknown";
- if(isPremium){setMembershipStatus("active","Premium active");$("membershipNotice").textContent="Your Premium entitlement is active. LOVERS GH currently uses manual Paystack renewal; automatic recurring charges are not enabled by this page."}
- else if(status==="free"){setMembershipStatus("free","Free plan");$("membershipNotice").textContent="Your account is confirmed on the Free plan. You can view Premium plans and upgrade whenever you choose."}
- else if(status==="pending"){setMembershipStatus("pending","Payment pending");$("membershipNotice").textContent="A membership payment is pending. Premium access is not assumed until payment verification is complete."}
- else if(status==="past_due"){setMembershipStatus("past_due","Past due");$("membershipNotice").textContent="Your subscription is marked past due. Visit Premium membership to review payment options."}
- else{subscriptionAvailable=false;setMembershipStatus("unavailable","Unrecognised status");$("sidebarPlan").textContent="Membership status unknown";$("membershipNotice").textContent="The service returned an unrecognised membership state. Contact support before making another payment."}
+ $("sidebarPlan").textContent=isPremium?"Premium member":status==="free"?"Free member":status==="pending"?"Payment pending":"Past due";
+ if(isPremium){
+  setMembershipStatus("active","Premium active");
+  $("membershipNotice").textContent="Your Premium entitlement is active. LOVERS GH currently uses manual Paystack renewal; automatic recurring charges are not enabled by this page.";
+ }else if(status==="free"){
+  setMembershipStatus("free","Free plan");
+  $("membershipNotice").textContent="Your account is confirmed on the Free plan. You can view Premium plans and upgrade whenever you choose.";
+ }else if(status==="pending"){
+  setMembershipStatus("pending","Payment pending");
+  $("membershipNotice").textContent="A membership payment is pending. Premium access is not assumed until payment verification is complete.";
+ }else{
+  setMembershipStatus("past_due","Past due");
+  $("membershipNotice").textContent="Your subscription is marked past due. Visit Premium membership to review payment options.";
+ }
 }
 function formatMoney(minor,currency){const n=Number(minor);if(!Number.isFinite(n))return"Amount unavailable";const c=String(currency||"GHS").toUpperCase();try{return new Intl.NumberFormat("en",{style:"currency",currency:c}).format(n/100)}catch(e){return(n/100).toFixed(2)+" "+c}}
 function renderPaymentHistory(payments){const box=$("paymentHistory");box.replaceChildren();const list=Array.isArray(payments)?payments:[];$("paymentHistoryCount").textContent=list.length+(list.length===1?" record":" records");if(!list.length){const e=document.createElement("div");e.className="empty";e.textContent="No subscription payment records were found for this account.";box.append(e);return}
