@@ -101,14 +101,21 @@ async function loadAccount(){
 async function callSubscriptionAPI(action){
  if(!currentUser)throw new Error("Your login session is unavailable. Please sign in again.");
  const {data,error}=await supabaseClient.functions.invoke("subscription-api",{body:{action}});
- if(error){console.error("Subscription API:",error);throw new Error(error.message||"Could not contact the membership service.")}
+ if(error){
+  let detail=error.message||"Could not contact the membership service.";
+  try{const response=error.context;if(response&&typeof response.clone==="function"){const body=await response.clone().json();detail=body?.error||body?.message||detail;}}catch(_){}
+  console.error("Subscription API:",error);
+  throw new Error(detail);
+ }
  if(!data||typeof data!=="object")throw new Error("The membership service returned an empty response.");
- const payload=data.data&&typeof data.data==="object"?{...data,...data.data}:data;
- const hasKnownResult=Object.prototype.hasOwnProperty.call(payload,"premiumActive")||
-  Object.prototype.hasOwnProperty.call(payload,"subscription")||
-  Object.prototype.hasOwnProperty.call(payload,"status")||
-  Array.isArray(payload.payments)||payload.success===true;
- if(!hasKnownResult||payload.success===false)throw new Error(payload.error||"The membership service returned an unrecognised response.");
+ let payload=data;
+ for(let i=0;i<4;i++){
+  const nested=payload.data&&typeof payload.data==="object"?payload.data:
+   payload.result&&typeof payload.result==="object"?payload.result:null;
+  if(!nested||nested===payload)break;
+  payload=nested;
+ }
+ if(payload.success===false)throw new Error(payload.error||payload.message||"The membership service rejected the request.");
  return payload;
 }
 function setMembershipStatus(status,label){const el=$("membershipStatus");el.className="status "+status;const icons={active:"fa-circle-check",free:"fa-user",pending:"fa-clock",past_due:"fa-triangle-exclamation",unavailable:"fa-circle-exclamation"};el.replaceChildren();const i=document.createElement("i");i.className="fa-solid "+(icons[status]||"fa-circle-info");const s=document.createElement("span");s.textContent=label||status.replaceAll("_"," ");el.append(i,s)}
@@ -116,22 +123,22 @@ function setMembershipUnavailable(message){subscriptionAvailable=false;currentSu
 function formatInterval(v){if(!v||v==="free")return"No paid billing interval";return({monthly:"Monthly",yearly:"Yearly"})[v]||String(v)}
 function renderMembership(sub,entitlement){
  currentSubscription=sub;
- const rawStatus=String(sub?.status||"").toLowerCase();
+ const rawStatus=String(sub?.status||sub?.subscription_status||"").toLowerCase();
  let isPremium=false,known=false,status=rawStatus;
  if(typeof entitlement==="boolean"){
   known=true;
   isPremium=entitlement&&rawStatus!=="pending"&&rawStatus!=="past_due"&&rawStatus!=="cancelled"&&rawStatus!=="canceled";
-  if(isPremium&&sub?.current_period_end){
-   const expiry=Date.parse(sub.current_period_end);
+  if(isPremium&&(sub?.current_period_end||sub?.currentPeriodEnd||sub?.expires_at)){
+   const expiry=Date.parse(sub.current_period_end||sub.currentPeriodEnd||sub.expires_at);
    if(!Number.isFinite(expiry)||expiry<=Date.now())isPremium=false;
   }
   status=isPremium?"active":"free";
  }else if(rawStatus==="free"){
   known=true;status="free";
  }else if(rawStatus==="active"){
-  const planCode=String(sub?.plan_code||sub?.plan?.plan_code||"").toLowerCase();
-  if(planCode.startsWith("premium")&&sub?.current_period_end){
-   const expiry=Date.parse(sub.current_period_end);
+  const planCode=String(sub?.plan_code||sub?.planCode||sub?.plan?.plan_code||"").toLowerCase();
+  if(planCode.startsWith("premium")&&(sub?.current_period_end||sub?.currentPeriodEnd||sub?.expires_at)){
+   const expiry=Date.parse(sub.current_period_end||sub.currentPeriodEnd||sub.expires_at);
    if(Number.isFinite(expiry)){known=true;isPremium=expiry>Date.now();status=isPremium?"active":"free";}
   }else if(planCode.startsWith("premium")&&!sub?.current_period_end){
    // Match Premium's server-authoritative contract: active + Premium plan is valid
@@ -180,14 +187,29 @@ async function loadSubscriptionData(){
  let statusResult;
  try{
   statusResult=await callSubscriptionAPI("get-status");
-  const sub=statusResult.subscription||statusResult.currentSubscription||null;
-  const entitlement=typeof statusResult.premiumActive==="boolean"?statusResult.premiumActive:
-    typeof statusResult.isPremium==="boolean"?statusResult.isPremium:null;
-  if(sub){renderMembership(sub,entitlement)}
+  let sub=statusResult.subscription||statusResult.currentSubscription||statusResult.current_subscription||
+    statusResult.active_subscription||null;
+  if(Array.isArray(sub))sub=sub[0]||null;
+  if(!sub&&(statusResult.plan_code||statusResult.planCode||statusResult.status||statusResult.subscription_status))sub=statusResult;
+  const entitlement=typeof sub?.premiumActive==="boolean"?sub.premiumActive:
+    typeof sub?.premium_active==="boolean"?sub.premium_active:
+    typeof statusResult.premiumActive==="boolean"?statusResult.premiumActive:
+    typeof statusResult.premium_active==="boolean"?statusResult.premium_active:
+    typeof statusResult.isPremium==="boolean"?statusResult.isPremium:
+    typeof statusResult.is_premium==="boolean"?statusResult.is_premium:null;
+  const status=String(sub?.status||sub?.subscription_status||statusResult.subscription_status||statusResult.status||"").toLowerCase();
+  if(sub&&entitlement!==null){renderMembership(sub,entitlement)}
+  else if(sub&&status==="free"){renderMembership(sub,false)}
+  else if(sub&&["pending","past_due"].includes(status)){renderMembership(sub,null)}
+  else if(sub&&status==="active"){
+   const code=String(sub.plan_code||sub.plan?.plan_code||sub.planCode||"").toLowerCase();
+   const expiry=sub.current_period_end||sub.currentPeriodEnd||sub.expires_at||null;
+   const expiryTime=expiry?Date.parse(expiry):NaN;
+   if(code.startsWith("premium")&&Number.isFinite(expiryTime))renderMembership(sub,expiryTime>Date.now());
+   else throw new Error("The active subscription response is missing a verifiable Premium plan or expiry date.");
+  }
   else if(entitlement!==null){renderMembership({status:entitlement?"active":"free"},entitlement)}
-  else if(String(statusResult.status||"").toLowerCase()==="free"){renderMembership({status:"free"},false)}
-  else if(["active","pending","past_due"].includes(String(statusResult.status||"").toLowerCase())){renderMembership({status:statusResult.status},null)}
-  else{throw new Error("The response did not include premiumActive or a recognised subscription status.")}
+  else{throw new Error("The response did not include a confirmed membership entitlement.")}
  }catch(e){setMembershipUnavailable(e.message)}
  /* Payment history is deliberately independent of membership status. */
  try{const history=await callSubscriptionAPI("payment-history");renderPaymentHistory(history.payments||history.payment_history||[])}

@@ -1030,46 +1030,101 @@ async function loadAccount() {
     return true;
 }
 
+/**
+ * Reads the signed-in user's subscription directly from Supabase.
+ * A user is Premium only when a matching subscription row is active,
+ * its billing period has not ended, and its linked plan is a Premium plan.
+ * No subscription, an expired period, or any non-Premium plan means Free.
+ */
 async function loadEventsMembership() {
     const label = document.getElementById("sidebarUserPlan");
     if (!label) return;
+
     label.textContent = "Checking membership...";
+
     try {
-        const { data, error } = await supabaseClient.functions.invoke("subscription-api", {
-            body: { action: "get-status" }
+        if (!supabaseClient) {
+            throw new Error("Supabase client is not initialized.");
+        }
+
+        // Use the authenticated Supabase session; never accept a user ID from the URL.
+        const { data: authData, error: authError } = await supabaseClient.auth.getUser();
+        if (authError) throw authError;
+
+        const user = authData?.user;
+        if (!user?.id) {
+            throw new Error("Your session has expired. Please sign in again.");
+        }
+
+        const now = Date.now();
+        const { data: subscriptions, error: subscriptionError } = await supabaseClient
+            .from("user_subscriptions")
+            .select("id,user_id,plan_id,status,current_period_end,created_at")
+            .eq("user_id", user.id)
+            .eq("status", "active")
+            .order("created_at", { ascending: false })
+            .limit(20);
+
+        if (subscriptionError) {
+            console.error("Direct user_subscriptions query failed:", subscriptionError);
+            throw new Error(
+                subscriptionError.message ||
+                "Could not read your subscription from the database. Check the user_subscriptions SELECT policy."
+            );
+        }
+
+        const rows = Array.isArray(subscriptions) ? subscriptions : [];
+
+        // No subscription record is a valid Free membership, not a lookup failure.
+        if (rows.length === 0) {
+            label.textContent = "Free member";
+            return;
+        }
+
+        const planIds = [...new Set(rows.map(row => row?.plan_id).filter(Boolean))];
+        if (planIds.length === 0) {
+            label.textContent = "Free member";
+            return;
+        }
+
+        const { data: plans, error: planError } = await supabaseClient
+            .from("subscription_plans")
+            .select("id,plan_code,plan_name")
+            .in("id", planIds);
+
+        if (planError) {
+            console.error("Direct subscription_plans query failed:", planError);
+            throw new Error(
+                planError.message ||
+                "Could not read your subscription plan from the database. Check the subscription_plans SELECT policy."
+            );
+        }
+
+        const plansById = new Map(
+            (Array.isArray(plans) ? plans : []).map(plan => [String(plan.id), plan])
+        );
+
+        const premiumIsActive = rows.some(subscription => {
+            const status = String(subscription?.status || "").trim().toLowerCase();
+            if (status !== "active") return false;
+
+            const expiry = subscription?.current_period_end
+                ? Date.parse(subscription.current_period_end)
+                : NaN;
+
+            // A missing or invalid expiry is not enough to grant Premium.
+            if (!Number.isFinite(expiry) || expiry <= now) return false;
+
+            const plan = plansById.get(String(subscription.plan_id));
+            const planCode = String(plan?.plan_code || "").trim().toLowerCase();
+            return planCode.startsWith("premium");
         });
-        if (error) throw error;
-        if (!data || typeof data !== "object" || data.success === false) {
-            throw new Error(data?.error || "Invalid membership response.");
-        }
-        const result = data.data && typeof data.data === "object"
-            ? { ...data, ...data.data }
-            : data;
-        const sub = result.subscription || result.currentSubscription || null;
-        const explicit = typeof sub?.premiumActive === "boolean" ? sub.premiumActive
-            : typeof result.premiumActive === "boolean" ? result.premiumActive
-            : typeof result.isPremium === "boolean" ? result.isPremium : null;
-        let known = false;
-        let premium = false;
-        if (explicit !== null) {
-            known = true;
-            premium = explicit &&
-                String(sub?.status || "active").toLowerCase() === "active" &&
-                (!sub?.current_period_end || Date.parse(sub.current_period_end) > Date.now());
-        } else {
-            const status = String(sub?.status || result.status || "").toLowerCase();
-            const planCode = String(sub?.plan_code || sub?.plan?.plan_code || "").toLowerCase();
-            if (status === "free") known = true;
-            else if (status === "active" && planCode.startsWith("premium") && sub?.current_period_end) {
-                known = true;
-                premium = Date.parse(sub.current_period_end) > Date.now();
-            }
-        }
-        if (!known) throw new Error("The service did not confirm a Free or Premium entitlement.");
-        label.textContent = premium ? "Premium member" : "Free member";
+
+        label.textContent = premiumIsActive ? "Premium member" : "Free member";
     } catch (error) {
-        console.warn("Events membership check:", error);
+        console.error("Events membership verification failed:", error);
         label.textContent = "Membership status unavailable";
+        label.title = error?.message || "Could not verify membership from Supabase.";
     }
 }
 
@@ -2401,6 +2456,15 @@ async function startEventsPage() {
 }
 
 startEventsPage();
+
+// Recheck directly against Supabase when a subscription update is broadcast
+// or the user returns to this tab after completing checkout elsewhere.
+window.addEventListener("ghana-connect:subscription-updated", () => {
+    if (currentUser?.id) loadEventsMembership();
+});
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && currentUser?.id) loadEventsMembership();
+});
 </script>
 
 </body>

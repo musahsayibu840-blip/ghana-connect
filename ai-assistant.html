@@ -62,7 +62,7 @@
 (()=>{'use strict';
 const SUPABASE_URL='https://icmoskjyhldsqcyxhxui.supabase.co';
 const SUPABASE_KEY='sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO';
-const AI_FUNCTION='ai-assistant',SUBSCRIPTION_FUNCTION='subscription-api';
+const AI_FUNCTION='ai-assistant';
 const $=id=>document.getElementById(id);
 let db=window.ghanaConnectSupabase||window.supabaseClient||null,currentUser=null,conversations=[],activeId=null,sending=false,toastTimer=null,subscription=null;
 if(!db){if(!window.supabase?.createClient){$('notice').textContent='Supabase client did not load. Refresh the page and try again.';$('notice').classList.add('show');return;}db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true,flowType:'pkce'}});}
@@ -94,34 +94,63 @@ async function publicAvatar(path){if(!path)return null;if(/^https?:\/\//i.test(p
 function setAvatar(name,url){let fallback=initials(name);for(let id of ['sidebarAvatar','topAvatar']){let el=$(id);el.replaceChildren();if(url){let img=new Image();img.src=url;img.alt='Profile photo';img.onerror=()=>{el.textContent=fallback;};el.referrerPolicy='no-referrer';el.onload=()=>{};el.className='';el.style.width='100%';el.style.height='100%';el.style.objectFit='cover';el.style.borderRadius='inherit';el.addEventListener('error',()=>{el.replaceChildren();el.textContent=fallback;},{once:true});el.appendChild(img);}else el.textContent=fallback;}}
 async function loadProfile(){let {data:p,error}=await db.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();if(error)console.warn('profiles lookup:',error.message);let profile=p||{};let alt=await db.from('public_profiles').select('*').eq('id',currentUser.id).maybeSingle();if(!alt.error&&alt.data)profile={...alt.data,...profile};let name=profile?.full_name||currentUser.user_metadata?.full_name||currentUser.user_metadata?.name||currentUser.email?.split('@')[0]||'Member';$('userName').textContent=name;let photo=await publicAvatar(resolveAvatar(profile,currentUser));setAvatar(name,photo);}
 async function checkMembership(){
- const el=$('userPlan');el.textContent='Checking membership...';
+ const el=$('userPlan');
+ if(!el)return;
+ el.textContent='Checking membership...';
  try{
-  const {data,error}=await db.functions.invoke(SUBSCRIPTION_FUNCTION,{body:{action:'get-status'}});
-  if(error)throw error;
-  if(!data||typeof data!=='object'||data.success===false)throw new Error(data?.error||'Membership service returned an invalid response.');
-  const result=data.data&&typeof data.data==='object'?{...data,...data.data}:data;
-  const sub=result.subscription||result.currentSubscription||null;
-  const explicit=typeof sub?.premiumActive==='boolean'?sub.premiumActive:
-    typeof result.premiumActive==='boolean'?result.premiumActive:
-    typeof result.isPremium==='boolean'?result.isPremium:null;
-  let premium=false,known=false;
-  if(explicit!==null){
-   known=true;
-   premium=explicit&&String(sub?.status||'active').toLowerCase()==='active'&&
-    (!sub?.current_period_end||Date.parse(sub.current_period_end)>Date.now());
-  }else{
-   const status=String(sub?.status||result.status||'').toLowerCase();
-   const planCode=String(sub?.plan_code||sub?.plan?.plan_code||'').toLowerCase();
-   if(status==='free'){known=true;}
-   else if(status==='active'&&planCode.startsWith('premium')&&sub?.current_period_end){
-    known=true;premium=Date.parse(sub.current_period_end)>Date.now();
-   }
+  if(!db)throw new Error('Supabase client is not initialized.');
+  if(!currentUser?.id)throw new Error('No authenticated user is available for the membership check.');
+
+  // Read this signed-in user's subscription records directly from Supabase.
+  // Do not trust browser storage or a client-supplied premium flag.
+  const {data:rows,error:subError}=await db
+   .from('user_subscriptions')
+   .select('id,user_id,plan_id,status,current_period_end,created_at')
+   .eq('user_id',currentUser.id)
+   .order('created_at',{ascending:false})
+   .limit(20);
+
+  if(subError)throw subError;
+  const subscriptions=Array.isArray(rows)?rows:[];
+  if(!subscriptions.length){
+   subscription=null;
+   el.textContent='Free member';
+   return;
   }
-  if(!known)throw new Error('The response did not confirm a Free or Premium entitlement.');
-  subscription=sub||result;
-  el.textContent=premium?'Premium member':'Free member';
+
+  const planIds=[...new Set(subscriptions.map(row=>row.plan_id).filter(Boolean))];
+  if(!planIds.length){
+   subscription=null;
+   el.textContent='Free member';
+   return;
+  }
+
+  const {data:plans,error:planError}=await db
+   .from('subscription_plans')
+   .select('id,plan_code')
+   .in('id',planIds);
+
+  if(planError)throw planError;
+  const planById=new Map((plans||[]).map(plan=>[String(plan.id),plan]));
+  const now=Date.now();
+
+  // Premium is granted only by an active Premium plan whose recorded
+  // billing period has not ended. Expired/missing subscriptions resolve to Free.
+  const validPremium=subscriptions.find(row=>{
+   const plan=planById.get(String(row.plan_id));
+   const status=String(row.status||'').trim().toLowerCase();
+   const planCode=String(plan?.plan_code||'').trim().toLowerCase();
+   const expiry=Date.parse(row.current_period_end||'');
+   return status==='active' &&
+    planCode.startsWith('premium') &&
+    Number.isFinite(expiry) &&
+    expiry>now;
+  });
+
+  subscription=validPremium||null;
+  el.textContent=validPremium?'Premium member':'Free member';
  }catch(e){
-  console.warn('Membership check unavailable:',e);
+  console.error('AI assistant direct membership lookup failed:',e);
   el.textContent='Membership status unavailable';
  }
 }
