@@ -1,0 +1,5 @@
+(function(){
+  AdminApp.ready.then(async()=>{try{
+const host=document.getElementById('moduleWorkspace');host.innerHTML=AdminUtils.pageHeading("Live & stories","Live room and story records. LiveKit room termination is not provided by the current admin backend.")+'<div id="moduleExplorer"></div>';document.getElementById('moduleWorkspace').id='moduleWorkspaceInner';const mount=document.createElement('div');mount.id='moduleWorkspace';document.querySelector('.content section').appendChild(mount);await AdminUtils.mountExplorer({"title": "Live & stories", "tables": [["live_rooms", "Live rooms"], ["live_participants", "Participants"], ["live_room_blocks", "Room blocks"], ["user_stories", "Stories"], ["user_story_views", "Views"], ["user_story_reactions", "Reactions"], ["user_story_replies", "Replies"], ["user_story_audience", "Audience"]], "default": "live_rooms", "statusOptions": {}});
+  }catch(e){const w=document.getElementById('moduleWorkspace');if(w)w.insertAdjacentHTML('beforeend',AdminUtils.errorBox(e,'Module initialisation'));console.error(e);}});
+})();

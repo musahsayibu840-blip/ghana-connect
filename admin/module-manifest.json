@@ -1,0 +1,116 @@
+{
+  "product": "LOVERS GH Admin Control Centre",
+  "routes": [
+    {
+      "label": "Overview",
+      "file": "overview.html",
+      "script": "modules/overview.js"
+    },
+    {
+      "label": "Members",
+      "file": "members.html",
+      "script": "modules/members.js"
+    },
+    {
+      "label": "Content & reports",
+      "file": "content-reports.html",
+      "script": "modules/content-reports.js"
+    },
+    {
+      "label": "Communities",
+      "file": "communities.html",
+      "script": "modules/communities.js"
+    },
+    {
+      "label": "Dating & messaging",
+      "file": "dating-messaging.html",
+      "script": "modules/dating-messaging.js"
+    },
+    {
+      "label": "Live & stories",
+      "file": "live-stories.html",
+      "script": "modules/live-stories.js"
+    },
+    {
+      "label": "Events & payouts",
+      "file": "events-payouts.html",
+      "script": "modules/events-payouts.js"
+    },
+    {
+      "label": "Businesses",
+      "file": "businesses.html",
+      "script": "modules/businesses.js"
+    },
+    {
+      "label": "AI assistant",
+      "file": "ai-assistant.html",
+      "script": "modules/ai-assistant.js"
+    },
+    {
+      "label": "Premium & billing",
+      "file": "premium-billing.html",
+      "script": "modules/premium-billing.js"
+    },
+    {
+      "label": "Support inbox",
+      "file": "support-inbox.html",
+      "script": "modules/support-inbox.js"
+    },
+    {
+      "label": "Help centre",
+      "file": "help-centre.html",
+      "script": "modules/help-centre.js"
+    },
+    {
+      "label": "Support team",
+      "file": "support-team.html",
+      "script": "modules/support-team.js"
+    },
+    {
+      "label": "Support settings",
+      "file": "support-settings.html",
+      "script": "modules/support-settings.js"
+    },
+    {
+      "label": "APIs & integrations",
+      "file": "integrations.html",
+      "script": "modules/integrations.js"
+    },
+    {
+      "label": "Storage & data",
+      "file": "storage-data.html",
+      "script": "modules/storage-data.js"
+    },
+    {
+      "label": "Admin access",
+      "file": "admin-access.html",
+      "script": "modules/admin-access.js"
+    },
+    {
+      "label": "Audit trail",
+      "file": "audit-trail.html",
+      "script": "modules/audit-trail.js"
+    },
+    {
+      "label": "Security",
+      "file": "security.html",
+      "script": "modules/security.js"
+    }
+  ],
+  "shared_sidebar": "sidebar.html",
+  "shared_scripts": [
+    "assets/js/admin-utils.js",
+    "assets/js/admin-database.js",
+    "assets/js/admin-permissions.js",
+    "assets/js/admin-theme.js",
+    "assets/js/admin-auth.js",
+    "assets/js/admin-sidebar.js",
+    "assets/js/admin-init.js"
+  ],
+  "database_migrations": [
+    "database/202612170001_lovers_gh_admin_foundation.sql",
+    "database/202612170002_lovers_gh_admin_sessions.sql",
+    "database/202612170003_lovers_gh_admin_operations.sql",
+    "database/202612170004_lovers_gh_admin_diagnostic_overview.sql"
+  ]
+}

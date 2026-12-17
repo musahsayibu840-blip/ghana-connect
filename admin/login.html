@@ -1,23 +1,305 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090b"><title>LOVERS GH | Admin Access</title><link rel="icon" href="../assets/logo.jpeg"><link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><style>
-:root{color-scheme:dark;--bg:#08090b;--panel:#111419;--line:rgba(255,255,255,.09);--gold:#f5c76b;--muted:#969ba5;--text:#f5f5f2}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 0%,#292113 0,transparent 38%),var(--bg);font-family:Inter,system-ui,sans-serif;color:var(--text)}.stripe{position:fixed;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#ce1126 0 33.3%,#fcd116 33.3% 66.6%,#006b3f 66.6%)}.card{width:min(100%,430px);padding:34px;border:1px solid var(--line);border-radius:22px;background:rgba(17,20,25,.96);box-shadow:0 25px 90px #0009}.brand{display:flex;align-items:center;gap:13px;margin-bottom:30px}.brand img{width:48px;height:48px;border-radius:13px;object-fit:cover}.brand b{display:block;color:var(--gold);letter-spacing:.7px}.brand small{display:block;margin-top:4px;color:var(--muted);font-size:10px;letter-spacing:1.4px}.eyebrow{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}h1{margin:9px 0;font-family:Georgia,serif;font-size:30px}p{color:var(--muted);font-size:13px;line-height:1.7}.field{display:grid;gap:8px;margin-top:18px}.field label{font-size:11px;font-weight:700;color:#d7d8dc}.field input{height:48px;padding:0 14px;border:1px solid var(--line);border-radius:11px;background:#090b0e;color:white;outline:none}.field input:focus{border-color:#c99c4b}.submit{width:100%;height:49px;margin-top:24px;border:0;border-radius:11px;background:var(--gold);color:#17120a;font-weight:900;cursor:pointer}.submit:disabled{opacity:.6;cursor:wait}.message{margin-top:15px;color:#ff9999;font-size:12px;line-height:1.6}.foot{margin-top:25px;padding-top:18px;border-top:1px solid var(--line);font-size:10px;color:#777e89;text-align:center}.back{display:inline-block;margin-top:20px;color:var(--gold);font-size:11px;text-decoration:none}
-</style></head><body><div class="stripe"></div><main class="card"><div class="brand"><img src="../assets/logo.jpeg" alt="LOVERS GH"><div><b>LOVERS GH</b><small>CONNECT · DATE · BELONG</small></div></div><div class="eyebrow">Restricted control centre</div><h1>Admin sign in</h1><p>This area is reserved for authorised LOVERS GH administrators. A valid member account alone does not grant access.</p><form id="adminLogin"><div class="field"><label for="identity">Admin email or phone</label><input id="identity" autocomplete="username" required placeholder="Enter your authorised identity"></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Your password"></div><button class="submit" id="submit" type="submit"><i class="fa-solid fa-shield-halved"></i> Verify and continue</button><div class="message" id="message" role="alert"></div></form><a class="back" href="../dashboard.html">← Return to LOVERS GH</a><div class="foot">Protected by Supabase Authentication and database role checks.</div></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-"use strict";
-const SB_URL="https://icmoskjyhldsqcyxhxui.supabase.co";
-const SB_KEY="sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
-const db=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-const form=document.getElementById("adminLogin"),message=document.getElementById("message"),submit=document.getElementById("submit");
-form.addEventListener("submit",async e=>{e.preventDefault();message.textContent="";submit.disabled=true;submit.textContent="Verifying identity…";
-try{
- const identity=document.getElementById("identity").value.trim(),password=document.getElementById("password").value;
- const credentials=identity.includes("@")?{email:identity,password}:{phone:identity,password};
- const {error}=await db.auth.signInWithPassword(credentials);if(error)throw error;
- const {data,error:roleError}=await db.rpc("admin_is_authorized");if(roleError)throw new Error("Admin security is not installed yet. Run the LOVERS GH admin migration first.");
- if(!data?.authorized){await db.auth.signOut();throw new Error("This account is not authorised for the LOVERS GH control centre.");}
- location.replace("index.html");
-}catch(err){message.textContent=err.message||"Unable to verify admin access.";}
-finally{submit.disabled=false;submit.innerHTML='<i class="fa-solid fa-shield-halved"></i> Verify and continue';}
-});
-(async()=>{const {data:{session}}=await db.auth.getSession();if(session){const {data}=await db.rpc("admin_is_authorized");if(data?.authorized)location.replace("index.html");}})();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090b" id="themeColorMeta">
+  <meta name="description" content="Secure administrator sign-in for LOVERS GH.">
+  <title>LOVERS GH | Admin Sign In</title>
+  <link rel="icon" type="image/jpeg" href="../assets/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#08090b;
+      --sidebar-bg:#0b0d10;
+      --panel:#111419;
+      --panel-light:#171b21;
+      --border:rgba(255,255,255,.085);
+      --text:#f5f5f2;
+      --muted:#9a9da5;
+      --gold:#f5c76b;
+      --gold-light:#ffe6a3;
+      --green:#48b879;
+      --red:#e16b6b;
+      --shadow:0 25px 80px rgba(0,0,0,.42);
+    }
+
+    html[data-theme="light"]{
+      color-scheme:light;
+      --bg:#f4f5f7;--sidebar-bg:#ffffff;--panel:#ffffff;--panel-light:#eef0f3;
+      --border:rgba(20,26,35,.12);--text:#171a20;--muted:#68717d;
+      --gold:#a97819;--gold-light:#8b6215;--green:#16834a;--red:#c33e3e;
+      --shadow:0 25px 80px rgba(20,26,35,.12)
+    }
+    html[data-theme="light"] .brand-side{background:radial-gradient(ellipse at 72% 18%,rgba(169,120,25,.12),transparent 33%),linear-gradient(145deg,#fffdf7 0%,#f4f5f7 55%,#eceff2 100%)}
+    html[data-theme="light"] .brand-copy p{color:#59616c}
+    html[data-theme="light"] .trust-point{color:#3f4853}
+    html[data-theme="light"] .login-card{background:linear-gradient(145deg,#fff,#f7f8fa)}
+    html[data-theme="light"] .security-label{color:#765313}
+    html[data-theme="light"] .field label{color:#343b45}
+    html[data-theme="light"] .field input{background:#fff;color:#171a20}
+    html[data-theme="light"] .field input::placeholder{color:#9299a3}
+    html[data-theme="light"] .back-link{color:#505965}
+    html[data-theme="light"] .login-footer{color:#7b8490}
+    *{box-sizing:border-box}
+    html{min-height:100%;background:var(--bg)}
+    body{min-height:100vh;margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
+    button,input{font:inherit}
+    button,a{-webkit-tap-highlight-color:transparent}
+    a{color:inherit;text-decoration:none}
+    .ghana-stripe{position:fixed;z-index:10;inset:0 0 auto;height:4px;display:grid;grid-template-columns:1fr 1fr 1fr}
+    .ghana-stripe span:nth-child(1){background:#ce3434}
+    .ghana-stripe span:nth-child(2){background:#e8b83f}
+    .ghana-stripe span:nth-child(3){background:#299b5a}
+    .page{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(420px,.95fr)}
+    .brand-side{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:54px clamp(28px,6vw,92px);overflow:hidden;background:radial-gradient(ellipse at 72% 18%,rgba(245,199,107,.13),transparent 33%),linear-gradient(145deg,#11130f 0%,#0b0d10 52%,#08090b 100%);border-right:1px solid var(--border)}
+    .brand-side:after{content:"";position:absolute;width:520px;height:520px;right:-260px;bottom:-300px;border:1px solid rgba(245,199,107,.12);border-radius:50%;box-shadow:0 0 0 45px rgba(245,199,107,.018),0 0 0 95px rgba(245,199,107,.014),0 0 0 145px rgba(245,199,107,.01);pointer-events:none}
+    .brand{position:relative;z-index:1;display:flex;align-items:center;gap:13px}
+    .brand-logo{width:51px;height:51px;object-fit:cover;border-radius:14px;background:var(--panel-light);box-shadow:0 8px 25px #0005}
+    .brand-name{font-family:"Playfair Display",serif;color:var(--gold);font-size:21px;font-weight:800;letter-spacing:.35px}
+    .brand-tagline{margin-top:4px;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:1.65px;text-transform:uppercase}
+    .brand-copy{position:relative;z-index:1;max-width:590px;margin:70px 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:25px;height:1px;background:var(--gold)}
+    .brand-copy h1{margin:19px 0 15px;font-family:"Playfair Display",serif;font-size:clamp(38px,5.1vw,67px);line-height:1.08;letter-spacing:-1.5px}
+    .brand-copy h1 span{color:var(--gold-light)}
+    .brand-copy p{max-width:470px;margin:0;color:#aeb1b8;font-size:14px;line-height:1.9}
+    .trust-points{display:grid;gap:14px;margin-top:34px}
+    .trust-point{display:flex;align-items:center;gap:12px;color:#c8cbd1;font-size:12px}
+    .trust-point i{width:29px;height:29px;display:grid;place-items:center;border:1px solid rgba(245,199,107,.2);border-radius:9px;background:rgba(245,199,107,.08);color:var(--gold);font-size:11px}
+    .brand-footer{position:relative;z-index:1;color:#707681;font-size:10px;letter-spacing:.25px}
+    .login-side{min-height:100vh;display:grid;place-items:center;padding:42px clamp(22px,5vw,76px);background:radial-gradient(ellipse at 50% 0%,rgba(245,199,107,.055),transparent 38%),var(--bg)}
+
+    .login-side{position:relative}
+    .theme-toggle{position:absolute;top:24px;right:clamp(18px,4vw,54px);display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--border);border-radius:999px;background:var(--panel);color:var(--text);font-size:10px;font-weight:800;cursor:pointer}
+    .theme-toggle i{color:var(--gold)}
+    .login-wrap{width:min(100%,430px)}
+    .mobile-brand{display:none;align-items:center;gap:11px;margin-bottom:34px}
+    .mobile-brand img{width:43px;height:43px;object-fit:cover;border-radius:12px}
+    .mobile-brand strong{display:block;color:var(--gold);font-family:"Playfair Display",serif;font-size:18px}
+    .mobile-brand small{display:block;margin-top:3px;color:var(--muted);font-size:8px;letter-spacing:1.3px}
+    .login-heading{margin-bottom:27px}
+    .login-heading .eyebrow{font-size:9px}
+    .login-heading h2{margin:12px 0 8px;font-family:"Playfair Display",serif;font-size:34px;letter-spacing:-.5px}
+    .login-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+    .login-card{padding:27px;border:1px solid var(--border);border-radius:19px;background:linear-gradient(145deg,rgba(21,24,29,.98),rgba(15,18,22,.98));box-shadow:var(--shadow)}
+    .security-label{display:flex;align-items:center;gap:9px;margin-bottom:23px;padding:11px 12px;border:1px solid rgba(245,199,107,.16);border-radius:10px;background:rgba(245,199,107,.055);color:#d9c18e;font-size:10px;font-weight:700}
+    .security-label i{color:var(--gold)}
+    .field{display:grid;gap:8px;margin-top:17px}
+    .field label{color:#d9dbe0;font-size:11px;font-weight:700}
+    .input-wrap{position:relative}
+    .input-wrap>i{position:absolute;top:50%;left:14px;color:#777e89;font-size:12px;transform:translateY(-50%);pointer-events:none}
+    .field input{width:100%;height:49px;padding:0 45px 0 40px;border:1px solid var(--border);border-radius:10px;outline:none;background:#090b0e;color:var(--text);font-size:12px;transition:border-color .2s,box-shadow .2s}
+    .field input::placeholder{color:#626873}
+    .field input:focus{border-color:rgba(245,199,107,.65);box-shadow:0 0 0 3px rgba(245,199,107,.08)}
+    .toggle-password{position:absolute;top:50%;right:8px;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:#858b95;cursor:pointer;transform:translateY(-50%)}
+    .toggle-password:hover{background:var(--panel-light);color:var(--gold)}
+    .submit{width:100%;min-height:49px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;border:1px solid var(--gold);border-radius:10px;background:var(--gold);color:#17120a;font-size:12px;font-weight:900;cursor:pointer;transition:background .2s,transform .2s}
+    .submit:hover:not(:disabled){background:var(--gold-light);transform:translateY(-1px)}
+    .submit:disabled{opacity:.65;cursor:wait}
+    .submit .spinner{width:15px;height:15px;border:2px solid rgba(23,18,10,.25);border-top-color:#17120a;border-radius:50%;animation:spin .7s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .message{display:none;margin-top:15px;padding:11px 12px;border:1px solid rgba(225,107,107,.25);border-radius:9px;background:rgba(225,107,107,.07);color:#ffaaaa;font-size:11px;line-height:1.65}
+    .message.show{display:block}
+    .message.success{border-color:rgba(72,184,121,.25);background:rgba(72,184,121,.07);color:#8de0ae}
+    .form-note{display:flex;align-items:flex-start;gap:9px;margin-top:19px;color:#828893;font-size:10px;line-height:1.7}
+    .form-note i{margin-top:2px;color:var(--green)}
+    .back-link{display:inline-flex;align-items:center;gap:8px;margin-top:23px;color:#aeb2ba;font-size:11px;font-weight:700;transition:color .2s}
+    .back-link:hover{color:var(--gold-light)}
+    .back-link i{color:var(--gold);font-size:10px}
+    .login-footer{margin-top:28px;padding-top:17px;border-top:1px solid var(--border);color:#656c77;font-size:9px;line-height:1.7;text-align:center}
+    @media(max-width:900px){.page{grid-template-columns:1fr}.brand-side{display:none}.login-side{min-height:100vh;padding:38px 22px}.mobile-brand{display:flex}}
+    @media(max-width:480px){.login-side{padding:26px 16px}.login-wrap{max-width:410px}.login-heading h2{font-size:30px}.login-card{padding:21px 18px}.mobile-brand{margin-bottom:29px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="ghana-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+  <main class="page">
+    <section class="brand-side" aria-label="LOVERS GH brand">
+      <a class="brand" href="../dashboard.html">
+        <img class="brand-logo" src="../assets/logo.jpeg" alt="LOVERS GH logo">
+        <span><span class="brand-name">LOVERS GH</span><span class="brand-tagline">Connect · Date · Belong</span></span>
+      </a>
+      <div class="brand-copy">
+        <div class="eyebrow">Administrator access</div>
+        <h1>Lead the platform.<br><span>Protect the community.</span></h1>
+        <p>The private control centre for managing the LOVERS GH platform. Access is granted only after your identity and administrator permissions have been verified.</p>
+        <div class="trust-points">
+          <div class="trust-point"><i class="fa-solid fa-shield-halved"></i><span>Protected by Supabase Authentication</span></div>
+          <div class="trust-point"><i class="fa-solid fa-user-lock"></i><span>Database-verified administrator permissions</span></div>
+          <div class="trust-point"><i class="fa-solid fa-clipboard-check"></i><span>Restricted access to platform controls</span></div>
+        </div>
+      </div>
+      <div class="brand-footer">LOVERS GH · CONNECT · DATE · BELONG</div>
+    </section>
+
+    <section class="login-side">
+      <div class="login-wrap">
+        <a class="mobile-brand" href="../dashboard.html">
+          <img src="../assets/logo.jpeg" alt="LOVERS GH logo">
+          <span><strong>LOVERS GH</strong><small>CONNECT · DATE · BELONG</small></span>
+        </a>
+        <header class="login-heading">
+          <div class="eyebrow">Restricted control centre</div>
+          <h2>Welcome back.</h2>
+          <p>Sign in with your administrator account to continue to the secure control centre.</p>
+        </header>
+
+        <div class="login-card">
+          <div class="security-label"><i class="fa-solid fa-lock"></i><span>SECURE ADMINISTRATOR SIGN IN</span></div>
+          <form id="adminLogin" novalidate>
+            <div class="field">
+              <label for="identity">Admin email or phone</label>
+              <div class="input-wrap">
+                <i class="fa-regular fa-user"></i>
+                <input id="identity" name="identity" type="text" autocomplete="username" inputmode="email" required placeholder="Enter your authorised email or phone">
+              </div>
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-key"></i>
+                <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+                <button class="toggle-password" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+            <button class="submit" id="submit" type="submit"><i class="fa-solid fa-shield-halved"></i><span>Verify and continue</span></button>
+            <div class="message" id="message" role="alert" aria-live="polite"></div>
+          </form>
+          <div class="form-note"><i class="fa-solid fa-circle-check"></i><span>A LOVERS GH member account alone does not grant administrator access. Your active database role is checked after sign-in.</span></div>
+        </div>
+        <a class="back-link" href="../dashboard.html"><i class="fa-solid fa-arrow-left"></i> Return to LOVERS GH</a>
+        <div class="login-footer">Protected administrator area · Never share your password or sign-in code.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    "use strict";
+
+
+    const themeToggle = document.getElementById("themeToggle");
+    const themeMeta = document.getElementById("themeColorMeta");
+    function applyTheme(theme) {
+      const chosen = theme === "light" ? "light" : "dark";
+      document.documentElement.dataset.theme = chosen;
+      if (themeMeta) themeMeta.setAttribute("content", chosen === "light" ? "#f4f5f7" : "#08090b");
+      if (themeToggle) {
+        themeToggle.innerHTML = chosen === "light"
+          ? '<i class="fa-solid fa-sun"></i><span>Light mode</span>'
+          : '<i class="fa-solid fa-moon"></i><span>Dark mode</span>';
+        themeToggle.setAttribute("aria-label", chosen === "light" ? "Switch to dark mode" : "Switch to light mode");
+      }
+    }
+    let savedTheme = "dark";
+    try { savedTheme = localStorage.getItem("lgh_admin_theme") || "dark"; } catch (_) {}
+    applyTheme(savedTheme);
+    themeToggle?.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+      try { localStorage.setItem("lgh_admin_theme", next); } catch (_) {}
+      applyTheme(next);
+    });
+
+    const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+
+    const form = document.getElementById("adminLogin");
+    const identityInput = document.getElementById("identity");
+    const passwordInput = document.getElementById("password");
+    const submitButton = document.getElementById("submit");
+    const messageBox = document.getElementById("message");
+    const togglePassword = document.getElementById("togglePassword");
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY,
+      { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "lovers-gh-admin-auth-v1" } }
+    );
+
+    function showMessage(message, type = "error") {
+      messageBox.textContent = message;
+      messageBox.className = `message show${type === "success" ? " success" : ""}`;
+    }
+
+    function clearMessage() {
+      messageBox.textContent = "";
+      messageBox.className = "message";
+    }
+
+    function setLoading(isLoading) {
+      submitButton.disabled = isLoading;
+      submitButton.innerHTML = isLoading
+        ? '<span class="spinner" aria-hidden="true"></span><span>Verifying access…</span>'
+        : '<i class="fa-solid fa-shield-halved"></i><span>Verify and continue</span>';
+    }
+
+    async function verifyAdminAccess() {
+      const { data, error } = await supabaseClient.rpc("admin_is_authorized");
+      if (error) {
+        throw new Error("The administrator security check could not be completed. Confirm that the LOVERS GH admin migration has been installed.");
+      }
+      return Boolean(data && data.authorized === true);
+    }
+
+    togglePassword.addEventListener("click", () => {
+      const show = passwordInput.type === "password";
+      passwordInput.type = show ? "text" : "password";
+      togglePassword.setAttribute("aria-pressed", String(show));
+      togglePassword.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      togglePassword.innerHTML = show
+        ? '<i class="fa-regular fa-eye-slash"></i>'
+        : '<i class="fa-regular fa-eye"></i>';
+      passwordInput.focus();
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearMessage();
+
+      const identity = identityInput.value.trim();
+      const password = passwordInput.value;
+      if (!identity || !password) {
+        showMessage("Enter your administrator email or phone number and password.");
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const credentials = identity.includes("@")
+          ? { email: identity, password }
+          : { phone: identity, password };
+
+        const { error: signInError } = await supabaseClient.auth.signInWithPassword(credentials);
+        if (signInError) throw signInError;
+
+        const authorised = await verifyAdminAccess();
+        if (!authorised) {
+          await supabaseClient.auth.signOut();
+          throw new Error("Access denied. This account does not have an active LOVERS GH administrator role.");
+        }
+
+        // This marker is tab-scoped and is not an authorization mechanism by itself.
+        // index.html also checks the Supabase user, recent sign-in time and DB role.
+        sessionStorage.setItem("lgh_admin_fresh_login", String(Date.now()));
+        showMessage("Identity verified. Opening the control centre…", "success");
+        window.location.replace("overview.html");
+      } catch (error) {
+        showMessage(error && error.message ? error.message : "Unable to verify administrator access. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    // Deliberately do not redirect based on a saved session. Every visit to this
+    // page requires the administrator to enter their password again.
+    try { sessionStorage.removeItem("lgh_admin_fresh_login"); } catch (_) {}
+
+  </script>
+</body>
+</html>
