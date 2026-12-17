@@ -95,7 +95,9 @@ begin
   ) x;
   return v_rows;
 end;
-$$;
+$;
+revoke all on function public.admin_list_members(text,integer) from public,anon;
+grant execute on function public.admin_list_members(text,integer) to authenticated;
 
 create or replace function public.admin_set_member_status(p_user_id uuid,p_status text,p_reason text default null)
 returns jsonb language plpgsql security definer set search_path=public,auth
