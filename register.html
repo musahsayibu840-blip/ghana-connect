@@ -15,6 +15,37 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script>
+/* Capture only the non-sensitive error payload from the signup response.
+   This makes Supabase Auth failures diagnosable without logging passwords,
+   OTPs, or request bodies. */
+(function () {
+  var nativeFetch = window.fetch.bind(window);
+  window.__LGH_SIGNUP_HTTP_ERROR = null;
+  window.fetch = async function (input, init) {
+    var requestUrl = typeof input === "string" ? input : (input && input.url) || "";
+    var response = await nativeFetch(input, init);
+    if (requestUrl.indexOf("/auth/v1/signup") !== -1 && !response.ok) {
+      try {
+        var raw = await response.clone().text();
+        var body;
+        try { body = JSON.parse(raw); } catch (_) { body = { message: raw.slice(0, 1200) }; }
+        var headers = response.headers;
+        window.__LGH_SIGNUP_HTTP_ERROR = {
+          status: response.status,
+          code: body.code || body.error_code || null,
+          message: body.msg || body.message || body.error_description || body.error || null,
+          requestId: headers.get("sb-request-id") || headers.get("x-request-id") || null
+        };
+        console.error("LOVERS GH Supabase signup HTTP response:", window.__LGH_SIGNUP_HTTP_ERROR);
+      } catch (captureError) {
+        console.warn("Could not capture signup response details:", captureError);
+      }
+    }
+    return response;
+  };
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/lovers-auth.js"></script>
 
@@ -322,13 +353,16 @@ function phoneE164() {
   catch (error) { console.warn("Phone normalization failed:", error); return ""; }
 }
 function errorDetails(error) {
+  var http = window.__LGH_SIGNUP_HTTP_ERROR || null;
   return {
     name: error && error.name || null,
-    message: error && error.message || null,
-    status: error && error.status || null,
-    code: error && error.code || null,
+    message: error && error.message || (http && http.message) || null,
+    status: error && error.status || (http && http.status) || null,
+    code: error && error.code || (http && http.code) || null,
     details: error && error.details || null,
-    hint: error && error.hint || null
+    hint: error && error.hint || null,
+    requestId: http && http.requestId || null,
+    rawSignupResponse: http
   };
 }
 function explainSignupError(error) {
@@ -348,7 +382,14 @@ function explainSignupError(error) {
     return "Phone verification is not available right now. Please try again later. If this continues, contact support.";
   }
   if (details.status >= 500) {
-    return "Our registration service encountered a server error. Your account may not have been created. Please wait briefly and try again. If it continues, contact support.";
+    var serverMessage = String(details.message || "").trim();
+    var safeMessage = serverMessage && serverMessage.length < 240
+      ? " Supabase reported: " + serverMessage
+      : "";
+    var requestRef = details.requestId ? " Reference: " + details.requestId + "." : "";
+    return "Supabase could not complete account creation (HTTP " + details.status + ")." +
+      safeMessage + requestRef +
+      " This is a server-side failure, not a form-validation problem. Do not keep retrying rapidly; share the reference with the site administrator so the Auth/database logs can be checked.";
   }
   if (msg.includes("fetch") || msg.includes("network") || msg.includes("failed to fetch")) {
     return "Connection problem. Check your internet connection and try again.";
@@ -452,6 +493,7 @@ form.addEventListener("submit", async function(event) {
 
   submit.disabled=true;
   submit.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Creating account…';
+  window.__LGH_SIGNUP_HTTP_ERROR = null;
 
   try {
     var response = await db.auth.signUp({
