@@ -157,7 +157,7 @@ input[type=date]{color-scheme:dark}
       <div class="field full">
         <label for="email">Email address <span style="color:var(--muted);font-weight:400">(optional)</span></label>
         <input type="email" id="email" maxlength="150" placeholder="you@example.com" autocomplete="email" inputmode="email">
-        <small>Optional. We will email you a secure confirmation link after your phone is verified. You can add an email later.</small>
+        <small>Optional. You can add and verify an email address after creating your account.</small>
       </div>
       <div class="field">
         <label for="password">Password</label>
@@ -264,48 +264,280 @@ input[type=date]{color-scheme:dark}
 
 <script>
 "use strict";
-var auth = window.LoversAuth, db = auth.client;
-var PAGE_VERIFY="otp.html", PAGE_LOGIN="login.html";
-var COUNTRIES=[{code:"GH",name:"Ghana",dial:"+233"},{code:"GB",name:"United Kingdom",dial:"+44"},{code:"US",name:"United States",dial:"+1"},{code:"CA",name:"Canada",dial:"+1"},{code:"DE",name:"Germany",dial:"+49"},{code:"NL",name:"Netherlands",dial:"+31"},{code:"IT",name:"Italy",dial:"+39"},{code:"FR",name:"France",dial:"+33"},{code:"ES",name:"Spain",dial:"+34"},{code:"IE",name:"Ireland",dial:"+353"},{code:"BE",name:"Belgium",dial:"+32"},{code:"CH",name:"Switzerland",dial:"+41"},{code:"SE",name:"Sweden",dial:"+46"},{code:"NO",name:"Norway",dial:"+47"},{code:"DK",name:"Denmark",dial:"+45"},{code:"AU",name:"Australia",dial:"+61"},{code:"AE",name:"United Arab Emirates",dial:"+971"},{code:"QA",name:"Qatar",dial:"+974"},{code:"ZA",name:"South Africa",dial:"+27"},{code:"NG",name:"Nigeria",dial:"+234"},{code:"CI",name:"Côte d’Ivoire",dial:"+225"},{code:"TG",name:"Togo",dial:"+228"},{code:"BF",name:"Burkina Faso",dial:"+226"},{code:"OTHER",name:"Other country",dial:""}];
-var $=function(id){return document.getElementById(id)};
+
+/*
+ * LOVERS GH registration
+ * Phone OTP is the primary authentication method.
+ * Optional email is stored as profile metadata here; it is not used as
+ * a second Supabase auth identity during phone registration.
+ */
+var auth = window.LoversAuth;
+var db = auth && auth.client;
+var PAGE_VERIFY = "otp.html";
+var PAGE_LOGIN = "login.html";
+
+var COUNTRIES = [
+  {code:"GH",name:"Ghana",dial:"+233"},{code:"GB",name:"United Kingdom",dial:"+44"},
+  {code:"US",name:"United States",dial:"+1"},{code:"CA",name:"Canada",dial:"+1"},
+  {code:"DE",name:"Germany",dial:"+49"},{code:"NL",name:"Netherlands",dial:"+31"},
+  {code:"IT",name:"Italy",dial:"+39"},{code:"FR",name:"France",dial:"+33"},
+  {code:"ES",name:"Spain",dial:"+34"},{code:"IE",name:"Ireland",dial:"+353"},
+  {code:"BE",name:"Belgium",dial:"+32"},{code:"CH",name:"Switzerland",dial:"+41"},
+  {code:"SE",name:"Sweden",dial:"+46"},{code:"NO",name:"Norway",dial:"+47"},
+  {code:"DK",name:"Denmark",dial:"+45"},{code:"AU",name:"Australia",dial:"+61"},
+  {code:"AE",name:"United Arab Emirates",dial:"+971"},{code:"QA",name:"Qatar",dial:"+974"},
+  {code:"ZA",name:"South Africa",dial:"+27"},{code:"NG",name:"Nigeria",dial:"+234"},
+  {code:"CI",name:"Côte d’Ivoire",dial:"+225"},{code:"TG",name:"Togo",dial:"+228"},
+  {code:"BF",name:"Burkina Faso",dial:"+226"},{code:"OTHER",name:"Other country",dial:""}
+];
+
+var $ = function(id){ return document.getElementById(id); };
 var form=$("registerForm"), message=$("message"), pageStatus=$("pageStatus"), submit=$("submitBtn");
-var fullName=$("fullName"),email=$("email"),password=$("password"),confirmPassword=$("confirmPassword"),dob=$("dob"),gender=$("gender"),goal=$("goal"),country=$("country"),dialCode=$("dialCode"),phone=$("phone"),heritage=$("heritage"),terms=$("terms"),website=$("website"),marketing=$("marketingOptIn");
-function say(t,type){message.textContent=t;message.className="message "+(type||"error");}
-function status(t,type){pageStatus.textContent=t;pageStatus.className="message "+(type||"error");}
-function ageOf(v){if(!v)return -1;var b=new Date(v+"T00:00:00"),n=new Date();var a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return a;}
-function phoneE164(){return auth.normalizePhone(phone.value,dialCode.value||"+233");}
-COUNTRIES.forEach(function(c){var o=document.createElement("option");o.value=c.code;o.textContent=c.name;country.appendChild(o);});
-COUNTRIES.filter(function(c){return c.dial;}).forEach(function(c){var o=document.createElement("option");o.value=c.dial;o.textContent=c.code+" "+c.dial;dialCode.appendChild(o);});
-dialCode.value="+233";
-country.addEventListener("change",function(){var c=COUNTRIES.find(function(x){return x.code===country.value;});if(c&&c.dial)dialCode.value=c.dial;});
-var today=new Date(),max=new Date(today.getFullYear()-18,today.getMonth(),today.getDate());dob.max=max.getFullYear()+"-"+String(max.getMonth()+1).padStart(2,"0")+"-"+String(max.getDate()).padStart(2,"0");
-$("pwToggle").addEventListener("click",function(){var show=password.type==="password";password.type=confirmPassword.type=show?"text":"password";$("pwToggle").innerHTML=show?'<i class="fa-solid fa-eye-slash"></i>':'<i class="fa-solid fa-eye"></i>';});
-password.addEventListener("input",function(){var v=password.value,score=(v.length>=8?1:0)+(v.length>=12?1:0)+(/[a-z]/.test(v)&&/[A-Z]/.test(v)?1:0)+(/[0-9]/.test(v)?1:0)+(/[^A-Za-z0-9]/.test(v)?1:0);var levels=[['10%','#ff7474','Too short'],['25%','#ff7474','Weak'],['50%','#ffb347','Fair'],['75%','#d7e24a','Good'],['100%','#48d597','Strong'],['100%','#48d597','Very strong']];var l=v?levels[score]:['0%','#292c31','Use letters and numbers'];$("strengthBar").style.width=l[0];$("strengthBar").style.background=l[1];$("strengthText").textContent=l[2];});
-form.addEventListener("submit",async function(ev){ev.preventDefault();say("");if(website.value)return;
- var name=fullName.value.trim().replace(/\s+/g," "),em=email.value.trim().toLowerCase(),ph=phoneE164(),age=ageOf(dob.value);
- if(name.length<3||name.indexOf(" ")<1){say("Please enter your first and last name.");fullName.focus();return;}
- if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){say("Enter a valid email address or leave it blank.");email.focus();return;}
- if(!ph){say("Enter a valid phone number with the selected country code.");phone.focus();return;}
- if(password.value.length<8||!/[A-Za-z]/.test(password.value)||!/[0-9]/.test(password.value)){say("Use at least 8 characters, including letters and numbers.");password.focus();return;}
- if(password.value!==confirmPassword.value){say("Your passwords do not match.");confirmPassword.focus();return;}
- if(age<18||age>100){say("You must be 18 or older to join LOVERS GH.");dob.focus();return;}
- if(!gender.value||!goal.value||!country.value){say("Complete your gender, relationship goal and country.");return;}
- if(!heritage.checked||!terms.checked){say("Please confirm Ghanaian heritage and accept the Privacy Policy and Safety Rules.");return;}
- var selected=COUNTRIES.find(function(c){return c.code===country.value;});
- submit.disabled=true;submit.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Creating account…';
- try{
-  var result=await db.auth.signUp({phone:ph,password:password.value,options:{data:{full_name:name,country:selected.code,country_name:selected.name,phone:ph,date_of_birth:dob.value,gender:gender.value,relationship_goal:goal.value,optional_email:em||null,marketing_opt_in:!!marketing.checked}}});
-  if(result.error)throw result.error;
-  var user=result.data&&result.data.user;
-  if(!user||(Array.isArray(user.identities)&&user.identities.length===0)){say("This phone number may already have an account. Log in or use account recovery.");return;}
-  if(user.phone_confirmed_at){say("Your phone is already verified. Continue to sign in.","success");location.replace(PAGE_LOGIN);return;}
-  sessionStorage.setItem("lgh_pending_phone",ph);
-  if(em)sessionStorage.setItem("lgh_pending_email",em);else sessionStorage.removeItem("lgh_pending_email");
-  say("We have sent one verification code to your phone. Opening verification…","success");location.assign(PAGE_VERIFY);
- }catch(e){console.error("LOVERS GH signup error",e&&e.code);var m=String(e&&e.message||"").toLowerCase();if(e.status===429||String(e.code||"").includes("rate_limit"))say("Too many attempts. Please wait before trying again.");else if(m.includes("already")||m.includes("registered"))say("This phone number may already be registered. Please log in instead.");else if(m.includes("fetch")||m.includes("network"))say("Connection problem. Check your internet and try again.");else say("We could not create your account. Check your details and try again.");
- }finally{if(!/Opening verification/.test(message.textContent)){submit.disabled=false;submit.innerHTML='Create account <i class="fa-solid fa-arrow-right"></i>';}}
+var fullName=$("fullName"), email=$("email"), password=$("password"), confirmPassword=$("confirmPassword");
+var dob=$("dob"), gender=$("gender"), goal=$("goal"), country=$("country"), dialCode=$("dialCode");
+var phone=$("phone"), heritage=$("heritage"), terms=$("terms"), website=$("website"), marketing=$("marketingOptIn");
+
+function say(text, type) {
+  message.textContent = text;
+  message.className = "message " + (type || "error");
+  message.setAttribute("aria-live", "polite");
+}
+function status(text, type) {
+  pageStatus.textContent = text;
+  pageStatus.className = "message " + (type || "error");
+  pageStatus.setAttribute("aria-live", "polite");
+}
+function ageOf(value) {
+  if (!value) return -1;
+  var birth = new Date(value + "T00:00:00");
+  if (Number.isNaN(birth.getTime())) return -1;
+  var now = new Date(), age = now.getFullYear() - birth.getFullYear();
+  if (now.getMonth() < birth.getMonth() ||
+      (now.getMonth() === birth.getMonth() && now.getDate() < birth.getDate())) age--;
+  return age;
+}
+function phoneE164() {
+  if (!auth || typeof auth.normalizePhone !== "function") return "";
+  try { return auth.normalizePhone(phone.value, dialCode.value || "+233") || ""; }
+  catch (error) { console.warn("Phone normalization failed:", error); return ""; }
+}
+function errorDetails(error) {
+  return {
+    name: error && error.name || null,
+    message: error && error.message || null,
+    status: error && error.status || null,
+    code: error && error.code || null,
+    details: error && error.details || null,
+    hint: error && error.hint || null
+  };
+}
+function explainSignupError(error) {
+  var details = errorDetails(error);
+  var msg = String(details.message || "").toLowerCase();
+  var code = String(details.code || "").toLowerCase();
+  if (details.status === 429 || code.indexOf("rate_limit") !== -1) {
+    return "Too many registration attempts. Please wait a few minutes before trying again.";
+  }
+  if (msg.includes("already") || msg.includes("registered") || code.includes("user_already_exists")) {
+    return "This phone number may already be registered. Please log in or use account recovery.";
+  }
+  if (msg.includes("invalid phone") || msg.includes("phone number")) {
+    return "The phone number was not accepted. Check the country code and number, then try again.";
+  }
+  if (msg.includes("sms") || msg.includes("provider") || msg.includes("otp")) {
+    return "Phone verification is not available right now. Please try again later. If this continues, contact support.";
+  }
+  if (details.status >= 500) {
+    return "Our registration service encountered a server error. Your account may not have been created. Please wait briefly and try again. If it continues, contact support.";
+  }
+  if (msg.includes("fetch") || msg.includes("network") || msg.includes("failed to fetch")) {
+    return "Connection problem. Check your internet connection and try again.";
+  }
+  return "We could not create your account. Please check your details and try again.";
+}
+
+/* Populate country and calling-code controls. */
+COUNTRIES.forEach(function(item) {
+  var option = document.createElement("option");
+  option.value = item.code;
+  option.textContent = item.name;
+  country.appendChild(option);
 });
-(async function(){try{var r=await db.auth.getSession();if(r.data.session&&auth.isVerified(r.data.session.user))await auth.routeUser(r.data.session.user);}catch(e){console.warn("Session check failed",e);}})();
+COUNTRIES.filter(function(item){ return !!item.dial; }).forEach(function(item) {
+  var option = document.createElement("option");
+  option.value = item.dial;
+  option.textContent = item.code + " " + item.dial;
+  dialCode.appendChild(option);
+});
+dialCode.value = "+233";
+country.addEventListener("change", function() {
+  var selected = COUNTRIES.find(function(item){ return item.code === country.value; });
+  if (selected && selected.dial) dialCode.value = selected.dial;
+});
+
+/* Enforce the minimum age in the date picker as well as during submission. */
+var now = new Date();
+var latestBirthDate = new Date(now.getFullYear()-18, now.getMonth(), now.getDate());
+dob.max = latestBirthDate.getFullYear() + "-" +
+  String(latestBirthDate.getMonth()+1).padStart(2,"0") + "-" +
+  String(latestBirthDate.getDate()).padStart(2,"0");
+
+$("pwToggle").addEventListener("click", function() {
+  var reveal = password.type === "password";
+  password.type = confirmPassword.type = reveal ? "text" : "password";
+  $("pwToggle").innerHTML = reveal
+    ? '<i class="fa-solid fa-eye-slash"></i>'
+    : '<i class="fa-solid fa-eye"></i>';
+  $("pwToggle").setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+});
+password.addEventListener("input", function() {
+  var value=password.value;
+  var score=(value.length>=8?1:0)+(value.length>=12?1:0)+
+    (/[a-z]/.test(value)&&/[A-Z]/.test(value)?1:0)+(/[0-9]/.test(value)?1:0)+
+    (/[^A-Za-z0-9]/.test(value)?1:0);
+  var levels=[["10%","#ff7474","Too short"],["25%","#ff7474","Weak"],
+    ["50%","#ffb347","Fair"],["75%","#d7e24a","Good"],
+    ["100%","#48d597","Strong"],["100%","#48d597","Very strong"]];
+  var level=value ? levels[score] : ["0%","#292c31","Use letters and numbers"];
+  $("strengthBar").style.width=level[0];
+  $("strengthBar").style.background=level[1];
+  $("strengthText").textContent=level[2];
+});
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  say("");
+  if (website.value) return; // Honeypot: silently reject automated submissions.
+
+  if (!db || !db.auth) {
+    say("Registration is temporarily unavailable because the authentication service did not load. Refresh the page and try again.");
+    console.error("LOVERS GH: Supabase client is unavailable. Check assets/js/lovers-auth.js.");
+    return;
+  }
+
+  var name=fullName.value.trim().replace(/\s+/g," ");
+  var emailValue=email.value.trim().toLowerCase();
+  var phoneValue=phoneE164();
+  var age=ageOf(dob.value);
+
+  if (name.length<3 || name.indexOf(" ")<1) {
+    say("Please enter your first and last name."); fullName.focus(); return;
+  }
+  if (emailValue && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+    say("Enter a valid email address or leave it blank."); email.focus(); return;
+  }
+  if (!phoneValue) {
+    say("Enter a valid phone number with the selected country code."); phone.focus(); return;
+  }
+  if (password.value.length<8 || !/[A-Za-z]/.test(password.value) || !/[0-9]/.test(password.value)) {
+    say("Use at least 8 characters, including letters and numbers."); password.focus(); return;
+  }
+  if (password.value!==confirmPassword.value) {
+    say("Your passwords do not match."); confirmPassword.focus(); return;
+  }
+  if (age<18 || age>100) {
+    say("You must be 18 or older to join LOVERS GH."); dob.focus(); return;
+  }
+  if (!gender.value || !goal.value || !country.value) {
+    say("Complete your gender, relationship goal and country."); return;
+  }
+  if (!heritage.checked || !terms.checked) {
+    say("Please confirm Ghanaian heritage and accept the Privacy Policy and Safety Rules."); return;
+  }
+
+  var selectedCountry=COUNTRIES.find(function(item){ return item.code===country.value; });
+  if (!selectedCountry) {
+    say("Please select a valid country."); country.focus(); return;
+  }
+
+  submit.disabled=true;
+  submit.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Creating account…';
+
+  try {
+    var response = await db.auth.signUp({
+      phone: phoneValue,
+      password: password.value,
+      options: {
+        data: {
+          full_name: name,
+          country: selectedCountry.code,
+          country_name: selectedCountry.name,
+          phone: phoneValue,
+          date_of_birth: dob.value,
+          gender: gender.value,
+          relationship_goal: goal.value,
+          optional_email: emailValue || null,
+          marketing_opt_in: !!marketing.checked
+        }
+      }
+    });
+
+    if (response.error) throw response.error;
+
+    var user=response.data && response.data.user;
+    if (!user || (Array.isArray(user.identities) && user.identities.length===0)) {
+      say("This phone number may already have an account. Log in or use account recovery.");
+      return;
+    }
+
+    if (user.phone_confirmed_at) {
+      say("Your phone is already verified. Continue to sign in.", "success");
+      location.replace(PAGE_LOGIN);
+      return;
+    }
+
+    try {
+      sessionStorage.setItem("lgh_pending_phone", phoneValue);
+      if (emailValue) sessionStorage.setItem("lgh_pending_email", emailValue);
+      else sessionStorage.removeItem("lgh_pending_email");
+    } catch (storageError) {
+      console.warn("Could not save pending registration details in session storage:", storageError);
+    }
+
+    say("We have sent a verification code to your phone. Opening verification…", "success");
+    location.assign(PAGE_VERIFY);
+  } catch (error) {
+    var details=errorDetails(error);
+    console.error("LOVERS GH signup failed:", details, error);
+    say(explainSignupError(error));
+  } finally {
+    if (!/Opening verification/.test(message.textContent)) {
+      submit.disabled=false;
+      submit.innerHTML='Create account <i class="fa-solid fa-arrow-right"></i>';
+    }
+  }
+});
+
+/*
+ * Restore an existing session only when it is valid. If the stored refresh
+ * token has expired/revoked, clear this browser's local auth session so it
+ * does not keep retrying the bad token. This does not delete the user account.
+ */
+(async function restoreSession() {
+  if (!db || !db.auth) {
+    status("The authentication service could not be loaded. Please refresh the page.");
+    console.error("LOVERS GH: missing Supabase auth client.");
+    return;
+  }
+  try {
+    var result=await db.auth.getSession();
+    if (result.error) {
+      console.warn("Stored session could not be restored:", errorDetails(result.error));
+      try { await db.auth.signOut({scope:"local"}); }
+      catch (clearError) { console.warn("Could not clear the invalid local session:", clearError); }
+      return;
+    }
+    var session=result.data && result.data.session;
+    if (session && auth && typeof auth.isVerified==="function" &&
+        auth.isVerified(session.user) && typeof auth.routeUser==="function") {
+      await auth.routeUser(session.user);
+    }
+  } catch (error) {
+    console.warn("Session restoration failed:", errorDetails(error), error);
+    try { await db.auth.signOut({scope:"local"}); }
+    catch (clearError) { console.warn("Could not clear the invalid local session:", clearError); }
+  }
+})();
 </script>
 </body>
 </html>
