@@ -61,6 +61,8 @@ img{max-width:100%}
 .sidebar-link:hover{background:var(--panel-light);color:var(--text)}
 .sidebar-link.active{background:rgba(245,199,107,.10);border-color:rgba(245,199,107,.17);color:var(--gold-light)}
 .sidebar-link.active i{color:var(--gold)}
+#adminNavItem[hidden]{display:none!important}
+#adminNavItem .sidebar-link i{color:var(--gold)}
 .sidebar-spacer{flex:1;min-height:25px}
 .sidebar-user{display:flex;align-items:center;gap:10px;margin-top:20px;padding:13px 8px 2px;border-top:1px solid var(--border)}
 .avatar{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-weight:800;overflow:hidden}
@@ -666,7 +668,11 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
         <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i><span>Premium plans</span></a></li>
         <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
         <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i><span>Help & support</span></a></li>
-        <li id="adminNavItem" hidden><a class="sidebar-link" href="admin/login.html"><i class="fa-solid fa-shield-halved"></i><span>Admin control</span></a></li>
+        <li id="adminNavItem" hidden>
+            <a class="sidebar-link" href="admin/login.html">
+                <i class="fa-solid fa-shield-halved"></i><span>Admin Control</span>
+            </a>
+        </li>
     </ul></nav>
 
     <div class="sidebar-spacer"></div>
@@ -896,7 +902,6 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script src="messages-badge.js"></script>
-<script src="assets/js/admin-nav.js"></script>
 
 
 <script>
@@ -1236,6 +1241,24 @@ function setupMembershipRefresh() {
     }
 }
 
+/* =========================================
+   PRIVATE ADMIN NAVIGATION
+   Only this exact signed-in email sees the link.
+   The admin page must still verify server-side authorization.
+========================================= */
+const ADMIN_OWNER_EMAIL = "musahsayibu840@gmail.com";
+
+function updateAdminNavigation(user) {
+    const item = $("adminNavItem");
+    if (!item) return;
+
+    const signedInEmail = String(user?.email || "").trim().toLowerCase();
+    const ownerEmail = ADMIN_OWNER_EMAIL.toLowerCase();
+
+    // Fail closed: hidden unless the authenticated Supabase user matches.
+    item.hidden = signedInEmail !== ownerEmail;
+}
+
 async function loadAccount() {
     // Read the already-restored Supabase session locally. getUser() makes an
     // extra network request on every page visit and unnecessarily delays paint.
@@ -1245,6 +1268,7 @@ async function loadAccount() {
     if (authError) throw authError;
 
     currentUser = authData?.session?.user || null;
+    updateAdminNavigation(currentUser);
 
     if (!currentUser) {
         window.location.replace("login.html");
@@ -3360,6 +3384,14 @@ async function setupAuthListener() {
             return;
         }
         if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "USER_UPDATED") {
+            // Refresh the owner-only navigation from the authenticated session.
+            supabaseClient.auth.getSession().then(({ data }) => {
+                updateAdminNavigation(data?.session?.user || null);
+            }).catch(error => {
+                console.warn("Admin navigation check failed:", error);
+                updateAdminNavigation(null);
+            });
+
             // Defer the query until the auth callback has completed.
             setTimeout(() => loadDashboardMembership(), 0);
         }
