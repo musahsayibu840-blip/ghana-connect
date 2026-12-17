@@ -27,10 +27,10 @@ revoke all on public.lovers_gh_admin_audit from anon, authenticated, public;
 alter table public.profiles add column if not exists account_status text not null default 'active';
 alter table public.profiles add column if not exists account_status_reason text;
 alter table public.profiles add column if not exists account_status_updated_at timestamptz;
-do $ begin
+do $$ begin
   alter table public.profiles add constraint lovers_gh_profiles_account_status_check
     check (account_status in ('active','restricted','suspended','banned'));
-exception when duplicate_object then null; end $;
+exception when duplicate_object then null; end $$;
 
 create or replace function public.lovers_gh_is_admin()
 returns boolean language sql stable security definer set search_path=public,auth
@@ -95,7 +95,7 @@ begin
   ) x;
   return v_rows;
 end;
-$;
+$$;
 revoke all on function public.admin_list_members(text,integer) from public,anon;
 grant execute on function public.admin_list_members(text,integer) to authenticated;
 
