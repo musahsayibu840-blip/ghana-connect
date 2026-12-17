@@ -35,7 +35,8 @@
           status: response.status,
           code: body.code || body.error_code || null,
           message: body.msg || body.message || body.error_description || body.error || null,
-          requestId: headers.get("sb-request-id") || headers.get("x-request-id") || null
+          requestId: headers.get("sb-request-id") || headers.get("x-request-id") || null,
+          errorId: body.error_id || body.errorId || null
         };
         console.error("LOVERS GH Supabase signup HTTP response:", window.__LGH_SIGNUP_HTTP_ERROR);
       } catch (captureError) {
@@ -362,6 +363,7 @@ function errorDetails(error) {
     details: error && error.details || null,
     hint: error && error.hint || null,
     requestId: http && http.requestId || null,
+    errorId: http && http.errorId || null,
     rawSignupResponse: http
   };
 }
@@ -378,8 +380,14 @@ function explainSignupError(error) {
   if (msg.includes("invalid phone") || msg.includes("phone number")) {
     return "The phone number was not accepted. Check the country code and number, then try again.";
   }
+  if (msg.includes("invalid payload sent to hook")) {
+    var hookRef = details.errorId || details.requestId;
+    return "Supabase Auth rejected the registration request at a server-side authentication hook. Your form details are not the cause. The SMS/authentication hook configuration or its response must be checked by the site administrator." +
+      (hookRef ? " Reference: " + hookRef + "." : "") +
+      " Do not keep retrying rapidly.";
+  }
   if (msg.includes("sms") || msg.includes("provider") || msg.includes("otp")) {
-    return "Phone verification is not available right now. Please try again later. If this continues, contact support.";
+    return "Phone verification is not available right now. The authentication service could not complete the SMS step. Please try again later. If this continues, contact support.";
   }
   if (details.status >= 500) {
     var serverMessage = String(details.message || "").trim();
