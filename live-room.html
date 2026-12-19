@@ -32,18 +32,18 @@
 
 :root{--sidebar-width:258px;--border:rgba(255,255,255,.075);--sidebar:#0b0d10}
 .ghana-bar{position:fixed;z-index:1200;top:0;left:0;right:0}
-.sidebar{position:fixed;z-index:300;top:4px;bottom:0;left:0;width:var(--sidebar-width);display:flex;flex-direction:column;padding:22px 16px 17px;background:var(--sidebar);border-right:1px solid var(--line);overflow-y:auto;transition:transform .25s ease}
+
 .brand{display:flex;align-items:center;gap:11px;padding:5px 8px 23px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
 .brand-logo{width:45px;height:45px;flex:0 0 45px;border-radius:13px;object-fit:cover}
 .brand-name{color:var(--gold);font-family:"Playfair Display",serif;font-size:18px;font-weight:800}
 .brand-tagline{margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1.2px;text-transform:uppercase}
-.nav-label{padding:22px 11px 9px;color:#737782;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
-.sidebar-nav{display:grid;gap:4px;list-style:none}
-.sidebar-link{width:100%;min-height:43px;display:flex;align-items:center;gap:12px;padding:0 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:#b8bbc2;font-size:12px;font-weight:600;text-align:left;text-decoration:none}
-.sidebar-link i{width:19px;color:#9296a0;text-align:center;font-size:14px}
-.sidebar-link:hover{background:var(--panel2);color:white}
-.sidebar-link.active{color:#ffe6a3;background:rgba(245,199,107,.10);border-color:rgba(245,199,107,.17)}
-.sidebar-link.active i{color:var(--gold)}
+
+
+
+
+
+
+
 .live-nav-item{display:grid;gap:5px}
 .live-nav-toggle .live-nav-chevron{width:auto;margin-left:auto;font-size:10px;transition:transform .2s}
 .live-nav-toggle[aria-expanded="true"] .live-nav-chevron{transform:rotate(180deg)}
@@ -52,12 +52,12 @@
 .live-submenu-link{min-height:35px;display:flex;align-items:center;gap:9px;padding:0 10px;border-radius:8px;color:#9fa3ad;font-size:10px;font-weight:600;text-decoration:none}
 .live-submenu-link i{width:14px;color:#858a94;font-size:11px;text-align:center}
 .live-submenu-link:hover,.live-submenu-link.current{background:rgba(245,199,107,.08);color:#ffe6a3}
-.sidebar-spacer{flex:1;min-height:20px}
-.sidebar-user{display:flex;align-items:center;gap:10px;margin-top:17px;padding:13px 7px 2px;border-top:1px solid var(--line)}
-.sidebar-user .avatar{width:38px;height:38px;flex:0 0 38px;font-size:12px}.sidebar-user-name{max-width:140px;overflow:hidden;color:var(--text);font-size:11px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
-.sidebar-user-plan{margin-top:3px;color:var(--muted);font-size:9px}
-.logout-button{width:34px;height:34px;margin-left:auto;border:0;border-radius:9px;background:transparent;color:#999da6;cursor:pointer}
-.logout-button:hover{background:rgba(224,90,98,.12);color:#ff7777}
+
+
+
+
+
+
 .main-area{min-height:100vh;margin-left:var(--sidebar-width)}
 .topbar{position:sticky;z-index:200;top:4px;min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 29px;border-bottom:1px solid var(--line);background:rgba(8,10,13,.94);backdrop-filter:blur(18px)}
 .topbar-left{display:flex;align-items:center;gap:13px}
@@ -67,8 +67,8 @@
 .topbar-right{display:flex;align-items:center;gap:8px}
 .topbar-link{min-height:38px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-size:10px;font-weight:700;text-decoration:none}
 .topbar-link:hover{border-color:rgba(245,199,107,.4);color:var(--gold)}
-.sidebar-overlay{position:fixed;z-index:250;inset:4px 0 0;display:none;background:rgba(0,0,0,.7)}
-.sidebar-overlay.show{display:block}
+
+
 .shell{width:min(1500px,calc(100% - 40px));margin:0 auto;padding:24px 0 42px}
 .layout{grid-template-columns:minmax(0,1fr) 310px}
 .engagement{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;border-top:1px solid var(--line);background:var(--panel)}
@@ -85,13 +85,13 @@
 .room-tools button{min-height:34px;padding:0 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font-size:9px;font-weight:700}
 .room-tools button:hover{border-color:rgba(245,199,107,.4);color:var(--gold)}
 #liveTimer{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:800}
-@media(max-width:1000px){.sidebar{transform:translateX(-105%)}.sidebar.open{transform:translateX(0)}.main-area{margin-left:0}.menu-button{display:grid}.layout{grid-template-columns:1fr}}
+@media(max-width:1000px){.main-area{margin-left:0}.menu-button{display:grid}.layout{grid-template-columns:1fr}}
 @media(max-width:650px){.topbar{min-height:65px;padding:9px 13px}.page-title{font-size:17px}.topbar-link{min-height:35px;padding:0 9px;font-size:9px}.topbar-link .link-label{display:none}.shell{width:calc(100% - 20px);padding-top:15px}.layout{grid-template-columns:1fr}}
 html[data-theme="light"] .topbar{background:rgba(255,255,255,.94)}
-html[data-theme="light"] .sidebar{background:#fff}
-html[data-theme="light"] .sidebar-link{color:#515b67}
-html[data-theme="light"] .sidebar-link:hover{background:#f2f4f6;color:#202630}
-html[data-theme="light"] .sidebar-link.active{color:#80560c}
+
+
+
+
 html[data-theme="light"] .topbar-link{background:#f4f6f8;color:#202630}
 html[data-theme="light"] .chat-log{background:#f5f7f9}
 html[data-theme="light"] .chat-message{color:#202630}
@@ -315,7 +315,7 @@ html[data-theme="light"] .chat-message{color:#202630}
 .video-grid.layout-equal{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:1fr!important;gap:3px!important;height:min(78svh,820px)!important;min-height:520px!important}
 .video-grid.layout-equal .tile{position:relative!important;inset:auto!important;width:100%!important;height:100%!important;min-height:0!important;border-radius:0!important;z-index:1!important}
 .video-grid.layout-equal .tile.host-tile,.video-grid.layout-equal .tile:not(.host-tile){width:100%!important;height:100%!important}
-.video-grid.layout-equal .tile:nth-child(n+3){display:none!important}
+.video-grid.layout-equal .tile:nth-child(n/**/+3){display:none!important}
 .video-grid.layout-equal .tile video{object-fit:cover!important}
 @media(max-width:700px){.stage-layout-toolbar{justify-content:center;padding:8px}.stage-layout-label{width:100%;text-align:center;margin:0 0 2px}.stage-layout-btn{flex:1;padding:8px 5px;font-size:9px}.video-grid.layout-host-large .tile:not(.host-tile){inset:auto 9px 10px auto!important;width:112px!important;height:86px!important}.video-grid.layout-guest-large .tile.host-tile{inset:auto auto 10px 9px!important;width:112px!important;height:86px!important}.video-grid.layout-guest-large .tile:not(.host-tile):not(.featured-guest){inset:auto 9px 10px auto!important;width:100px!important;height:78px!important}.video-grid.layout-equal{height:calc(100svh - 260px)!important;min-height:400px!important;max-height:700px!important}}
 
@@ -334,56 +334,14 @@ html[data-theme="light"] .chat-message{color:#202630}
 @media(max-width:700px){.video-grid{height:calc(100svh - 220px)!important;min-height:400px!important;max-height:720px!important}.video-grid.layout-host-large .tile:not(.host-tile),.video-grid.layout-guest-large .tile.host-tile{right:10px!important;bottom:10px!important;width:108px!important;height:82px!important}.video-grid .tile.pip-tile:not(.host-tile):not(.featured-guest){width:96px!important;height:74px!important}.stage-layout-toolbar{justify-content:center}}
 
 </style>
+<link rel="stylesheet" href="assets/css/sidebar.css">
 </head>
 <body>
 <div class="ghana-bar" aria-hidden="true"></div>
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<aside class="sidebar" id="sidebar">
-  <a href="dashboard.html" class="brand">
-    <img src="assets/logo.jpeg" alt="LOVERS GH" class="brand-logo" decoding="async">
-    <div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div>
-  </a>
-  <div class="nav-label">Your space</div>
-  <nav><ul class="sidebar-nav">
-    <li><a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
-    <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
-    <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i><span>Create a post</span></a></li>
-    <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i><span>Dating & matches</span></a></li>
-    <li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a></li>
-  </ul></nav>
-  <div class="nav-label">Explore</div>
-  <nav><ul class="sidebar-nav">
-    <li><a class="sidebar-link" href="events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
-    <li><a class="sidebar-link" href="my-tickets.html"><i class="fa-solid fa-ticket"></i><span>My Tickets</span></a></li>
-    <li><a class="sidebar-link" href="communities.html"><i class="fa-solid fa-people-group"></i><span>Communities</span></a></li>
-    <li class="live-nav-item">
-      <button class="sidebar-link live-nav-toggle active" id="liveNavToggle" type="button" aria-expanded="true" aria-controls="liveSubmenu">
-        <i class="fa-solid fa-tower-broadcast"></i><span>Live rooms</span><i class="fa-solid fa-chevron-down live-nav-chevron"></i>
-      </button>
-      <ul class="live-submenu" id="liveSubmenu">
-        <li><a class="live-submenu-link current" href="live.html"><i class="fa-solid fa-compass"></i><span>Discover live rooms</span></a></li>
-        <li><a class="live-submenu-link" href="create-live.html"><i class="fa-solid fa-circle-plus"></i><span>Create live room</span></a></li>
-        <li><a class="live-submenu-link" href="my-live-sessions.html"><i class="fa-solid fa-calendar-check"></i><span>My Live Sessions</span></a></li>
-      </ul>
-    </li>
-    <li><a class="sidebar-link" href="business.html"><i class="fa-solid fa-store"></i><span>Businesses</span></a></li>
-  </ul></nav>
-  <div class="nav-label">Your account</div>
-  <nav><ul class="sidebar-nav">
-    <li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i><span>My profile</span></a></li>
-    <li><a class="sidebar-link" href="notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
-    <li><a class="sidebar-link" href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI assistant</span></a></li>
-    <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i><span>Premium plans</span></a></li>
-    <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
-    <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-circle-question"></i><span>Help & support</span></a></li>
-  </ul></nav>
-  <div class="sidebar-spacer"></div>
-  <div class="sidebar-user">
-    <div class="avatar" id="sidebarAvatar">G</div>
-    <div><div class="sidebar-user-name" id="sidebarUserName">Loading...</div><div class="sidebar-user-plan" id="sidebarPlanStatus">Checking subscription…</div></div>
-    <button class="logout-button" id="logoutButton" type="button" title="Log out" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button>
-  </div>
-</aside><div class="main-area">
+
+<div id="clientSidebarMount" data-client-sidebar-mount></div>
+<script src="assets/js/feature-flags.js"></script>
+<script src="assets/js/sidebar.js"></script><div class="main-area">
 <header class="topbar">
   <div class="topbar-left">
     <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
@@ -1218,8 +1176,8 @@ html[data-theme="light"] .chat-message{color:#202630}
       const {data} = await db.functions.invoke('subscription-api',{body:{action:'get-status'}});
       const sub = data?.subscription;
       const expiry = sub?.current_period_end ? new Date(sub.current_period_end).getTime() : 0;
-      $('sidebarPlanStatus').textContent = String(sub?.status || '').toLowerCase() === 'active' && expiry > Date.now() ? 'Premium · Active' : 'Free member';
-    } catch (_) { $('sidebarPlanStatus').textContent = 'Membership status unavailable'; }
+      $('sidebarUserPlan').textContent = String(sub?.status || '').toLowerCase() === 'active' && expiry > Date.now() ? 'Premium · Active' : 'Free member';
+    } catch (_) { $('sidebarUserPlan').textContent = 'Membership status unavailable'; }
   }
   function setupSidebar() {
     $('menuButton').addEventListener('click',()=>{ $('sidebar').classList.add('open'); $('sidebarOverlay').classList.add('show'); });

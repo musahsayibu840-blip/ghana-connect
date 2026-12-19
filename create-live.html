@@ -33,18 +33,18 @@ button{cursor:pointer;color:inherit}
 .ghana-stripe span:nth-child(3){background:#299b5a}
 
 /* SHARED LOVERS GH DASHBOARD */
-.sidebar{position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar-width);display:flex;flex-direction:column;padding:22px 16px 17px;background:var(--sidebar);border-right:1px solid var(--border);overflow-y:auto;transition:transform .25s}
+
 .brand{display:flex;align-items:center;gap:11px;padding:5px 8px 22px;border-bottom:1px solid var(--border)}
 .brand-logo{width:43px;height:43px;object-fit:cover;border-radius:12px}
 .brand-name{font-family:"Playfair Display",serif;font-size:17px;font-weight:800;color:var(--gold)}
 .brand-tagline{margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1px;text-transform:uppercase}
-.nav-label{padding:21px 10px 8px;color:#737782;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
-.sidebar-nav{display:grid;gap:4px;list-style:none}
-.sidebar-link{width:100%;min-height:43px;display:flex;align-items:center;gap:12px;padding:0 11px;border:1px solid transparent;border-radius:10px;background:transparent;color:#b8bbc2;font-size:12px;font-weight:600;text-align:left}
-.sidebar-link>i:first-child{width:18px;color:#9296a0;text-align:center}
-.sidebar-link:hover{background:var(--panel2);color:var(--text)}
-.sidebar-link.active{background:rgba(245,199,107,.10);border-color:rgba(245,199,107,.17);color:var(--gold-light)}
-.sidebar-link.active>i:first-child{color:var(--gold)}
+
+
+
+
+
+
+
 .live-nav-chevron{margin-left:auto;font-size:10px;transition:transform .2s}
 .live-nav-toggle[aria-expanded="true"] .live-nav-chevron{transform:rotate(180deg)}
 .live-nav-submenu{display:grid;gap:4px;margin:5px 0 7px 25px;padding-left:12px;border-left:1px solid rgba(245,199,107,.2);list-style:none}
@@ -52,14 +52,14 @@ button{cursor:pointer;color:inherit}
 .live-nav-submenu a{min-height:34px;display:flex;align-items:center;gap:9px;padding:0 9px;border-radius:8px;color:var(--muted);font-size:10px}
 .live-nav-submenu a:hover,.live-nav-submenu a.active{background:rgba(245,199,107,.08);color:var(--gold-light)}
 .live-nav-submenu i{width:14px;color:var(--gold)}
-.sidebar-spacer{flex:1;min-height:20px}
-.sidebar-user{display:flex;align-items:center;gap:9px;margin-top:18px;padding:13px 5px 2px;border-top:1px solid var(--border)}
+
+
 .avatar{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-weight:800}
 .avatar img{width:100%;height:100%;object-fit:cover}
-.sidebar-user-name{max-width:130px;overflow:hidden;font-size:11px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
-.sidebar-user-plan{margin-top:3px;color:var(--muted);font-size:9px}
-.logout-button{width:32px;height:32px;margin-left:auto;border:0;border-radius:8px;background:transparent;color:var(--muted)}
-.logout-button:hover{background:rgba(217,75,75,.12);color:#ff7777}
+
+
+
+
 .main-area{min-height:100vh;margin-left:var(--sidebar-width)}
 .topbar{position:sticky;z-index:80;top:4px;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:11px 28px;background:rgba(8,9,11,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(18px)}
 .topbar-left{display:flex;align-items:center;gap:13px}
@@ -167,65 +167,20 @@ button{cursor:pointer;color:inherit}
 .spinner{width:35px;height:35px;margin:0 auto 13px;border:3px solid rgba(245,199,107,.18);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:1100px){.create-grid{grid-template-columns:minmax(0,1fr) 260px}}
-@media(max-width:900px){.sidebar{transform:translateX(-105%)}.sidebar.open{transform:translateX(0)}.main-area{margin-left:0}.menu-button{display:grid}.create-grid{grid-template-columns:1fr}.side-stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.main-area{margin-left:0}.menu-button{display:grid}.create-grid{grid-template-columns:1fr}.side-stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.topbar{min-height:64px;padding:9px 13px}.page-title{font-size:17px}.topbar-search{display:none}.topbar-profile-info{display:none}.content{padding:17px 13px 35px}.hero{align-items:flex-start;flex-direction:column;padding:23px 19px}.hero-tag{font-size:9px}.form-panel{padding:16px}.field-row,.choice-grid,.schedule-fields{grid-template-columns:1fr}.side-stack{grid-template-columns:1fr}.form-actions{flex-direction:column-reverse}.form-actions button{width:100%}.review-details{grid-template-columns:95px 1fr}.footer{flex-direction:column}}
 </style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
+<link rel="stylesheet" href="assets/css/sidebar.css">
 </head>
 <body>
 <div class="ghana-stripe"><span></span><span></span><span></span></div>
 <div class="loading-screen" id="loadingScreen"><div class="loading-content"><div class="spinner"></div>Preparing your LOVERS GH space...</div></div>
-<div class="overlay" id="sidebarOverlay"></div>
 
-<aside class="sidebar" id="sidebar">
- <a href="dashboard.html" class="brand">
-  <img src="assets/logo.jpeg" class="brand-logo" alt="LOVERS GH" decoding="async">
-  <div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div>
- </a>
 
- <div class="nav-label">Your space</div>
- <ul class="sidebar-nav">
-  <li><a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house"></i>Home feed</a></li>
-  <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i>Discover people</a></li>
-  <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i>Create a post</a></li>
-  <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i>Dating & matches</a></li>
-  <li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i>Messages</a></li>
- </ul>
-
- <div class="nav-label">Explore Ghana</div>
- <ul class="sidebar-nav">
-  <li><a class="sidebar-link" href="events.html"><i class="fa-solid fa-calendar-days"></i>Events</a></li>
-  <li><a class="sidebar-link" href="communities.html"><i class="fa-solid fa-people-group"></i>Communities</a></li>
-  <li>
-   <button class="sidebar-link active live-nav-toggle" id="liveNavToggle" type="button" aria-expanded="false">
-    <i class="fa-solid fa-tower-broadcast"></i>Live rooms<i class="fa-solid fa-chevron-down live-nav-chevron"></i>
-   </button>
-   <ul class="live-nav-submenu" id="liveNavSubmenu" hidden>
-    <li><a href="live.html"><i class="fa-solid fa-compass"></i>Discover live rooms</a></li>
-    <li><a class="active" href="create-live.html"><i class="fa-solid fa-microphone"></i>Create live room</a></li>
-    <li><a href="my-live-sessions.html"><i class="fa-solid fa-calendar-check"></i>My live sessions</a></li>
-   </ul>
-  </li>
-  <li><a class="sidebar-link" href="business.html"><i class="fa-solid fa-store"></i>Businesses</a></li>
- </ul>
-
- <div class="nav-label">Your account</div>
- <ul class="sidebar-nav">
-  <li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i>My profile</a></li>
-  <li><a class="sidebar-link" href="notifications.html"><i class="fa-solid fa-bell"></i>Notifications</a></li>
-  <li><a class="sidebar-link" href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i>AI assistant</a></li>
-  <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i>Premium plans</a></li>
-  <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
-  <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i>Help & support</a></li>
- </ul>
-
- <div class="sidebar-spacer"></div>
- <div class="sidebar-user">
-  <div class="avatar" id="sidebarAvatar">G</div>
-  <div><div class="sidebar-user-name" id="sidebarUserName">Loading account...</div><div class="sidebar-user-plan" id="sidebarPlanStatus">Checking subscription…</div></div>
-  <button class="logout-button" id="logoutButton" type="button" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button>
- </div>
-</aside>
+<div id="clientSidebarMount" data-client-sidebar-mount></div>
+<script src="assets/js/feature-flags.js"></script>
+<script src="assets/js/sidebar.js"></script>
 
 <div class="main-area">
  <header class="topbar">
@@ -479,7 +434,7 @@ function setupNavigation() {
 
 
  async function loadActualSubscription() {
-  const label = $("sidebarPlanStatus");
+  const label = $("sidebarUserPlan");
   if (!label || !(window.ghanaConnectSupabase || supabaseClient) || !currentUser) return false;
   label.textContent = "Checking subscription…";
   label.title = "Verifying your membership using the LOVERS GH Premium account service.";

@@ -49,28 +49,28 @@ img{max-width:100%}
 .ghana-stripe span:nth-child(1){background:#ce3434}
 .ghana-stripe span:nth-child(2){background:#e8b83f}
 .ghana-stripe span:nth-child(3){background:#299b5a}
-.sidebar{position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar-width);display:flex;flex-direction:column;padding:24px 17px 18px;background:var(--sidebar-bg);border-right:1px solid var(--border);overflow-y:auto;transition:transform .25s}
+
 .brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px;border-bottom:1px solid var(--border)}
 .brand-logo{width:45px;height:45px;flex:0 0 45px;object-fit:cover;border-radius:13px;background:var(--panel-light)}
 .brand-name{font-family:"Playfair Display",serif;color:var(--gold);font-size:19px;font-weight:800}
 .brand-tagline{margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1.15px;text-transform:uppercase}
-.nav-label{padding:23px 11px 9px;color:#737782;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
-.sidebar-nav{list-style:none;display:grid;gap:5px}
-.sidebar-link{min-height:45px;display:flex;align-items:center;gap:13px;padding:0 12px;border:1px solid transparent;border-radius:11px;color:var(--nav-text);font-size:13px;font-weight:600}
-.sidebar-link i{width:19px;color:#9296a0;text-align:center}
-.sidebar-link:hover{background:var(--panel-light);color:var(--text)}
-.sidebar-link.active{background:rgba(245,199,107,.10);border-color:rgba(245,199,107,.17);color:var(--gold-light)}
-.sidebar-link.active i{color:var(--gold)}
-#adminNavItem[hidden]{display:none!important}
-#adminNavItem .sidebar-link i{color:var(--gold)}
-.sidebar-spacer{flex:1;min-height:25px}
-.sidebar-user{display:flex;align-items:center;gap:10px;margin-top:20px;padding:13px 8px 2px;border-top:1px solid var(--border)}
+
+
+
+
+
+
+
+
+
+
+
 .avatar{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-weight:800;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover}
-.sidebar-user-name{max-width:135px;overflow:hidden;font-size:12px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
-.sidebar-user-plan{margin-top:3px;color:var(--muted);font-size:10px}
-.logout-button{width:34px;height:34px;margin-left:auto;border:0;border-radius:9px;background:transparent;color:#999da6}
-.logout-button:hover{background:rgba(217,75,75,.12);color:#ff7777}
+
+
+
+
 .main-area{min-height:100vh;margin-left:var(--sidebar-width)}
 .topbar{position:sticky;z-index:80;top:4px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 30px;background:var(--topbar-bg);border-bottom:1px solid var(--border);backdrop-filter:blur(18px)}
 .topbar-left{display:flex;align-items:center;gap:14px}
@@ -218,7 +218,7 @@ img{max-width:100%}
 .footer-links{display:flex;flex-wrap:wrap;gap:16px}
 .footer a:hover{color:var(--gold)}
 @media(max-width:1200px){.quick-links{grid-template-columns:repeat(3,minmax(0,1fr))}.dashboard-grid{grid-template-columns:minmax(0,1fr) 275px}}
-@media(max-width:950px){.sidebar{transform:translateX(-105%)}.sidebar.open{transform:translateX(0)}.main-area{margin-left:0}.menu-button{display:grid}.overlay.show{display:block}.dashboard-grid{grid-template-columns:1fr}.right-column{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:950px){.main-area{margin-left:0}.menu-button{display:grid}.overlay.show{display:block}.dashboard-grid{grid-template-columns:1fr}.right-column{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){
 .topbar{min-height:66px;padding:10px 14px}.page-title{font-size:18px}.topbar-search{display:none}.mobile-search{display:block}.topbar-profile-info{display:none}
 .content{padding:18px 14px 35px}.welcome-banner{align-items:flex-start;flex-direction:column;padding:23px 20px}.welcome-copy h2{font-size:27px}.welcome-actions{width:100%}.welcome-actions a{flex:1}
@@ -449,14 +449,14 @@ html[data-theme="light"]{
     --shadow:0 12px 32px rgba(25,35,45,.09);
 }
 html[data-theme="light"] body{background:var(--bg);color:var(--text)}
-html[data-theme="light"] .sidebar{background:var(--sidebar-bg);border-right-color:var(--border)}
+
 html[data-theme="light"] .topbar{background:var(--topbar-bg);border-bottom-color:var(--border)}
-html[data-theme="light"] .sidebar-link{color:#4d5662}
-html[data-theme="light"] .sidebar-link i,html[data-theme="light"] .icon-link{color:#66717d}
-html[data-theme="light"] .sidebar-link:hover,html[data-theme="light"] .icon-link:hover{background:#f1f3f5;color:#202630}
-html[data-theme="light"] .sidebar-link.active{background:rgba(154,104,16,.10);border-color:rgba(154,104,16,.20);color:#80560c}
-html[data-theme="light"] .sidebar-link.active i{color:#9a6810}
-html[data-theme="light"] .brand-tagline,html[data-theme="light"] .nav-label{color:#78818c}
+
+html[data-theme="light"] .icon-link{color:#66717d}
+html[data-theme="light"] .icon-link:hover{background:#f1f3f5;color:#202630}
+
+
+html[data-theme="light"] .brand-tagline{color:#78818c}
 html[data-theme="light"] .brand-name{color:#8b5e0b}
 html[data-theme="light"] .topbar-search input,html[data-theme="light"] .mobile-search input{background:#fff;color:#202630;border-color:#d9dee4}
 html[data-theme="light"] .icon-link,html[data-theme="light"] .menu-button{background:#fff;border-color:#d9dee4}
@@ -467,9 +467,9 @@ html[data-theme="light"] .composer-prompt,html[data-theme="light"] .search-resul
 html[data-theme="light"] .feed-filter{color:#59636f}
 html[data-theme="light"] .feed-filter.active{background:#fff4dc;color:#80560c;border-color:#ead6aa}
 html[data-theme="light"] input,html[data-theme="light"] textarea,html[data-theme="light"] select{color:#202630}
-html[data-theme="light"] .sidebar-user{border-top-color:#e1e5e9}
-html[data-theme="light"] .sidebar-user-plan,html[data-theme="light"] .topbar-profile-caption{color:#68717d}
-html[data-theme="light"] .logout-button{color:#68717d}
+
+html[data-theme="light"] .topbar-profile-caption{color:#68717d}
+
 html[data-theme="light"] .search-close{color:#68717d}
 /* Finish light-mode coverage for components that use fixed dark surfaces. */
 html[data-theme="light"] .welcome-copy p,
@@ -621,6 +621,7 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
 .dashboard-status-empty{padding:10px 0;color:var(--muted);font-size:10px}
 </style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
+<link rel="stylesheet" href="assets/css/sidebar.css">
 </head>
 
 <body>
@@ -633,55 +634,11 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
     </div>
 </div>
 
-<div class="overlay" id="sidebarOverlay"></div>
 
-<aside class="sidebar" id="sidebar">
-    <a href="dashboard.html" class="brand">
-        <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" onerror="this.style.display='none'" decoding="async">
-        <div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div>
-    </a>
 
-    <div class="nav-label">Your space</div>
-    <nav><ul class="sidebar-nav">
-        <li><a class="sidebar-link active" href="dashboard.html" aria-current="page"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
-        <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
-        <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i><span>Create a post</span></a></li>
-        <li><a class="sidebar-link" href="status.html"><i class="fa-solid fa-circle-play"></i><span>Status & stories</span></a></li>
-        <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i><span>Dating & matches</span></a></li>
-        <li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a></li>
-    </ul></nav>
-
-    <div class="nav-label">Explore Ghana</div>
-    <nav><ul class="sidebar-nav">
-        <li><a class="sidebar-link" href="events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
-        <li><a class="sidebar-link" href="my-tickets.html"><i class="fa-solid fa-ticket"></i><span>My Tickets</span></a></li>
-        <li><a class="sidebar-link" href="communities.html"><i class="fa-solid fa-people-group"></i><span>Communities</span></a></li>
-        <li><a class="sidebar-link" href="live.html"><i class="fa-solid fa-tower-broadcast"></i><span>Live rooms</span></a></li>
-        <li><a class="sidebar-link" href="business.html"><i class="fa-solid fa-store"></i><span>Businesses</span></a></li>
-    </ul></nav>
-
-    <div class="nav-label">Your account</div>
-    <nav><ul class="sidebar-nav">
-        <li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i><span>My profile</span></a></li>
-        <li><a class="sidebar-link" href="notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
-        <li><a class="sidebar-link" href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI assistant</span></a></li>
-        <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i><span>Premium plans</span></a></li>
-        <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
-        <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i><span>Help & support</span></a></li>
-        <li id="adminNavItem" hidden>
-            <a class="sidebar-link" href="admin/login.html">
-                <i class="fa-solid fa-shield-halved"></i><span>Admin Control</span>
-            </a>
-        </li>
-    </ul></nav>
-
-    <div class="sidebar-spacer"></div>
-    <div class="sidebar-user">
-        <div class="avatar" id="sidebarAvatar">G</div>
-        <div><div class="sidebar-user-name" id="sidebarUserName">Loading account...</div><div class="sidebar-user-plan" id="sidebarUserPlan">Checking membership...</div></div>
-        <button class="logout-button" id="logoutButton" type="button" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button>
-    </div>
-</aside>
+<div id="clientSidebarMount" data-client-sidebar-mount></div>
+<script src="assets/js/feature-flags.js"></script>
+<script src="assets/js/sidebar.js"></script>
 
 <div class="main-area">
 <header class="topbar">
@@ -1241,24 +1198,6 @@ function setupMembershipRefresh() {
     }
 }
 
-/* =========================================
-   PRIVATE ADMIN NAVIGATION
-   Only this exact signed-in email sees the link.
-   The admin page must still verify server-side authorization.
-========================================= */
-const ADMIN_OWNER_EMAIL = "musahsayibu840@gmail.com";
-
-function updateAdminNavigation(user) {
-    const item = $("adminNavItem");
-    if (!item) return;
-
-    const signedInEmail = String(user?.email || "").trim().toLowerCase();
-    const ownerEmail = ADMIN_OWNER_EMAIL.toLowerCase();
-
-    // Fail closed: hidden unless the authenticated Supabase user matches.
-    item.hidden = signedInEmail !== ownerEmail;
-}
-
 async function loadAccount() {
     // Read the already-restored Supabase session locally. getUser() makes an
     // extra network request on every page visit and unnecessarily delays paint.
@@ -1268,7 +1207,6 @@ async function loadAccount() {
     if (authError) throw authError;
 
     currentUser = authData?.session?.user || null;
-    updateAdminNavigation(currentUser);
 
     if (!currentUser) {
         window.location.replace("login.html");
@@ -3384,15 +3322,7 @@ async function setupAuthListener() {
             return;
         }
         if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "USER_UPDATED") {
-            // Refresh the owner-only navigation from the authenticated session.
-            supabaseClient.auth.getSession().then(({ data }) => {
-                updateAdminNavigation(data?.session?.user || null);
-            }).catch(error => {
-                console.warn("Admin navigation check failed:", error);
-                updateAdminNavigation(null);
-            });
-
-            // Defer the query until the auth callback has completed.
+            // Defer membership refresh until the auth callback has completed.
             setTimeout(() => loadDashboardMembership(), 0);
         }
     });

@@ -48,12 +48,7 @@
       background:linear-gradient(90deg,#ce1126 0 33.33%,#fcd116 33.33% 66.66%,#006b3f 66.66%);
     }
 
-    .sidebar{
-      width:var(--sidebar);position:fixed;top:4px;bottom:0;left:0;
-      z-index:100;display:flex;flex-direction:column;
-      background:#0d0f12;border-right:1px solid var(--line);
-      padding:23px 15px 16px;overflow-y:auto;
-    }
+    
     .brand{display:flex;align-items:center;gap:11px;padding:0 9px 25px}
     .brand img{
       width:43px;height:43px;object-fit:cover;border-radius:13px;
@@ -61,48 +56,29 @@
     }
     .brand-name{font:800 15px Manrope,sans-serif;letter-spacing:1.2px}
     .brand-tag{font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:.4px}
-    .nav-label{
-      color:#69717e;font-size:10px;font-weight:800;letter-spacing:1.5px;
-      padding:13px 11px 8px;text-transform:uppercase;
-    }
-    .nav-link{
-      min-height:43px;display:flex;align-items:center;gap:12px;
-      padding:0 12px;margin:2px 0;border-radius:11px;
-      color:#aeb4bf;font-size:13px;font-weight:600;transition:.2s;
-    }
-    .nav-link:hover{background:#191c22;color:white}
-    .nav-link.active{
-      color:var(--gold2);background:linear-gradient(90deg,rgba(233,189,98,.16),rgba(233,189,98,.045));
-      border:1px solid rgba(233,189,98,.13);
-    }
+    
+    
+    
+    
     .nav-icon{width:19px;text-align:center;font-size:16px;opacity:.9}
-    .sidebar-bottom{margin-top:auto;padding-top:17px}
-    .sidebar-premium{
-      border:1px solid rgba(233,189,98,.2);
-      background:linear-gradient(145deg,rgba(233,189,98,.12),rgba(233,189,98,.025));
-      border-radius:14px;padding:14px;margin:8px 2px 15px;
-    }
-    .sidebar-premium strong{font-size:12px;display:block}
-    .sidebar-premium p{font-size:11px;color:var(--muted);line-height:1.5;margin:6px 0 11px}
+    
+    
+    
+    
     .premium-link{
       display:block;text-align:center;padding:9px;border-radius:9px;
       color:#17130b;background:linear-gradient(120deg,var(--gold),var(--gold2));
       font-size:11px;font-weight:800;
     }
-    .sidebar-user{
-      display:flex;align-items:center;gap:10px;padding:12px 8px 2px;
-      border-top:1px solid var(--line);
-    }
+    
     .avatar{
       width:37px;height:37px;border-radius:50%;object-fit:cover;
       background:#292d34;border:1px solid rgba(255,255,255,.12);
       display:grid;place-items:center;flex-shrink:0;font-weight:800;color:var(--gold);
     }
-    .sidebar-user-info{min-width:0;flex:1}
-    .sidebar-user-info strong{
-      display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-    }
-    .sidebar-user-info span{font-size:10px;color:var(--muted)}
+    
+    
+    
     .logout-btn{
       border:0;background:transparent;color:#858d99;padding:8px;border-radius:8px;
     }
@@ -387,10 +363,7 @@
     }
     @media(max-width:850px){
       :root{--sidebar:0px}
-      .sidebar{
-        width:270px;transform:translateX(-105%);transition:.25s;
-        box-shadow:20px 0 50px rgba(0,0,0,.45);
-      }
+      
       
       .mobile-overlay{
         display:block;position:fixed;inset:4px 0 0;background:rgba(0,0,0,.6);
@@ -436,38 +409,39 @@
 .ghana-stripe span:nth-child(1){background:#ce3434}
 .ghana-stripe span:nth-child(2){background:#e8b83f}
 .ghana-stripe span:nth-child(3){background:#299b5a}
-.sidebar{position:fixed;z-index:100;top:4px;bottom:0;left:0;width:var(--sidebar-width);display:flex;flex-direction:column;padding:24px 17px 18px;background:var(--sidebar-bg);border-right:1px solid var(--border);overflow-y:auto;transition:transform .25s}
-.sidebar .brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px;border-bottom:1px solid var(--border)}
-.sidebar .brand-logo{width:45px;height:45px;flex:0 0 45px;object-fit:cover;border-radius:13px;background:var(--panel-light);border:0}
-.sidebar .brand-name{font-family:"Playfair Display",serif;color:var(--gold);font-size:19px;font-weight:800;letter-spacing:0}
-.sidebar .brand-tagline{margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1.15px;text-transform:uppercase}
-.sidebar .nav-label{padding:23px 11px 9px;color:#737782;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
-.sidebar .sidebar-nav{list-style:none;display:grid;gap:5px;padding:0;margin:0}
-.sidebar .sidebar-link{min-height:45px;display:flex;align-items:center;gap:13px;padding:0 12px;border:1px solid transparent;border-radius:11px;color:var(--nav-text);font-size:13px;font-weight:600;margin:0}
-.sidebar .sidebar-link i{width:19px;color:#9296a0;text-align:center}
-.sidebar .sidebar-link:hover{background:var(--panel-light);color:var(--text)}
-.sidebar .sidebar-link.active{background:rgba(245,199,107,.10);border-color:rgba(245,199,107,.17);color:var(--gold-light)}
-.sidebar .sidebar-link.active i{color:var(--gold)}
-.sidebar .sidebar-spacer{flex:1;min-height:25px}
-.sidebar .sidebar-user{display:flex;align-items:center;gap:10px;margin-top:20px;padding:13px 8px 2px;border-top:1px solid var(--border)}
-.sidebar .avatar{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-weight:800;overflow:hidden}
-.sidebar .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-.sidebar .sidebar-user-name{max-width:135px;overflow:hidden;font-size:12px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
-.sidebar .sidebar-user-plan{margin-top:3px;color:var(--muted);font-size:10px}
-.sidebar .logout-button{width:34px;height:34px;margin-left:auto;border:0;border-radius:9px;background:transparent;color:#999da6;display:grid;place-items:center}
-.sidebar .logout-button:hover{background:rgba(217,75,75,.12);color:#ff7777}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .main{margin-left:var(--sidebar-width);min-height:100vh}
 .overlay{position:fixed;z-index:90;inset:4px 0 0;display:none;background:rgba(0,0,0,.65)}
 .overlay.show{display:block}
 @media(max-width:950px){
- .sidebar{transform:translateX(-105%)}
- .sidebar.open{transform:translateX(0)}
+ 
+ 
  .main{margin-left:0}
  .menu-toggle{display:grid}
  .overlay.show{display:block}
 }
 .media-add-button{width:48px;height:48px;min-width:48px;border-radius:50%;display:inline-grid;place-items:center;font-size:19px;padding:0}</style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
+<link rel="stylesheet" href="assets/css/sidebar.css">
 </head>
 
 <body>
@@ -478,47 +452,9 @@
   </div>
   <div class="overlay" id="mobileOverlay"></div>
 
-  <aside class="sidebar" id="sidebar">
-    <a href="dashboard.html" class="brand">
-        <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="brand-logo" onerror="this.style.display='none'" decoding="async">
-        <div><div class="brand-name">LOVERS GH</div><div class="brand-tagline">Connect · Date · Belong</div></div>
-    </a>
-
-    <div class="nav-label">Your space</div>
-    <nav><ul class="sidebar-nav">
-        <li><a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
-        <li><a class="sidebar-link" href="discover.html"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
-        <li><a class="sidebar-link" href="create.html"><i class="fa-solid fa-square-plus"></i><span>Create a post</span></a></li>
-        <li><a class="sidebar-link" href="matches.html"><i class="fa-solid fa-heart"></i><span>Dating & matches</span></a></li>
-        <li><a class="sidebar-link" href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span></a></li>
-    </ul></nav>
-
-    <div class="nav-label">Explore Ghana</div>
-    <nav><ul class="sidebar-nav">
-        <li><a class="sidebar-link" href="events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
-        <li><a class="sidebar-link" href="my-tickets.html"><i class="fa-solid fa-ticket"></i><span>My Tickets</span></a></li>
-        <li><a class="sidebar-link active" aria-current="page" href="communities.html"><i class="fa-solid fa-people-group"></i><span>Communities</span></a></li>
-        <li><a class="sidebar-link" href="live.html"><i class="fa-solid fa-tower-broadcast"></i><span>Live rooms</span></a></li>
-        <li><a class="sidebar-link" href="business.html"><i class="fa-solid fa-store"></i><span>Businesses</span></a></li>
-    </ul></nav>
-
-    <div class="nav-label">Your account</div>
-    <nav><ul class="sidebar-nav">
-        <li><a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i><span>My profile</span></a></li>
-        <li><a class="sidebar-link" href="notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
-        <li><a class="sidebar-link" href="ai-assistant.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI assistant</span></a></li>
-        <li><a class="sidebar-link" href="premium.html"><i class="fa-solid fa-crown"></i><span>Premium plans</span></a></li>
-        <li><a class="sidebar-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
-        <li><a class="sidebar-link" href="support.html"><i class="fa-solid fa-headset"></i><span>Help & support</span></a></li>
-    </ul></nav>
-
-    <div class="sidebar-spacer"></div>
-    <div class="sidebar-user">
-        <div class="avatar" id="sidebarAvatarFallback"><img id="sidebarAvatar" src="assets/logo.jpeg" alt="Your profile" decoding="async"></div>
-        <div><div class="sidebar-user-name" id="sidebarName">Loading account...</div><div class="sidebar-user-plan" id="sidebarPlan">Checking membership...</div></div>
-        <button class="logout-button" id="logoutBtn" type="button" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button>
-    </div>
-</aside>
+  <div id="clientSidebarMount" data-client-sidebar-mount></div>
+<script src="assets/js/feature-flags.js"></script>
+<script src="assets/js/sidebar.js"></script>
 
   <main class="main">
     <header class="topbar">
@@ -797,17 +733,17 @@
           }
         }
         const name=profile.full_name||profile.display_name||currentUser.user_metadata?.full_name||currentUser.email?.split("@")[0]||"Member";
-        setAvatar("sidebarAvatar","sidebarAvatarFallback",imageUrl,name);
+        setAvatar("sidebarAvatarImage","sidebarAvatarFallback",imageUrl,name);
         setAvatar("topAvatar","topAvatarFallback",imageUrl,name);
         setAvatar("sideAvatar","sideAvatarFallback",imageUrl,name);
-        $("sidebarName").textContent=name;$("topName").textContent=name;$("sideName").textContent=name;
+        $("sidebarUserName").textContent=name;$("topName").textContent=name;$("sideName").textContent=name;
         $("previewName").textContent=name;$("previewCommunity").textContent=community?.name||"Community";
         $("sideProfileLabel").textContent="LOVERS GH member";
         $("previewAvatar").src=imageUrl||"";window.currentGhanaConnectProfileImage=imageUrl||null;
       }
 
       async function loadSidebarSubscription() {
-    const label = $("sidebarPlan");
+    const label = $("sidebarUserPlan");
     if (!label || !supabaseClient || !currentUser) return;
 
     label.textContent = "Checking membership...";
@@ -865,7 +801,7 @@
         if(result.error)throw result.error;profile=result.data||{};
         if(profile.profile_completed===false){location.href="profile-setup.html";return false;}
         const accountName=profile.full_name||profile.display_name||currentUser.user_metadata?.full_name||currentUser.email?.split("@")[0]||"Member";
-        $("sidebarName").textContent=accountName;
+        $("sidebarUserName").textContent=accountName;
         await loadSidebarSubscription();
         return true;
       }
@@ -1144,7 +1080,7 @@
       function setupEvents(){
         $("menuToggle").addEventListener("click",()=>{$("sidebar").classList.add("open");$("mobileOverlay").classList.add("show");});
         $("mobileOverlay").addEventListener("click",()=>{$("sidebar").classList.remove("open");$("mobileOverlay").classList.remove("show");});
-        $("logoutBtn").addEventListener("click",async()=>{const {error}=await supabaseClient.auth.signOut();if(error)showToast(error.message);else location.href="login.html";});
+        $("logoutButton").addEventListener("click",async()=>{const {error}=await supabaseClient.auth.signOut();if(error)showToast(error.message);else location.href="login.html";});
         document.querySelectorAll(".type-option").forEach(b=>b.addEventListener("click",()=>setPostType(b.dataset.type)));
         $("postBody").addEventListener("input",()=>{updateCounters();updatePreview();});
         $("postTitle").addEventListener("input",()=>{updateCounters();updatePreview();});

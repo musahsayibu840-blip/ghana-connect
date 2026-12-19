@@ -2,7 +2,7 @@
 "use strict";
 
 /* =========================================
-   GHANA CONNECT - UNREAD MESSAGE BADGE
+   LOVERS GH - UNREAD MESSAGE BADGE
 ========================================= */
 
 (function () {

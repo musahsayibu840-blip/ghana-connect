@@ -1,0 +1,52 @@
+<div class="overlay client-sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+<aside class="sidebar client-sidebar" id="sidebar" aria-label="LOVERS GH navigation">
+  <a href="dashboard.html" class="client-sidebar-brand" aria-label="LOVERS GH home">
+    <img src="assets/logo.jpeg" alt="LOVERS GH logo" class="client-sidebar-logo" decoding="async">
+    <span class="client-sidebar-brand-copy"><strong>LOVERS GH</strong><small>CONNECT · DATE · BELONG.</small></span>
+  </a>
+
+  <div class="nav-label">Your space</div>
+  <nav aria-label="Your space"><ul class="sidebar-nav">
+    <li><a class="sidebar-link" data-nav="home" href="dashboard.html"><i class="fa-solid fa-house"></i><span>Home feed</span></a></li>
+    <li><a class="sidebar-link" data-nav="discover" href="discover.html"><i class="fa-solid fa-compass"></i><span>Discover people</span></a></li>
+    <li><a class="sidebar-link" data-nav="create" href="create.html"><i class="fa-solid fa-square-plus"></i><span>Create a post</span></a></li>
+    <li><a class="sidebar-link" data-nav="status" href="status.html"><i class="fa-solid fa-circle-play"></i><span>Status &amp; stories</span></a></li>
+    <li><a class="sidebar-link" data-nav="dating" href="matches.html"><i class="fa-solid fa-heart"></i><span>Dating &amp; matches</span></a></li>
+    <li><a class="sidebar-link" data-nav="messages" href="messages.html"><i class="fa-solid fa-comments"></i><span>Messages</span><span class="messages-nav-badge" id="messagesNavBadge" hidden aria-label="Unread messages">0</span></a></li>
+  </ul></nav>
+
+  <div class="nav-label">Explore</div>
+  <nav aria-label="Explore LOVERS GH"><ul class="sidebar-nav">
+    <li><a class="sidebar-link" data-nav="events" href="events.html"><i class="fa-solid fa-calendar-days"></i><span>Events</span></a></li>
+    <li><a class="sidebar-link" data-nav="tickets" href="my-tickets.html"><i class="fa-solid fa-ticket"></i><span>My tickets</span></a></li>
+    <li><a class="sidebar-link" data-nav="manage-events" href="manage-events.html"><i class="fa-solid fa-calendar-check"></i><span>Manage events</span></a></li>
+    <li><a class="sidebar-link" data-nav="organiser" href="organiser-dashboard.html"><i class="fa-solid fa-chart-line"></i><span>Organiser dashboard</span></a></li>
+    <li><a class="sidebar-link" data-nav="communities" href="communities.html"><i class="fa-solid fa-people-group"></i><span>Communities</span></a></li>
+    <li><a class="sidebar-link" data-nav="live" href="live.html"><i class="fa-solid fa-tower-broadcast"></i><span>Live rooms</span></a></li>
+    <li><a class="sidebar-link" data-nav="create-live" href="create-live.html"><i class="fa-solid fa-video"></i><span>Create a live room</span></a></li>
+    <li><a class="sidebar-link" data-nav="my-live" href="my-live-sessions.html"><i class="fa-solid fa-broadcast-tower"></i><span>My live sessions</span></a></li>
+    <li><a class="sidebar-link" data-nav="business" href="business.html"><i class="fa-solid fa-store"></i><span>Businesses</span></a></li>
+    <li><a class="sidebar-link" data-nav="my-businesses" href="my-businesses.html"><i class="fa-solid fa-briefcase"></i><span>My businesses</span></a></li>
+  </ul></nav>
+
+  <div class="nav-label">Your account</div>
+  <nav aria-label="Your account"><ul class="sidebar-nav">
+    <li><a class="sidebar-link" data-nav="profile" href="profile.html"><i class="fa-solid fa-user"></i><span>My profile</span></a></li>
+    <li><a class="sidebar-link" data-nav="notifications" href="notifications.html"><i class="fa-solid fa-bell"></i><span>Notifications</span></a></li>
+    <li><a class="sidebar-link" data-nav="premium" href="premium.html"><i class="fa-solid fa-crown"></i><span>Premium plans</span></a></li>
+    <li><a class="sidebar-link" data-nav="settings" href="settings.html"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+    <li><a class="sidebar-link" data-nav="support" href="support.html"><i class="fa-solid fa-headset"></i><span>Help &amp; support</span></a></li>
+    <li><a class="sidebar-link" data-nav="help-centre" href="help-centre.html"><i class="fa-solid fa-book-open"></i><span>Help centre</span></a></li>
+  </ul></nav>
+
+  <div class="sidebar-spacer"></div>
+  <div class="sidebar-user" aria-label="Your account">
+    <div class="avatar" id="sidebarAvatar"><span id="sidebarAvatarFallback">LG</span><img id="sidebarAvatarImage" src="assets/logo.jpeg" alt="Your profile photo" hidden decoding="async"></div>
+    <div class="client-sidebar-user-copy">
+      <div class="sidebar-user-name" id="sidebarUserName">Loading account...</div>
+      <div class="sidebar-user-plan" id="sidebarUserPlan">Checking membership...</div>
+      <span class="membership-badge" id="membershipBadge" data-plan="loading" aria-live="polite">Checking plan…</span>
+    </div>
+    <button class="logout-button" id="logoutButton" type="button" aria-label="Log out of LOVERS GH" title="Log out"><i class="fa-solid fa-right-from-bracket"></i></button>
+  </div>
+</aside>
