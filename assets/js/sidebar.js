@@ -1,116 +1,144 @@
-/* LOVERS GH shared client sidebar loader and navigation controller.
-   This script is intentionally parser-blocking and uses a short same-origin
-   include so existing page scripts can safely find sidebar IDs when they run.
-   Serve the site over HTTP/HTTPS; file:// pages are not supported. */
+/* LOVERS GH shared client sidebar loader.
+ * This file is intentionally dependency-free and uses the existing page DOM.
+ * It mounts the tiny same-origin fragment before page-specific scripts run,
+ * preserving their current profile, logout, badge and authentication handlers.
+ */
 (function () {
   "use strict";
-  if (window.LoversGHSidebar && window.LoversGHSidebar.mounted) return;
+  if (window.__lghSharedSidebarMounted) return;
 
-  var currentScript = document.currentScript;
-  var scriptUrl = currentScript && currentScript.src
-    ? currentScript.src
+  var mount = document.getElementById("sidebarMount");
+  if (!mount) return;
+
+  var script = document.currentScript;
+  var scriptUrl = script && script.src
+    ? script.src
     : new URL("assets/js/sidebar.js", document.baseURI).href;
-  var projectRoot = new URL("../../", scriptUrl);
-  window.LOVERS_GH_BASE_URL = projectRoot.href;
-
-  var mount = document.getElementById("clientSidebarMount");
-  if (!mount) {
-    console.warn("LOVERS GH shared sidebar mount was not found on this page.");
-    return;
+  var appRoot;
+  try {
+    appRoot = new URL("../../", scriptUrl);
+  } catch (error) {
+    appRoot = new URL("./", document.baseURI);
   }
 
   var request = new XMLHttpRequest();
+  var sidebarUrl = new URL("sidebar.html", appRoot).href;
   try {
-    request.open("GET", new URL("sidebar.html", projectRoot).href, false);
-    request.setRequestHeader("Accept", "text/html");
+    request.open("GET", sidebarUrl, false);
     request.send(null);
-    if (request.status < 200 || request.status >= 300) {
-      throw new Error("Sidebar component request failed (HTTP " + request.status + ").");
-    }
-    mount.innerHTML = request.responseText;
   } catch (error) {
-    mount.innerHTML = '<div class="client-sidebar-load-error" role="alert">Navigation could not be loaded. Refresh the page or contact support.</div>';
-    console.error("LOVERS GH sidebar could not load:", error);
+    mount.innerHTML = '<div class="sidebar-load-error" role="status">Navigation could not be loaded. Refresh the page to try again.</div>';
+    console.error("LOVERS GH shared sidebar failed to load:", error);
     return;
   }
 
+  if (request.status < 200 || request.status >= 300 || !request.responseText) {
+    mount.innerHTML = '<div class="sidebar-load-error" role="status">Navigation could not be loaded. Refresh the page to try again.</div>';
+    console.error("LOVERS GH shared sidebar request failed:", request.status, request.statusText);
+    return;
+  }
+
+  mount.innerHTML = request.responseText;
   var sidebar = document.getElementById("sidebar");
   var overlay = document.getElementById("sidebarOverlay");
   if (!sidebar || !overlay) {
-    console.error("LOVERS GH sidebar component is missing required elements.");
+    mount.innerHTML = '<div class="sidebar-load-error" role="status">Navigation could not be prepared. Refresh the page to try again.</div>';
+    console.error("LOVERS GH shared sidebar fragment is missing required elements.");
     return;
   }
 
-  function activeGroup(file) {
-    var map = {
-      "dashboard.html":"home", "discover.html":"discover", "discover-profile.html":"discover",
-      "create.html":"create", "create-post.html":"create", "status.html":"status",
-      "matches.html":"dating", "messages.html":"messages",
-      "events.html":"events", "my-tickets.html":"tickets", "manage-events.html":"manage-events",
-      "organiser-dashboard.html":"organiser", "communities.html":"communities",
-      "community-create.html":"communities", "community-details.html":"communities", "community-post-create.html":"communities",
-      "live.html":"live", "live-room.html":"live", "create-live.html":"create-live", "my-live-sessions.html":"my-live",
-      "business.html":"business", "business-create.html":"business", "business-dashboard.html":"business", "business-profile.html":"business", "my-businesses.html":"my-businesses",
-      "profile.html":"profile", "my-profile.html":"profile", "notifications.html":"notifications",
-      "premium.html":"premium", "settings.html":"settings", "support.html":"support", "support-ticket.html":"support", "support-ticket-details.html":"support", "help-centre.html":"help-centre", "help-article.html":"help-centre"
-    };
-    return map[file] || "";
-  }
-
-  var currentFile = decodeURIComponent(location.pathname.split("/").pop() || "index.html");
-  var current = activeGroup(currentFile);
-  sidebar.querySelectorAll(".sidebar-link[data-nav]").forEach(function (link) {
-    var selected = link.getAttribute("data-nav") === current;
-    link.classList.toggle("active", selected);
-    if (selected) link.setAttribute("aria-current", "page");
-    else link.removeAttribute("aria-current");
+  // Resolve every relative link against the application root so GitHub Pages
+  // project paths (for example /ghana-connect/) work from every client page.
+  sidebar.querySelectorAll("a[href]").forEach(function (link) {
+    var href = link.getAttribute("href");
+    if (!href || href.startsWith("#") || /^[a-z][a-z0-9+.-]*:/i.test(href)) return;
+    link.href = new URL(href, appRoot).href;
+  });
+  sidebar.querySelectorAll("img[src]").forEach(function (image) {
+    var src = image.getAttribute("src");
+    if (src && !/^(?:data:|https?:|blob:)/i.test(src)) image.src = new URL(src, appRoot).href;
   });
 
-  function close() {
+  var fileName = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+  var activePage = ({
+    "discover-profile.html": "discover.html",
+    "create-post.html": "create.html",
+    "community-post-create.html": "communities.html",
+    "community-create.html": "communities.html",
+    "community-details.html": "communities.html",
+    "business-create.html": "business.html",
+    "business-profile.html": "business.html",
+    "business-dashboard.html": "business.html",
+    "my-businesses.html": "business.html",
+    "my-profile.html": "profile.html",
+    "support-ticket.html": "support.html",
+    "support-ticket-details.html": "support.html",
+    "admin-support-ticket.html": "support.html",
+    "help-centre.html": "support.html",
+    "help-article.html": "support.html",
+    "live-room.html": "live.html"
+  })[fileName] || fileName;
+
+  sidebar.querySelectorAll("a[data-nav]").forEach(function (link) {
+    var active = link.getAttribute("data-nav") === activePage;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  if (["live.html", "live-room.html", "create-live.html", "my-live-sessions.html"].includes(fileName)) {
+    var liveButton = document.getElementById("liveNavToggle");
+    var liveGroup = liveButton && liveButton.closest("li");
+    if (liveGroup) liveGroup.classList.add("active-section");
+    if (fileName !== "live.html") {
+      var subLink = sidebar.querySelector('[data-nav="' + fileName + '"]');
+      if (subLink) {
+        subLink.classList.add("active");
+        subLink.setAttribute("aria-current", "page");
+      }
+    }
+  }
+
+  // The Admin entry is intentionally an empty slot in the shared file.
+  // dashboard.html alone may populate it after checking the authenticated user.
+  var adminSlot = document.getElementById("adminNavSlot");
+  if (adminSlot && fileName !== "dashboard.html") {
+    adminSlot.replaceChildren();
+    adminSlot.hidden = true;
+  }
+
+  function closeSidebar() {
     sidebar.classList.remove("open");
     overlay.classList.remove("show");
-    overlay.setAttribute("aria-hidden", "true");
-    document.querySelectorAll("#menuButton, #menuToggle, #menuBtn, #mobileMenu, .menu-button, .menu-toggle, .mobile-menu").forEach(function (button) {
-      button.setAttribute("aria-expanded", "false");
-    });
+    var toggles = document.querySelectorAll("#menuButton, #menuBtn, #mobileMenu, #menuToggle, #menu");
+    toggles.forEach(function (button) { button.setAttribute("aria-expanded", "false"); });
   }
 
-  function open() {
-    sidebar.classList.add("open");
-    overlay.classList.add("show");
-    overlay.setAttribute("aria-hidden", "false");
-    document.querySelectorAll("#menuButton, #menuToggle, #menuBtn, #mobileMenu, .menu-button, .menu-toggle, .mobile-menu").forEach(function (button) {
-      button.setAttribute("aria-expanded", "true");
-    });
-  }
-
-  // Capture-phase delegation makes the shared controller the one source of
-  // mobile navigation behaviour, even on pages that previously had local handlers.
-  document.addEventListener("click", function (event) {
-    var toggle = event.target.closest("#menuButton, #menuToggle, #menuBtn, #mobileMenu, .menu-button, .menu-toggle, .mobile-menu");
-    if (toggle) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      if (sidebar.classList.contains("open")) close(); else open();
-      return;
-    }
-    if (event.target === overlay || event.target.closest("#sidebarOverlay")) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      close();
-      return;
-    }
-    if (event.target.closest("#sidebar .sidebar-link")) close();
-  }, true);
-
+  // Existing page scripts still own their original menu-button bindings.
+  // Shared close behaviour is safe to centralise because removing an already
+  // closed class is idempotent.
+  overlay.addEventListener("click", closeSidebar);
+  sidebar.querySelectorAll("a.sidebar-link[href]").forEach(function (link) {
+    link.addEventListener("click", closeSidebar);
+  });
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") close();
-  }, true);
+    if (event.key === "Escape") closeSidebar();
+  });
 
-  window.LoversGHSidebar = {
-    mounted: true,
-    root: projectRoot.href,
-    close: close,
-    open: open
-  };
+  // Pages that had no live submenu handler receive the shared behaviour here.
+  var pagesWithExistingLiveHandler = new Set([
+    "ai-assistant.html", "create-live.html", "live-room.html", "live.html",
+    "my-live-sessions.html", "notifications.html", "settings.html"
+  ]);
+  var liveToggle = document.getElementById("liveNavToggle");
+  var liveSubmenu = document.getElementById("liveNavSubmenu");
+  if (liveToggle && liveSubmenu && !pagesWithExistingLiveHandler.has(fileName)) {
+    liveToggle.addEventListener("click", function () {
+      var expanded = liveToggle.getAttribute("aria-expanded") === "true";
+      liveToggle.setAttribute("aria-expanded", String(!expanded));
+      liveSubmenu.hidden = expanded;
+    });
+  }
+
+  window.__lghSharedSidebarMounted = true;
+  window.dispatchEvent(new CustomEvent("lgh:sidebar-ready", { detail: { page: fileName } }));
 })();

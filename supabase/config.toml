@@ -11,3 +11,9 @@ verify_jwt = false
 # Story cleanup validates its own secret
 [functions.cleanup-expired-stories]
 verify_jwt = false
+
+# Admin API handles browser CORS preflight.
+# The function itself must verify the user's JWT,
+# active admin role and registered admin session.
+[functions.admin-api]
+verify_jwt = false
