@@ -11,7 +11,7 @@
    AdminApp.sessionActive=true;return true;
  }
  async function signOut(){try{clearInterval(AdminApp.heartbeat);await AdminApp.db.auth.signOut();}finally{try{sessionStorage.removeItem('lgh_admin_fresh_login');}catch(_){}location.replace('login.html');}}
- function watch(){clearInterval(AdminApp.heartbeat);AdminApp.heartbeat=setInterval(async()=>{try{const s=await AdminApp.rpc('admin_touch_session');if(!s?.active){AdminUtils.toast('This administrator session has been revoked.','error');await signOut();}}catch(e){const el=document.getElementById('sessionStatus');if(el)el.textContent=`Presence check failed: ${e.message}`;}},60000);}
+ function watch(){clearInterval(AdminApp.heartbeat);AdminApp.heartbeat=setInterval(async()=>{try{const s=await AdminApp.rpc('admin_touch_session');if(!s?.active){AdminUtils.toast('This administrator session has been revoked.','error');await signOut();}}catch(e){const el=document.getElementById('sessionStatus');if(el)el.textContent=`Session check could not complete. ${AdminUtils.userMessage(e)}`;}},60000);}
  AdminApp=window.AdminApp||{};Object.assign(AdminApp,{authenticate,signOut,watch});
  window.addEventListener('storage',e=>{if(e.key==='lovers-gh-admin-force-signout')signOut();});
 })();

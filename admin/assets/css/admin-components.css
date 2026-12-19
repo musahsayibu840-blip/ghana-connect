@@ -33,3 +33,56 @@
 .friendly-detail-footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:15px;padding-top:13px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
 .friendly-detail-footer code{font-size:10px;color:var(--text)}
 @media(max-width:650px){.friendly-detail-grid{grid-template-columns:1fr}.friendly-details-head{flex-direction:column}.friendly-status{display:flex;align-items:center;gap:9px}}
+
+/* Owner-friendly controls, status colours and readable record details. */
+.health-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;font-size:10px;font-weight:800;border:1px solid var(--line);white-space:nowrap}
+.health-badge i{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.health-badge.success{color:#16834a;background:#16834a12;border-color:#16834a30}
+.health-badge.warning{color:#b77812;background:#d99a2012;border-color:#d99a2040}
+.health-badge.danger{color:#c33e3e;background:#c33e3e12;border-color:#c33e3e40}
+.health-badge.neutral{color:var(--muted);background:var(--panel2)}
+.health-badge.info{color:#3979c8;background:#3979c812;border-color:#3979c840}
+.technical-details{margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:11px}
+.technical-details summary{cursor:pointer;font-weight:800;color:var(--muted)}
+.technical-details pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px;color:var(--text);padding:10px;background:var(--bg);border-radius:8px;max-height:220px;overflow:auto}
+.technical-reference-grid{display:grid;gap:8px;margin-top:10px}
+.technical-reference-grid>div{display:grid;gap:4px}
+.technical-reference-grid code{overflow-wrap:anywhere;font-size:10px;color:var(--text)}
+.friendly-record{margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.admin-modal-backdrop{position:fixed;inset:0;z-index:4000;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.68);backdrop-filter:blur(5px)}
+.admin-modal{width:min(520px,100%);padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 22px 70px rgba(0,0,0,.35);color:var(--text)}
+.admin-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:15px}
+.admin-modal-head h2{margin:5px 0 7px;font:700 21px 'Playfair Display',serif}
+.admin-modal-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
+.admin-modal .field{display:grid;gap:7px;margin:14px 0}
+.admin-modal .field span{font-size:11px;font-weight:800;color:var(--text)}
+.admin-modal select,.admin-modal textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;outline:none}
+.admin-modal textarea{resize:vertical;min-height:90px}
+.admin-modal-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:9px;margin-top:18px}
+.modal-close{width:32px;height:32px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);font-size:20px;line-height:1}
+
+/* Readable source-by-provider financial reporting. */
+.financial-source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:12px}
+.financial-source{min-width:0;padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.financial-source h4{margin:0;font-size:14px}
+.financial-source p,.financial-source small{color:var(--muted);font-size:11px;line-height:1.6}
+.financial-currency-list{display:grid;gap:10px;margin-top:12px}
+.financial-currency-row{padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);display:grid;gap:10px}
+.financial-row-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.financial-amount-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.financial-amount-grid>div,.financial-withdrawal-grid>div{display:grid;gap:5px;min-width:0}
+.financial-amount-grid small,.financial-withdrawal-grid small{font-size:10px;color:var(--muted)}
+.financial-amount-grid strong{font-size:13px;color:var(--text);overflow-wrap:anywhere}
+.financial-fee-line{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding-top:9px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
+.financial-fee-line b{color:var(--text)}
+.financial-withdrawal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.financial-withdrawal-grid>div{padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.financial-withdrawal-grid strong{font-size:18px}
+.financial-withdrawal-grid span{font-size:11px;color:var(--text)}
+.finance-section-title{margin:22px 0 10px;font:700 17px 'Playfair Display',serif}
+.finance-top-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.finance-top-stats .stat-card span{display:block;margin-top:7px;color:var(--muted);font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.finance-top-stats .stat-card strong{font-size:clamp(18px,2vw,26px);overflow-wrap:anywhere}
+.pill.neutral{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+@media(max-width:900px){.financial-source-grid{grid-template-columns:1fr}.finance-top-stats{grid-template-columns:1fr}}
+@media(max-width:500px){.financial-amount-grid{grid-template-columns:1fr 1fr}.financial-withdrawal-grid{grid-template-columns:1fr 1fr}.financial-row-heading{align-items:flex-start;flex-direction:column}}

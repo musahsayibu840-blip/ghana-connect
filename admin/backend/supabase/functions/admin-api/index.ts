@@ -11,9 +11,12 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
 });
 const safeError = (e: unknown) => e instanceof Error ? e.message.slice(0, 500) : "Unexpected server error";
 const env = (name: string) => Deno.env.get(name) || "";
-const service = () => createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), {
-  auth: { persistSession: false, autoRefreshToken: false },
-});
+const service = () => {
+  const url = env("SUPABASE_URL");
+  const key = env("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !key) throw new Error("Supabase Edge Function secrets are incomplete. SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be available to admin-api.");
+  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+};
 function decodeJwtPayload(token: string): Record<string, unknown> {
   try {
     const part = token.split(".")[1];
@@ -57,90 +60,143 @@ async function timedFetch(url: string, init: RequestInit, timeoutMs = 9000) {
   }
 }
 function getBalanceSummary(body: Record<string, unknown>) {
-  // Providers have changed their response envelopes over time; extract only known balance-like keys.
+  // Paystack returns an array because one integration may hold more than one currency.
   const raw = body.data;
-  const data = (Array.isArray(raw) ? (raw[0] || {}) : (raw && typeof raw === "object" ? raw : body)) as Record<string, unknown>;
-  const candidate = data.balance ?? data.available_balance ?? data.availableBalance ?? null;
-  const currency = data.currency ?? data.currency_code ?? null;
-  return { balance: typeof candidate === "number" || typeof candidate === "string" ? candidate : null,
-    currency: typeof currency === "string" ? currency : null };
+  const rows = Array.isArray(raw) ? raw : (raw && typeof raw === "object" ? [raw] : []);
+  const balances = rows.map((item) => {
+    const row = item as Record<string, unknown>;
+    return {
+      currency: typeof (row.currency ?? row.currency_code) === "string" ? String(row.currency ?? row.currency_code) : null,
+      balance: typeof (row.balance ?? row.available_balance ?? row.availableBalance) === "number" || typeof (row.balance ?? row.available_balance ?? row.availableBalance) === "string"
+        ? (row.balance ?? row.available_balance ?? row.availableBalance) : null,
+    };
+  }).filter((x) => x.currency || x.balance !== null);
+  const first = balances[0] || { currency: null, balance: null };
+  return { balance: first.balance, currency: first.currency, balances };
 }
-async function healthCheck(db: SupabaseClient, role: string, userToken: string) {
-  const checks: Record<string, unknown>[] = [];
-  const secretPaystack = env("PAYSTACK_SECRET_KEY");
-  if (!secretPaystack) checks.push({ name: "Paystack", status: "not_configured", detail: "PAYSTACK_SECRET_KEY is missing." });
-  else {
-    const r = await timedFetch("https://api.paystack.co/balance", { headers: { authorization: `Bearer ${secretPaystack}`, accept: "application/json" } });
-    const success = Boolean(r.response?.ok && (r.body.status === true || r.body.status === "success"));
-    const summary = role === "owner" || role === "super_admin" || role === "finance" ? getBalanceSummary(r.body) : { balance: null, currency: null };
-    checks.push({ name: "Paystack", status: success ? "healthy" : r.response ? "error" : "unreachable",
-      httpStatus: r.response?.status ?? null, latencyMs: r.elapsedMs, ...summary,
-      detail: success ? "Authenticated balance endpoint responded." : "Provider request did not validate; inspect the secret and provider dashboard." });
-  }
-  // Confirm the existing subscription Edge Function responds to an authenticated user request.
-  const subscriptionApi = await timedFetch(`${env("SUPABASE_URL").replace(/\/$/, "")}/functions/v1/subscription-api`, {
-    method: "POST",
-    headers: { apikey: env("SUPABASE_ANON_KEY") || env("SUPABASE_PUBLISHABLE_KEY") || "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO", authorization: `Bearer ${userToken}`, "content-type": "application/json" },
-    body: JSON.stringify({ action: "get-status" }),
-  }, 9000);
-  let subscriptionPayload: Record<string, unknown> = {};
-  if (subscriptionApi.body && typeof subscriptionApi.body === "object") subscriptionPayload = subscriptionApi.body;
-  checks.push({ name: "Subscription API", status: subscriptionApi.response?.ok && subscriptionPayload.success === true ? "healthy" : subscriptionApi.response?.status === 404 ? "not_deployed" : subscriptionApi.response ? "error" : "unreachable",
-    httpStatus: subscriptionApi.response?.status ?? null, latencyMs: subscriptionApi.elapsedMs,
-    detail: subscriptionApi.response?.ok && subscriptionPayload.success === true ? "Authenticated get-status action returned successfully." : "Subscription Edge Function did not return a successful get-status response. Check deployment, secrets and logs." });
 
-  // A GET request is expected to return 405 for the webhook's POST-only handler.
-  // This confirms route reachability without fabricating a webhook event.
-  for (const [name, slug] of [
-    ["Paystack webhook route", "paystack-webhook"],
-    ["Arkesel Auth SMS hook route", "arkesel-send-sms"],
-    ["Event payments API", "event-payments"],
-    ["LiveKit token API", "livekit-token"],
-    ["AI assistant API", "ai-assistant"],
-  ]) {
-    const route = await timedFetch(`${env("SUPABASE_URL").replace(/\/$/, "")}/functions/v1/${slug}`, { method: "GET", headers: { apikey: env("SUPABASE_ANON_KEY") || env("SUPABASE_PUBLISHABLE_KEY") || "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO" } }, 7000);
-    const status = route.response?.status ?? null;
-    const reachable = status === 405 || status === 401 || status === 400 || (route.response?.ok ?? false);
-    checks.push({ name, status: reachable ? "reachable" : status === 404 ? "not_deployed" : route.response ? "error" : "unreachable",
-      httpStatus: status, latencyMs: route.elapsedMs,
-      detail: reachable ? "Function route responded. Authentication or POST-only behaviour is expected; no business action was triggered." : status === 404 ? "This project archive did not include the function source; deploy the matching function before using its client-side feature." : "Function route did not respond as expected. Check deployment and function logs." });
-  }
+function classifyRoute(status: number | null, error?: string) {
+  if (status === 404) return { status: "not_deployed", detail: "This service is not deployed at the expected Supabase function address." };
+  if (status === 401 || status === 403) return { status: "degraded", detail: "The service address responds, but its authentication check did not pass. This is not a successful service test." };
+  if (status === 405) return { status: "reachable_unverified", detail: "The service address responds but does not accept this safe diagnostic request. Its main operation has not been tested." };
+  if (status !== null && status >= 200 && status < 300) return { status: "reachable_unverified", detail: "The service address responds. Its main operation has not been tested." };
+  if (status !== null) return { status: "unhealthy", detail: `The service returned HTTP ${status}.` };
+  return { status: "unreachable", detail: error || "No response was received." };
+}
+
+async function healthCheck(db: SupabaseClient, role: string, userToken: string, incomingApiKey: string) {
+  const checks: Record<string, unknown>[] = [];
+  const base = env("SUPABASE_URL").replace(/\/$/, "");
+  const anonKey = env("SUPABASE_ANON_KEY") || env("SUPABASE_PUBLISHABLE_KEY") || incomingApiKey;
+  const canSeeBalances = ["owner", "super_admin", "finance"].includes(role);
+
+  // The fact this action is running is itself a successful check of the admin-api route.
+  checks.push({ name: "LOVERS GH Admin API", status: "healthy", httpStatus: 200, latencyMs: 0,
+    detail: "The protected admin-api function received this request and verified your administrator access." });
+
+  const jobs: Array<Promise<void>> = [];
+  const paystackKey = env("PAYSTACK_SECRET_KEY");
+  jobs.push((async () => {
+    if (!paystackKey) { checks.push({ name: "Paystack", status: "not_configured", detail: "The Paystack secret key has not been added to Supabase Edge Function secrets." }); return; }
+    const r = await timedFetch("https://api.paystack.co/balance", { headers: { authorization: `Bearer ${paystackKey}`, accept: "application/json" } }, 6500);
+    const valid = Boolean(r.response?.ok && r.body.status === true && Array.isArray(r.body.data));
+    const summary = canSeeBalances ? getBalanceSummary(r.body) : { balance: null, currency: null, balances: [] };
+    checks.push({ name: "Paystack", status: valid ? "healthy" : r.response?.status === 401 ? "unhealthy" : r.response ? "degraded" : "unreachable",
+      httpStatus: r.response?.status ?? null, latencyMs: r.elapsedMs, ...summary,
+      detail: valid ? "Paystack accepted the secret key and returned account balances." : r.response?.status === 401 ? "Paystack rejected the secret key. Check whether the correct live or test key is configured." : "Paystack could not confirm the balance request. Check the provider response and secret configuration." });
+  })());
 
   const arkeselKey = env("ARKESEL_API_KEY");
-  if (!arkeselKey) checks.push({ name: "Arkesel SMS", status: "not_configured", detail: "ARKESEL_API_KEY is missing." });
-  else {
-    const r = await timedFetch("https://sms.arkesel.com/api/v2/clients/balance-details", { headers: { "api-key": arkeselKey, accept: "application/json" } });
+  jobs.push((async () => {
+    if (!arkeselKey) { checks.push({ name: "Arkesel SMS", status: "not_configured", detail: "The Arkesel API key has not been added to Supabase Edge Function secrets." }); return; }
+    const r = await timedFetch("https://sms.arkesel.com/api/v2/clients/balance-details", { headers: { "api-key": arkeselKey, accept: "application/json" } }, 6500);
     const statusText = String(r.body.status ?? "").toLowerCase();
-    const ok = Boolean(r.response?.ok && !("error" in r.body) && (!statusText || ["success", "true"].includes(statusText)));
-    const summary = role === "owner" || role === "super_admin" || role === "finance" ? getBalanceSummary(r.body) : { balance: null, currency: null };
-    checks.push({ name: "Arkesel SMS", status: ok ? "healthy" : r.response ? "error" : "unreachable",
+    const valid = Boolean(r.response?.ok && !("error" in r.body) && (!statusText || ["success", "true"].includes(statusText)));
+    const summary = canSeeBalances ? getBalanceSummary(r.body) : { balance: null, currency: null, balances: [] };
+    checks.push({ name: "Arkesel SMS", status: valid ? "healthy" : r.response?.status === 401 ? "unhealthy" : r.response ? "degraded" : "unreachable",
       httpStatus: r.response?.status ?? null, latencyMs: r.elapsedMs, ...summary,
-      senderConfigured: Boolean(env("ARKESEL_SENDER_ID")), detail: ok ? "Authenticated account-balance endpoint responded." : "Provider request failed; inspect the API key and Arkesel account." });
+      senderConfigured: Boolean(env("ARKESEL_SENDER_ID")),
+      detail: valid ? "Arkesel accepted the API key and returned account information." : r.response?.status === 401 ? "Arkesel rejected the API key. Check the key in your Arkesel dashboard." : "Arkesel could not confirm the account-balance request." });
+  })());
+
+  jobs.push((async () => {
+    const start = Date.now();
+    const { count, error } = await db.from("profiles").select("id", { count: "exact", head: true });
+    checks.push({ name: "Supabase database", status: error ? "unhealthy" : "healthy", httpStatus: error ? null : 200,
+      latencyMs: Date.now() - start, count: error ? null : count,
+      detail: error ? `Database query failed: ${error.message}` : "The administrator service successfully read the member profile count." });
+  })());
+
+  jobs.push((async () => {
+    const start = Date.now();
+    const { data: buckets, error } = await db.storage.listBuckets();
+    const expected = ["profile-photos", "post-media", "community-media", "event-media", "story-media", "support-attachments"];
+    const names = (buckets || []).map((b) => b.name);
+    const missing = expected.filter((name) => !names.includes(name));
+    checks.push({ name: "Supabase Storage", status: error ? "unhealthy" : missing.length ? "degraded" : "healthy",
+      httpStatus: error ? null : 200, latencyMs: Date.now() - start,
+      buckets: expected.map((name) => ({ name, present: names.includes(name) })),
+      detail: error ? `Storage check failed: ${error.message}` : missing.length ? `Some expected storage buckets were not found: ${missing.join(", ")}.` : `${expected.length} expected storage buckets are available.` });
+  })());
+
+  jobs.push((async () => {
+    const start = Date.now();
+    const { data: rows, error } = await db.from("subscription_webhook_events").select("id,created_at,processed,event_type").order("created_at", { ascending: false }).limit(8);
+    checks.push({ name: "Paystack webhook records", status: error ? "unavailable" : "healthy", httpStatus: error ? null : 200,
+      latencyMs: Date.now() - start, recentEvents: error ? null : (rows || []).length,
+      pendingProcessing: error ? null : (rows || []).filter((x) => x.processed !== true).length,
+      detail: error ? `Webhook activity could not be read: ${error.message}` : "Recent webhook receipt records were read. This does not simulate an external webhook delivery." });
+  })());
+
+  jobs.push((async () => {
+    const secretReady = Boolean(env("SEND_SMS_HOOK_SECRET") && arkeselKey && env("ARKESEL_SENDER_ID"));
+    checks.push({ name: "Arkesel sign-in SMS hook", status: secretReady ? "configured_unverified" : "not_configured",
+      detail: secretReady ? "Required hook settings are present. No OTP or SMS was sent during this check." : "One or more SMS hook settings are missing. No SMS was sent." });
+  })());
+
+  jobs.push((async () => {
+    const liveKitReady = Boolean(env("LIVEKIT_API_KEY") && env("LIVEKIT_API_SECRET") && env("LIVEKIT_URL"));
+    checks.push({ name: "LiveKit", status: liveKitReady ? "configured_unverified" : "not_configured",
+      detail: liveKitReady ? "Connection settings are present, but this project package does not include a room-health endpoint. Connectivity is not yet verified." : "Add LIVEKIT_API_KEY, LIVEKIT_API_SECRET and LIVEKIT_URL to Supabase Edge Function secrets." });
+  })());
+
+  if (base && anonKey) {
+    jobs.push((async () => {
+      const r = await timedFetch(`${base}/functions/v1/subscription-api`, {
+        method: "POST", headers: { apikey: anonKey, authorization: `Bearer ${userToken}`, "content-type": "application/json" },
+        body: JSON.stringify({ action: "get-status" }),
+      }, 6500);
+      const ok = Boolean(r.response?.ok && !r.body.error && r.body.success !== false);
+      checks.push({ name: "Premium subscription service", status: ok ? "healthy" : r.response?.status === 404 ? "not_deployed" : r.response?.status === 401 || r.response?.status === 403 ? "degraded" : r.response ? "unhealthy" : "unreachable",
+        httpStatus: r.response?.status ?? null, latencyMs: r.elapsedMs,
+        detail: ok ? "The subscription service accepted an authenticated read-only status request." : r.response?.status === 404 ? "The subscription service is not deployed." : "The subscription service did not complete its safe status request." });
+    })());
+  } else checks.push({ name: "Premium subscription service", status: "not_configured", detail: "The Supabase project URL or public API key is not available to the admin-api function." });
+
+  // These POST-only routes are probed with GET. A 405 means the route is present,
+  // not that the underlying integration has passed a full functional test. Show amber, never green.
+  const routeTargets = [
+    ["Paystack payment webhook", "paystack-webhook"],
+    ["Arkesel sign-in SMS hook", "arkesel-send-sms"],
+    ["Event payment service", "event-payments"],
+    ["Live room token service", "livekit-token"],
+    ["AI assistant service", "ai-assistant"],
+  ];
+  for (const [name, slug] of routeTargets) {
+    jobs.push((async () => {
+      if (!base || !anonKey) { checks.push({ name, status: "not_configured", detail: "The Supabase function address or public API key is not available." }); return; }
+      const r = await timedFetch(`${base}/functions/v1/${slug}`, { method: "GET", headers: { apikey: anonKey, authorization: `Bearer ${userToken}` } }, 4500);
+      const result = classifyRoute(r.response?.status ?? null, r.error);
+      checks.push({ name, status: result.status, httpStatus: r.response?.status ?? null, latencyMs: r.elapsedMs, detail: result.detail });
+    })());
   }
-  const liveKitReady = Boolean(env("LIVEKIT_API_KEY") && env("LIVEKIT_API_SECRET") && env("LIVEKIT_URL"));
-  checks.push({ name: "LiveKit", status: liveKitReady ? "configured_unverified" : "not_configured",
-    detail: liveKitReady ? "Required connection settings are present; this project archive contains no LiveKit health endpoint to verify connectivity." : "One or more LIVEKIT_API_KEY, LIVEKIT_API_SECRET or LIVEKIT_URL secrets are missing." });
-  const supabaseStart = Date.now();
-  const { count: profileCount, error: profileError } = await db.from("profiles").select("id", { count: "exact", head: true });
-  checks.push({ name: "Supabase database", status: profileError ? "error" : "healthy", latencyMs: Date.now() - supabaseStart,
-    count: profileError ? null : profileCount, detail: profileError ? profileError.message : "Authenticated service query to profiles succeeded." });
-  const storageStart = Date.now();
-  const { data: buckets, error: bucketsError } = await db.storage.listBuckets();
-  const expected = ["profile-photos", "post-media", "community-media", "event-media", "business-media", "story-media", "support-attachments"];
-  const names = (buckets || []).map((b) => b.name);
-  checks.push({ name: "Storage", status: bucketsError ? "error" : "healthy", latencyMs: Date.now() - storageStart,
-    buckets: expected.map((name) => ({ name, present: names.includes(name) })), detail: bucketsError ? bucketsError.message : `${names.length} storage buckets visible.` });
-  const webhookStart = Date.now();
-  const { data: webhookRows, error: webhookError } = await db.from("subscription_webhook_events")
-    .select("id,created_at,processed,event_type").order("created_at", { ascending: false }).limit(8);
-  checks.push({ name: "Paystack webhook records", status: webhookError ? "unavailable" : "healthy", latencyMs: Date.now() - webhookStart,
-    recentEvents: webhookError ? null : (webhookRows || []).length,
-    pendingProcessing: webhookError ? null : (webhookRows || []).filter((x) => x.processed !== true).length,
-    detail: webhookError ? "Webhook table is unavailable or protected from this server query." : "Latest webhook receipt records loaded. This does not simulate an external webhook delivery." });
-  checks.push({ name: "Arkesel Auth SMS Hook", status: env("SEND_SMS_HOOK_SECRET") && arkeselKey && env("ARKESEL_SENDER_ID") ? "configured" : "not_configured",
-    detail: "Configuration presence only; this diagnostics check does not send an OTP." });
-  return { checkedAt: new Date().toISOString(), checks };
+
+  await Promise.all(jobs);
+  const order = ["LOVERS GH Admin API", "Supabase database", "Supabase Storage", "Paystack", "Paystack payment webhook", "Paystack webhook records", "Arkesel SMS", "Arkesel sign-in SMS hook", "LiveKit", "AI assistant service", "Event payment service", "Premium subscription service"];
+  checks.sort((a, b) => order.indexOf(String(a.name)) - order.indexOf(String(b.name)));
+  return { success: true, checkedAt: new Date().toISOString(), checks };
 }
+
 async function handle(req: Request) {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -150,7 +206,7 @@ async function handle(req: Request) {
     if (action === "health-check") {
       const auth = await requireAdmin(req, ["owner", "super_admin", "moderator", "support", "finance"]);
       const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "").trim();
-      return json({ success: true, ...(await healthCheck(auth.db, auth.role, token)) });
+      return json(await healthCheck(auth.db, auth.role, token, req.headers.get("apikey") || ""));
     }
     if (action === "send-test-sms") {
       const auth = await requireAdmin(req, ["owner", "super_admin"]);
@@ -219,8 +275,14 @@ async function handle(req: Request) {
     }
     return json({ error: "Unknown admin API action." }, 400);
   } catch (error) {
-    console.error("admin-api request failed", safeError(error));
-    return json({ error: safeError(error) }, 400);
+    const message = safeError(error);
+    console.error("admin-api request failed", message);
+    const lower = message.toLowerCase();
+    const status = /authentication required|session is invalid|session claim is missing|session has been revoked|session expired/.test(lower) ? 401
+      : /role required|cannot perform this action|access denied|permission/.test(lower) ? 403
+      : /not configured|secrets are incomplete/.test(lower) ? 503
+      : /invalid|must be|enter a valid|unknown admin api action/.test(lower) ? 400 : 500;
+    return json({ error: message, code: status === 401 ? "ADMIN_AUTH_REQUIRED" : status === 403 ? "ADMIN_PERMISSION_DENIED" : status === 503 ? "ADMIN_SERVICE_NOT_CONFIGURED" : "ADMIN_API_ERROR" }, status);
   }
 }
 Deno.serve(handle);

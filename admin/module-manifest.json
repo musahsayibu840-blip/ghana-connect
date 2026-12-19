@@ -111,6 +111,9 @@
     "database/202612170001_lovers_gh_admin_foundation.sql",
     "database/202612170002_lovers_gh_admin_sessions.sql",
     "database/202612170003_lovers_gh_admin_operations.sql",
-    "database/202612170004_lovers_gh_admin_diagnostic_overview.sql"
+    "database/202612170004_lovers_gh_admin_diagnostic_overview.sql",
+    "database/202612190001_lovers_gh_admin_financial_reporting.sql",
+    "database/202612190002_lovers_gh_admin_status_reason_guard.sql",
+    "database/202612190003_lovers_gh_admin_financial_fee_separation.sql"
   ]
 }

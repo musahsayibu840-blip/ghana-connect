@@ -169,7 +169,7 @@
               </div>
             </div>
             <button class="submit" id="submit" type="submit"><i class="fa-solid fa-shield-halved"></i><span>Verify and continue</span></button>
-            <div class="message" id="message" role="alert" aria-live="polite"></div>
+            <div class="message" id="message" role="alert" aria-live="polite"></div><details class="technical-details" id="loginTechnicalDetails" hidden><summary>Technical troubleshooting</summary><pre id="loginTechnicalText"></pre></details>
           </form>
           <div class="form-note"><i class="fa-solid fa-circle-check"></i><span>A LOVERS GH member account alone does not grant administrator access. Your active database role is checked after sign-in.</span></div>
         </div>
@@ -214,6 +214,18 @@
     const passwordInput = document.getElementById("password");
     const submitButton = document.getElementById("submit");
     const messageBox = document.getElementById("message");
+    const loginTechnicalDetails = document.getElementById("loginTechnicalDetails");
+    const loginTechnicalText = document.getElementById("loginTechnicalText");
+    function friendlyLoginError(error) {
+      const message = String(error?.message || error || "").toLowerCase();
+      const code = String(error?.code || "").toUpperCase();
+      if (/invalid login credentials|invalid email or password|invalid password/.test(message)) return "The email or password is incorrect. Check your details and try again.";
+      if (/admin_access_denied|does not have an active|access denied|not authorised|not authorized/.test(message)) return "This account does not have LOVERS GH administrator access.";
+      if (["PGRST202", "42883"].includes(code) || /could not find the function|function .* does not exist/.test(message)) return "Administrator access could not be checked because a required database setup step is missing.";
+      if (/failed to fetch|networkerror|fetcherror|network request failed/.test(message)) return "We could not connect to LOVERS GH. Check your internet connection and try again.";
+      if (/jwt expired|session.*expired/.test(message)) return "Your sign-in session has expired. Please sign in again.";
+      return "We could not sign you in. Check your details or open Technical troubleshooting for help.";
+    }
     const togglePassword = document.getElementById("togglePassword");
 
     const supabaseClient = window.supabase.createClient(
@@ -230,6 +242,8 @@
     function clearMessage() {
       messageBox.textContent = "";
       messageBox.className = "message";
+      if (loginTechnicalDetails) loginTechnicalDetails.hidden = true;
+      if (loginTechnicalText) loginTechnicalText.textContent = "";
     }
 
     function setLoading(isLoading) {
@@ -290,7 +304,8 @@
         showMessage("Identity verified. Opening the control centre…", "success");
         window.location.replace("overview.html");
       } catch (error) {
-        showMessage(error && error.message ? error.message : "Unable to verify administrator access. Please try again.");
+        showMessage(friendlyLoginError(error));
+        if (loginTechnicalDetails && loginTechnicalText) { loginTechnicalText.textContent = String(error?.message || error || "No technical details were returned."); loginTechnicalDetails.hidden = false; }
       } finally {
         setLoading(false);
       }
