@@ -61,7 +61,7 @@ img{max-width:100%}
 
 
 
-
+#adminNavItem[hidden]{display:none!important}
 
 
 
@@ -621,7 +621,7 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
 .dashboard-status-empty{padding:10px 0;color:var(--muted);font-size:10px}
 </style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
-<link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
 </head>
 
 <body>
@@ -636,8 +636,7 @@ html[data-theme="light"] .plan-card{background:radial-gradient(circle at 100% 0,
 
 
 
-<div id="clientSidebarMount" data-client-sidebar-mount></div>
-<script src="assets/js/feature-flags.js"></script>
+<div id="sidebarMount" data-shared-sidebar-mount></div>
 <script src="assets/js/sidebar.js"></script>
 
 <div class="main-area">
@@ -1198,6 +1197,38 @@ function setupMembershipRefresh() {
     }
 }
 
+/* =========================================
+   PRIVATE ADMIN NAVIGATION
+   Only this exact signed-in email sees the link.
+   The admin page must still verify server-side authorization.
+========================================= */
+const ADMIN_OWNER_EMAIL = "musahsayibu840@gmail.com";
+
+function updateAdminNavigation(user) {
+    const slot = $("adminNavSlot");
+    if (!slot) return;
+
+    const signedInEmail = String(user?.email || "").trim().toLowerCase();
+    const ownerEmail = ADMIN_OWNER_EMAIL.toLowerCase();
+    const isOwnerAccount = signedInEmail === ownerEmail;
+
+    // Fail closed: create the navigation item only for the verified owner
+    // account on this dashboard page. The admin application still enforces
+    // its own server-side authentication and permissions.
+    slot.replaceChildren();
+    slot.id = "adminNavSlot";
+    slot.hidden = !isOwnerAccount;
+    if (!isOwnerAccount) return;
+
+    const link = document.createElement("a");
+    link.id = "adminNavItem";
+    link.className = "sidebar-link nav-link admin-link";
+    link.href = "admin/login.html";
+    link.innerHTML = '<i class="fa-solid fa-shield-halved"></i><span>Admin Control</span>';
+    slot.appendChild(link);
+    slot.hidden = false;
+}
+
 async function loadAccount() {
     // Read the already-restored Supabase session locally. getUser() makes an
     // extra network request on every page visit and unnecessarily delays paint.
@@ -1207,6 +1238,7 @@ async function loadAccount() {
     if (authError) throw authError;
 
     currentUser = authData?.session?.user || null;
+    updateAdminNavigation(currentUser);
 
     if (!currentUser) {
         window.location.replace("login.html");
@@ -3322,7 +3354,15 @@ async function setupAuthListener() {
             return;
         }
         if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED" || event === "USER_UPDATED") {
-            // Defer membership refresh until the auth callback has completed.
+            // Refresh the owner-only navigation from the authenticated session.
+            supabaseClient.auth.getSession().then(({ data }) => {
+                updateAdminNavigation(data?.session?.user || null);
+            }).catch(error => {
+                console.warn("Admin navigation check failed:", error);
+                updateAdminNavigation(null);
+            });
+
+            // Defer the query until the auth callback has completed.
             setTimeout(() => loadDashboardMembership(), 0);
         }
     });

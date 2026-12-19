@@ -186,15 +186,14 @@
   </style>
 
   <link rel="stylesheet" href="assets/css/platform-theme.css">
-<link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
 </head>
 
 <body>
   <div class="ghana-stripe"><span></span><span></span><span></span></div>
   
 
-  <div id="clientSidebarMount" data-client-sidebar-mount></div>
-<script src="assets/js/feature-flags.js"></script>
+  <div id="sidebarMount" data-shared-sidebar-mount></div>
 <script src="assets/js/sidebar.js"></script>
 
   <div class="main-area">
@@ -770,9 +769,9 @@
         link.addEventListener("click", close);
       });
 
-      $("liveToggle").addEventListener("click", () => {
-        const open = $("liveSub").classList.toggle("open");
-        $("liveToggle").setAttribute("aria-expanded", String(open));
+      $("liveNavToggle").addEventListener("click", () => {
+        const open = $("liveNavSubmenu").classList.toggle("open");
+        $("liveNavToggle").setAttribute("aria-expanded", String(open));
       });
     }
 

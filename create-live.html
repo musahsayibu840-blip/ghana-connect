@@ -45,8 +45,8 @@ button{cursor:pointer;color:inherit}
 
 
 
-.live-nav-chevron{margin-left:auto;font-size:10px;transition:transform .2s}
-.live-nav-toggle[aria-expanded="true"] .live-nav-chevron{transform:rotate(180deg)}
+
+
 .live-nav-submenu{display:grid;gap:4px;margin:5px 0 7px 25px;padding-left:12px;border-left:1px solid rgba(245,199,107,.2);list-style:none}
 .live-nav-submenu[hidden]{display:none}
 .live-nav-submenu a{min-height:34px;display:flex;align-items:center;gap:9px;padding:0 9px;border-radius:8px;color:var(--muted);font-size:10px}
@@ -171,15 +171,14 @@ button{cursor:pointer;color:inherit}
 @media(max-width:650px){.topbar{min-height:64px;padding:9px 13px}.page-title{font-size:17px}.topbar-search{display:none}.topbar-profile-info{display:none}.content{padding:17px 13px 35px}.hero{align-items:flex-start;flex-direction:column;padding:23px 19px}.hero-tag{font-size:9px}.form-panel{padding:16px}.field-row,.choice-grid,.schedule-fields{grid-template-columns:1fr}.side-stack{grid-template-columns:1fr}.form-actions{flex-direction:column-reverse}.form-actions button{width:100%}.review-details{grid-template-columns:95px 1fr}.footer{flex-direction:column}}
 </style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
-<link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
 </head>
 <body>
 <div class="ghana-stripe"><span></span><span></span><span></span></div>
 <div class="loading-screen" id="loadingScreen"><div class="loading-content"><div class="spinner"></div>Preparing your LOVERS GH space...</div></div>
 
 
-<div id="clientSidebarMount" data-client-sidebar-mount></div>
-<script src="assets/js/feature-flags.js"></script>
+<div id="sidebarMount" data-shared-sidebar-mount></div>
 <script src="assets/js/sidebar.js"></script>
 
 <div class="main-area">

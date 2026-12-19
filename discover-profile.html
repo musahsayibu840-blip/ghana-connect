@@ -26,11 +26,10 @@ a, a:link, a:visited, a:hover, a:focus, a:active { text-decoration: none !import
 .mobile-nav{display:none}
 @media(max-width:950px){.main-area{margin-left:0}.menu-button{display:grid}.content{padding:22px 18px 40px}}
 @media(max-width:650px){.topbar{padding:10px 14px;min-height:66px}.topbar-profile-info{display:none}.content{padding:18px 12px 95px}.cover{height:135px}.profile-main{padding:0 16px 20px}.identity{gap:11px;margin-top:-42px}.hero-avatar{width:88px;height:88px;font-size:22px}.identity-copy h2{font-size:20px}.info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.mobile-nav{position:fixed;z-index:90;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));background:var(--topbar-bg);border-top:1px solid var(--border)}.mobile-nav a{display:grid;gap:4px;justify-items:center;color:var(--muted);font-size:10px}.mobile-nav a.active{color:var(--gold)}}
-</style><link rel="stylesheet" href="assets/css/sidebar.css">
+</style>  <link rel="stylesheet" href="assets/css/sidebar.css">
 </head><body>
 <div class="ghana-stripe"><span></span><span></span><span></span></div>
-<div id="clientSidebarMount" data-client-sidebar-mount></div>
-<script src="assets/js/feature-flags.js"></script>
+<div id="sidebarMount" data-shared-sidebar-mount></div>
 <script src="assets/js/sidebar.js"></script>
 <div class="main-area"><header class="topbar"><div class="topbar-left"><button class="menu-button" id="menuButton" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button><div><div class="page-kicker">LOVERS GH</div><h1 class="page-title">Member profile</h1></div></div><div class="topbar-right"><a class="icon-link" href="notifications.html"><i class="fa-regular fa-bell"></i></a><a class="icon-link" href="messages.html"><i class="fa-regular fa-comment-dots"></i></a><a class="topbar-profile" href="profile.html"><div class="avatar" id="headerAvatar">G</div><div class="topbar-profile-info"><div class="topbar-profile-name" id="headerUserName">Member</div><div class="topbar-profile-caption">My account</div></div></a></div></header>
 <main class="content"><a class="back-link" href="discover.html"><i class="fa-solid fa-arrow-left"></i> Back to Discover</a><div id="profileRoot" class="profile-card"><div class="state"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading public profile…</p></div></div></main></div>

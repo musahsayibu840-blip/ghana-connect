@@ -57,9 +57,16 @@
     .brand-name{font:800 15px Manrope,sans-serif;letter-spacing:1.2px}
     .brand-tag{font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:.4px}
     
-    
-    
-    
+    .nav-link{
+      min-height:43px;display:flex;align-items:center;gap:12px;
+      padding:0 12px;margin:2px 0;border-radius:11px;
+      color:#aeb4bf;font-size:13px;font-weight:600;transition:.2s;
+    }
+    .nav-link:hover{background:#191c22;color:white}
+    .nav-link.active{
+      color:var(--gold2);background:linear-gradient(90deg,rgba(233,189,98,.16),rgba(233,189,98,.045));
+      border:1px solid rgba(233,189,98,.13);
+    }
     .nav-icon{width:19px;text-align:center;font-size:16px;opacity:.9}
     
     
@@ -441,7 +448,7 @@
 }
 .media-add-button{width:48px;height:48px;min-width:48px;border-radius:50%;display:inline-grid;place-items:center;font-size:19px;padding:0}</style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
-<link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
 </head>
 
 <body>
@@ -450,10 +457,9 @@
     <div class="spinner"></div>
     <span>Preparing your community composer...</span>
   </div>
-  <div class="overlay" id="mobileOverlay"></div>
+  
 
-  <div id="clientSidebarMount" data-client-sidebar-mount></div>
-<script src="assets/js/feature-flags.js"></script>
+  <div id="sidebarMount" data-shared-sidebar-mount></div>
 <script src="assets/js/sidebar.js"></script>
 
   <main class="main">
@@ -733,7 +739,7 @@
           }
         }
         const name=profile.full_name||profile.display_name||currentUser.user_metadata?.full_name||currentUser.email?.split("@")[0]||"Member";
-        setAvatar("sidebarAvatarImage","sidebarAvatarFallback",imageUrl,name);
+        setAvatar("sidebarAvatarImage","sidebarAvatar",imageUrl,name);
         setAvatar("topAvatar","topAvatarFallback",imageUrl,name);
         setAvatar("sideAvatar","sideAvatarFallback",imageUrl,name);
         $("sidebarUserName").textContent=name;$("topName").textContent=name;$("sideName").textContent=name;
@@ -1078,8 +1084,8 @@
         row.append(input,remove);container.appendChild(row);
       }
       function setupEvents(){
-        $("menuToggle").addEventListener("click",()=>{$("sidebar").classList.add("open");$("mobileOverlay").classList.add("show");});
-        $("mobileOverlay").addEventListener("click",()=>{$("sidebar").classList.remove("open");$("mobileOverlay").classList.remove("show");});
+        $("menuToggle").addEventListener("click",()=>{$("sidebar").classList.add("open");$("sidebarOverlay").classList.add("show");});
+        $("sidebarOverlay").addEventListener("click",()=>{$("sidebar").classList.remove("open");$("sidebarOverlay").classList.remove("show");});
         $("logoutButton").addEventListener("click",async()=>{const {error}=await supabaseClient.auth.signOut();if(error)showToast(error.message);else location.href="login.html";});
         document.querySelectorAll(".type-option").forEach(b=>b.addEventListener("click",()=>setPostType(b.dataset.type)));
         $("postBody").addEventListener("input",()=>{updateCounters();updatePreview();});

@@ -213,16 +213,15 @@ h1{font-family:"Outfit",sans-serif;font-size:30px;line-height:1.15;font-weight:8
 
 </style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
-<link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
 </head>
 
 <body>
 <div class="stripe"><span></span><span></span><span></span></div>
 <div class="app">
- <div id="clientSidebarMount" data-client-sidebar-mount></div>
-<script src="assets/js/feature-flags.js"></script>
+ <div id="sidebarMount" data-shared-sidebar-mount></div>
 <script src="assets/js/sidebar.js"></script>
- 
+ <div class="sidebarOverlay" id="sidebarOverlay"></div>
 
  <main class="main">
   <header class="topbar">

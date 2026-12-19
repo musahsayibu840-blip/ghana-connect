@@ -113,12 +113,8 @@ html[data-theme="light"] .topbar-profile-caption{color:#68717d}
 
 /* Unread message count — kept inside the Dashboard's Messages navigation item */
 
-.messages-nav-badge{
-    min-width:19px;height:19px;display:inline-grid;place-items:center;
-    margin-left:auto;padding:0 5px;border-radius:20px;
-    background:#f5c76b;color:#17120a;font-size:9px;font-weight:800;line-height:1;
-}
-.messages-nav-badge[hidden]{display:none!important}
+
+
 
 </style>
 <style>
@@ -139,15 +135,14 @@ html[data-theme="light"] .topbar-profile-caption{color:#68717d}
 }
 </style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
-<link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
 </head>
 
 <body>
 <div class="ghana-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
 
 
-<div id="clientSidebarMount" data-client-sidebar-mount></div>
-<script src="assets/js/feature-flags.js"></script>
+<div id="sidebarMount" data-shared-sidebar-mount></div>
 <script src="assets/js/sidebar.js"></script>
 
 <div class="main-area">

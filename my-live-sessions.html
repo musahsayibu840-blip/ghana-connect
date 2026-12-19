@@ -39,8 +39,8 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
 
 
 
-.live-nav-toggle .live-nav-chevron{margin-left:auto;width:auto;font-size:10px;transition:transform .2s}
-.live-nav-toggle[aria-expanded="true"] .live-nav-chevron{transform:rotate(180deg)}
+
+
 .live-nav-submenu{display:grid;gap:4px;margin:5px 0 7px 25px;padding-left:12px;border-left:1px solid rgba(245,199,107,.2);list-style:none}
 .live-nav-submenu[hidden]{display:none}
 .live-nav-submenu a{min-height:34px;display:flex;align-items:center;gap:9px;padding:0 9px;border-radius:8px;color:var(--muted);font-size:10px}
@@ -138,14 +138,13 @@ button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}butto
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
-<link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
 </head>
 <body>
 <div class="ghana-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
 
 
-<div id="clientSidebarMount" data-client-sidebar-mount></div>
-<script src="assets/js/feature-flags.js"></script>
+<div id="sidebarMount" data-shared-sidebar-mount></div>
 <script src="assets/js/sidebar.js"></script>
 
 <div class="main-area">

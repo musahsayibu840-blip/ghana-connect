@@ -45,13 +45,13 @@
 
 
 .live-nav-item{display:grid;gap:5px}
-.live-nav-toggle .live-nav-chevron{width:auto;margin-left:auto;font-size:10px;transition:transform .2s}
-.live-nav-toggle[aria-expanded="true"] .live-nav-chevron{transform:rotate(180deg)}
-.live-submenu{display:grid;gap:3px;margin:0 0 5px 29px;padding:5px 0 5px 12px;border-left:1px solid rgba(245,199,107,.22);list-style:none}
-.live-submenu[hidden]{display:none}
-.live-submenu-link{min-height:35px;display:flex;align-items:center;gap:9px;padding:0 10px;border-radius:8px;color:#9fa3ad;font-size:10px;font-weight:600;text-decoration:none}
-.live-submenu-link i{width:14px;color:#858a94;font-size:11px;text-align:center}
-.live-submenu-link:hover,.live-submenu-link.current{background:rgba(245,199,107,.08);color:#ffe6a3}
+
+
+
+
+
+
+
 
 
 
@@ -334,13 +334,12 @@ html[data-theme="light"] .chat-message{color:#202630}
 @media(max-width:700px){.video-grid{height:calc(100svh - 220px)!important;min-height:400px!important;max-height:720px!important}.video-grid.layout-host-large .tile:not(.host-tile),.video-grid.layout-guest-large .tile.host-tile{right:10px!important;bottom:10px!important;width:108px!important;height:82px!important}.video-grid .tile.pip-tile:not(.host-tile):not(.featured-guest){width:96px!important;height:74px!important}.stage-layout-toolbar{justify-content:center}}
 
 </style>
-<link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
 </head>
 <body>
 <div class="ghana-bar" aria-hidden="true"></div>
 
-<div id="clientSidebarMount" data-client-sidebar-mount></div>
-<script src="assets/js/feature-flags.js"></script>
+<div id="sidebarMount" data-shared-sidebar-mount></div>
 <script src="assets/js/sidebar.js"></script><div class="main-area">
 <header class="topbar">
   <div class="topbar-left">
@@ -1183,7 +1182,7 @@ html[data-theme="light"] .chat-message{color:#202630}
     $('menuButton').addEventListener('click',()=>{ $('sidebar').classList.add('open'); $('sidebarOverlay').classList.add('show'); });
     $('sidebarOverlay').addEventListener('click',()=>{ $('sidebar').classList.remove('open'); $('sidebarOverlay').classList.remove('show'); });
     $('liveNavToggle').addEventListener('click',()=>{
-      const button=$('liveNavToggle'), submenu=$('liveSubmenu'), expanded=button.getAttribute('aria-expanded')==='true';
+      const button=$('liveNavToggle'), submenu=$('liveNavSubmenu'), expanded=button.getAttribute('aria-expanded')==='true';
       button.setAttribute('aria-expanded',String(!expanded)); submenu.hidden=expanded;
     });
     $('logoutButton').addEventListener('click',async()=>{

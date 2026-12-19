@@ -38,11 +38,14 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .brand-name{font-family:Manrope,sans-serif;font-size:16px;font-weight:800;letter-spacing:.4px}
 .brand-sub{font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:1.2px}
 
-
-
-
-
-
+.nav-link{
+ display:flex;align-items:center;gap:13px;padding:11px 12px;border-radius:11px;
+ color:#aeb4bf;font-size:13px;font-weight:600;margin:2px 0;transition:.2s
+}
+.nav-link i{width:18px;text-align:center;font-size:15px}
+.nav-link:hover{background:#171a20;color:white}
+.nav-link.active{background:rgba(245,199,107,.12);color:var(--gold)}
+.nav-link.active i{color:var(--gold)}
 .nav-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:13px}
 
 
@@ -314,18 +317,17 @@ button:disabled{opacity:.45;cursor:not-allowed}
 }
 </style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
-<link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
 </head>
 
 <body>
 <div class="ghana-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="app">
 
-<div id="clientSidebarMount" data-client-sidebar-mount></div>
-<script src="assets/js/feature-flags.js"></script>
+<div id="sidebarMount" data-shared-sidebar-mount></div>
 <script src="assets/js/sidebar.js"></script>
 
-
+<div class="overlay" id="sidebarOverlay"></div>
 
 <main class="main">
  <header class="topbar">
@@ -574,7 +576,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
         <div class="future-card"><i class="fa-solid fa-bullhorn"></i><h4>Promoted communities</h4><p>Optional discovery promotion with clear platform-wide rules.</p></div>
         <div class="future-card"><i class="fa-solid fa-calendar-check"></i><h4>Community event tools</h4><p>Organize meetups and connect events to community discussions.</p></div>
         <div class="future-card"><i class="fa-solid fa-poll"></i><h4>Polls and voting</h4><p>Let members ask questions and vote in community polls.</p></div>
-        
+        <div class="future-card"><i class="fa-solid fa-robot"></i><h4>AI community assistant</h4><p>Help owners organize discussions and summarize community activity.</p></div>
         <div class="future-card"><i class="fa-solid fa-user-shield"></i><h4>Advanced moderation</h4><p>Better reporting queues, moderation history, and safety controls.</p></div>
         <div class="future-card"><i class="fa-solid fa-bell"></i><h4>Smart notifications</h4><p>Personalized updates for invitations, announcements, and discussions.</p></div>
        </div>
@@ -790,7 +792,7 @@ async function loadAccount(){
  $("topName").textContent=name;
  $("sidebarUserName").textContent=name;
  $("sidebarAvatarImage").alt=name;
- $("sidebarAvatarImage").src=await resolveProfilePhoto(currentProfile,currentUser)||"assets/logo.jpeg"; $("sidebarAvatarImage").hidden=false;
+ $("sidebarAvatarImage").src=await resolveProfilePhoto(currentProfile,currentUser)||"assets/logo.jpeg";$("sidebarAvatar").hidden=true;$("sidebarAvatarImage").hidden=false;
  const photo=await resolveProfilePhoto(currentProfile,currentUser);
  applyProfilePhoto($("topAvatar"),photo);
  applyProfilePhoto($("composerAvatar"),photo);

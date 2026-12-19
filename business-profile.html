@@ -79,13 +79,34 @@
 
     
 
-    
+    .nav-link {
+      display:flex;
+      align-items:center;
+      gap:13px;
+      padding:11px 12px;
+      border-radius:11px;
+      color:#aeb4be;
+      font-size:13px;
+      font-weight:600;
+      margin:2px 0;
+      transition:.2s;
+    }
 
-    
+    .nav-link i {
+      width:17px;
+      text-align:center;
+      font-size:14px;
+    }
 
-    
+    .nav-link:hover,
+    .nav-link.active {
+      background:rgba(245,199,107,.1);
+      color:var(--gold2);
+    }
 
-    
+    .nav-link.active {
+      box-shadow:inset 2px 0 var(--gold);
+    }
 
     .subnav {
       margin:3px 0 7px 29px;
@@ -93,7 +114,10 @@
       border-left:1px solid rgba(245,199,107,.22);
     }
 
-    
+    .subnav .nav-link {
+      font-size:12px;
+      padding:9px 10px;
+    }
 
     
 
@@ -643,17 +667,16 @@
 
 </style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
-<link rel="stylesheet" href="assets/css/sidebar.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
 </head>
 
 <body>
 <div class="app">
 
-  <div id="clientSidebarMount" data-client-sidebar-mount></div>
-<script src="assets/js/feature-flags.js"></script>
+  <div id="sidebarMount" data-shared-sidebar-mount></div>
 <script src="assets/js/sidebar.js"></script>
 
-  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-overlay" id="sidebarOverlay"></div>
 
   <main class="main">
     <header class="topbar">
@@ -742,14 +765,14 @@
 
   $("menuBtn").addEventListener("click", () => {
     $("sidebar").classList.add("open");
-    $("mobileOverlay").classList.add("show");
+    $("sidebarOverlay").classList.add("show");
   });
 
-  $("mobileOverlay").addEventListener("click", closeMenu);
+  $("sidebarOverlay").addEventListener("click", closeMenu);
 
   function closeMenu() {
     $("sidebar").classList.remove("open");
-    $("mobileOverlay").classList.remove("show");
+    $("sidebarOverlay").classList.remove("show");
   }
 
   function escapeHtml(value) {
