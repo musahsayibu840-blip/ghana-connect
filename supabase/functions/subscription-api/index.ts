@@ -175,8 +175,8 @@ async function handleAction(req: Request, db: SupabaseClient, user: { id: string
     const callbackUrl = String(body.callback_url || "");
     const { plan, price } = await getPlanAndPrice(db, planCode);
     const origin = req.headers.get("origin");
-    const siteUrl = (Deno.env.get("SITE_URL") || "https://ghana-connect.netlify.app").replace(/\/$/, "");
-    const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") || "https://ghana-connect.netlify.app,http://localhost:8000,http://127.0.0.1:8000")
+    const siteUrl = (Deno.env.get("SITE_URL") || "https://musahsayibu840-blip.github.io/ghana-connect").replace(/\/$/, "");
+    const allowedOrigins = (Deno.env.get("ALLOWED_ORIGINS") || "https://musahsayibu840-blip.github.io,http://localhost:8000,http://127.0.0.1:8000")
       .split(",").map((value) => value.trim()).filter(Boolean);
     const callback = new URL(callbackUrl || `${siteUrl}/premium.html`);
     if (!allowedOrigins.includes(callback.origin) || (origin && !allowedOrigins.includes(origin))) throw new Error("The checkout return URL is not an approved LOVERS GH website origin.");

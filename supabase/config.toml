@@ -1,13 +1,13 @@
+
 project_id = "icmoskjyhldsqcyxhxui"
 
 [functions.subscription-api]
 verify_jwt = true
 
-# Paystack cannot send a Supabase user JWT. This endpoint verifies the
-# Paystack HMAC signature itself before processing the event.
+# Paystack webhook verifies its own signature
 [functions.paystack-webhook]
 verify_jwt = false
 
-# Invoked by a trusted scheduler; the function validates STORY_CLEANUP_SECRET.
+# Story cleanup validates its own secret
 [functions.cleanup-expired-stories]
 verify_jwt = false
