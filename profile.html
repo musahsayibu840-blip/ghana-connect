@@ -1418,12 +1418,24 @@ async function loadAccount() {
         return false;
     }
 
-    const { data: profile, error: profileError } = await supabaseClient
-        .from("profiles")
-        .select("*")
-        .eq("id", currentUser.id)
-        .maybeSingle();
+    // Fetch the private and public profile records concurrently instead of
+    // waiting for two sequential network round trips.
+    const [profileResult, publicResult] = await Promise.all([
+        supabaseClient
+            .from("profiles")
+            .select("*")
+            .eq("id", currentUser.id)
+            .maybeSingle(),
+        Promise.resolve(
+            supabaseClient
+                .from("public_profiles")
+                .select("*")
+                .eq("user_id", currentUser.id)
+                .maybeSingle()
+        ).catch(publicError => ({ data: null, error: publicError }))
+    ]);
 
+    const { data: profile, error: profileError } = profileResult;
     if (profileError) throw profileError;
 
     if (!profile) {
@@ -1432,29 +1444,16 @@ async function loadAccount() {
 
     currentProfile = profile;
 
-    // The private profile is required. Public-profile sync is optional for
-    // displaying this account page, so an RLS/table issue must not leave the
-    // whole page stuck on "Loading account...".
+    // The private profile is required. Public-profile sync is optional.
     const displayName = getProfileName();
     $("sidebarUserName").textContent = displayName;
     $("headerUserName").textContent = displayName;
 
-    try {
-        const { data: publicProfile, error: publicError } = await supabaseClient
-            .from("public_profiles")
-            .select("*")
-            .eq("user_id", currentUser.id)
-            .maybeSingle();
-
-        if (publicError) {
-            console.warn("Public profile could not be loaded:", publicError.message);
-            currentPublicProfile = null;
-        } else {
-            currentPublicProfile = publicProfile || null;
-        }
-    } catch (publicError) {
-        console.warn("Public profile lookup failed:", publicError);
+    if (publicResult.error) {
+        console.warn("Public profile could not be loaded:", publicResult.error.message);
         currentPublicProfile = null;
+    } else {
+        currentPublicProfile = publicResult.data || null;
     }
 
     return true;
@@ -2299,12 +2298,27 @@ async function startProfilePage() {
         fillEditForm();
         updateCompletion();
 
-        try {
-            await loadProfilePhotos();
-            renderProfile();
-            renderPhotos();
-            updateCompletion();
-        } catch (photoError) {
+        // Reveal the main profile as soon as the required account record is ready.
+        // Photos, membership and posts are secondary sections; load them in parallel
+        // so one slow request cannot block the initial profile view.
+        hideLoading();
+
+        const optionalLoads = await Promise.allSettled([
+            (async () => {
+                await loadProfilePhotos();
+                renderProfile();
+                renderPhotos();
+                updateCompletion();
+            })(),
+            loadMembership(),
+            (async () => {
+                await loadMyPosts();
+                renderPosts();
+            })()
+        ]);
+
+        if (optionalLoads[0].status === "rejected") {
+            const photoError = optionalLoads[0].reason;
             console.error("Profile photos could not be loaded:", photoError);
             $("photoGrid").innerHTML =
                 '<div class="loading-text">Your profile photos could not be loaded. Refresh to try again.</div>';
@@ -2313,19 +2327,12 @@ async function startProfilePage() {
             setAvatar($("sidebarAvatar"), getProfileName(), null);
         }
 
-        // Check the live subscription independently of photos and posts.
-        await loadMembership();
-
-        try {
-            await loadMyPosts();
-            renderPosts();
-        } catch (postError) {
+        if (optionalLoads[2].status === "rejected") {
+            const postError = optionalLoads[2].reason;
             console.error("Your posts could not be loaded:", postError);
             $("myPosts").innerHTML =
                 '<div class="loading-text">Your posts could not be loaded. Please refresh to try again.</div>';
         }
-
-        hideLoading();
     } catch (error) {
         console.error("Profile page error:", error);
         hideLoading();
