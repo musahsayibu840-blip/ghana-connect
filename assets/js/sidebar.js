@@ -126,7 +126,7 @@
 
   // Pages that had no live submenu handler receive the shared behaviour here.
   var pagesWithExistingLiveHandler = new Set([
-    "ai-assistant.html", "create-live.html", "live-room.html", "live.html",
+    "create-live.html", "live-room.html", "live.html",
     "my-live-sessions.html", "notifications.html", "settings.html"
   ]);
   var liveToggle = document.getElementById("liveNavToggle");
