@@ -29,10 +29,6 @@ button{color:inherit}
 a{color:inherit;text-decoration:none}
 button:disabled{opacity:.5;cursor:not-allowed}
 .hidden{display:none!important}
-.ghana-stripe{position:fixed;z-index:1001;top:0;left:0;width:100%;height:4px;display:grid;grid-template-columns:repeat(3,1fr)}
-.ghana-stripe span:nth-child(1){background:#ce3434}
-.ghana-stripe span:nth-child(2){background:#e8b83f}
-.ghana-stripe span:nth-child(3){background:#299b5a}
 
 .brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px;border-bottom:1px solid var(--border)}
 .brand-logo{width:45px;height:45px;object-fit:cover;border-radius:13px}
@@ -62,10 +58,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .topbar-link:hover{border-color:rgba(245,199,107,.4);color:var(--gold)}
 .menu-button{display:none;width:39px;height:39px;border:1px solid var(--border);border-radius:10px;background:var(--panel);cursor:pointer}
 .content{width:min(1300px,100%);margin:auto;padding:32px}
-.intro{margin-bottom:25px}
-.intro-label{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-.intro h2{margin-top:9px;font-family:"Playfair Display",serif;font-size:clamp(25px,4vw,36px)}
-.intro p{max-width:800px;margin-top:9px;color:var(--muted);font-size:13px;line-height:1.8}
 .toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:24px 0 17px}
 .toolbar h2{font-size:17px}
 .toolbar p{margin-top:5px;color:var(--muted);font-size:12px}
@@ -79,7 +71,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:22px 0}
 .stat-card{min-width:0;padding:18px;border:1px solid var(--border);border-radius:15px;background:var(--panel)}
 .stat-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}
-.stat-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(245,199,107,.1);color:var(--gold)}
 .stat-value{margin-top:15px;font-size:25px;font-weight:800;overflow-wrap:anywhere}
 .stat-note{margin-top:5px;color:var(--muted);font-size:10px;line-height:1.6}
 .section-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:15px;margin-top:17px}
@@ -87,7 +78,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .panel-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:17px}
 .panel-heading h3{font-size:15px}
 .panel-heading p{margin-top:5px;color:var(--muted);font-size:11px;line-height:1.6}
-.panel-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:rgba(245,199,107,.1);color:var(--gold)}
 .financial-notice{padding:15px;border:1px solid rgba(245,199,107,.2);border-radius:12px;background:rgba(245,199,107,.055);color:#d9c79f;font-size:11px;line-height:1.8}
 .financial-notice strong{color:var(--gold-light)}
 .financial-notice.error{border-color:rgba(225,90,90,.35);background:rgba(225,90,90,.06);color:#ffc0c0}
@@ -161,7 +151,6 @@ td{color:#e6e6e6}
 </head>
 
 <body>
-<div class="ghana-stripe"><span></span><span></span><span></span></div>
 
 <div class="loading-screen" id="loadingScreen">
  <div class="loading-content"><div class="loading-spinner"></div>Loading your organiser dashboard...</div>
@@ -175,7 +164,7 @@ td{color:#e6e6e6}
 <header class="topbar">
  <div class="topbar-left">
   <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
-  <div><div class="page-kicker">LOVERS GH · EVENTS</div><h1 class="page-title">Organiser dashboard</h1></div>
+  <div><h1 class="page-title">Organiser dashboard</h1></div>
  </div>
  <div class="topbar-right">
   <a class="topbar-link" href="events.html" title="Explore events"><i class="fa-solid fa-calendar-days"></i></a>
@@ -185,12 +174,6 @@ td{color:#e6e6e6}
 </header>
 
 <main class="content">
- <section class="intro">
-  <div class="intro-label">Your event business overview</div>
-  <h2>Welcome to your organiser centre.</h2>
-  <p>Review your events, successful ticket payments, donations, settlements and withdrawal requests. Your withdrawable balance comes from the financial ledger, not estimated sales.</p>
- </section>
-
  <div class="toolbar">
   <div><h2>Performance overview</h2><p id="lastUpdated">Loading your latest records...</p></div>
   <div class="toolbar-actions">
@@ -201,25 +184,24 @@ td{color:#e6e6e6}
  </div>
 
  <section class="stats-grid">
-  <div class="stat-card"><div class="stat-top"><span>Events I organise</span><span class="stat-icon"><i class="fa-solid fa-calendar"></i></span></div><div class="stat-value" id="totalEvents">—</div><div class="stat-note">All event statuses</div></div>
-  <div class="stat-card"><div class="stat-top"><span>Successful ticket sales</span><span class="stat-icon"><i class="fa-solid fa-ticket"></i></span></div><div class="stat-value" id="ticketRevenue">—</div><div class="stat-note" id="ticketCountNote">Confirmed ticket payment amount</div></div>
-  <div class="stat-card"><div class="stat-top"><span>Successful donations</span><span class="stat-icon"><i class="fa-solid fa-hand-holding-heart"></i></span></div><div class="stat-value" id="donationRevenue">—</div><div class="stat-note" id="donationCountNote">Confirmed donation amount</div></div>
-  <div class="stat-card"><div class="stat-top"><span>Tickets issued</span><span class="stat-icon"><i class="fa-solid fa-qrcode"></i></span></div><div class="stat-value" id="ticketsIssued">—</div><div class="stat-note">Ticket records in the database</div></div>
+  <div class="stat-card"><div class="stat-top"><span>Events I organise</span></div><div class="stat-value" id="totalEvents">—</div><div class="stat-note">All event statuses</div></div>
+  <div class="stat-card"><div class="stat-top"><span>Successful ticket sales</span></div><div class="stat-value" id="ticketRevenue">—</div><div class="stat-note" id="ticketCountNote">Confirmed ticket payment amount</div></div>
+  <div class="stat-card"><div class="stat-top"><span>Successful donations</span></div><div class="stat-value" id="donationRevenue">—</div><div class="stat-note" id="donationCountNote">Confirmed donation amount</div></div>
+  <div class="stat-card"><div class="stat-top"><span>Tickets issued</span></div><div class="stat-value" id="ticketsIssued">—</div><div class="stat-note">Ticket records in the database</div></div>
  </section>
 
  <section class="section-grid">
   <div class="panel">
-   <div class="panel-heading"><div><h3>Financial overview</h3><p>Successful ticket and donation payments only.</p></div><span class="panel-icon"><i class="fa-solid fa-wallet"></i></span></div>
+   <div class="panel-heading"><div><h3>Financial overview</h3></div></div>
    <div class="financial-row"><span>Successful ticket payments</span><strong id="grossTickets">GH₵0.00</strong></div>
    <div class="financial-row"><span>Successful donations</span><strong id="grossDonations">GH₵0.00</strong></div>
    <div class="financial-row"><span>Ticket platform commission (10%)</span><strong id="ticketCommission">GH₵0.00</strong></div>
    <div class="financial-row"><span>Donation platform commission (5%)</span><strong id="donationCommission">GH₵0.00</strong></div>
    <div class="financial-row"><span>Estimated proceeds before provider fees</span><strong id="estimatedProceeds">GH₵0.00</strong></div>
-   <div class="financial-notice" style="margin-top:17px"><strong>Important:</strong><br>This estimate is not a withdrawable balance. Only the reconciled financial ledger determines the amount available for withdrawal. Provider fees, settlement timing, refunds, disputes and holds affect the final amount.</div>
   </div>
 
   <div class="panel">
-   <div class="panel-heading"><div><h3>Settlement balances</h3><p>Live figures returned by your secure financial summary.</p></div><span class="panel-icon"><i class="fa-solid fa-building-columns"></i></span></div>
+   <div class="panel-heading"><div><h3>Settlement balances</h3></div></div>
    <div class="balance-grid">
     <div class="balance-card available"><span>Available to withdraw</span><strong id="availableBalance">—</strong></div>
     <div class="balance-card"><span>Pending settlement</span><strong id="pendingBalance">—</strong></div>
@@ -234,7 +216,7 @@ td{color:#e6e6e6}
 
  <section class="section-grid">
   <div class="panel">
-   <div class="panel-heading"><div><h3>Mobile Money payout account</h3><p>Add the account where approved withdrawals should be sent.</p></div><span class="panel-icon"><i class="fa-solid fa-mobile-screen-button"></i></span></div>
+   <div class="panel-heading"><div><h3>Mobile Money payout account</h3></div></div>
    <div style="margin-bottom:14px"><span class="inline-status" id="payoutVerificationStatus">Checking payout account...</span></div>
 
    <form id="payoutForm">
@@ -255,25 +237,25 @@ td{color:#e6e6e6}
      </div>
     </div>
 
-    <p class="form-help" style="margin-top:12px">Changing the network, number or account name resets the verification status. The test button below only simulates the verification workflow. It does not check ownership of the Mobile Money account.</p>
+    <p class="form-help" style="margin-top:12px">Changing your details removes verification. Save first, then verify your number.</p>
 
     <div class="form-actions">
      <button class="button primary" id="savePayoutButton" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save payout details</button>
-     <button class="button test-button" id="testVerifyPayoutButton" type="button" disabled><i class="fa-solid fa-flask"></i> Run test verification</button>
+     <button class="button" id="sendCodeButton" type="button" disabled>Send SMS code</button>
     </div>
    </form>
 
-   <div class="financial-notice test-notice" style="margin-top:15px">
-    <strong>Test verification only:</strong><br>
-    This temporary test simulates a successful verification response. It does not contact MTN, Telecel, AT or Paystack, and it does not prove that the account belongs to you. Test verification cannot authorise real withdrawals.
-   </div>
-   <div class="financial-notice" style="margin-top:10px">
-    Real payout verification remains an administrative process. Only an account marked <strong>manual verified</strong> by the authorised verification process can be used for real withdrawal requests.
+   <div id="codeArea" hidden style="margin-top:15px">
+    <div class="form-field">
+     <label for="otpCode">6-digit code (3 tries)</label>
+     <input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+    </div>
+    <div class="form-actions"><button class="button primary" id="verifyCodeButton" type="button">Verify number</button></div>
    </div>
   </div>
 
   <div class="panel">
-   <div class="panel-heading"><div><h3>Request a withdrawal</h3><p>Request payment from your available settled balance.</p></div><span class="panel-icon"><i class="fa-solid fa-money-bill-transfer"></i></span></div>
+   <div class="panel-heading"><div><h3>Request a withdrawal</h3></div></div>
    <div class="financial-row"><span>Minimum withdrawal</span><strong>GH₵20.00</strong></div>
    <div class="financial-row"><span>Your available balance</span><strong id="withdrawAvailable">—</strong></div>
    <div class="financial-row"><span>Payout account</span><strong id="withdrawPayoutStatus">Checking...</strong></div>
@@ -281,17 +263,17 @@ td{color:#e6e6e6}
     <div class="form-field">
      <label for="withdrawalAmount">Amount to withdraw (GH₵)</label>
      <input id="withdrawalAmount" type="number" min="20" step="0.01" inputmode="decimal" placeholder="20.00" required>
-     <span class="form-help">Enter an amount up to your available balance. Requests require recent password confirmation and a manually verified payout account.</span>
+     <span class="form-help">Enter an amount up to your available balance. Requests require recent password confirmation and a verified payout number.</span>
     </div>
     <div class="form-actions"><button class="button primary" id="withdrawButton" type="submit" disabled><i class="fa-solid fa-lock"></i> Request withdrawal</button></div>
     <p class="form-help" id="withdrawReason" role="status" style="margin-top:8px"></p>
    </form>
-   <div class="financial-notice" style="margin-top:15px">A request is not an instant transfer. It must be reviewed and processed. Test-verified accounts cannot make real withdrawal requests. The dashboard will show a paid status only after the backend records the completed payout and its payment reference.</div>
+   <p class="form-help" style="margin-top:12px">Requests are reviewed before payment.</p>
   </div>
  </section>
 
  <section class="panel" style="margin-top:17px">
-  <div class="panel-heading"><div><h3>Withdrawal history</h3><p>Track the status and details of your withdrawal requests.</p></div><span class="panel-icon"><i class="fa-solid fa-clock-rotate-left"></i></span></div>
+  <div class="panel-heading"><div><h3>Withdrawal history</h3></div></div>
   <div class="table-wrap">
    <table>
     <thead><tr><th>Request date</th><th>Amount</th><th>Status</th><th>Payout account</th><th>Payment reference</th><th>Admin note</th></tr></thead>
@@ -301,7 +283,7 @@ td{color:#e6e6e6}
  </section>
 
  <section class="panel" style="margin-top:17px">
-  <div class="panel-heading"><div><h3>Event performance</h3><p>Ticket payments and donations grouped by your events.</p></div><span class="panel-icon"><i class="fa-solid fa-chart-column"></i></span></div>
+  <div class="panel-heading"><div><h3>Event performance</h3></div></div>
   <div class="filter-row">
    <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="eventSearch" type="search" placeholder="Search your events..."></div>
    <select class="filter-select" id="eventStatusFilter"><option value="">All statuses</option><option value="draft">Draft</option><option value="published">Published</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select>
@@ -311,17 +293,17 @@ td{color:#e6e6e6}
 
  <section class="section-grid">
   <div class="panel">
-   <div class="panel-heading"><div><h3>Recent successful payments</h3><p>Your latest confirmed ticket and donation payments.</p></div><span class="panel-icon"><i class="fa-solid fa-receipt"></i></span></div>
+   <div class="panel-heading"><div><h3>Recent successful payments</h3></div></div>
    <div class="table-wrap"><table><thead><tr><th>Event</th><th>Payment type</th><th>Amount</th><th>Date</th></tr></thead><tbody id="paymentTableBody"><tr><td colspan="4" class="muted">Loading payment records...</td></tr></tbody></table></div>
   </div>
   <div class="panel">
-   <div class="panel-heading"><div><h3>Your upcoming events</h3><p>Published events scheduled to start in the future.</p></div><span class="panel-icon"><i class="fa-solid fa-calendar-check"></i></span></div>
+   <div class="panel-heading"><div><h3>Your upcoming events</h3></div></div>
    <div class="event-list" id="upcomingEvents"><div class="empty-state"><div class="empty-icon"><i class="fa-solid fa-spinner fa-spin"></i></div><h3>Loading events</h3></div></div>
   </div>
  </section>
 
  <section class="panel" style="margin-top:17px">
-  <div class="panel-heading"><div><h3>Promotion payments</h3><p>Successful promotion purchases are shown separately and are not counted as ticket or donation proceeds.</p></div><span class="panel-icon"><i class="fa-solid fa-bullhorn"></i></span></div>
+  <div class="panel-heading"><div><h3>Promotion payments</h3></div></div>
   <div class="financial-row"><span>Successful promotion payments</span><strong id="promotionRevenue">GH₵0.00</strong></div>
   <div class="financial-row"><span>Promotion payment count</span><strong id="promotionCount">0</strong></div>
  </section>
@@ -347,16 +329,6 @@ td{color:#e6e6e6}
 <script>
 "use strict";
 
-/*
- LOVERS GH — ORGANISER DASHBOARD
-
- Test verification:
- - Calls verify_my_event_payout_method_test().
- - Marks the payout method with verification_method = test_simulation.
- - Displays TEST VERIFIED distinctly.
- - Never treats test_simulation as manual_verified.
- - Never changes the real withdrawal RPC.
-*/
 
 const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
@@ -741,60 +713,41 @@ function renderFinancialSummary() {
  updateWithdrawalAvailability();
 }
 
-function isManuallyVerifiedPayout() {
- return !!payoutMethod &&
-  payoutMethod.is_active === true &&
-  payoutMethod.is_verified === true &&
-  payoutMethod.verification_method === "manual_verified";
+function isOtpVerified() {
+ return !!payoutMethod && payoutMethod.is_active === true &&
+  payoutMethod.is_verified === true && payoutMethod.verification_method === "otp_verified";
 }
 
-function isTestVerifiedPayout() {
- return !!payoutMethod &&
-  payoutMethod.is_active === true &&
-  payoutMethod.is_verified === true &&
-  payoutMethod.verification_method === "test_simulation";
+function isWaitingPeriod() {
+ return isOtpVerified() && Date.now() - new Date(payoutMethod.verified_at).getTime() < 86400000;
+}
+
+function canWithdrawTo() {
+ return (isOtpVerified() && !isWaitingPeriod()) || (!!payoutMethod &&
+  payoutMethod.is_active === true && payoutMethod.is_verified === true &&
+  payoutMethod.verification_method === "manual_verified");
 }
 
 function renderPayoutMethod() {
  const status = $("payoutVerificationStatus");
  const withdrawStatus = $("withdrawPayoutStatus");
- const testButton = $("testVerifyPayoutButton");
+ const sendButton = $("sendCodeButton");
 
- if (!payoutMethod) {
-  status.className = "inline-status unverified";
-  status.textContent = "No payout account saved";
-  withdrawStatus.textContent = "Not set up";
-  $("payoutNetwork").value = "";
-  $("payoutNumber").value = "";
-  $("payoutName").value = "";
-  testButton.disabled = true;
-  updateWithdrawalAvailability();
-  return;
- }
+ $("payoutNetwork").value = payoutMethod?.network || "";
+ $("payoutNumber").value = payoutMethod?.mobile_money_number || "";
+ $("payoutName").value = payoutMethod?.account_name || "";
 
- $("payoutNetwork").value = payoutMethod.network || "";
- $("payoutNumber").value = payoutMethod.mobile_money_number || "";
- $("payoutName").value = payoutMethod.account_name || "";
+ const verified = canWithdrawTo() || isOtpVerified();
+ sendButton.disabled = !payoutMethod?.is_active || verified;
+ if (verified || !payoutMethod) $("codeArea").hidden = true;
 
- testButton.disabled = !payoutMethod.is_active;
-
- if (!payoutMethod.is_active) {
-  status.className = "inline-status inactive";
-  status.textContent = "Payout account inactive";
-  withdrawStatus.textContent = "Inactive";
- } else if (isManuallyVerifiedPayout()) {
-  status.className = "inline-status verified";
-  status.innerHTML = '<i class="fa-solid fa-circle-check"></i> Manually verified';
-  withdrawStatus.textContent = "Manually verified";
- } else if (isTestVerifiedPayout()) {
-  status.className = "inline-status test";
-  status.innerHTML = '<i class="fa-solid fa-flask"></i> TEST VERIFIED';
-  withdrawStatus.textContent = "TEST VERIFIED — withdrawals disabled";
- } else {
-  status.className = "inline-status unverified";
-  status.innerHTML = '<i class="fa-solid fa-clock"></i> Awaiting verification';
-  withdrawStatus.textContent = "Not verified";
- }
+ const label = !payoutMethod ? "No payout account saved"
+  : !payoutMethod.is_active ? "Payout account inactive"
+  : isWaitingPeriod() ? "Verified. Withdrawals unlock after 24 hours"
+  : verified ? "Verified" : "Not verified";
+ status.className = "inline-status " + (verified ? "verified" : "unverified");
+ status.textContent = label;
+ withdrawStatus.textContent = label;
 
  updateWithdrawalAvailability();
 }
@@ -804,14 +757,14 @@ function updateWithdrawalAvailability() {
  const summaryReady = !!financialSummary;
 
  // IMPORTANT: Test verification is deliberately not accepted here.
- const payoutReady = isManuallyVerifiedPayout();
+ const payoutReady = canWithdrawTo();
  const eligible = summaryReady && payoutReady && available >= 2000;
 
  $("withdrawButton").disabled = !eligible;
 
  const reason = !summaryReady ? "Your balance could not be loaded."
-  : isTestVerifiedPayout() ? "Test verification cannot be used for real withdrawals."
-  : !payoutReady ? "Your payout account is waiting for verification by LOVERS GH."
+  : isWaitingPeriod() ? "Your new number can receive withdrawals 24 hours after verification."
+  : !payoutReady ? "Verify your payout number first."
   : available < 2000 ? "You need at least GH₵20.00 available. Earnings are released on the first weekday after your event."
   : "";
  $("withdrawButton").title = reason || "Request a withdrawal";
@@ -962,11 +915,7 @@ $("payoutForm").addEventListener("submit",async event => {
   payoutMethod = result.data;
   renderPayoutMethod();
 
-  if (payoutMethod.verification_method !== "manual_verified") {
-   showToast("Payout details saved. Real verification is still required.");
-  } else {
-   showToast("Payout details saved. Your manual verification remains active.");
-  }
+  showToast(payoutMethod.is_verified ? "Payout details saved." : "Saved. Now send the SMS code.");
  } catch (error) {
   console.error("Saving payout details:",error);
   showToast(error.message || "Could not save payout details.","error");
@@ -976,53 +925,35 @@ $("payoutForm").addEventListener("submit",async event => {
  }
 });
 
-/* Run the temporary test-verification RPC.
-   The RPC is responsible for checking whether test mode is enabled. */
-$("testVerifyPayoutButton").addEventListener("click",async () => {
- if (!currentUser) {
-  showToast("Please sign in again.","error");
-  return;
- }
-
- if (!payoutMethod?.id) {
-  showToast("Save your payout details before running test verification.","error");
-  return;
- }
-
- if (!payoutMethod.is_active) {
-  showToast("This payout account is inactive. Activate it before testing.","error");
-  return;
- }
-
- const button = $("testVerifyPayoutButton");
+async function callOtp(body, button) {
  button.disabled = true;
- button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Running test...';
-
  try {
-  const {data,error} = await supabaseClient.rpc("verify_my_event_payout_method_test");
+  const {data,error} = await supabaseClient.functions.invoke("payout-otp",{body});
   if (error) throw error;
-
-  if (data?.success === false) {
-   throw new Error(data.message || "Test verification was not successful.");
-  }
-
-  // Reload the payout row from the database. Do not assume success locally.
-  await loadFinancialData();
-
-  if (isTestVerifiedPayout()) {
-   showToast(data?.message || "TEST VERIFIED. Real withdrawals remain disabled.");
-  } else if (isManuallyVerifiedPayout()) {
-   showToast("The payout account is manually verified.");
-  } else {
-   throw new Error("The test RPC returned, but the payout account did not show the expected test verification status. Refresh and check the database.");
-  }
+  showToast(data.message, data.success ? undefined : "error");
+  return data.success;
  } catch (error) {
-  console.error("Test payout verification:",error);
-  showToast(error.message || "Test verification failed.","error");
+  console.error("Payout OTP:",error);
+  showToast("Could not reach the verification service.","error");
+  return false;
  } finally {
-  button.innerHTML = '<i class="fa-solid fa-flask"></i> Run test verification';
-  button.disabled = !payoutMethod || payoutMethod.is_active !== true;
+  button.disabled = false;
  }
+}
+
+$("sendCodeButton").addEventListener("click",async () => {
+ const changed = $("payoutNumber").value.trim().replace(/\s+/g,"") !== payoutMethod?.mobile_money_number;
+ if (changed) { showToast("Save your new details first.","error"); return; }
+ if (await callOtp({action:"send"},$("sendCodeButton"))) {
+  $("codeArea").hidden = false;
+  $("otpCode").value = "";
+  $("otpCode").focus();
+ }
+});
+
+$("verifyCodeButton").addEventListener("click",async () => {
+ const code = $("otpCode").value.trim();
+ if (await callOtp({action:"verify",code},$("verifyCodeButton"))) await loadFinancialData();
 });
 
 /* Parse currency input without floating-point rounding errors. */
@@ -1054,12 +985,8 @@ $("withdrawalForm").addEventListener("submit",async event => {
   return;
  }
 
- if (!isManuallyVerifiedPayout()) {
-  if (isTestVerifiedPayout()) {
-   showToast("Test verification cannot be used for real withdrawals. Manual verification is required.","error");
-  } else {
-   showToast("You need an active, manually verified payout account before requesting a withdrawal.","error");
-  }
+ if (!canWithdrawTo()) {
+  showToast(isWaitingPeriod() ? "Your new number unlocks 24 hours after verification." : "Verify your payout number first.","error");
   return;
  }
 
