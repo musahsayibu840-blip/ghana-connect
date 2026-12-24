@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="assets/js/platform-theme.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://icmoskjyhldsqcyxhxui.supabase.co" crossorigin>
+<meta name="theme-color" content="#f4f6f8">
+<meta name="description" content="LOVERS GH organiser dashboard.">
+<title>Verify payout number · LOVERS GH</title>
+<link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+--bg:#08090b;--panel:#111419;--panel2:#191d23;--border:rgba(255,255,255,.09);
+--text:#f5f5f2;--muted:#9a9da5;--gold:#f5c76b;--gold-light:#ffe6a3;
+--green:#48b879;--red:#e15a5a;--blue:#6da9ef;--sidebar-width:258px
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
+button,input,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{color:inherit}
+a{color:inherit;text-decoration:none}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none!important}
+
+.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px;border-bottom:1px solid var(--border)}
+.brand-logo{width:45px;height:45px;object-fit:cover;border-radius:13px}
+.brand-name{color:var(--gold);font-family:"Playfair Display",serif;font-size:18px;font-weight:800}
+.brand-tagline{margin-top:3px;color:var(--muted);font-size:9px;letter-spacing:1px;text-transform:uppercase}
+
+
+
+
+
+
+
+
+
+.avatar{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#5b4520,#c59a48);color:#17120a;font-size:13px;font-weight:800}
+
+
+
+
+.main-area{min-height:100vh;margin-left:var(--sidebar-width)}
+.topbar{position:sticky;z-index:50;top:0;min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 34px;background:rgba(8,9,11,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(18px)}
+.topbar-left{display:flex;align-items:center;gap:15px}
+.page-kicker{color:var(--gold);font-size:9px;font-weight:800;letter-spacing:2px}
+.page-title{margin-top:3px;font-family:"Playfair Display",serif;font-size:24px}
+.topbar-right{display:flex;gap:9px}
+.topbar-link{width:39px;height:39px;display:grid;place-items:center;border:1px solid var(--border);border-radius:11px;color:#c4c6ca}
+.topbar-link:hover{border-color:rgba(245,199,107,.4);color:var(--gold)}
+.menu-button{display:none;width:39px;height:39px;border:1px solid var(--border);border-radius:10px;background:var(--panel);cursor:pointer}
+.content{width:min(1300px,100%);margin:auto;padding:32px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:24px 0 17px}
+.toolbar h2{font-size:17px}
+.toolbar p{margin-top:5px;color:var(--muted);font-size:12px}
+.toolbar-actions{display:flex;flex-wrap:wrap;gap:9px}
+.button{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 15px;border:1px solid var(--border);border-radius:11px;background:var(--panel2);color:var(--text);font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
+.button:hover{border-color:rgba(245,199,107,.4)}
+.button.primary{border-color:var(--gold);background:var(--gold);color:#19130a}
+.button.danger{border-color:rgba(225,90,90,.3);color:#ff9292}
+.button.test-button{border-color:rgba(109,169,239,.35);background:rgba(109,169,239,.09);color:#9cc8ff}
+.button.test-button:hover{border-color:rgba(109,169,239,.7);background:rgba(109,169,239,.15)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:22px 0}
+.stat-card{min-width:0;padding:18px;border:1px solid var(--border);border-radius:15px;background:var(--panel)}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}
+.stat-value{margin-top:15px;font-size:25px;font-weight:800;overflow-wrap:anywhere}
+.stat-note{margin-top:5px;color:var(--muted);font-size:10px;line-height:1.6}
+.section-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:15px;margin-top:17px}
+.panel{min-width:0;padding:20px;border:1px solid var(--border);border-radius:16px;background:var(--panel)}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:17px}
+.panel-heading h3{font-size:15px}
+.panel-heading p{margin-top:5px;color:var(--muted);font-size:11px;line-height:1.6}
+.financial-notice{padding:15px;border:1px solid rgba(245,199,107,.2);border-radius:12px;background:rgba(245,199,107,.055);color:#d9c79f;font-size:11px;line-height:1.8}
+.financial-notice strong{color:var(--gold-light)}
+.financial-notice.error{border-color:rgba(225,90,90,.35);background:rgba(225,90,90,.06);color:#ffc0c0}
+.financial-notice.test-notice{border-color:rgba(109,169,239,.25);background:rgba(109,169,239,.06);color:#b8d7ff}
+.financial-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+.financial-row:last-child{border-bottom:0}
+.financial-row span{color:var(--muted);font-size:11px}
+.financial-row strong{font-size:13px;text-align:right;overflow-wrap:anywhere}
+.balance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.balance-card{padding:15px;border:1px solid var(--border);border-radius:12px;background:#0c0e12}
+.balance-card span{display:block;color:var(--muted);font-size:10px;line-height:1.5}
+.balance-card strong{display:block;margin-top:9px;font-size:21px;overflow-wrap:anywhere}
+.balance-card.available{border-color:rgba(72,184,121,.25)}
+.balance-card.available strong{color:#79d49e}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.form-field{min-width:0;display:grid;gap:7px}
+.form-field.full{grid-column:1/-1}
+.form-field label{color:#d8d9dd;font-size:11px;font-weight:700}
+.form-field input,.form-field select{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:10px;outline:none;background:#0c0e12;color:var(--text);font-size:12px}
+.form-field input:focus,.form-field select:focus{border-color:rgba(245,199,107,.65)}
+.form-field input::placeholder{color:#656a73}
+.form-help{color:var(--muted);font-size:10px;line-height:1.6}
+.form-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:15px}
+.inline-status{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--border);border-radius:30px;color:var(--muted);font-size:10px;font-weight:800}
+.inline-status.verified{border-color:rgba(72,184,121,.25);color:#79d49e}
+.inline-status.unverified{border-color:rgba(245,199,107,.2);color:var(--gold)}
+.inline-status.test{border-color:rgba(109,169,239,.35);background:rgba(109,169,239,.08);color:#9cc8ff}
+.inline-status.inactive{color:#ff9292}
+.filter-row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.search-box{flex:1;min-width:200px;position:relative}
+.search-box i{position:absolute;top:50%;left:13px;color:var(--muted);transform:translateY(-50%)}
+.search-box input,.filter-select{width:100%;min-height:43px;padding:0 13px;border:1px solid var(--border);border-radius:11px;outline:none;background:var(--panel);color:var(--text);font-size:12px}
+.search-box input{padding-left:39px}
+.search-box input:focus,.filter-select:focus{border-color:rgba(245,199,107,.6)}
+.filter-select{width:auto;min-width:145px}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{padding:13px 11px;border-bottom:1px solid var(--border);text-align:left;font-size:11px;vertical-align:middle}
+th{color:var(--muted);font-weight:700}
+td{color:#e6e6e6}
+.muted{color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid var(--border);border-radius:30px;background:var(--panel2);color:#c9cbd0;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.status.success,.status.published,.status.paid{border-color:rgba(72,184,121,.22);background:rgba(72,184,121,.1);color:#79d49e}
+.status.pending,.status.held,.status.approved{color:var(--gold)}
+.status.failed,.status.refunded,.status.cancelled,.status.rejected{color:#ff8585}
+.event-list{display:grid;gap:11px}
+.event-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.015)}
+.event-item-main{min-width:0}
+.event-item h4{font-size:12px;overflow-wrap:anywhere}
+.event-item p{margin-top:6px;color:var(--muted);font-size:10px;line-height:1.6}
+.event-item-actions{display:flex;flex-wrap:wrap;gap:7px}
+.event-item-actions .button{min-height:34px;padding:0 10px;font-size:10px}
+.empty-state{padding:35px 20px;border:1px dashed rgba(255,255,255,.15);border-radius:14px;text-align:center;background:rgba(255,255,255,.015)}
+.empty-icon{width:54px;height:54px;display:grid;place-items:center;margin:0 auto 14px;border-radius:16px;background:rgba(245,199,107,.1);color:var(--gold);font-size:21px}
+.empty-state h3{font-size:15px}
+.empty-state p{max-width:430px;margin:8px auto 0;color:var(--muted);font-size:11px;line-height:1.7}
+.loading-screen{position:fixed;z-index:500;inset:4px 0 0;display:grid;place-items:center;background:#08090b}
+.loading-content{text-align:center;color:var(--muted);font-size:12px}
+.loading-spinner{width:35px;height:35px;margin:0 auto 15px;border:3px solid #ffffff1f;border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;z-index:300;right:22px;bottom:22px;max-width:min(420px,calc(100vw - 40px));padding:14px 17px;border:1px solid var(--border);border-radius:12px;background:#20242a;box-shadow:0 12px 35px #0006;color:white;font-size:12px;opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.error{border-color:rgba(225,90,90,.5)}
+.overlay{display:none}
+@media(max-width:1050px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-grid{grid-template-columns:1fr}}
+@media(max-width:850px){.main-area{margin-left:0}.menu-button{display:grid;place-items:center}.overlay.show{position:fixed;z-index:90;inset:4px 0 0;display:block;background:#000a}.topbar{padding:13px 18px}.content{padding:22px 17px}}
+@media(max-width:620px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat-card{padding:13px}.stat-value{font-size:21px}.page-title{font-size:20px}.topbar-right .topbar-link:last-child{display:none}.panel{padding:15px}.event-item{align-items:flex-start;flex-direction:column}.event-item-actions{width:100%}.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.balance-card strong{font-size:18px}}
+</style>
+<style>
+/* LOVERS GH brand, matching dashboard.html. Sidebar styles are left to sidebar.css. */
+:root{--bg:#08090b;--topbar-bg:rgba(8,9,11,.94);--panel:#111419;--panel2:#171b21;--panel-light:#171b21;--border:rgba(255,255,255,.08);--text:#f5f5f2;--muted:#9a9da5;--gold:#f5c76b;--gold-light:#ffe6a3;--green:#48b879;--red:#d94b4b;--radius:18px;--shadow:0 15px 45px rgba(0,0,0,.24)}
+html[data-theme="light"]{color-scheme:light;--bg:#f4f6f8;--topbar-bg:rgba(255,255,255,.94);--panel:#fff;--panel2:#edf0f3;--panel-light:#edf0f3;--border:rgba(20,28,38,.12);--text:#202630;--muted:#68717d;--gold:#9a6810;--gold-light:#80560c;--green:#187747;--red:#c83e3e;--shadow:0 12px 32px rgba(25,35,45,.09)}
+body{background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}
+.ghana-stripe{position:fixed;z-index:1001;inset:0 0 auto;height:4px;display:grid;grid-template-columns:1fr 1fr 1fr}
+.ghana-stripe span:nth-child(1){background:#ce3434}.ghana-stripe span:nth-child(2){background:#e8b83f}.ghana-stripe span:nth-child(3){background:#299b5a}
+.topbar{top:4px;min-height:76px;padding:12px 30px;background:var(--topbar-bg);border-bottom:1px solid var(--border);backdrop-filter:blur(18px)}
+.page-title{font-family:"Playfair Display",serif;font-size:22px}
+.toolbar h2,.panel-heading h3{font-family:"Playfair Display",serif}
+.panel,.stat-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius)}
+.balance-card,.financial-notice,#passwordDialog,input,select,.filter-select{background:var(--panel2);color:var(--text);border-color:var(--border)}
+.button,.topbar-link,.menu-button{background:var(--panel);color:var(--text);border-color:var(--border)}
+.button.primary{background:var(--gold);border-color:var(--gold);color:#17120a}
+.button.primary:hover{background:var(--gold-light)}
+html[data-theme="light"] .button.primary{color:#fff}
+.otp-boxes{display:flex;gap:8px;margin-top:8px}
+.otp-boxes input{flex:1;min-width:0;max-width:52px;height:56px;padding:0;text-align:center;font-size:22px;font-weight:800;border:1px solid var(--border);border-radius:11px;outline:none}
+.otp-boxes input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,199,107,.2)}
+@media(max-width:700px){.topbar{padding:10px 14px}.page-title{font-size:18px}}
+</style>
+<link rel="stylesheet" href="assets/css/platform-theme.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
+<script>try{var t=localStorage.getItem("ghana_connect_theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+
+<body>
+<div class="ghana-stripe"><span></span><span></span><span></span></div>
+
+<div class="loading-screen" id="loadingScreen">
+ <div class="loading-content"><div class="loading-spinner"></div>Loading...</div>
+</div>
+
+
+<div id="sidebarMount" data-shared-sidebar-mount></div>
+<script src="assets/js/sidebar.js"></script>
+
+<div class="main-area">
+<header class="topbar">
+ <div class="topbar-left">
+  <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+  <div><h1 class="page-title">Verify payout number</h1></div>
+ </div>
+ <div class="topbar-right">
+  <a class="topbar-link" href="events.html" title="Explore events"><i class="fa-solid fa-calendar-days"></i></a>
+  <a class="topbar-link" href="manage-events.html" title="Manage events"><i class="fa-solid fa-sliders"></i></a>
+  <a class="topbar-link" href="profile.html" title="My profile"><i class="fa-solid fa-user"></i></a>
+ </div>
+</header>
+
+<main class="content">
+ <section class="panel" style="max-width:520px">
+  <div class="panel-heading"><div><h3>Verify your Mobile Money number</h3></div></div>
+  <div class="financial-row"><span>Network</span><strong id="network">—</strong></div>
+  <div class="financial-row"><span>Number</span><strong id="maskedNumber">—</strong></div>
+  <p class="form-help" id="message" role="status" style="margin:14px 0">We will send a 6-digit code to this number.</p>
+  <div class="form-actions" id="sendArea"><button class="button primary" id="sendCodeButton" type="button">Send code</button></div>
+  <form id="codeForm" hidden style="margin-top:15px">
+   <div class="form-field">
+    <label id="otpLabel">6-digit code (3 tries)</label>
+    <div class="otp-boxes" id="otpBoxes" role="group" aria-labelledby="otpLabel"><input type="text" inputmode="numeric" maxlength="6" aria-label="Digit 1" autocomplete="one-time-code"><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" autocomplete="off"><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" autocomplete="off"><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" autocomplete="off"><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" autocomplete="off"><input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" autocomplete="off"></div>
+   </div>
+   <div class="form-actions"><button class="button primary" id="verifyCodeButton" type="submit">Verify number</button></div>
+  </form>
+  <div class="form-actions" style="margin-top:15px"><a class="button" href="organiser-dashboard.html">Back to dashboard</a></div>
+ </section>
+</main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+
+const SUPABASE_URL = "https://icmoskjyhldsqcyxhxui.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_XkxCTZol2qYOWgicCuv8YQ_fjtym_vO";
+
+if (!window.supabase?.createClient) {
+ throw new Error("Supabase library failed to load.");
+}
+
+const supabaseClient = window.ghanaConnectSupabase ||
+ window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+window.ghanaConnectSupabase = supabaseClient;
+
+let currentUser = null;
+let toastTimer = null;
+let countdownTimer = null;
+const $ = id => document.getElementById(id);
+let subscriptionRealtimeChannel = null;
+
+async function loadSidebarSubscription() {
+ const label = $("sidebarUserPlan");
+ if (!label || !supabaseClient || !currentUser) return;
+
+ label.textContent = "Checking membership...";
+ label.removeAttribute("title");
+
+ try {
+  // Read the authenticated member's latest subscription directly from the
+  // same database table used by the LOVERS GH subscription system.
+  const {data:subscription,error} = await supabaseClient
+   .from("user_subscriptions")
+   .select("id,user_id,status,plan_id,price_id,current_period_start,current_period_end")
+   .eq("user_id",currentUser.id)
+   .order("current_period_start",{ascending:false,nullsFirst:false})
+   .limit(1)
+   .maybeSingle();
+
+  if (error) throw error;
+
+  if (!subscription) {
+   label.textContent = "Free member";
+   label.title = "No subscription record was found for this account.";
+   return;
+  }
+
+  const status = String(subscription.status || "").toLowerCase();
+  const endValue = subscription.current_period_end;
+  const endTime = endValue ? new Date(endValue).getTime() : null;
+  const validEnd = endValue == null || (Number.isFinite(endTime) && endTime > Date.now());
+  const isPremium = status === "active" && validEnd;
+
+  if (isPremium) {
+   label.textContent = "Premium member";
+   label.title = endTime
+    ? "Your LOVERS GH Premium subscription is active until " + new Date(endTime).toLocaleDateString("en-GH")
+    : "Your LOVERS GH Premium membership is active.";
+  } else {
+   label.textContent = "Free member";
+   label.title = status === "active" && endValue
+    ? "Your Premium subscription has expired or has an invalid end date."
+    : "No active Premium subscription was found.";
+  }
+ } catch (error) {
+  console.error("Subscription status lookup:",error);
+  label.textContent = "Membership unavailable";
+  label.title = "Could not verify your subscription from the database. Check access to user_subscriptions and refresh.";
+ }
+}
+
+function setupSubscriptionUpdates() {
+ if (!currentUser || subscriptionRealtimeChannel) return;
+
+ subscriptionRealtimeChannel = supabaseClient
+  .channel("organiser-subscription-" + currentUser.id)
+  .on("postgres_changes",{
+   event:"*",
+   schema:"public",
+   table:"user_subscriptions",
+   filter:"user_id=eq." + currentUser.id
+  },() => {
+   loadSidebarSubscription().catch(error => console.error("Subscription refresh:",error));
+  })
+  .subscribe();
+
+ document.addEventListener("visibilitychange",() => {
+  if (document.visibilityState === "visible") {
+   loadSidebarSubscription().catch(error => console.error("Subscription refresh:",error));
+  }
+ });
+}
+function initials(name) {
+ return String(name || "LOVERS GH").trim().split(/\s+/).slice(0,2)
+  .map(part => part[0] || "").join("").toUpperCase();
+}
+function showToast(message,type="success") {
+ const toast = $("toast");
+ toast.textContent = message;
+ toast.className = "toast show" + (type === "error" ? " error" : "");
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(() => toast.className = "toast",4000);
+}
+function showLoading(show) {
+ $("loadingScreen").classList.toggle("hidden",!show);
+}
+function setText(id,value) {
+ const element = $(id);
+ if (element) element.textContent = value;
+}
+
+const otpInputs = [...$("otpBoxes").querySelectorAll("input")];
+const readCode = () => otpInputs.map(input => input.value).join("");
+
+function clearCode() {
+ otpInputs.forEach(input => input.value = "");
+ otpInputs[0].focus();
+}
+
+// Spreads typed, pasted or auto-filled digits across the boxes.
+function fillFrom(start,text) {
+ const digits = text.replace(/\D/g,"").slice(0,6);
+ if (digits.length === 6) start = 0;
+ [...digits].forEach((digit,i) => { if (otpInputs[start+i]) otpInputs[start+i].value = digit; });
+ otpInputs[Math.min(start+digits.length,5)].focus();
+}
+
+otpInputs.forEach((input,index) => {
+ input.addEventListener("input",() => {
+  const text = input.value;
+  input.value = "";
+  if (/\d/.test(text)) fillFrom(index,text);
+ });
+ input.addEventListener("paste",event => {
+  event.preventDefault();
+  fillFrom(index,event.clipboardData.getData("text"));
+ });
+ input.addEventListener("focus",() => input.select());
+ input.addEventListener("keydown",event => {
+  if (event.key === "Backspace" && !input.value && index > 0) {
+   event.preventDefault();
+   otpInputs[index-1].value = "";
+   otpInputs[index-1].focus();
+  }
+ });
+});
+
+function maskNumber(number) {
+ return number.slice(0,3) + "****" + number.slice(-3);
+}
+
+function startCountdown() {
+ const button = $("sendCodeButton");
+ const end = Date.now() + 60000;
+ clearInterval(countdownTimer);
+ const tick = () => {
+  const left = Math.ceil((end - Date.now()) / 1000);
+  button.disabled = left > 0;
+  button.textContent = left > 0 ? `Resend in ${left}s` : "Resend code";
+  if (left <= 0) clearInterval(countdownTimer);
+ };
+ tick();
+ countdownTimer = setInterval(tick,1000);
+}
+
+async function callOtp(body) {
+ const {data,error} = await supabaseClient.functions.invoke("payout-otp",{body});
+ if (error) throw new Error("Could not reach the verification service. Try again.");
+ setText("message",data.message);
+ showToast(data.message,data.success ? "success" : "error");
+ return data;
+}
+
+$("sendCodeButton").addEventListener("click",async () => {
+ const button = $("sendCodeButton");
+ button.disabled = true;
+ try {
+  const data = await callOtp({action:"send"});
+  if (data.success) {
+   $("codeForm").hidden = false;
+   clearCode();
+   startCountdown();
+  } else if (data.message.startsWith("Wait")) {
+   $("codeForm").hidden = false;
+   startCountdown();
+  } else {
+   button.disabled = false;
+  }
+ } catch (error) {
+  showToast(error.message,"error");
+  button.disabled = false;
+ }
+});
+
+$("codeForm").addEventListener("submit",async event => {
+ event.preventDefault();
+ const button = $("verifyCodeButton");
+ if (readCode().length !== 6) { showToast("Enter all 6 digits.","error"); return; }
+ button.disabled = true;
+ try {
+  const data = await callOtp({action:"verify",code:readCode()});
+  if (data.success) {
+   $("codeForm").hidden = true;
+   $("sendArea").style.display = "none";
+   setTimeout(() => window.location.replace("organiser-dashboard.html"),3000);
+   return;
+  }
+  clearCode();
+ } catch (error) {
+  showToast(error.message,"error");
+ }
+ button.disabled = false;
+});
+
+async function initializePage() {
+ try {
+  const {data,error} = await supabaseClient.auth.getUser();
+  currentUser = data?.user;
+  if (error || !currentUser) { window.location.replace("login.html"); return; }
+
+  const {data:profile} = await supabaseClient.from("profiles")
+   .select("full_name").eq("id",currentUser.id).maybeSingle();
+  const name = profile?.full_name || currentUser.user_metadata?.full_name || "Member";
+  setText("sidebarUserName",name);
+  setText("sidebarAvatar",initials(name));
+  setupSubscriptionUpdates();
+  loadSidebarSubscription().catch(error => console.error("Subscription:",error));
+
+  const {data:payout,error:payoutError} = await supabaseClient
+   .from("event_organizer_payout_methods")
+   .select("network,mobile_money_number,is_active,is_verified,verification_method")
+   .eq("organizer_id",currentUser.id).maybeSingle();
+  if (payoutError) throw payoutError;
+  if (!payout || !payout.is_active) { window.location.replace("organiser-dashboard.html"); return; }
+
+  setText("network",payout.network);
+  setText("maskedNumber",maskNumber(payout.mobile_money_number));
+  if (payout.is_verified && ["otp_verified","manual_verified"].includes(payout.verification_method)) {
+   $("sendArea").style.display = "none";
+   setText("message","This number is already verified.");
+  }
+ } catch (error) {
+  console.error("Verification page:",error);
+  setText("message","Could not load your payout details. Refresh the page.");
+  $("sendCodeButton").disabled = true;
+ } finally {
+  showLoading(false);
+ }
+}
+
+$("logoutButton").addEventListener("click",async () => {
+ if (!confirm("Are you sure you want to log out?")) return;
+ const button = $("logoutButton");
+ button.disabled = true;
+ const {error} = await supabaseClient.auth.signOut();
+ if (error) {
+  button.disabled = false;
+  showToast(error.message || "Could not log out.","error");
+  return;
+ }
+ window.location.replace("login.html");
+});
+
+$("menuButton").addEventListener("click",() => {
+ $("sidebar").classList.toggle("open");
+ $("sidebarOverlay").classList.toggle("show");
+});
+$("sidebarOverlay").addEventListener("click",() => {
+ $("sidebar").classList.remove("open");
+ $("sidebarOverlay").classList.remove("show");
+});
+
+supabaseClient.auth.onAuthStateChange(event => {
+ if (event === "SIGNED_OUT") window.location.replace("login.html");
+});
+
+initializePage();
+</script>
+</body>
+</html>
