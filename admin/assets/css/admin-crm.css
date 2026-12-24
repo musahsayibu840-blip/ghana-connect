@@ -1,0 +1,13 @@
+
+/* CRM-specific layout */
+.sidebar-sub-label{margin-top:-7px!important;font-size:8px!important;opacity:.75}
+.crm-toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+#crmWorkspace .panel{margin-bottom:14px}
+#crmWorkspace .inline-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+#crmWorkspace .inline-form .wide{grid-column:1/-1}
+#crmWorkspace .field{min-width:0}
+#crmWorkspace .field>span{font-size:11px;color:var(--muted);font-weight:700}
+#crmWorkspace .field input[type=checkbox]{width:auto;margin-right:7px;accent-color:var(--gold)}
+#crmWorkspace textarea{min-height:95px}
+#crmWorkspace .notice{line-height:1.7}
+@media(max-width:650px){#crmWorkspace .inline-form{grid-template-columns:1fr}#crmWorkspace .inline-form .wide{grid-column:auto}}
