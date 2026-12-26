@@ -98,12 +98,39 @@
     }
   }
 
-  // The Admin entry is intentionally an empty slot in the shared file.
-  // dashboard.html alone may populate it after checking the authenticated user.
+  // Admin link: shown only while the database says this account has an active
+  // admin role. It grants nothing; the admin pages check access themselves.
   var adminSlot = document.getElementById("adminNavSlot");
-  if (adminSlot && fileName !== "dashboard.html") {
+  if (adminSlot) {
     adminSlot.replaceChildren();
     adminSlot.hidden = true;
+
+    var showAdminLink = async function (attempt) {
+      var client = window.ghanaConnectSupabase;
+      if (!client) {
+        // The page creates its Supabase client after this file runs.
+        if (attempt < 25) setTimeout(function () { showAdminLink(attempt + 1); }, 200);
+        return;
+      }
+      try {
+        var session = await client.auth.getSession();
+        if (!session.data.session) return;
+        var result = await client.rpc("admin_is_authorized");
+        if (result.error || !result.data || result.data.authorized !== true) return;
+
+        var link = document.createElement("a");
+        link.id = "adminNavItem";
+        link.className = "sidebar-link nav-link admin-link";
+        link.href = new URL("admin/login.html", appRoot).href;
+        link.innerHTML = '<i class="fa-solid fa-shield-halved"></i><span>Admin Control</span>';
+        link.addEventListener("click", closeSidebar);
+        adminSlot.replaceChildren(link);
+        adminSlot.hidden = false;
+      } catch (error) {
+        console.error("Admin link check failed:", error);
+      }
+    };
+    showAdminLink(0);
   }
 
   function closeSidebar() {
