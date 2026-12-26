@@ -400,7 +400,8 @@
       if (!value) return "";
 
       try {
-        const parsed = new URL(value, window.location.origin);
+        // Relative to this page, so links also work under /ghana-connect/.
+        const parsed = new URL(value, document.baseURI);
 
         if (parsed.origin !== window.location.origin) return "";
         if (!["http:", "https:"].includes(parsed.protocol)) return "";

@@ -1202,32 +1202,8 @@ function setupMembershipRefresh() {
    Only this exact signed-in email sees the link.
    The admin page must still verify server-side authorization.
 ========================================= */
-const ADMIN_OWNER_EMAIL = "musahsayibu840@gmail.com";
-
-function updateAdminNavigation(user) {
-    const slot = $("adminNavSlot");
-    if (!slot) return;
-
-    const signedInEmail = String(user?.email || "").trim().toLowerCase();
-    const ownerEmail = ADMIN_OWNER_EMAIL.toLowerCase();
-    const isOwnerAccount = signedInEmail === ownerEmail;
-
-    // Fail closed: create the navigation item only for the verified owner
-    // account on this dashboard page. The admin application still enforces
-    // its own server-side authentication and permissions.
-    slot.replaceChildren();
-    slot.id = "adminNavSlot";
-    slot.hidden = !isOwnerAccount;
-    if (!isOwnerAccount) return;
-
-    const link = document.createElement("a");
-    link.id = "adminNavItem";
-    link.className = "sidebar-link nav-link admin-link";
-    link.href = "admin/login.html";
-    link.innerHTML = '<i class="fa-solid fa-shield-halved"></i><span>Admin Control</span>';
-    slot.appendChild(link);
-    slot.hidden = false;
-}
+// The shared sidebar (assets/js/sidebar.js) shows the Admin link by role.
+function updateAdminNavigation() {}
 
 async function loadAccount() {
     // Read the already-restored Supabase session locally. getUser() makes an
