@@ -1632,6 +1632,13 @@ function renderProfile() {
 
     $("accountEmailStatus").textContent =
         currentUser.email_confirmed_at ? "Verified" : "Not verified";
+    if (!currentUser.email_confirmed_at && !$("verifyEmailLink")) {
+        const link = document.createElement("a");
+        link.id = "verifyEmailLink";
+        link.href = "verify-email.html";
+        link.textContent = " Verify email";
+        $("accountEmailStatus").after(link);
+    }
 
     $("accountIdentityStatus").textContent =
         profile.verification_status || "Pending";
@@ -1653,7 +1660,7 @@ function fillEditForm() {
     const publicProfile = currentPublicProfile || {};
 
     $("fullName").value = cleanValue(profile.full_name);
-    $("email").value = currentUser?.email || profile.email || "";
+    $("email").value = currentUser?.email || profile.email || currentUser?.user_metadata?.optional_email || "";
     $("phone").value = cleanValue(profile.phone);
     $("dateOfBirth").value = cleanValue(profile.date_of_birth);
     $("gender").value = cleanValue(profile.gender);
