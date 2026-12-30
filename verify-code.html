@@ -192,6 +192,18 @@ const result = document.getElementById("result");
 
 emailDisplay.textContent = email || "Email address not found";
 
+function getRecoveryRedirectUrl() {
+  const host = window.location.hostname.toLowerCase();
+
+  // Keep recovery on the same production host where the user started.
+  if (host === "www.loversgh.com" || host === "loversgh.com") {
+    return "https://" + host + "/verify-code.html";
+  }
+
+  // GitHub Pages is the safe production fallback, including local testing.
+  return "https://musahsayibu840-blip.github.io/ghana-connect/verify-code.html";
+}
+
 function showResult(message, type) {
   result.textContent = message;
   result.className = "result show " + type;
@@ -326,7 +338,7 @@ resendBtn.addEventListener("click", async () => {
 
   try {
     const supabase = getSupabase();
-    const redirectTo = new URL("verify-code.html", location.href).href;
+    const redirectTo = getRecoveryRedirectUrl();
 
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo
