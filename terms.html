@@ -1,4 +1,758 @@
-<!doctype html><html lang="en" data-theme="light"><head>
-<script src="assets/js/platform-theme.js"></script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terms of Service | LOVERS GH</title><style>body{font:16px/1.7 system-ui;max-width:850px;margin:40px auto;padding:0 20px}a{color:var(--gc-gold)}</style><link rel="stylesheet" href="assets/css/platform-theme.css">
-</head><body><a href="dashboard.html">← LOVERS GH</a><h1>Terms of Service</h1><p>This page is a publication placeholder. The platform owner must provide terms reviewed for the jurisdictions in which LOVERS GH operates before launch. Do not treat this placeholder as legal advice or a completed legal policy.</p><h2>Topics requiring owner review</h2><ul><li>Eligibility and minimum age</li><li>Account responsibilities and acceptable use</li><li>Content ownership, licences and moderation</li><li>Dating and community safety</li><li>Premium billing, cancellation and refunds</li><li>Privacy, data retention and account deletion</li><li>Disputes, governing law and contact details</li></ul><p>For assistance, visit <a href="support.html">Help & Support</a>.</p></body></html>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08090b">
+
+  <title>LOVERS GH | Terms of Service</title>
+
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/platform-theme.css">
+
+  <script src="assets/js/platform-theme.js"></script>
+
+  <style>
+    :root {
+      --black: #08090b;
+      --gold: #fcd116;
+      --red: #ce1126;
+      --green: #006b3f;
+      --panel: #141610;
+      --border: #414132;
+      --muted: #b8b8ad;
+      --white: #f8f8f2;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 35px 18px;
+      color: var(--white);
+      font-family: "DM Sans", sans-serif;
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(252, 209, 22, .10), transparent 35%),
+        radial-gradient(ellipse at 85% 85%, rgba(0, 107, 63, .15), transparent 38%),
+        var(--black);
+    }
+
+    .ghana-stripe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 7px;
+      z-index: 10;
+      background: linear-gradient(
+        to right,
+        var(--red) 0 33.33%,
+        var(--gold) 33.33% 66.66%,
+        var(--green) 66.66% 100%
+      );
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      background: linear-gradient(145deg, #1b1e17, #11130f 78%);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, .45);
+    }
+
+    .kente-band {
+      height: 7px;
+      width: 100%;
+      margin-bottom: 28px;
+      border-radius: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        #ce1126 0 15px,
+        #fcd116 15px 30px,
+        #006b3f 30px 45px,
+        #111 45px 60px
+      );
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand img {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+    }
+
+    .brand-name {
+      color: var(--gold);
+      font-family: "Manrope", sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .brand-tagline {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 19px;
+      border: 1px solid var(--gold);
+      border-radius: 30px;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .back-btn:hover {
+      color: var(--black);
+      background: var(--gold);
+    }
+
+    .hero {
+      padding: 35px 15px;
+      margin-bottom: 25px;
+      text-align: center;
+      border: 1px solid rgba(252, 209, 22, .2);
+      border-radius: 20px;
+      background: rgba(252, 209, 22, .035);
+    }
+
+    .hero-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(252, 209, 22, .4);
+      border-radius: 50%;
+      color: var(--gold);
+      background: rgba(252, 209, 22, .08);
+      font-size: 28px;
+    }
+
+    .hero h1 {
+      margin-bottom: 12px;
+      color: var(--gold);
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(29px, 5vw, 42px);
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .updated {
+      margin-top: 15px;
+      color: #d4c98e;
+      font-size: 12px;
+    }
+
+    .notice {
+      padding: 18px 20px;
+      margin-bottom: 25px;
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      color: #deded4;
+      background: rgba(252, 209, 22, .07);
+      line-height: 1.8;
+    }
+
+    .section {
+      padding: 25px;
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--panel);
+    }
+
+    .section h2 {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 15px;
+      color: var(--gold);
+      font-family: "Manrope", sans-serif;
+      font-size: 20px;
+    }
+
+    .section h2 i {
+      font-size: 18px;
+    }
+
+    .section h3 {
+      margin: 17px 0 8px;
+      color: var(--white);
+      font-size: 16px;
+    }
+
+    .section p {
+      margin-bottom: 12px;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .section ul {
+      padding-left: 22px;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    .section li {
+      padding-left: 4px;
+      margin-bottom: 5px;
+    }
+
+    .section a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .section a:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      padding-top: 25px;
+      margin-top: 35px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 22px 12px;
+      }
+
+      .container {
+        padding: 20px;
+        border-radius: 19px;
+      }
+
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .brand img {
+        width: 50px;
+        height: 50px;
+      }
+
+      .hero {
+        padding: 28px 12px;
+      }
+
+      .section {
+        padding: 20px;
+      }
+
+      .section h2 {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="ghana-stripe"></div>
+
+  <main class="container">
+
+    <div class="kente-band"></div>
+
+    <header class="header">
+      <div class="brand">
+        <img src="assets/logo.jpeg" alt="LOVERS GH logo">
+        <div>
+          <div class="brand-name">LOVERS GH</div>
+          <div class="brand-tagline">CONNECT · DATE · BELONG</div>
+        </div>
+      </div>
+
+      <a href="login.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
+        Back to Login
+      </a>
+    </header>
+
+    <section class="hero">
+      <div class="hero-icon">
+        <i class="fas fa-file-contract"></i>
+      </div>
+
+      <h1>Terms of Service</h1>
+
+      <p>
+        These terms explain the rules and responsibilities that apply
+        when accessing or using LOVERS GH. Please read them carefully
+        before creating an account or using the platform.
+      </p>
+
+      <div class="updated">
+        Draft date: December 30, 2026
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>Important:</strong>
+      By creating an account or using LOVERS GH, you agree to follow
+      these Terms of Service. If you do not agree, do not use the
+      platform. These terms must be reviewed and completed by the
+      platform owner before they are treated as the final published
+      agreement.
+    </div>
+
+    <section class="section">
+      <h2><i class="fas fa-handshake"></i> 1. About LOVERS GH</h2>
+
+      <p>
+        LOVERS GH is a social connection platform designed to help
+        people discover others, communicate, build relationships and
+        participate in community activities.
+      </p>
+
+      <p>
+        Platform features may include profiles, posts, discovery,
+        dating and matching, messaging, events, tickets, communities,
+        live rooms, business listings and premium membership services.
+        The availability of individual features may change over time.
+      </p>
+
+      <p>
+        In these terms, "LOVERS GH", "we", "our" and "us" refer to
+        the operator of the LOVERS GH platform. "You" and "member"
+        refer to anyone accessing or using the platform.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><i class="fas fa-user-check"></i> 2. Eligibility and Age Requirements</h2>
+
+      <p>
+        LOVERS GH is intended for adults aged 18 and above. You must
+        be at least 18 years old to create an account or use the
+        platform.
+      </p>
+
+      <ul>
+        <li>You must provide truthful information when registering.</li>
+        <li>You must not create an account on behalf of another person without proper authority.</li>
+        <li>You must not misrepresent your age or identity.</li>
+        <li>You must stop using the platform if you no longer meet its eligibility requirements.</li>
+      </ul>
+
+      <p>
+        We may restrict or terminate accounts where we have a reasonable
+        basis to believe that eligibility requirements have been
+        violated, subject to applicable law.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><i class="fas fa-id-card"></i> 3. Accounts and Account Security</h2>
+
+      <p>
+        You are responsible for maintaining the confidentiality of
+        your login credentials and for activity carried out through
+        your account.
+      </p>
+
+      <ul>
+        <li>Keep your password and verification codes private.</li>
+        <li>Use accurate and up-to-date account information.</li>
+        <li>Do not sell, rent, transfer or share your account.</li>
+        <li>Notify us through official support channels if you suspect unauthorised access.</li>
+        <li>Do not attempt to access another member's account.</li>
+      </ul>
+
+      <p>
+        We may take reasonable steps to protect accounts and platform
+        security, including requesting additional information where
+        appropriate.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><i class="fas fa-list-check"></i> 4. Acceptable Use</h2>
+
+      <p>
+        You agree to use LOVERS GH lawfully, responsibly and respectfully.
+        You must not use the platform to:
+      </p>
+
+      <ul>
+        <li>Harass, threaten, bully, intimidate or exploit another person.</li>
+        <li>Impersonate individuals or create deceptive profiles.</li>
+        <li>Commit fraud, scams, extortion or other unlawful activities.</li>
+        <li>Share another person's private information without permission.</li>
+        <li>Distribute harmful, abusive, exploitative or illegal content.</li>
+        <li>Send spam, malicious links or misleading promotional messages.</li>
+        <li>Attempt to interfere with the platform, its security or other members' accounts.</li>
+        <li>Use automated methods to scrape, collect or misuse member information without authorisation.</li>
+        <li>Misuse events, ticketing, payment or community features.</li>
+      </ul>
+
+      <p>
+        You are responsible for ensuring that your use of the platform
+        complies with applicable laws and these terms.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><i class="fas fa-images"></i> 5. Member Content and Ownership</h2>
+
+      <p>
+        You retain ownership of content that you create and submit
+        to LOVERS GH, subject to the rights you grant below and any
+        rights belonging to other people.
+      </p>
+
+      <p>
+        When you upload or publish content, you grant LOVERS GH a
+        non-exclusive, worldwide, royalty-free licence to host, store,
+        reproduce, display and distribute that content as reasonably
+        necessary to operate, maintain and provide the platform's
+        features.
+      </p>
+
+      <p>
+        This licence is limited to operating and providing the service.
+        It does not transfer ownership of your content to LOVERS GH.
+        Its duration and handling after deletion are subject to
+        applicable law and our Privacy Policy.
+      </p>
+
+      <p>
+        You confirm that you have the rights and permissions necessary
+        to upload or share the content you submit. You must not upload
+        content that violates another person's rights or applicable law.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><i class="fas fa-scale-balanced"></i> 6. Content Moderation and Enforcement</h2>
+
+      <p>
+        We may review reported content or activity and take reasonable
+        action when we believe these terms, platform rules or applicable
+        law have been violated.
+      </p>
+
+      <p>Depending on the circumstances, actions may include:</p>
+
+      <ul>
+        <li>Removing or restricting access to content.</li>
+        <li>Issuing warnings or requiring corrective action.</li>
+        <li>Restricting access to particular features.</li>
+        <li>Temporarily suspending or permanently terminating accounts.</li>
+        <li>Preserving or disclosing information where legally required or permitted.</li>
+      </ul>
+
+      <p>
+        We do not guarantee that every harmful activity or policy
+        violation will be detected. Members should report concerns
+        through the available reporting channels.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><i class="fas fa-heart"></i> 7. Dating, Messaging and Personal Safety</h2>
+
+      <p>
+        LOVERS GH helps people connect, but we do not guarantee the
+        identity, intentions, conduct or trustworthiness of any member.
+        You are responsible for your own decisions when communicating
+        online or meeting someone offline.
+      </p>
+
+      <ul>
+        <li>Do not assume that a profile or photograph proves someone's identity.</li>
+        <li>Do not send money to people you have not independently verified.</li>
+        <li>Protect your passwords, financial details and private information.</li>
+        <li>Use caution when arranging in-person meetings.</li>
+        <li>Respect consent, personal boundaries and other members' decisions.</li>
+      </ul>
+
+      <p>
+        Please read our <a href="safety.html">Safety Center</a> for
+        additional guidance.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><i class="fas fa-credit-card"></i> 8. Premium Membership and Payments</h2>
+
+      <p>
+        LOVERS GH may offer free and paid features. Premium plans,
+        prices, billing periods and included benefits will be displayed
+        through the relevant purchase or subscription interface.
+      </p>
+
+      <ul>
+        <li>Review the price, plan duration and benefits before confirming a purchase.</li>
+        <li>Payment transactions may be processed by third-party payment providers.</li>
+        <li>You must provide accurate payment information and be authorised to use the selected payment method.</li>
+        <li>Access to paid features may depend on successful payment and the applicable subscription or purchase status.</li>
+        <li>Promotional offers and prices may be subject to additional conditions displayed when offered.</li>
+      </ul>
+
+      <p>
+        Any automatic renewal, cancellation procedure, refund entitlement,
+        billing adjustment or payment dispute process must be disclosed
+        in the applicable purchase terms and handled in accordance with
+        applicable law.
+      </p>
+
+      <p>
+        Nothing in these terms removes any consumer rights that cannot
+        lawfully be excluded or restricted.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><i class="fas fa-ticket"></i> 9. Events, Tickets and Donations</h2>
+
+      <p>
+        Where event registration, ticket purchases or donation features
+        are available, the details shown at the time of the transaction
+        will apply to that transaction.
+      </p>
+
+      <ul>
+        <li>Check event details, dates, venue information and ticket conditions before purchasing.</li>
+        <li>Do not use ticketing or donation features for fraudulent or unlawful purposes.</li>
+        <li>Event organisers are responsible for providing accurate event information and fulfilling their stated event obligations.</li>
+        <li>LOVERS GH may apply platform fees or transaction conditions where these are disclosed before payment.</li>
+        <li>Refunds, cancellations, event changes and withdrawals are subject to the applicable transaction terms and law.</li>
+      </ul>
+
+      <p>
+        LOVERS GH does not guarantee that every event will proceed
+        exactly as advertised by its organiser. Contact the relevant
+        organiser or official support channel about event-specific issues.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><i class="fas fa-user-slash"></i> 10. Suspension and Account Termination</h2>
+
+      <p>
+        You may stop using LOVERS GH and request account deletion
+        through the available account settings or official support
+        channels.
+      </p>
+
+      <p>
+        We may suspend, restrict or terminate an account where reasonably
+        necessary to protect members, maintain platform security,
+        enforce these terms or comply with legal obligations.
+      </p>
+
+      <p>
+        Account closure does not automatically cancel or reverse
+        transactions already completed. Any applicable payment,
+        subscription or refund conditions will continue to apply,
+        subject to applicable law.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><i class="fas fa-shield-halved"></i> 11. Privacy and Personal Information</h2>
+
+      <p>
+        Our handling of personal information is explained in the
+        <a href="privacy.html">Privacy Policy</a>.
+        By using LOVERS GH, you acknowledge that you should read
+        that policy to understand how information is collected,
+        used, stored and handled.
+      </p>
+
+      <p>
+        You should not share information belonging to another person
+        unless you have the necessary permission or legal authority.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><i class="fas fa-globe"></i> 12. Third-Party Services</h2>
+
+      <p>
+        Some platform features may rely on third-party services,
+        including payment processors, hosting providers and other
+        external technology providers.
+      </p>
+
+      <p>
+        Those services may have their own terms, privacy policies
+        and operational requirements. LOVERS GH is not responsible
+        for independent third-party services beyond responsibilities
+        imposed by applicable law.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><i class="fas fa-triangle-exclamation"></i> 13. Platform Availability</h2>
+
+      <p>
+        We aim to keep LOVERS GH available and functioning, but we
+        cannot guarantee uninterrupted access, error-free operation
+        or continuous availability of every feature.
+      </p>
+
+      <p>
+        Features may be updated, changed, suspended or discontinued
+        for maintenance, security, operational or other legitimate
+        reasons, subject to applicable law.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><i class="fas fa-scale-unbalanced"></i> 14. Liability and Disclaimers</h2>
+
+      <p>
+        To the extent permitted by applicable law, LOVERS GH is
+        provided on an available-service basis. We do not guarantee
+        that members will find a relationship, receive responses,
+        meet particular people or achieve a particular personal outcome.
+      </p>
+
+      <p>
+        We are not responsible for the independent conduct of members
+        or for agreements made directly between members, except where
+        responsibility cannot lawfully be excluded.
+      </p>
+
+      <p>
+        Nothing in these terms excludes or limits liability where
+        doing so would be unlawful, including any mandatory rights
+        or protections available to consumers under applicable law.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><i class="fas fa-file-signature"></i> 15. Changes to These Terms</h2>
+
+      <p>
+        We may update these terms when our services, operations or
+        legal obligations change. The updated version will be
+        published on this page with a revised date.
+      </p>
+
+      <p>
+        Where required by applicable law, we will provide notice
+        or obtain consent before changes take effect. Continued
+        use of the platform after an update does not override
+        any consent requirement imposed by law.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><i class="fas fa-gavel"></i> 16. Governing Law and Disputes</h2>
+
+      <p>
+        The governing law, competent courts and dispute-resolution
+        process for these terms must be confirmed by the LOVERS GH
+        operator and reviewed for the jurisdictions in which the
+        platform operates.
+      </p>
+
+      <p>
+        Nothing in this section removes any mandatory legal rights
+        or consumer protections that apply to you.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><i class="fas fa-envelope"></i> 17. Contact and Support</h2>
+
+      <p>
+        For questions about these terms, account concerns or platform
+        support, use the official LOVERS GH support channels.
+      </p>
+
+      <p>
+        Visit our <a href="contact.html">Contact page</a> or
+        <a href="support.html">Help &amp; Support</a> page for
+        available assistance options.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <p>© 2026 LOVERS GH. All Rights Reserved.</p>
+      <p>CONNECT · DATE · BELONG</p>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="safety.html">Safety Center</a>
+        <a href="contact.html">Contact</a>
+        <a href="support.html">Help &amp; Support</a>
+      </nav>
+    </footer>
+
+  </main>
+
+</body>
+</html>

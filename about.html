@@ -1,640 +1,604 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-
 <head>
 <script src="assets/js/platform-theme.js"></script>
 
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="Discover LOVERS GH — a Ghanaian social networking and dating platform for connecting, sharing, dating, discovering communities and building meaningful relationships.">
+<title>About LOVERS GH | Connect · Date · Belong</title>
+<link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
 
-<title>
-LOVERS GH | About
-</title>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="assets/css/platform-theme.css">
 
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:"Segoe UI",Arial,sans-serif;
-}
-
-
 :root{
-
---red:#CE1126;
---gold:#FCD116;
---green:#006B3F;
---dark:#071A12;
---white:#ffffff;
-
+--red:#ce1126;
+--gold:#fcd116;
+--green:#006b3f;
+--bg:#08090b;
+--text:#fffdf6;
+--muted:#aaa99e;
 }
 
-
+*{box-sizing:border-box}
 
 body{
-
 min-height:100vh;
-
+margin:0;
+padding:28px 15px;
+color:var(--text);
 background:
-
-linear-gradient(
-135deg,
-var(--red),
-var(--gold),
-var(--green)
-);
-
-padding:30px;
-
+radial-gradient(ellipse at 50% -10%,#fcd11620,transparent 43%),
+radial-gradient(ellipse at 0% 80%,#006b3f19,transparent 35%),
+var(--bg);
+font-family:"DM Sans",sans-serif;
 }
 
+.page{width:100%;max-width:900px;margin:auto}
 
-
-
-
-.page-container{
-
-max-width:900px;
-
-margin:auto;
-
-background:white;
-
-border-radius:30px;
-
-padding:40px;
-
-box-shadow:
-
-0 20px 60px rgba(0,0,0,.25);
-
+.card{
+overflow:hidden;
+border:1px solid #414132;
+border-radius:0 0 22px 22px;
+background:linear-gradient(145deg,#1b1e17,#11130f 78%);
+box-shadow:0 28px 90px #0009;
 }
 
+.ghana-stripe{
+height:7px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+}
 
+.ghana-stripe span:nth-child(1){background:var(--red)}
+.ghana-stripe span:nth-child(2){background:var(--gold)}
+.ghana-stripe span:nth-child(3){background:var(--green)}
 
+.kente-band{
+height:8px;
+background-color:#29251b;
+border-bottom:1px solid #65552a;
+background-image:
+repeating-linear-gradient(90deg,transparent 0 10px,#ce1126 10px 14px,transparent 14px 20px,#fcd116 20px 25px,transparent 25px 31px,#006b3f 31px 36px,transparent 36px 42px),
+repeating-linear-gradient(0deg,transparent 0 3px,#fcd1168c 3px 4px,transparent 4px 7px);
+}
 
+.content{padding:clamp(22px,5vw,45px)}
 
-.top-bar{
-
+.topbar{
 display:flex;
-
 justify-content:space-between;
-
 align-items:center;
-
-margin-bottom:30px;
-
+gap:15px;
+margin-bottom:35px;
 }
-
-
 
 .back-btn{
-
+display:inline-flex;
+align-items:center;
+gap:9px;
+padding:11px 17px;
+border:1px solid #51482d;
+border-radius:9px;
+color:var(--gold);
 text-decoration:none;
-
-background:var(--green);
-
-color:white;
-
-padding:12px 20px;
-
-border-radius:25px;
-
-font-weight:bold;
-
+font-size:12px;
+font-weight:700;
+background:#fcd1160b;
 }
 
+.back-btn:hover{background:#fcd11618}
 
-
-.logo{
-
-font-size:32px;
-
-font-weight:900;
-
-color:var(--green);
-
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+color:var(--text);
+font:800 19px Manrope,sans-serif;
+letter-spacing:1px;
 }
 
+.brand span{color:var(--gold)}
 
-
-
+.brand img{
+width:38px;
+height:38px;
+object-fit:cover;
+border:1px solid var(--gold);
+border-radius:9px;
+background:white;
+}
 
 .hero{
-
+padding:35px 22px;
+margin-bottom:25px;
 text-align:center;
-
-padding:30px 10px;
-
+border:1px solid #51482d;
+border-radius:15px;
+background:linear-gradient(120deg,#fcd1160c,#006b3f12);
 }
 
+.heritage{
+margin-bottom:13px;
+color:var(--gold);
+font-size:10px;
+font-weight:800;
+letter-spacing:2px;
+text-transform:uppercase;
+}
 
+.heritage b{color:var(--red);font-size:15px}
 
 .hero h1{
-
-font-size:40px;
-
-color:var(--green);
-
-margin-bottom:15px;
-
+margin:0 0 13px;
+font:800 clamp(27px,5vw,39px) Manrope,sans-serif;
 }
 
-
+.hero h1 span{color:var(--gold)}
 
 .hero p{
-
-font-size:18px;
-
-color:#555;
-
-line-height:1.7;
-
+max-width:650px;
+margin:auto;
+color:var(--muted);
+font-size:13px;
+line-height:1.9;
 }
-
-
-
-
 
 .section{
-
-margin-top:35px;
-
-background:#f7f7f7;
-
 padding:25px;
-
-border-radius:20px;
-
+margin-bottom:17px;
+border:1px solid #3b3d32;
+border-radius:13px;
+background:#0c0e0a;
 }
-
-
 
 .section h2{
-
-color:var(--green);
-
-margin-bottom:15px;
-
+display:flex;
+align-items:center;
+gap:11px;
+margin:0 0 15px;
+color:var(--gold);
+font:800 18px Manrope,sans-serif;
 }
 
-
+.section h2 i{
+color:var(--green);
+font-size:17px;
+}
 
 .section p{
-
-color:#555;
-
-line-height:1.7;
-
+margin:0 0 12px;
+color:#c2c0b5;
+font-size:12px;
+line-height:1.9;
 }
 
-
-
-
+.section p:last-child{margin-bottom:0}
 
 .features{
-
 display:grid;
-
-grid-template-columns:repeat(
-auto-fit,
-minmax(220px,1fr)
-);
-
-gap:20px;
-
-margin-top:20px;
-
+grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+gap:13px;
+margin-top:19px;
 }
-
-
-
 
 .feature{
-
-background:white;
-
-padding:20px;
-
-border-radius:15px;
-
-box-shadow:
-
-0 5px 20px rgba(0,0,0,.08);
-
+padding:19px;
+border:1px solid #51482d;
+border-radius:11px;
+background:#fcd11608;
+transition:transform .2s,border-color .2s;
 }
 
-
+.feature:hover{
+transform:translateY(-3px);
+border-color:var(--gold);
+}
 
 .feature i{
-
-font-size:30px;
-
 color:var(--gold);
-
+font-size:23px;
 }
-
-
 
 .feature h3{
-
-margin:10px 0;
-
-color:var(--green);
-
+margin:12px 0 8px;
+color:#eeeade;
+font:800 13px Manrope,sans-serif;
 }
 
+.feature p{
+margin:0;
+font-size:11px;
+}
 
+.steps{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+gap:13px;
+margin-top:18px;
+}
 
+.step{
+padding:18px;
+border-left:3px solid var(--gold);
+border-radius:8px;
+background:#fcd11608;
+}
 
+.step strong{
+display:block;
+margin-bottom:8px;
+color:var(--gold);
+font:800 13px Manrope,sans-serif;
+}
+
+.step p{margin:0;font-size:11px}
+
+.closing{
+padding:25px;
+margin-top:23px;
+border:1px solid #51482d;
+border-radius:13px;
+text-align:center;
+background:linear-gradient(120deg,#ce112610,#fcd1160d,#006b3f10);
+}
+
+.closing h2{
+margin:0 0 10px;
+color:var(--text);
+font:800 22px Manrope,sans-serif;
+}
+
+.closing h2 span{color:var(--gold)}
+
+.closing p{
+margin:0 0 17px;
+color:var(--muted);
+font-size:12px;
+line-height:1.8;
+}
+
+.join-btn{
+display:inline-flex;
+justify-content:center;
+align-items:center;
+gap:9px;
+padding:13px 23px;
+border-radius:9px;
+background:linear-gradient(110deg,#f5c927,#ffe17a);
+color:#17140a;
+text-decoration:none;
+font-size:12px;
+font-weight:800;
+}
 
 footer{
-
-margin-top:40px;
-
-background:#111;
-
-color:white;
-
-padding:20px;
-
+margin-top:25px;
+padding:22px 10px;
+border-top:1px solid #414132;
 text-align:center;
-
-border-radius:15px;
-
 }
 
+.footer-brand{
+color:var(--text);
+font:800 13px Manrope,sans-serif;
+letter-spacing:1px;
+}
 
+.footer-brand span{color:var(--gold)}
 
-footer a{
+.footer-links{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+margin-top:16px;
+}
 
-color:var(--gold);
-
+.footer-links a{
+color:var(--muted);
 text-decoration:none;
-
-margin:0 10px;
-
+font-size:11px;
+font-weight:600;
 }
 
+.footer-links a:hover{color:var(--gold)}
 
+.copyright{
+margin-top:18px;
+color:#858477;
+font-size:10px;
+line-height:1.8;
+}
 
-
+:focus-visible{
+outline:3px solid var(--gold);
+outline-offset:3px;
+}
 
 @media(max-width:600px){
-
-
-.page-container{
-
-padding:25px;
-
+body{padding:18px 11px}
+.content{padding:22px 17px}
+.topbar{margin-bottom:25px}
+.brand{font-size:16px}
+.brand img{width:33px;height:33px}
+.section{padding:19px}
+.section h2{font-size:16px}
+.hero{padding:27px 17px}
 }
-
-
-.hero h1{
-
-font-size:30px;
-
-}
-
-
-
-.top-bar{
-
-flex-direction:column;
-
-gap:15px;
-
-}
-
-
-
-}
-
-
-
 </style>
-
-
-<link rel="stylesheet"
-
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-
-<link rel="stylesheet" href="assets/css/platform-theme.css">
 </head>
 
-
-
 <body>
+<main class="page">
+<section class="card">
 
+<div class="ghana-stripe">
+<span></span><span></span><span></span>
+</div>
+<div class="kente-band"></div>
 
+<div class="content">
 
-
-<div class="page-container">
-
-
-
-
-
-<div class="top-bar">
-
-
+<header class="topbar">
 <a href="login.html" class="back-btn">
-
-<i class="fas fa-arrow-left"></i>
-
-Login
-
+<i class="fa-solid fa-arrow-left"></i> Login
 </a>
 
-
-
-<div class="logo">
-
-LOVERS GH
-
+<div class="brand">
+<img src="assets/logo.jpeg" alt="LOVERS GH logo">
+<div>LOVERS <span>GH</span></div>
 </div>
-
-
-
-</div>
-
-
-
-
-
-
-
-
+</header>
 
 <section class="hero">
+<div class="heritage"><b>★</b> Proudly Ghanaian <b>★</b></div>
 
-
-<h1>
-
-Connecting Ghana, Building Relationships
-
-</h1>
-
+<h1>Welcome to <span>LOVERS GH</span></h1>
 
 <p>
-
-LOVERS GH is a trusted relationship and social platform
-designed to connect verified Ghanaians locally and around the world.
-
+CONNECT · DATE · BELONG
+<br><br>
+A social networking and dating platform created to bring people
+together, encourage meaningful connections and build a community
+where people can share experiences, discover others and stay connected.
+Rooted in Ghana and open to connections across the world.
 </p>
-
-
 </section>
 
-
-
-
-
-
-
-
-
 <section class="section">
-
-
-<h2>
-
-Our Mission
-
-</h2>
-
+<h2><i class="fa-solid fa-building"></i> 1. About the Platform</h2>
 
 <p>
-
-Our mission is to create a safe digital community where
-Ghanaians can meet, communicate, build friendships,
-and create meaningful relationships based on trust.
-
+LOVERS GH is a digital social and relationship platform designed
+to help people connect through social networking, dating,
+communication and community participation.
 </p>
 
+<p>
+The platform brings several social experiences together in one place.
+Members can create profiles, share content, discover people,
+communicate, participate in communities and explore opportunities
+to connect with others.
+</p>
 
+<p>
+Our goal is to make online social interaction more accessible,
+engaging and meaningful for people in Ghana and Ghanaian communities
+abroad.
+</p>
 </section>
 
-
-
-
-
-
-
-
-
 <section class="section">
+<h2><i class="fa-solid fa-compass"></i> 2. What You Can Do on LOVERS GH</h2>
 
-
-<h2>
-
-Why LOVERS GH?
-
-</h2>
-
-
+<p>
+LOVERS GH brings together different features to support social
+interaction, discovery, relationships and community engagement.
+</p>
 
 <div class="features">
 
-
+<div class="feature">
+<i class="fa-solid fa-house"></i>
+<h3>Home Feed</h3>
+<p>Explore posts, updates and content shared by members of the community.</p>
+</div>
 
 <div class="feature">
-
-
-<i class="fas fa-id-card"></i>
-
-
-<h3>
-
-Verified Members
-
-</h3>
-
-
-<p>
-
-Identity verification helps create a safer community.
-
-</p>
-
-
+<i class="fa-solid fa-users"></i>
+<h3>Discover People</h3>
+<p>Find and explore member profiles and discover people with shared interests.</p>
 </div>
-
-
-
-
 
 <div class="feature">
-
-
-<i class="fas fa-heart"></i>
-
-
-<h3>
-
-Meaningful Connections
-
-</h3>
-
-
-<p>
-
-Designed for genuine friendships and relationships.
-
-</p>
-
-
+<i class="fa-solid fa-heart"></i>
+<h3>Dating and Matches</h3>
+<p>Explore dating features and opportunities to develop meaningful relationships.</p>
 </div>
-
-
-
-
 
 <div class="feature">
-
-
-<i class="fas fa-globe"></i>
-
-
-<h3>
-
-Ghana Worldwide
-
-</h3>
-
-
-<p>
-
-Connecting Ghana, UK, USA, Canada and other diaspora communities.
-
-</p>
-
-
+<i class="fa-solid fa-comments"></i>
+<h3>Messages</h3>
+<p>Communicate with other members through the platform's messaging features.</p>
 </div>
-
-
-
-
 
 <div class="feature">
-
-
-<i class="fas fa-shield-halved"></i>
-
-
-<h3>
-
-Safety First
-
-</h3>
-
-
-<p>
-
-Security, reporting and privacy protection are priorities.
-
-</p>
-
-
+<i class="fa-solid fa-calendar-days"></i>
+<h3>Events and Tickets</h3>
+<p>Discover events, register for activities and manage eligible event tickets.</p>
 </div>
 
-
-
+<div class="feature">
+<i class="fa-solid fa-people-group"></i>
+<h3>Communities</h3>
+<p>Connect with people around shared interests and community discussions.</p>
 </div>
 
+<div class="feature">
+<i class="fa-solid fa-video"></i>
+<h3>Live Rooms</h3>
+<p>Explore live social experiences and interact with other members.</p>
+</div>
 
+<div class="feature">
+<i class="fa-solid fa-store"></i>
+<h3>Businesses</h3>
+<p>Discover businesses and explore services presented within the platform.</p>
+</div>
+
+<div class="feature">
+<i class="fa-solid fa-bell"></i>
+<h3>Notifications</h3>
+<p>Stay informed about relevant account activity and platform interactions.</p>
+</div>
+
+<div class="feature">
+<i class="fa-solid fa-crown"></i>
+<h3>Premium Membership</h3>
+<p>Access additional platform features and eligible membership benefits through Premium plans.</p>
+</div>
+
+</div>
 </section>
-
-
-
-
-
-
-
-
 
 <section class="section">
-
-
-<h2>
-
-Our Future Vision
-
-</h2>
-
+<h2><i class="fa-solid fa-earth-africa"></i> 3. Our Community</h2>
 
 <p>
-
-LOVERS GH is designed to grow beyond a relationship platform.
-Future features include premium memberships, profile promotion,
-business advertising, international payments and diaspora matching.
-
+LOVERS GH has a Ghanaian identity and welcomes connections
+between people in Ghana and Ghanaian communities around the world.
 </p>
 
+<p>
+Whether members are in Accra, Kumasi, Tamale, Cape Coast,
+London, New York, Toronto or elsewhere, the platform aims
+to make it easier to discover people and stay socially connected.
+</p>
 
+<p>
+We believe meaningful connections can begin with a conversation,
+a shared interest, a community or a genuine relationship.
+</p>
 </section>
 
-
-
-
-
-
-
-
-
-<footer>
-
+<section class="section">
+<h2><i class="fa-solid fa-bullseye"></i> 4. Our Mission</h2>
 
 <p>
-
-© LOVERS GH. All Rights Reserved.
-
+Our mission is to build a welcoming digital environment where
+people can meet, communicate, share experiences and develop
+meaningful social and romantic connections.
 </p>
 
+<p>
+We want to bring social networking, dating and community
+experiences together while encouraging responsible participation,
+respect and user safety.
+</p>
+</section>
 
-<br>
+<section class="section">
+<h2><i class="fa-solid fa-shield-halved"></i> 5. Safety and Respect</h2>
 
+<p>
+A healthy community depends on how its members treat one another.
+We encourage respectful communication, honest profiles and
+responsible use of platform features.
+</p>
 
-<a href="privacy.html">
+<p>
+Members should avoid harassment, impersonation, scams,
+threats and abusive behaviour. Users can consult our Safety Center
+for guidance on reporting concerns and protecting themselves.
+</p>
 
-Privacy
+<p>
+Read our <a href="safety.html" style="color:#fcd116;text-decoration:none;font-weight:700">Safety Center</a>
+for more information.
+</p>
+</section>
 
+<section class="section">
+<h2><i class="fa-solid fa-star"></i> 6. Our Commitment</h2>
+
+<p>
+We aim to continually improve LOVERS GH by developing useful
+features, improving the user experience and maintaining responsible
+platform operations.
+</p>
+
+<p>
+We value the trust of our members and encourage feedback that
+helps us identify problems, improve services and build a stronger
+community.
+</p>
+</section>
+
+<section class="section">
+<h2><i class="fa-solid fa-user-check"></i> 7. Who Can Join?</h2>
+
+<p>
+LOVERS GH is intended for adults aged 18 and above.
+Members are expected to provide accurate account information,
+respect other users and follow the platform's Terms of Service.
+</p>
+</section>
+
+<section class="section">
+<h2><i class="fa-solid fa-envelope"></i> 8. Contact and Support</h2>
+
+<p>
+If you have questions about LOVERS GH, need assistance with
+your account or want to share feedback, use the official contact
+and support options available on the platform.
+</p>
+
+<p>
+Visit our <a href="contact.html" style="color:#fcd116;text-decoration:none;font-weight:700">Contact and Support page</a>
+for assistance.
+</p>
+</section>
+
+<section class="closing">
+<h2>Connect. <span>Date.</span> Belong.</h2>
+
+<p>
+Your community. Your connections. Your experience.
+Discover what LOVERS GH has to offer.
+</p>
+
+<a href="register.html" class="join-btn">
+<i class="fa-solid fa-user-plus"></i> Create Your Account
 </a>
+</section>
 
+<footer>
+<div class="footer-brand">LOVERS <span>GH</span></div>
 
-<a href="safety.html">
-
-Safety
-
-</a>
-
-
-<a href="contact.html">
-
-Contact
-
-</a>
-
-
-
-</footer>
-
-
-
-
-
+<div class="footer-links">
+<a href="welcome.html">Home</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="safety.html">Safety Center</a>
+<a href="terms.html">Terms of Service</a>
+<a href="contact.html">Contact</a>
 </div>
 
+<div class="copyright">
+© LOVERS GH. All Rights Reserved.
+<br>
+ROOTED IN GHANA. CONNECTED TO THE WORLD.
+</div>
+</footer>
 
-
-
-
+</div>
+</section>
+</main>
 </body>
-
-
 </html>
