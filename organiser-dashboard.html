@@ -265,6 +265,7 @@ html[data-theme="light"] .button.primary{color:#fff}
     <div class="form-actions">
      <button class="button primary" id="savePayoutButton" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save payout details</button>
      <a class="button" id="verifyLink" href="verify-payout.html" style="display:none">Verify number</a>
+     <button class="button" id="checkNameButton" type="button" style="display:none"><i class="fa-solid fa-user-check"></i> Check MoMo name</button>
     </div>
    </form>
 
@@ -754,6 +755,7 @@ function renderPayoutMethod() {
 
  const verified = canWithdrawTo() || isOtpVerified();
  $("verifyLink").style.display = payoutMethod?.is_active && !verified ? "" : "none";
+ $("checkNameButton").style.display = payoutMethod?.is_active && verified ? "" : "none";
 
  const label = !payoutMethod ? "No payout account saved"
   : !payoutMethod.is_active ? "Payout account inactive"
@@ -779,7 +781,7 @@ function updateWithdrawalAvailability() {
  const reason = !summaryReady ? "Your balance could not be loaded."
   : isWaitingPeriod() ? "Your new number can receive withdrawals 24 hours after verification."
   : !payoutReady ? "Verify your payout number first."
-  : available < 2000 ? "You need at least GH₵20.00 available. Earnings are released on the first weekday after your event."
+  : available < 2000 ? "You need at least GH₵20.00 available. Check your MoMo name. Part of your earnings can be released the next working day after payment; the rest after your event."
   : "";
  $("withdrawButton").title = reason || "Request a withdrawal";
  setText("withdrawReason",reason);
@@ -940,6 +942,32 @@ $("payoutForm").addEventListener("submit",async event => {
  } finally {
   button.disabled = false;
   button.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save payout details';
+ }
+});
+
+/* Ask the backend to compare the saved name with Paystack's record. */
+$("checkNameButton").addEventListener("click",async () => {
+ const button = $("checkNameButton");
+ button.disabled = true;
+ button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Checking...';
+ try {
+  const {data,error} = await supabaseClient.functions.invoke("check-momo-name",{body:{}});
+  if (error) {
+   const details = await error.context?.json?.().catch(() => null);
+   throw new Error(details?.error || "Could not check the MoMo name.");
+  }
+  if (!data?.matched) {
+   showToast("The name does not match. Enter it exactly as registered, save, and check again.","error");
+  } else {
+   showToast("MoMo name matched.");
+  }
+  await loadDashboard();
+ } catch (error) {
+  console.error("MoMo name check:",error);
+  showToast(error.message || "Could not check the MoMo name.","error");
+ } finally {
+  button.disabled = false;
+  button.innerHTML = '<i class="fa-solid fa-user-check"></i> Check MoMo name';
  }
 });
 
