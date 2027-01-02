@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -797,6 +796,15 @@ button:disabled {
 </style>
 <link rel="stylesheet" href="assets/css/platform-theme.css">
   <link rel="stylesheet" href="assets/css/sidebar.css">
+<style>
+.ticket-footer{flex-wrap:wrap;gap:8px}
+#reportDialog{margin:auto;width:min(420px,92vw);padding:20px;border:1px solid #FCD116;border-radius:16px;background:#111419;color:#f5f5f2}
+#reportDialog::backdrop{background:#000b}
+#reportDialog label{display:block;margin:12px 0 6px;font-size:13px}
+#reportDialog select,#reportDialog textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #444;background:#08090b;color:#f5f5f2;font:inherit}
+.report-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+@media print{[data-report-ticket],#reportDialog{display:none!important}}
+</style>
 </head>
 
 <body>
@@ -915,6 +923,26 @@ button:disabled {
 </div>
 
 <div class="page-message" id="pageMessage" hidden></div>
+
+<dialog id="reportDialog">
+    <h3>Report this event</h3>
+    <label for="reportReason">What is wrong?</label>
+    <select id="reportReason">
+        <option value="">Choose a reason</option>
+        <option>Event cancelled</option>
+        <option>Date or venue changed</option>
+        <option>Event looks fake</option>
+        <option>Organiser asked for payment outside LOVERS GH</option>
+        <option>Other</option>
+    </select>
+    <label for="reportDetails">Explain briefly</label>
+    <textarea id="reportDetails" rows="4" maxlength="1000"></textarea>
+    <p id="reportError" role="alert" style="color:#ff9292;margin-top:8px;font-size:13px"></p>
+    <div class="report-actions">
+        <button class="print-button" type="button" id="reportCancel">Cancel</button>
+        <button class="print-button" type="button" id="reportSend">Send report</button>
+    </div>
+</dialog>
 
 <script>
 "use strict";
@@ -1595,6 +1623,12 @@ function renderTickets() {
                         <i class="fa-solid fa-print"></i>
                         Print ticket
                     </button>
+                    ${ticket.event_id || event.id
+                        ? `<button class="print-button" type="button"
+                               data-report-ticket="${escapeHTML(ticket.event_id || event.id)}">
+                               <i class="fa-solid fa-flag"></i> Report event
+                           </button>`
+                        : ""}
                 </div>
 
             </article>
@@ -1661,6 +1695,68 @@ $("ticketsGrid").addEventListener("click",event => {
     setTimeout(() => {
         card.classList.remove("print-this");
     },1000);
+});
+
+/* =====================================================
+   REPORT EVENT
+===================================================== */
+
+let reportEventId = null;
+
+$("ticketsGrid").addEventListener("click",event => {
+    const button = event.target.closest("[data-report-ticket]");
+    if (!button) return;
+
+    reportEventId = button.dataset.reportTicket;
+    $("reportReason").value = "";
+    $("reportDetails").value = "";
+    $("reportError").textContent = "";
+    $("reportDialog").showModal();
+});
+
+$("reportCancel").addEventListener("click",() => $("reportDialog").close());
+
+$("reportSend").addEventListener("click",async () => {
+    const reason = $("reportReason").value;
+    const details = $("reportDetails").value.trim();
+
+    if (!reason) {
+        $("reportError").textContent = "Choose a reason.";
+        return;
+    }
+    if (reason === "Other" && details.length < 10) {
+        $("reportError").textContent = "Please explain in at least 10 characters.";
+        return;
+    }
+
+    const button = $("reportSend");
+    button.disabled = true;
+
+    try {
+        const {error} = await supabaseClient
+            .from("event_reports")
+            .insert({
+                event_id:reportEventId,
+                reporter_id:currentUser.id,
+                reason,
+                details:details || null
+            });
+
+        if (error) {
+            if (error.code === "23505") throw new Error("You already reported this event.");
+            if (error.code === "42501") throw new Error("This event cannot be reported from your account. Please contact support.");
+            throw error;
+        }
+
+        $("reportDialog").close();
+        showMessage("Report sent. It will be reviewed.","success");
+
+    } catch (error) {
+        console.error("Event report:",error);
+        $("reportError").textContent = error.message || "Could not send the report.";
+    } finally {
+        button.disabled = false;
+    }
 });
 
 /* =====================================================
