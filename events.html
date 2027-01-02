@@ -452,7 +452,7 @@ button:disabled {opacity:.55;cursor:not-allowed}
         </section>
 
         <div class="results-heading">
-            <strong id="resultsTitle">Upcoming events</strong>
+            <strong id="resultsTitle">Current and upcoming events</strong>
             <span class="results-count" id="resultsCount">Loading...</span>
         </div>
 
@@ -1245,9 +1245,11 @@ async function loadEvents() {
     if (activeView === "mine") {
         query = query.eq("organizer_id", currentUser.id);
     } else {
+        // Keep an event visible until it ends, not only until it starts.
+        const now = new Date().toISOString();
         query = query
             .eq("status", "published")
-            .gte("starts_at", new Date().toISOString());
+            .or(`ends_at.gte."${now}",and(ends_at.is.null,starts_at.gte."${now}")`);
     }
 
     const { data, error } = await query;
@@ -1297,7 +1299,7 @@ function renderEvents() {
     });
 
     document.getElementById("resultsTitle").textContent =
-        activeView === "mine" ? "Events you organise" : "Upcoming events";
+        activeView === "mine" ? "Events you organise" : "Current and upcoming events";
 
     document.getElementById("resultsCount").textContent =
         filtered.length + (filtered.length === 1 ? " event" : " events");
@@ -1331,7 +1333,10 @@ function renderEvents() {
             ? "DRAFT"
             : event.status === "cancelled"
                 ? "CANCELLED"
-                : "";
+                : new Date(event.starts_at).getTime() <= Date.now() &&
+                  new Date(event.ends_at || 0).getTime() > Date.now()
+                    ? "HAPPENING NOW"
+                    : "";
 
         return `
             <article class="event-card">
